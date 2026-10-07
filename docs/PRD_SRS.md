@@ -1,4 +1,4 @@
-# Ganpan(가칭) PRD + SRS 통합 문서
+# Ganpan PRD + SRS 통합 문서
 
 > 간판으로 배우는 한국어: 거리에서 배우고, 앱에서 복습한다.
 
@@ -6,7 +6,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v0.1 (초안) |
+| 문서 버전 | v0.2 |
 | 작성일 | 2026-10-07 |
 | 대상 플랫폼 | Android (1차 출시). iOS는 확장 대상 |
 | 기술 스택 | Flutter, Google ML Kit Text Recognition(한국어, 온디바이스), Cloudflare Workers(무료 플랜) |
@@ -17,6 +17,7 @@
 | 버전 | 날짜 | 내용 |
 |---|---|---|
 | v0.1 | 2026-10-07 | 최초 작성. 핵심 기능 3개, 사용자 확정 사항, 인증·저장 판단, 스와이프 UX 반영 |
+| v0.2 | 2026-10-07 | 앱 이름 Ganpan과 패키지명 확정(O-01). 저장소 구조를 `packages/ganpan_core`(순수 Dart) 분리 구조로 변경 |
 
 ### 0.2 확정 전제 (사용자 결정)
 
@@ -433,17 +434,16 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 
 ```
 korean_signboard/
-├─ app/                      # Flutter 앱
-│  └─ lib/
-│     ├─ domain/             # 순수 Dart. Flutter import 금지
-│     ├─ application/        # 유스케이스, ports/
-│     ├─ adapters/           # mlkit/, drift/, http/, tts/, ui/
-│     └─ bootstrap.dart      # 조립 지점(Composition Root)
+├─ packages/
+│  └─ ganpan_core/           # 순수 Dart: domain + application(유스케이스, 포트). Flutter 의존 없음
+├─ app/                      # Flutter 앱: adapters(mlkit, drift, http, tts, ui) + bootstrap.dart(조립 지점)
 ├─ content/                  # 사전 원본(YAML), 이미지 메타, 평가 세트
-│  └─ tools/                 # 팩 빌드·검증 스크립트(라이선스 검사, SHA-256)
+│  └─ tools/                 # Dart CLI: 팩 빌드와 검증(ganpan_core의 매칭기를 그대로 사용)
 ├─ server/                   # Cloudflare Worker (wrangler)
 └─ docs/
 ```
+
+> 도메인과 애플리케이션을 별도 순수 Dart 패키지로 분리하는 이유는 두 가지다. ① 계층 규칙(Flutter import 금지)을 컴파일러가 강제한다. ② 콘텐츠 빌드 도구와 평가 세트 테스트가 앱과 **같은 매칭 코드**를 쓴다.
 
 ---
 
@@ -718,7 +718,7 @@ CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, mod
 
 | ID | 항목 | 담당 | 필요 시점 |
 |---|---|---|---|
-| O-01 | 정식 앱 이름(가칭 Ganpan)과 패키지명(가칭 `com.sehyeonkong.ganpan`). 패키지명은 출시 후 바꿀 수 없음 | 사용자 | M0 |
+| O-01 | ~~앱 이름, 패키지명~~ → **확정(2026-10-07)**: Ganpan, `com.sehyeonkong.ganpan`. 스토어 제목은 "Ganpan: Learn Korean from Street Signs" | 사용자 | 완료 |
 | O-02 | 아이콘, 브랜드 컬러, 화면 디자인 시안 | 사용자 | M1 |
 | O-03 | MVP 사전 200항목 목록 확정 | 사용자 + Claude 초안 | M1~M2 |
 | O-04 | zh-Hans 번역 검수자 | 사용자 | M2 |
