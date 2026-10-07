@@ -363,3 +363,191 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | `ExportStats` | () → JSON | Study | 학습 세션 완료율 등 KPI 계산 | 1.5 KPI |
 
 유스케이스는 예외 대신 `sealed` 결과 타입을 반환한다. 예: `PackSyncResult = upToDate | installed(v) | skipped(reason) | failed(error)`.
+
+---
+
+## 6. 어댑터 설계
+
+### 6.1 OCR: `MlKitSignTextRecognizer` (`F = CameraImage`)
+
+| 항목 | 설계 |
+|---|---|
+| 엔진 | `google_mlkit_text_recognition`, `TextRecognizer(script: TextRecognitionScript.korean)` |
+| 카메라 | `camera` 패키지, 후면 카메라, `ResolutionPreset.high`(약 1280×720), `imageFormatGroup: ImageFormatGroup.nv21` |
+| 회전 | `InputImageRotation`은 센서 방향(`sensorOrientation`)과 기기 방향으로 계산한다. ML Kit가 돌려주는 박스는 똑바로 세운 이미지 기준이다. 정규화할 때 회전 후 크기(90°/270°면 가로와 세로를 바꿈)로 나눈다 |
+| 백프레셔 | `_busy` 플래그로 처리 중 들어온 프레임은 버리고, 처리 간격은 최소 150ms로 둔다(최대 약 6.6회/초) |
+| 마지막 프레임 보관 | 덱 추가 크롭용으로 마지막 처리 프레임의 NV21 바이트와 메타를 1장만 보관한다 |
+| 계측 | 디버그 빌드에서 프레임별 OCR 시간과 응시→표시 시간을 기록한다(NFR-PERF-01·04 측정용) |
+| 모델 배포 | 번들(앱 크기 증가, 즉시 사용)과 Play 서비스(설치 후 다운로드) 방식을 M2에서 측정해 정한다. 기본 후보는 번들(오프라인 첫 실행 보장, AC-25) |
+
+### 6.2 이미지 크롭: `Cropper`
+
+- 입력: NV21 바이트, 크기, 회전, 박스(NormRect).
+- 처리(`Isolate.run`): NV21 → RGB → 회전 → 박스에 여백 20%를 더해 크롭 → 긴 변 1024px로 축소 → JPEG(품질 80). `image` 패키지를 쓴다(순수 Dart, 테스트 쉬움).
+- 사용자 사진은 JPEG로 저장한다. 콘텐츠 팩 이미지는 빌드 도구가 WebP로 만든다. PRD FR-DECK-03을 "JPEG, 약 120KB 이하"로 바꾼다(PRD v0.3).
+
+### 6.3 DB: Drift
+
+- 파일: `<appDocuments>/db/ganpan.sqlite`. 백업 규칙에서 `db/` 디렉터리를 통째로 포함하기 위해 하위 폴더에 둔다.
+- 테이블: PRD 7.3의 `cards`, `review_states`, `review_logs`, `sessions`, `quiz_logs`, `unknown_signs`, `card_images`, `user_image_assets`, `settings`.
+- 사전(entries)은 DB에 넣지 않는다. 활성 팩의 `entries.json`을 메모리로 올린다(수천 항목까지 충분). PRD 7.3의 `entries`, `entry_index`를 지운다(PRD v0.3).
+- 마이그레이션: `schemaVersion` + `MigrationStrategy`. 버전마다 마이그레이션 테스트를 둔다(drift_dev의 schema dump).
+- 테스트: `NativeDatabase.memory()`로 core의 `StudyRepository` 계약 테스트를 그대로 돌린다.
+
+### 6.4 SRS: `FsrsReviewScheduler`
+
+- `fsrs` Dart 패키지를 감싼다. `Rating.again`과 `Rating.good`만 쓴다. desired retention은 0.9, 최대 간격은 365일이다.
+- 패키지 API는 M1 착수 때 확인한다. 어댑터는 계약 테스트로 고정한다.
+  - good을 연속으로 받으면 due가 늘어난다.
+  - again이면 due가 짧아지고 lapses가 늘어난다.
+  - `replay(logs)`는 순차 `next`와 같은 결과를 낸다.
+  - undone 로그는 무시한다.
+- 패키지에 문제가 있으면 같은 포트로 단순 Leitner(1, 3, 7, 14, 30일) 구현으로 바꿀 수 있다.
+
+### 6.5 콘텐츠 팩: `BundledPackSource`, `HttpContentPackSource`, `FilePackStore`
+
+```
+<appDocuments>/packs/
+├─ v3/                 # 활성 팩(entries.json, images/)
+├─ .staging-v4/        # 다운로드 중(검증 전)
+└─ active              # 활성 버전 번호 텍스트 파일(없으면 내장 팩 = 0)
+```
+
+1. manifest를 받는다 → `PackManifest.parse` → `version > active`이고 `minAppVersion ≤ 앱 버전`인지 확인한다.
+2. 파일을 `.staging-v{n}/`에 받고 각 파일의 SHA-256을 확인한다. 하나라도 실패하면 staging을 지우고 `failed`를 반환한다.
+3. `PackValidator`로 entries를 검증한다.
+4. `rename(.staging-v{n} → v{n})` 뒤에 `active` 파일을 임시 파일 쓰기와 rename으로 원자적으로 교체한다.
+5. 이전 버전 디렉터리를 지운다. 앱이 시작할 때 `active`가 가리키는 디렉터리가 없으면 내장 팩(assets)으로 되돌린다.
+
+- 데이터 절약 모드(모바일 데이터): entries.json만 받는다. 이미지는 Wi-Fi에서 다시 받는다. 이미지가 없는 카드는 회색 간판 스타일 플레이스홀더로 보여준다.
+- 내장 팩: `app/assets/pack/`(entries.json + **항목당 이미지 1장**)이다. 앱 크기를 줄이려고 추가 이미지는 원격 팩으로만 받는다. PRD FR-CONTENT-01에 반영한다(PRD v0.3).
+- HTTP 기본 URL은 빌드 설정(`--dart-define=PACK_BASE_URL=…`)으로 넣는다.
+
+### 6.6 백업: Android Auto Backup
+
+`android/app/src/main/AndroidManifest.xml`: `android:allowBackup="true"`, `android:dataExtractionRules="@xml/data_extraction_rules"`(API 31+), `android:fullBackupContent="@xml/backup_rules"`(API 30 이하).
+
+```xml
+<!-- res/xml/data_extraction_rules.xml (backup_rules.xml도 같은 include/exclude) -->
+<data-extraction-rules>
+  <cloud-backup>
+    <include domain="file" path="app_flutter/db/"/>
+    <include domain="file" path="app_flutter/user_images/backup/"/>
+    <include domain="sharedpref" path="."/>
+  </cloud-backup>
+  <device-transfer>
+    <include domain="file" path="app_flutter/db/"/>
+    <include domain="file" path="app_flutter/user_images/"/>
+    <include domain="sharedpref" path="."/>
+  </device-transfer>
+</data-extraction-rules>
+```
+
+- `include`를 쓰면 나머지(packs/, user_images/local/)는 자동으로 빠진다. 기기 간 이전(device-transfer)은 용량 제한이 없어 사진 전체를 포함한다.
+- 복원 후 처음 실행할 때 DB의 `card_images`가 가리키는 파일이 없으면(local 사진) 그 이미지 참조를 지우고 내장 이미지로 대체한다.
+- 검증(AC-29): `adb shell bmgr enable true` → `adb shell bmgr backupnow com.sehyeonkong.ganpan` → 앱 삭제 → 재설치(`adb install`)하면 복원된다.
+
+### 6.7 TTS: `FlutterTtsSpeaker`
+
+- `setLanguage("ko-KR")`, `isLanguageAvailable("ko-KR")`로 사용 가능 여부를 확인한다. 음성이 없으면 `Speaker.isAvailable() = false`가 되고 UI는 🔊를 비활성화하고 안내한다(FR-SET-02).
+- 속도는 0.45로 둔다(학습용으로 약간 느리게).
+
+### 6.8 시스템 어댑터
+
+`SystemClock`(DateTime.now), `UuidGenerator`(uuid v4), `DartRandomSource`(Random.secure 불필요, `Random()`).
+
+---
+
+## 7. 화면 설계
+
+### 7.1 내비게이션
+
+```
+/onboarding (첫 실행만)
+/ (ShellRoute, 하단 탭)
+ ├─ /learn            → /learn/session → /learn/summary
+ ├─ /camera           (풀이/퀴즈 토글, 상세 시트·퀴즈 시트는 모달)
+ ├─ /deck             → /deck/:deckId → /card/:entryId
+ └─ /settings         → /settings/attribution, /settings/licenses, /settings/backup
+```
+
+### 7.2 Learn
+
+- **홈**: "Today" 카드(복습 n · 새 카드 n), Start 버튼, 학습 범위 선택(전체 / 덱 / ★)이 있다. 학습할 카드가 없으면 "All done. Go find signs!" 문구와 Camera 바로가기를 보여준다.
+- **세션**: 상단에 진행 바(남은 수), 가운데 `SwipeCardStack`, 하단에 ✕ ↺ ✓가 있다.
+- **요약**: 처음에 맞힌 수, 다시 본 카드 수, 내일 만기 수, "Continue"(새 카드 추가 학습)가 있다.
+
+### 7.3 `SwipeCardStack` 위젯 (핵심)
+
+| 요소 | 구현 |
+|---|---|
+| 구조 | `Stack[ 다음 카드(scale), 현재 카드(Transform) ]`. 뒤 카드는 1장만 렌더링하고, 이미지는 2장 앞까지 `precacheImage` |
+| 드래그 | `GestureDetector.onPan*`로 `Offset drag`를 갱신한다. 세로는 0.3배 저항으로 따라오고, 놓으면 원위치한다 |
+| 회전 | `angle = (drag.dx / width).clamp(-1, 1) × 15°`. 회전 중심은 카드 아래쪽 중앙이다(틴더 느낌) |
+| 진행도 | `p = (|drag.dx| / (0.3 × width)).clamp(0, 1)` |
+| 도장 | 카드 위 좌상단(GOT IT)과 우상단(AGAIN)에 −15° 기울인 테두리 글자를 둔다. 불투명도 = p. `CardInteraction`이 정한 종류(GOT IT / AGAIN / NEXT)를 쓴다 |
+| 뒤 카드 | `scale = 0.95 + 0.05 × p` |
+| 놓기 | `|dx| ≥ 0.3w` 또는 `|vx| ≥ 800` → 리듀서에 swipeLeft/Right를 보낸다. 미만이면 `SpringSimulation(mass 1, stiffness 300, damping 20)`으로 원위치 |
+| 날아가기 | 현재 위치에서 `±1.5w`까지 250ms `easeOut` + `HapticFeedback.lightImpact()`. 끝나면 유스케이스 결과로 다음 카드를 그린다 |
+| 앞면에서 왼쪽 | springBack과 flip을 동시에 실행한다(300ms). 그 사이 입력은 막는다 |
+| 플립 | `AnimationController(300ms)`, `Transform(Matrix4..setEntry(3,2,0.001)..rotateY(π × t))`. t > 0.5부터 뒷면을 그린다(뒷면은 rotateY(π)로 미리 뒤집어 둠) |
+| ☆ 버튼 | 우상단 48×48dp 터치 영역에 자체 `GestureDetector(behavior: opaque)`를 둬서 카드 탭과 분리한다. 켜질 때 `ScaleTransition` 1.0 → 1.3 → 1.0(200ms), 색은 `amber`. 앞면과 뒷면에 같은 위치로 그린다 |
+| 버튼 ✕ ✓ | 리듀서에 tapAgain/tapGood을 보낸다. 날아가기 애니메이션을 그대로 재사용한다 |
+| ↺ | 직전 상태가 있을 때만 활성화한다. 되돌린 카드는 반대 방향에서 날아 들어온다(200ms) |
+| 접근성 | `Semantics(customSemanticsActions: {Flip, Got it, Again, Favorite})`. 도장 글자와 아이콘을 함께 쓴다. `MediaQuery.textScaler`가 2.0이면 뒷면을 스크롤 가능하게 한다 |
+| 테스트 | `tester.drag`와 `tester.fling`으로 임계값 29%/31%, 플링 속도, 앞면 왼쪽 자동 플립, ☆ 탭이 플립을 일으키지 않음, 버튼 동작을 검증한다. 골든: 앞면·뒷면 × en·zh-Hans |
+
+### 7.4 Camera
+
+- **레이어**: `CameraPreview(cover)` → `OverlayLayer`(말풍선 최대 3개) → 상단 바(Quiz 토글, 플래시, 일시정지) → 하단 힌트("Point at a sign and hold steady").
+- **상태**: `permissionNeeded | initializing | running | paused(frozen frame) | idle(2분 무조작) | error`.
+- **말풍선**: 둥근 사각형에 꼬리를 붙이고 최대 폭은 화면의 70%이다. 1줄: **키워드** · label, 2줄: 한국어 한 문장(말줄임)이다. 퀴즈 모드에서는 "?"만 표시한다.
+- **상세 시트**(`DraggableScrollableSheet`): 뒷면 정보, 🔊, ☆, "+ Add to deck"(또는 "In deck ✓ · Add photo"), 원문 → 키워드 표시(FR-OVERLAY-06)가 있다.
+- **퀴즈 시트**: 보기 4개 버튼 → 고르면 정답(✓ 초록)과 오답(✕ 빨강) 표시 → 뜻과 한 문장 공개 → "+ Add to deck"(틀렸으면 "Study first"라는 문구로).
+- **생명주기**: 탭을 떠나거나 앱이 백그라운드로 가면 카메라 컨트롤러를 dispose하고, 돌아오면 다시 초기화한다.
+
+### 7.5 Deck
+
+- 탭: **Decks**(카테고리 7개 + My Street) | **★ Favorites** | **Unknown**.
+- 덱 상세: 카드 그리드(썸네일, 키워드, label, 다음 복습일)와 "Study this deck" 버튼이 있다.
+- 카드 상세: 뒷면 정보, 연결된 사진 목록(사용자 사진은 삭제 가능), "Remove from deck" / "Restore"가 있다.
+
+### 7.6 Settings와 온보딩
+
+- Settings: PRD FR-SET-01 항목. 언어를 바꾸면 `MaterialApp.locale`을 즉시 바꾼다.
+- 백업 상태 화면: Auto Backup 안내, 백업 포함 사진 수와 제외 사진 수.
+- 온보딩 3장: ① 거리에서 배우고 앱에서 복습 ② 언어 확인 ③ 카메라 권한은 Camera 탭에서 요청한다는 안내.
+
+### 7.7 디자인 토큰 (초안, 디자인 시안 후 확정)
+
+| 토큰 | 값 |
+|---|---|
+| primary | 간판 네온 느낌의 진한 청록 `#0E7C86` |
+| good | `#2E9E5B` (+ ✓) |
+| again | `#E8833A` (+ ✕) |
+| favorite | `#F5B400` (★) |
+| 카드 | 모서리 20dp, 그림자 elevation 4, 이미지 비율 4:3 |
+| 한글 글꼴 | 시스템 기본(Noto Sans CJK) |
+
+---
+
+## 8. 오류 처리와 로깅
+
+| 상황 | 처리 |
+|---|---|
+| 카메라 초기화 실패 | error 상태 화면과 "Retry" 버튼. 학습 기능은 계속 쓸 수 있음 |
+| OCR 예외(프레임 단위) | 그 프레임만 버리고 계속 진행. 연속 10회 실패하면 error 상태 |
+| 팩 갱신 실패 | 조용히 `failed`를 기록하고 다음 날 다시 시도. 사용자에게는 설정의 팩 버전 옆에만 표시 |
+| DB 오류 | 트랜잭션 롤백, 스낵바 "Couldn't save. Try again". 세션 상태는 메모리에 유지 |
+| TTS 없음 | 🔊 비활성화와 안내(FR-SET-02) |
+| 예상 못 한 예외 | `FlutterError.onError`와 `PlatformDispatcher.onError`에서 기기 내 로그 파일에 기록(최근 1MB 순환). 외부로 보내지 않음(NFR-PRIV-02). 설정 → "Export diagnostics"로 사용자가 직접 공유 |
+
+---
+
+## 9. 다국어 구현
+
+- `l10n.yaml`: `arb-dir: lib/l10n`, `template-arb-file: app_en.arb`.
+- 파일: `app_en.arb`, `app_zh.arb`(zh 공통), `app_zh_Hans.arb`(간체). Flutter는 `zh_Hans` → `zh` 순서로 대체한다.
+- `supportedLocales`는 `SupportedLocales.all`(설정 상수 하나)에서 만든다. 로케일을 추가하면 ARB 파일과 이 목록 한 줄만 바꾼다(FR-I18N-04).
+- 콘텐츠 번역은 `SignEntry.translationFor(tag)`로 고른다. 순서는 `zh-Hans-CN` → `zh-Hans` → `zh` → `en`.
+- 한국어 학습 텍스트는 항상 `Locale('ko')`의 `TextStyle`(`locale` 지정)로 그려 한자 글리프가 섞이지 않게 한다. zh UI에서 한글이 중국어 폰트로 그려지는 문제를 막기 위해서다.
