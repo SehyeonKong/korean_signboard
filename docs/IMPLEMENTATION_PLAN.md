@@ -2,9 +2,10 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.0 |
+| 문서 버전 | v1.1 |
 | 작성일 | 2026-10-07 |
-| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.3, [DESIGN.md](DESIGN.md) v1.0 |
+| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.4, [DESIGN.md](DESIGN.md) v1.1 |
+| 변경 | v1.1 (2026-10-07): 음성 3단계 대체 작업 반영(D16, D19, D33~D34, D48, v1.2). 늘어난 작업량은 체크포인트 A·B의 여유일을 사용 |
 | 단위 | 1인, 1일 = 1 man-day (D01~D55 = v1.0 출시 준비 완료) |
 
 ## 0. 진행 규칙
@@ -36,12 +37,15 @@
 |---|---|---|
 | D01 | Android 실기기(USB 디버깅 켬) | 카메라와 ML Kit 테스트에 필요하다. 에뮬레이터로는 거리 간판을 테스트할 수 없다 |
 | D17 전 | 앱 아이콘과 디자인 방향(색, 분위기) | 없으면 DESIGN 7.7의 초안 토큰으로 진행 |
+| D31 전 | Typecast 요금제와 생성 음성의 상업적 이용·표기 조건 확인(PRD O-09) | 팩 음성 생성 전에 필요 |
 | D31~D33 | 사전 200항목 초안 검토 | Claude가 초안 작성 |
+| D34 | 팩 음성 청취 검수(400클립, 잘못 읽은 것 표시) | 맥에서 재생하며 확인 |
 | D34 | zh-Hans 번역 검수자 | 검수 전 항목은 팩에 넣지 않음 |
 | D35 | Play 개발자 계정 등록($25) | 본인 확인에 며칠 걸릴 수 있어 일찍 시작 |
 | D44 | 직접 촬영한 간판 사진(선택) | CC 이미지가 부족한 항목 보충 |
 | D45 | 비공개 테스터 12명 이상 모집 시작 | 학교, 외국인 커뮤니티. Google 계정 이메일 필요 |
 | D49 | Cloudflare 무료 계정, 개인정보처리방침 운영자 이름과 문의 메일 | `wrangler login`은 사용자가 직접 |
+| 출시 전 | Typecast API 키 재발급(채팅에 노출된 키 폐기, PRD O-10) | 새 키는 `.env.local`과 `wrangler secret put`에만 직접 입력 |
 | D53 | 업로드 키 비밀번호 | 채팅에 붙여넣지 말고 `key.properties`에 직접 입력 |
 
 ---
@@ -74,10 +78,10 @@
 | D13 | 🧪 `CardInteraction` 리듀서(DESIGN 3.4 표 전체), `UndoStack`(20회) | 테스트 15개 이상 |
 | D14 | 🧪 `StudyRepository` 포트, 인메모리 구현, 계약 테스트. 유스케이스: `GetTodayOverview`, `StartStudySession`, `GradeCard`, `UndoLastGrade`, `ToggleFavorite`(지연 생성) | 유스케이스 테스트 |
 | D15 | Drift 스키마(DESIGN 6.3), `DriftStudyRepository`와 `DriftSettingsRepository` → 계약 테스트 통과. 세션 이어하기 | 인메모리 DB로 계약 통과 |
-| D16 | 🧪 `DictionaryRepository`(팩 JSON 메모리 로드), `BundledPackSource`, `LocalDictionaryResolver`, `ResolverChain`. 샘플 팩을 assets에 넣기 | |
+| D16 | 🧪 `DictionaryRepository`(팩 JSON 메모리 로드), `BundledPackSource`, `LocalDictionaryResolver`, `ResolverChain`. 샘플 팩을 assets에 넣기(프로토타입 음성 26개를 m4a로 변환해 포함) | |
 | D17 | `SwipeCardStack` ①: 드래그, 회전, 진행도, 도장, 임계값(30%, 800dp/s), 스프링 복귀, 날아가기, 햅틱 | 위젯 테스트: 29%/31%, 플링 📱 |
 | D18 | `SwipeCardStack` ②: 3D 플립, 앞면 왼쪽 자동 플립(리듀서 연동), 뒤 카드 스케일, 프리로드, ✕ ↺ ✓ 버튼, ☆ 토글(탭 분리, 스케일 애니메이션) | AC-05·06·08·09·10 위젯 테스트 |
-| D19 | Learn 홈, 세션, 요약 화면 연결. 설정(하루 새 카드 수). `FlutterTtsSpeaker`와 🔊, 자동 재생. Semantics 액션 | AC-01·11·12 📱 |
+| D19 | Learn 홈, 세션, 요약 화면 연결. 설정(하루 새 카드 수). 🧪 음성: `VoiceProfile`, `SpeechPlan`, `SpeakText`(1·3단계), `PackAudioSource`, `JustAudioPlayer`, `FlutterDeviceTts`, 🔊 상태와 자동 재생, "device voice" 알림. Semantics 액션 | AC-01·11·12, AC-31~33 📱 |
 | D20 | Claude가 사전 50항목 초안(en) 작성. 실기기 전체 점검, 버그 수정, 골든 테스트(카드 앞뒤 × en/zh) | **체크포인트 A: 스와이프 학습 데모 👤. M1 병합 확인 👤** |
 
 ### M2 카메라 (D21~D35)
@@ -96,8 +100,8 @@
 | D30 | 🧪 평가 세트 형식(`signs.csv`), 평가 러너(`content/tools evaluate`), `baseline.json` | CI에서 평가 실행 |
 | D31 | 사전 확장 ①: 음식, 쇼핑, 의료·약국(약 60항목, en) — Claude 초안 | |
 | D32 | 사전 확장 ②: 생활 서비스, 교통·숙박, 금융·공공(약 60항목) | |
-| D33 | 사전 확장 ③: 나머지 업종과 프랜차이즈 50 → **200항목**. 사용자 검토 👤 | `validate` 통과 |
-| D34 | zh-Hans 번역 초안 → 검수 요청 👤. 평가 세트 300건(실제 OCR 결과 수집 포함), 매칭 규칙 튜닝 | 성공률 70% 이상 |
+| D33 | 사전 확장 ③: 나머지 업종과 프랜차이즈 50 → **200항목**. 사용자 검토 👤. 🧪 음성 생성 도구: Typecast Dart SDK(설치 승인 👤, attribution `api-page`/`claude-code`), `content/voice.json`, `index.json` 해시 비교, afconvert m4a 변환 | `validate` 통과 |
+| D34 | zh-Hans 번역 초안 → 검수 요청 👤. 200항목 음성 생성 → 청취 검수 요청 👤(잘못 읽은 항목은 `speechText`로 고쳐 재생성). 평가 세트 300건(실제 OCR 결과 수집 포함), 매칭 규칙 튜닝 | 성공률 70% 이상, 음성 400클립 |
 | D35 | 거리 실전 테스트(간판 30개 이상) 📱, 버그 수정 | **체크포인트 B: 실시간 풀이 데모 👤. M2 병합 확인 👤. Play 계정 등록 시작 👤** |
 
 ### M3 연결 (D36~D45)
@@ -121,7 +125,7 @@
 |---|---|---|
 | D46 | 🧪 `PackManifest.parse`(경로 순회 차단), `PackStore` 계약, `FilePackStore`(staging → rename → active, 손상 시 내장 팩) | 테스트 15개 이상 |
 | D47 | 🧪 `SyncContentPack`(하루 1회, minAppVersion, 데이터 절약, 해시 실패), `HttpContentPackSource`, 팩 교체 후 Rematch와 archived 처리 | AC-26·27 |
-| D48 | 콘텐츠 빌드 완성: cwebp(사전 빌드 바이너리, 설치 승인 👤), EXIF 제거, SHA-256, manifest, `server/public/packs`와 `app/assets/pack` 생성 | `build --version 1` 성공 |
+| D48 | 콘텐츠 빌드 완성: cwebp(사전 빌드 바이너리, 설치 승인 👤), EXIF 제거, 음성 단계(5단계) 연결과 `reviewed` 검사, SHA-256, manifest, `server/public/packs`와 `app/assets/pack` 생성 | `build --release --version 1` 성공, 내장 음성 4MB 이하 |
 | D49 | `server/public`: `_headers`, `privacy`(en/zh-Hans/ko), `delete-account`(MVP 안내). `wrangler login`(사용자 👤) → **배포 확인 👤** → `wrangler deploy` | 앱에서 manifest 수신 확인 📱 |
 | D50 | Auto Backup 규칙 XML, 🧪 `BackupBudgetPolicy`와 `EnforceBackupBudget`, 백업 상태 화면. bmgr 복원 테스트 | AC-29 📱 |
 | D51 | 온보딩 3장, 설정 화면 완성(언어 즉시 전환, 응시 시간, 데이터 절약, 통계·진단 내보내기) | AC-28 |
@@ -150,13 +154,15 @@
 | 동기화(5일) | 🧪 로그 합집합, 카드 LWW, server_seq 증분 pull. 앱: `HttpSyncGateway`, 게스트 데이터 첫 업로드, 백그라운드 동기화 시점(앱 시작과 세션 종료) |
 | 출시 작업(3일) | Data safety 갱신, 계정 삭제 웹 페이지, 개인정보처리방침 개정, 회귀 테스트 |
 
-### v1.2 LLM 하이브리드 (D71~D80, 약 10일)
+### v1.2 LLM 하이브리드 + 음성 2단계 (D71~D85, 약 15일)
 
 | 묶음 | 내용 |
 |---|---|
 | 서버(4일) | 🧪 `/v1/resolve`: 입력 검증(30자, 한글), llm_cache, 일일 예산, JSON 출력 강제, 실패 시 404 |
 | 앱(3일) | `RemoteLlmResolver`를 체인 끝에 추가, "AI" 배지, 오프라인이면 건너뜀 |
 | 운영(3일) | 검수 도구(캐시 목록 → curated 승격 → 다음 팩), 비용 모니터링 |
+| 음성 서버(3일) | 🧪 `/v1/tts`: zod 검증, KV `TTS_CACHE`, D1 `tts_usage` 한도, Typecast 어댑터(8초 제한, attribution User-Agent), 429·503 매핑. `/v1/resolve`가 새 항목의 음성을 미리 생성해 KV에 저장 |
+| 음성 앱(2일) | 🧪 `CachedRemoteSpeechSource`, `FileSpeechCache`(LRU 20MB), `HttpSpeechGateway`, 1.5초 제한과 10분 쉬기, 로그인 상태 연동. AC-34~36 |
 
 ---
 
