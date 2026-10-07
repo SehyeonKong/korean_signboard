@@ -339,3 +339,248 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 | NFR-COMPAT-01 | 호환성 | minSdk 26(Android 8.0). targetSdk는 출시 시점 Google Play 요구 수준(2026년 신규 앱은 API 36으로 예상, 출시 전 재확인) |
 | NFR-QUAL-01 | 품질 | 도메인과 애플리케이션 계층의 테스트 커버리지 90% 이상. 테스트를 먼저 쓴다(TDD) |
 | NFR-MAINT-01 | 유지보수 | 외부 기술(OCR 엔진, DB, TTS, 로그인 공급자, LLM)을 바꿔도 도메인과 애플리케이션 코드는 바뀌지 않는다 |
+
+---
+
+## 6. 시스템 구조
+
+### 6.1 원칙
+
+- **경량 헥사고날**: Domain(순수 모델과 규칙) ← Application(유스케이스 + 포트) ← Adapters(ML Kit, SQLite, TTS, HTTP, Flutter UI). 의존은 항상 안쪽으로만 향한다. 계층은 이 3개만 둔다.
+- **의존성 주입**: 유스케이스는 포트만 안다. 구현체는 조립 지점(`lib/bootstrap.dart`) 한 곳에서 만들어 주입한다. UI는 Riverpod 프로바이더로 유스케이스를 받는다. 테스트에서는 프로바이더를 가짜로 덮어쓴다.
+- **테스트 가능성**: 시간(`Clock`), ID(`IdGenerator`), 난수(`RandomSource`), 네트워크, OCR을 포트로 빼서 가짜로 바꿀 수 있게 한다. 포트마다 인메모리 어댑터와 계약 테스트를 둔다.
+- **변경 주기로 나누기**: 자주 바뀌는 사전과 이미지(콘텐츠 팩)는 앱 코드와 분리해 따로 배포한다.
+
+### 6.2 구성도
+
+```
+┌──────────────────────────── Flutter App (Android) ────────────────────────────┐
+│                                                                                │
+│  Adapters (UI)            Application                      Domain              │
+│  ┌──────────────┐        ┌─────────────────────────┐      ┌─────────────────┐  │
+│  │ Learn 화면    │──────▶│ StartStudySession       │─────▶│ SignEntry       │  │
+│  │ Camera 화면   │        │ GradeCard / UndoGrade   │      │ Card, ReviewLog │  │
+│  │ Deck 화면     │        │ ToggleFavorite          │      │ StudySession    │  │
+│  │ Settings     │        │ ResolveSignText         │      │ (재삽입 규칙)     │  │
+│  └──────────────┘        │ DwellTracker            │      │ SignMatcher     │  │
+│                          │ AddSignToDeck           │      │ (정규화·매칭)     │  │
+│                          │ AnswerQuiz              │      │ DwellPolicy     │  │
+│                          │ SyncContentPack         │      └─────────────────┘  │
+│                          │ SaveUnknown / Rematch   │                           │
+│                          └───────────┬─────────────┘                           │
+│                                      │ ports                                   │
+│  Adapters (infra)                    ▼                                         │
+│  ┌──────────────────────────────────────────────────────────────────────────┐  │
+│  │ MlKitSignTextRecognizer · DriftStudyRepository · DriftDictionaryRepo     │  │
+│  │ HttpContentPackSource · FileImageStore · FsrsReviewScheduler             │  │
+│  │ FlutterTtsSpeaker · SystemClock · UuidGenerator · DartRandom             │  │
+│  │ (v1.1) GoogleOidcProvider · HttpSyncGateway  (v1.2) HttpLlmResolver      │  │
+│  └──────────────────────────────────────────────────────────────────────────┘  │
+└───────────────────────────────────────┬────────────────────────────────────────┘
+                                        │ HTTPS
+┌───────────────────────────────────────▼────────────────────────────────────────┐
+│ Cloudflare (무료 플랜)                                                          │
+│  Workers Static Assets : /packs/manifest.json, /packs/v{n}/…(사전 JSON, 이미지)   │
+│                          /privacy, /delete-account(정책 페이지)                    │
+│  (v1.1) Worker API + D1 : /v1/auth/*, /v1/sync, /v1/account                      │
+│  (v1.2) Worker API + D1 : /v1/resolve → llm_cache → LLM API                      │
+└────────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 6.3 포트와 어댑터
+
+| 포트 | 역할 | MVP 어댑터 | 테스트 어댑터 | 관련 FR |
+|---|---|---|---|---|
+| `SignTextRecognizer` | 프레임 → 텍스트 블록(텍스트, 박스, 신뢰도) | ML Kit 한국어 | 고정 결과 재생기 | CAM-02 |
+| `MeaningResolver` | 정규화 텍스트 → 풀이 결과 또는 없음 | `LocalDictionaryResolver`(체인) | 인메모리 | DICT-01 |
+| `DictionaryRepository` | SignEntry 조회, 매칭 색인 | Drift(SQLite) | 인메모리 | DICT-03, CONTENT-04 |
+| `ContentPackSource` | manifest와 팩 파일 가져오기 | HTTP(Cloudflare) + 내장 에셋 | 가짜 서버 | CONTENT-01~03 |
+| `ImageStore` | 이미지 저장과 읽기, ImageAsset 메타 | 앱 내부 파일 + Drift | 인메모리 | DECK-03, IMG-01 |
+| `StudyRepository` | 카드, 복습 기록, 세션 상태, 즐겨찾기 | Drift | 인메모리 | SRS-06, SWIPE-11·13 |
+| `ReviewScheduler` | (상태, 채점, 시각) → 다음 상태 | FSRS | 고정 간격 가짜 | SRS-01 |
+| `Speaker` | 한국어 TTS, 사용 가능 여부 | flutter_tts | 기록용 가짜 | SWIPE-02, SET-02 |
+| `Clock` / `IdGenerator` / `RandomSource` | 시간, ID, 난수 | 시스템 | 고정값 | 전반 |
+| `OidcProvider` | ID 토큰 얻기 | (v1.1) Google | 가짜 토큰 | AUTH-01·03 |
+| `SyncGateway` | 변경분 올리기와 내려받기 | (v1.1) HTTP | 인메모리 서버 | SYNC-01~03 |
+
+### 6.4 확장 지점
+
+| 확장 | 바꾸는 곳 | 바뀌지 않는 곳 |
+|---|---|---|
+| LLM 하이브리드 | `MeaningResolver` 체인에 `RemoteLlmResolver` 추가, Worker `/v1/resolve` | 도메인, 카메라와 오버레이 UI(`source` 필드는 이미 있음) |
+| 로그인 공급자 추가 | `OidcProvider` 어댑터 1개, Worker 검증기 설정 1개 | 동기화 로직, 도메인 |
+| 언어 추가 | ARB 파일 1개, 콘텐츠 팩 번역, 지원 로케일 설정 | 코드 |
+| 이미지 출처 추가 | 콘텐츠 빌드 스크립트(cc/own), `ImageStore`(user) | 카드와 학습 로직 |
+| OCR 엔진 교체 | `SignTextRecognizer` 어댑터 | 응시 판정, 매칭, 오버레이 |
+| SRS 알고리즘 교체 | `ReviewScheduler` 어댑터(복습 기록으로 재계산) | 세션, UI |
+| iOS 출시 | 플랫폼 설정, Apple `OidcProvider`, 권한 문구 | 도메인, 애플리케이션 |
+
+### 6.5 기술 선택 (후보는 M0에서 확정)
+
+| 영역 | 선택 | 이유 |
+|---|---|---|
+| OCR | google_mlkit_text_recognition (Korean script) | 온디바이스, 무료, 한국어 지원 |
+| 카메라 | camera | 프레임 스트림을 ML Kit 입력으로 쓸 수 있음 |
+| 로컬 DB | drift (SQLite) | 타입 안전 쿼리, 마이그레이션, 인메모리 테스트 |
+| 상태·DI | flutter_riverpod | 프로바이더 덮어쓰기로 테스트 주입이 쉬움 |
+| 라우팅 | go_router | 탭과 딥링크 |
+| SRS | fsrs (Dart) | 공식 FSRS 구현. 포트 뒤에 둠 |
+| TTS | flutter_tts | 기기 TTS 엔진 사용, 오프라인 |
+| 다국어 | flutter gen-l10n (ARB) | 표준 도구 |
+| 서버 | Cloudflare Workers (TypeScript) + Static Assets, (v1.1) D1 | 무료 플랜, 호서장터 경험 재사용 |
+
+### 6.6 저장소 구조
+
+```
+korean_signboard/
+├─ app/                      # Flutter 앱
+│  └─ lib/
+│     ├─ domain/             # 순수 Dart. Flutter import 금지
+│     ├─ application/        # 유스케이스, ports/
+│     ├─ adapters/           # mlkit/, drift/, http/, tts/, ui/
+│     └─ bootstrap.dart      # 조립 지점(Composition Root)
+├─ content/                  # 사전 원본(YAML), 이미지 메타, 평가 세트
+│  └─ tools/                 # 팩 빌드·검증 스크립트(라이선스 검사, SHA-256)
+├─ server/                   # Cloudflare Worker (wrangler)
+└─ docs/
+```
+
+---
+
+## 7. 데이터 모델
+
+### 7.1 SignEntry (콘텐츠 팩)
+
+```json
+{
+  "id": "bunsik",
+  "keyword": "분식",
+  "aliases": ["분식집"],
+  "matchType": "category",
+  "category": "food",
+  "romanization": "bunsik",
+  "sentenceKo": "떡볶이 1인분 포장해 주세요.",
+  "translations": {
+    "en":      { "meaning": "Snack bar serving tteokbokki, gimbap and other quick Korean food",
+                 "sentence": "One serving of tteokbokki to go, please." },
+    "zh-Hans": { "meaning": "小吃店：卖炒年糕、紫菜包饭等简餐",
+                 "sentence": "请给我打包一份炒年糕。" }
+  },
+  "imageIds": ["img_bunsik_01", "img_bunsik_02"],
+  "source": "curated",
+  "reviewStatus": "reviewed",
+  "updatedInPack": 3
+}
+```
+
+- `matchType`: `category`(업종 키워드), `brand`(프랜차이즈), `exact`(전체 일치만)
+- `category`: `food`, `shopping`, `medical`, `living`, `transport_stay`, `finance_public`, `franchise`
+- `source` / `reviewStatus`: LLM 결과와 사용자 데이터도 같은 스키마를 쓰기 위한 필드
+
+### 7.2 ImageAsset
+
+```json
+{
+  "id": "img_bunsik_01",
+  "source": "cc",
+  "license": "CC-BY-SA-4.0",
+  "author": "Jane Doe",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:…",
+  "attribution": "Photo by Jane Doe, CC BY-SA 4.0",
+  "keywordBox": { "x": 0.42, "y": 0.18, "w": 0.30, "h": 0.12 },
+  "path": "images/img_bunsik_01.webp"
+}
+```
+
+사용자 사진은 `source: "user"`이다. `license`, `author`, `sourceUrl`는 비우고, `path`는 앱 내부 경로이다.
+
+### 7.3 학습 데이터 (로컬 DB)
+
+| 테이블 | 주요 컬럼 | 비고 |
+|---|---|---|
+| `cards` | entry_id(PK), origin(builtin / street), favorite, archived, added_at, updated_at | 카드 = SignEntry 1개 |
+| `card_images` | entry_id, image_id, added_at | 카드 1 : 이미지 N |
+| `review_states` | entry_id(PK), state(new / learning / review / relearning), stability, difficulty, due, reps, lapses, last_review | 복습 기록에서 다시 계산할 수 있는 캐시 |
+| `review_logs` | id(UUID, PK), entry_id, rating(again / good), reviewed_at, session_id, undone | 추가 전용. 되돌리기는 undone=true 후 상태 재계산 |
+| `sessions` | id, started_at, queue(JSON), cursor, finished_at | 세션 이어하기 |
+| `quiz_logs` | id, entry_id, correct, answered_at | 통계 전용 |
+| `unknown_signs` | id, raw_text, normalized, image_id, saved_at, matched_entry_id | S4 |
+| `image_assets` | id, source, license, author, source_url, attribution, keyword_box, path | |
+| `entries`, `entry_index` | 팩에서 불러온 사전과 매칭 색인 | 팩 교체 시 재구성 |
+
+### 7.4 콘텐츠 팩 manifest
+
+```json
+{
+  "packId": "core",
+  "version": 3,
+  "minAppVersion": "1.0.0",
+  "locales": ["en", "zh-Hans"],
+  "files": [
+    { "path": "v3/entries.json", "sha256": "…", "bytes": 98213 },
+    { "path": "v3/images/img_bunsik_01.webp", "sha256": "…", "bytes": 61022 }
+  ],
+  "publishedAt": "2026-12-01T00:00:00Z"
+}
+```
+
+### 7.5 D1 스키마 초안 (v1.1~)
+
+```sql
+CREATE TABLE users      (id TEXT PRIMARY KEY, created_at INTEGER NOT NULL, deleted_at INTEGER);
+CREATE TABLE identities (provider TEXT, subject TEXT, user_id TEXT NOT NULL REFERENCES users(id),
+                         PRIMARY KEY (provider, subject));
+CREATE TABLE refresh_tokens (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, family_id TEXT NOT NULL,
+                         expires_at INTEGER NOT NULL, revoked INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE cards      (user_id TEXT, entry_id TEXT, origin TEXT, favorite INTEGER, archived INTEGER,
+                         updated_at INTEGER NOT NULL, PRIMARY KEY (user_id, entry_id));
+CREATE TABLE review_logs(id TEXT PRIMARY KEY, user_id TEXT NOT NULL, entry_id TEXT NOT NULL,
+                         rating TEXT NOT NULL, reviewed_at INTEGER NOT NULL, undone INTEGER NOT NULL DEFAULT 0,
+                         server_seq INTEGER NOT NULL);
+CREATE INDEX idx_logs_user_seq ON review_logs(user_id, server_seq);
+-- v1.2
+CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, model TEXT NOT NULL,
+                         review_status TEXT NOT NULL DEFAULT 'unreviewed', created_at INTEGER NOT NULL);
+```
+
+---
+
+## 8. 외부 인터페이스
+
+### 8.1 콘텐츠 팩 (MVP, 정적)
+
+| 메서드 | 경로 | 설명 |
+|---|---|---|
+| GET | `/packs/manifest.json` | 최신 manifest. `Cache-Control: max-age=3600` |
+| GET | `/packs/v{n}/entries.json` | 사전. 버전 경로라 영구 캐시 가능 |
+| GET | `/packs/v{n}/images/{id}.webp` | 이미지 |
+| GET | `/privacy`, `/delete-account` | 개인정보처리방침, 계정 삭제 안내(Play 정책 링크용) |
+
+### 8.2 인증과 동기화 API (v1.1)
+
+| 메서드 | 경로 | 요청 → 응답 |
+|---|---|---|
+| POST | `/v1/auth/google` | `{ idToken }` → `{ accessToken, refreshToken, userId }` |
+| POST | `/v1/auth/refresh` | `{ refreshToken }` → 새 토큰 쌍(회전) |
+| GET | `/v1/sync?since={seq}` | → `{ cards[], reviewLogs[], nextSeq }` |
+| POST | `/v1/sync` | `{ cards[], reviewLogs[] }` → `{ acceptedIds[], nextSeq }` |
+| DELETE | `/v1/account` | 계정과 데이터 삭제(즉시 비활성, 30일 안에 영구 삭제) |
+
+### 8.3 LLM 풀이 API (v1.2)
+
+| 메서드 | 경로 | 요청 → 응답 |
+|---|---|---|
+| POST | `/v1/resolve` | `{ text, locale }` → SignEntry 스키마 + `source: "llm"` 또는 `404` |
+
+### 8.4 보안 규칙
+
+| ID | 규칙 |
+|---|---|
+| SEC-01 | 모든 요청은 HTTPS. 인증·동기화 API는 공통 미들웨어(앞단 한 곳)에서 토큰 검증, 입력 검증, 속도 제한, 로깅을 처리한다 |
+| SEC-02 | 요청 본문은 스키마(zod)로 엄격히 검증한다. 텍스트 최대 길이(resolve는 30자, 한글·숫자만), 배열 최대 크기(sync는 500건)를 지킨다 |
+| SEC-03 | Google ID 토큰은 iss, aud(앱 클라이언트 ID), exp, 서명(JWKS 캐시)을 모두 확인한다 |
+| SEC-04 | 리프레시 토큰은 해시로만 저장한다. 재사용이 감지되면 그 계열 토큰을 전부 폐기한다 |
+| SEC-05 | D1 쿼리는 바인딩 파라미터만 쓴다 |
+| SEC-06 | 시크릿(LLM API 키, 토큰 서명 키)은 `wrangler secret`으로만 넣는다. 저장소와 채팅에 남기지 않는다 |
+| SEC-07 | 기본값은 닫힌 쪽이다. 동기화와 익명 집계는 사용자가 명시적으로 켜야 한다 |
+| SEC-08 | 사용자 ID별·IP별 속도 제한(resolve: 분당 10회, 하루 100회) |
