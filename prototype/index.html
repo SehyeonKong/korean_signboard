@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Ganpan Prototype</title>
 <meta name="description" content="Interactive prototype of Ganpan, an app that teaches Korean through street signs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +28,7 @@
   --frame:#000000; --bubble:#162124; --bubble-ink:#E5EEEE; --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark}
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -118,6 +120,7 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .front-text{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px;text-align:center}
 .front-text .q{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .front-text .hint{font-size:13px;color:var(--muted)}
+.back-body .kw-row:first-child{padding-right:48px}
 .back-body{flex:1;overflow-y:auto;padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px}
 .kw-row{display:flex;align-items:flex-end;gap:12px}
 .kw{font-family:var(--f-display);font-size:52px;line-height:1;letter-spacing:.02em}
@@ -741,7 +744,7 @@ function renderCamera(){
   let g=geo();
   if(S.cam.panX===null){ const b=sc.blocks.find(b=>b.id)||sc.blocks[0]; S.cam.panX=(b.box[0]+b.box[2]/2)*g.dw-g.W/2; }
   const clampPan=()=>{ S.cam.panX=Math.max(0,Math.min(g.dw-g.W,S.cam.panX)); };
-  const place=()=>{ clampPan(); Object.assign(stage.style,{width:g.dw+'px',height:g.dh+'px',transform:`translate(${-S.cam.panX}px,${(g.H-g.dh)/2}px)`}); };
+  const place=()=>{ if(!g.W||!cam.isConnected) return; clampPan(); Object.assign(stage.style,{width:g.dw+'px',height:g.dh+'px',transform:`translate(${-S.cam.panX}px,${(g.H-g.dh)/2}px)`}); };
   place();
   $('#quizT').onclick=()=>{S.cam.quiz=!S.cam.quiz; renderCamera();};
   $('#flashT').onclick=()=>{S.cam.flash=!S.cam.flash; cam.classList.toggle('flash',S.cam.flash); $('#flashT').setAttribute('aria-pressed',S.cam.flash);};
@@ -768,11 +771,11 @@ function renderCamera(){
     clearDetect(); if(S.cam.paused){ showBubbles(visibleBlocks()); return; }
     const vis=visibleBlocks(); $('#hint').textContent=t('hold');
     camTimers.push(setTimeout(()=>vis.forEach(v=>cam.querySelector(`.blk[data-i="${v.i}"]`).classList.add('scan')),180));
-    const ring=$('#ring'); requestAnimationFrame(()=>{ ring.style.transition=`stroke-dashoffset ${S.dwellMs}ms linear`; ring.style.strokeDashoffset=0; });
+    const ring=$('#ring'); void ring.getBoundingClientRect(); ring.style.transition=`stroke-dashoffset ${S.dwellMs}ms linear`; ring.style.strokeDashoffset=0;
     camTimers.push(setTimeout(()=>{ vis.forEach(v=>cam.querySelector(`.blk[data-i="${v.i}"]`).classList.add('hit')); showBubbles(vis); ring.style.transition='opacity .3s'; },S.dwellMs+180));
   }
   function showBubbles(vis){
-    const layer=$('#bubbles'); layer.innerHTML='';
+    const layer=$('#bubbles'); layer.innerHTML=''; const placed=[];
     vis.forEach(v=>{
       const b=v.b, e=b.id?E[b.id]:null, el=document.createElement('button');
       el.className='bubble'+(S.cam.quiz&&e?' quiz':'')+(e?'':' unknown');
@@ -782,7 +785,12 @@ function renderCamera(){
       layer.appendChild(el);
       const bw=el.offsetWidth, bh=el.offsetHeight, r=v.rect;
       let x=r.x+r.w/2-bw/2; x=Math.max(10,Math.min(g.W-bw-10,x));
-      const above=r.y-bh-12>64; const y=above?r.y-bh-10:r.y+r.h+10;
+      // try above, then below; if both collide with an earlier bubble, stack above it
+      const hits=(yy)=>placed.find(p=>x<p.x+p.w+6&&x+bw+6>p.x&&yy<p.y+p.h+6&&yy+bh+6>p.y);
+      const cands=[{above:true,y:r.y-bh-10},{above:false,y:r.y+r.h+10}].filter(c=>c.y>56&&c.y+bh<g.H-110);
+      let pick=cands.find(c=>!hits(c.y));
+      if(!pick){ const base=cands[0]||{above:true,y:r.y-bh-10}; const o=hits(base.y); pick={above:true,y:o?o.y-bh-8:base.y}; }
+      const above=pick.above, y=pick.y; placed.push({x,y,w:bw,h:bh});
       el.classList.add(above?'above':'below'); el.style.left=x+'px'; el.style.top=y+'px';
       el.style.setProperty('--tail',Math.max(14,Math.min(bw-14,r.x+r.w/2-x))+'px');
       el.addEventListener('pointerdown',ev=>ev.stopPropagation());
@@ -791,7 +799,7 @@ function renderCamera(){
   }
   camResize=()=>{ g=geo(); place(); detect(); };
   window.addEventListener('resize',camResize);
-  requestAnimationFrame(()=>{ g=geo(); place(); detect(); });
+  camTimers.push(setTimeout(()=>{ g=geo(); place(); detect(); },30));
 }
 
 /* ---------- sheets ---------- */
