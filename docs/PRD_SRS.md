@@ -6,7 +6,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v0.3 |
+| 문서 버전 | v0.4 |
 | 작성일 | 2026-10-07 |
 | 대상 플랫폼 | Android (1차 출시). iOS는 확장 대상 |
 | 기술 스택 | Flutter, Google ML Kit Text Recognition(한국어, 온디바이스), Cloudflare Workers(무료 플랜) |
@@ -19,6 +19,7 @@
 | v0.1 | 2026-10-07 | 최초 작성. 핵심 기능 3개, 사용자 확정 사항, 인증·저장 판단, 스와이프 UX 반영 |
 | v0.2 | 2026-10-07 | 앱 이름 Ganpan과 패키지명 확정(O-01). 저장소 구조를 `packages/ganpan_core`(순수 Dart) 분리 구조로 변경 |
 | v0.3 | 2026-10-07 | DESIGN v1.0 반영: 번역에 label 추가, 퀴즈 보기를 label로, 사용자 사진 JPEG, 내장 팩은 항목당 이미지 1장, 백업 예산 15MB, cards 컬럼 변경, 사전 DB 테이블 삭제 |
+| v0.4 | 2026-10-07 | 음성: Typecast AI(목소리 시연) 도입, 3단계 대체 구조(미리 만든 음성 → 서버 생성 → 기기 음성). FR-VOICE 신설, `/v1/tts`, KV 캐시, 관련 NFR·AC·위험·미정 사항 추가 |
 
 ### 0.2 확정 전제 (사용자 결정)
 
@@ -29,6 +30,7 @@
 | K3 | 지원 언어는 **en, zh-Hans**로 시작하고 다국어로 확장할 수 있게 한다 |
 | K4 | 간판 사진은 **공개 라이선스(CC) 이미지**로 시작한다. 직접 촬영분과 사용자 촬영분도 같은 모델로 받는다 |
 | K5 | 백엔드는 **Cloudflare**로 하고, 소셜 계정 로그인을 고려한다 |
+| K7 | 한국어 음성은 **Typecast AI의 '시연' 목소리**로 한다. **미리 만든 음성 → 서버(Worker) 생성 → 기기 내장 음성** 순서로 대체한다 |
 | K6 | 스와이프는 **뒤집어서 자기채점** 방식으로 하고, **위로 스와이프는 쓰지 않는다**. 즐겨찾기는 카드 구석의 별표 버튼으로 한다 |
 
 ### 0.3 용어
@@ -113,7 +115,7 @@
 | 버전 | 내용 |
 |---|---|
 | v1.1 | 선택적 Google 로그인, Cloudflare D1 동기화, 계정 삭제, opt-in 익명 집계 |
-| v1.2 | LLM 하이브리드 풀이(사전에 없는 간판), 미등록 간판 opt-in 제보 |
+| v1.2 | LLM 하이브리드 풀이(사전에 없는 간판), 미등록 간판 opt-in 제보, 음성 2단계(Worker의 Typecast 생성) |
 | v1.3+ | 언어 추가(ja, zh-Hant, vi 등), Kakao 로그인, iOS 출시(Apple 로그인 필수), 사용자 사진 클라우드 동기화 |
 | 범위 밖 | 일반 문장 번역, 메뉴판 번역, 지도·길찾기, 소셜 기능 |
 
@@ -311,12 +313,35 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 | FR-LLM-03 | 하루 호출 예산(전체, 사용자별)을 넘으면 사전 결과만 반환한다. 앱은 S4처럼 처리한다 | L |
 | FR-LLM-04 | 운영자가 검수한 LLM 결과는 다음 콘텐츠 팩에 curated로 승격한다 | L |
 
-### 4.13 FR-SET: 설정과 기타
+### 4.13 FR-VOICE: 음성 (3단계 대체)
+
+한국어 발음은 같은 목소리(Typecast '시연', 모델 `ssfm-v30`)로 들려주는 것이 원칙이다. 상황에 따라 아래 순서로 대체한다.
+
+| 단계 | 출처 | 언제 | 목소리 | 네트워크 | 도입 |
+|---|---|---|---|---|---|
+| 1 | 콘텐츠 팩에 들어 있는 **미리 만든 음성** | 사전 항목의 키워드와 한 문장 | 시연 | 불필요 | MVP |
+| 2 | **Worker가 Typecast로 생성**한 음성(서버·기기 캐시 포함) | 팩에 없는 문장. 예: LLM 풀이 결과, 미등록 간판 원문 | 시연 | 필요 | v1.2 |
+| 3 | **기기 내장 한국어 TTS** | 1·2단계가 불가능할 때(오프라인, 로그인 안 함, 한도 초과, 서버 오류) | 기기 목소리 | 불필요 | MVP |
+
+| ID | 요구사항 | 우선 |
+|---|---|---|
+| FR-VOICE-01 | 🔊와 자동 재생은 `SpeakText` 유스케이스 하나를 거친다. 유스케이스는 1 → 2 → 3단계 순서로 시도하고, 처음 성공한 단계의 소리를 재생한다 | M |
+| FR-VOICE-02 | 콘텐츠 팩의 모든 SignEntry는 키워드 음성과 한 문장 음성을 갖는다. 콘텐츠 빌드 도구가 Typecast로 생성하고, 음성이 빠진 항목은 빌드에 실패한다 | M |
+| FR-VOICE-03 | 음성은 텍스트·목소리·모델·출력 설정의 해시로 식별한다. 텍스트가 바뀐 항목만 다시 생성한다(크레딧 절약) | M |
+| FR-VOICE-04 | 내장 팩에도 전 항목의 음성을 넣는다. 첫 실행부터 오프라인으로 시연 목소리가 나와야 한다 | M |
+| FR-VOICE-05 | 2단계: 로그인한 사용자이고 온라인일 때만 Worker `/v1/tts`를 호출한다. 받은 음성은 기기 캐시(LRU, 20MB, 백업 제외)에 저장해 다시 재생할 때 네트워크를 쓰지 않는다 | L (v1.2) |
+| FR-VOICE-06 | 2단계 요청이 1.5초 안에 응답하지 않거나 실패하면(429, 5xx, 네트워크 오류) 바로 3단계로 넘어간다. 사용자에게 오류를 보여주지 않는다 | L (v1.2) |
+| FR-VOICE-07 | 3단계로 재생할 때는 🔊 옆에 작은 "device voice" 표시를 1회 보여준다(목소리가 달라진 이유를 알림) | S |
+| FR-VOICE-08 | 3단계에서 기기에 한국어 음성도 없으면 🔊를 비활성화하고 음성 설치 방법을 안내한다(FR-SET-02) | M |
+| FR-VOICE-09 | 재생 중 다른 🔊를 누르면 이전 소리를 멈추고 새 소리를 재생한다. 학습 화면을 떠나면 재생을 멈춘다 | M |
+| FR-VOICE-10 | 설정 → 크레딧에 "Korean voice by Typecast AI (voice: 시연)"를 표기한다. 상업적 이용·표기 조건은 Typecast 약관을 따른다(O-09) | M |
+
+### 4.14 FR-SET: 설정과 기타
 
 | ID | 요구사항 | 우선 |
 |---|---|---|
 | FR-SET-01 | 설정 항목: 언어, 하루 새 카드 수, 발음 자동 재생, 응시 시간(0.5 / 0.8 / 1.2초), 데이터 절약, 백업 상태, 저작자 표시, 개인정보처리방침, 오픈소스 라이선스, 통계 내보내기(JSON) | M |
-| FR-SET-02 | 기기에 한국어 TTS 음성이 없으면 🔊를 비활성화하고 음성 설치 방법을 안내한다 | M |
+| FR-SET-02 | 음성 1·2단계를 쓸 수 없고 기기에 한국어 TTS 음성도 없으면 🔊를 비활성화하고 음성 설치 방법을 안내한다(FR-VOICE-08) | M |
 | FR-SET-03 | 첫 실행 온보딩은 3장 이내다. 내용: 앱 소개, 언어 확인, 카메라는 나중에 요청한다는 안내 | S |
 
 ---
@@ -329,18 +354,19 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 | NFR-PERF-02 | 성능 | 스와이프 애니메이션 60fps 유지(프레임 드롭 5% 이하) |
 | NFR-PERF-03 | 성능 | 콜드 스타트에서 Learn 화면까지 2초 이하 |
 | NFR-PERF-04 | 성능 | OCR 처리량은 초당 5회 이상. 프레임 해상도를 낮춰(긴 변 약 1280px) 처리한다 |
-| NFR-OFF-01 | 오프라인 | 학습, 카메라 풀이, 덱, 퀴즈는 네트워크 없이 100% 동작한다. 네트워크는 콘텐츠 팩 갱신에만 쓴다(MVP) |
+| NFR-PERF-05 | 성능 | 🔊를 누른 뒤 소리가 나기까지: 1단계 p90 150ms 이하, 2단계(캐시 없음) p90 1.5초 이하, 3단계 p90 500ms 이하 |
+| NFR-OFF-01 | 오프라인 | 학습, 카메라 풀이, 덱, 퀴즈, 사전 항목 발음(1단계)은 네트워크 없이 100% 동작한다. 네트워크는 콘텐츠 팩 갱신에만 쓴다(MVP) |
 | NFR-PRIV-01 | 프라이버시 | 카메라 프레임은 기기 밖으로 보내지 않는다 |
 | NFR-PRIV-02 | 프라이버시 | MVP는 개인 데이터를 서버로 수집하지 않는다. 콘텐츠 팩 요청 외 네트워크 호출이 없어야 한다 |
 | NFR-PRIV-03 | 프라이버시 | 사용자 사진은 앱 내부 저장소에 둔다. 기기 갤러리에 쓰지 않는다 |
-| NFR-SEC-01 | 보안 | 모든 통신은 HTTPS. 앱에 비밀 키를 넣지 않는다 |
+| NFR-SEC-01 | 보안 | 모든 통신은 HTTPS. 앱에 비밀 키를 넣지 않는다. **Typecast API 키는 콘텐츠 빌드 환경(로컬)과 Worker 시크릿에만 둔다** |
 | NFR-A11Y-01 | 접근성 | 모든 스와이프 동작에 같은 기능의 버튼이 있다. TalkBack 레이블을 단다. 시스템 글꼴 200%에서 레이아웃이 깨지지 않는다 |
 | NFR-A11Y-02 | 접근성 | 색만으로 의미를 전달하지 않는다(도장, 퀴즈 정답에 아이콘과 글자를 함께 씀). 텍스트 대비 4.5:1 이상 |
-| NFR-SIZE-01 | 크기 | 설치 크기 목표 60MB 이하. ML Kit 한국어 모델은 번들 방식이나 Google Play 서비스 다운로드 방식 중 M2에서 측정해 정한다 |
-| NFR-COST-01 | 비용 | 운영비는 0원을 목표로 한다. Cloudflare는 무료 플랜 한도 안에서 쓰고 R2는 쓰지 않는다. 예외는 Play 개발자 등록비(1회 $25)와 v1.2 LLM 비용(예산 상한 설정)뿐이다 |
+| NFR-SIZE-01 | 크기 | 설치 크기 목표 60MB 이하. ML Kit 한국어 모델은 번들 방식이나 Google Play 서비스 다운로드 방식 중 M2에서 측정해 정한다. 내장 음성은 AAC 모노 48kbps로 줄여 200항목 기준 약 4MB 이하로 한다 |
+| NFR-COST-01 | 비용 | 운영비는 0원을 목표로 한다. Cloudflare는 무료 플랜 한도 안에서 쓰고 R2는 쓰지 않는다. 예외는 Play 개발자 등록비(1회 $25), Typecast API 요금(팩 빌드 때 1회 생성 + v1.2 서버 생성, 월 예산 상한), v1.2 LLM 비용(예산 상한 설정)뿐이다 |
 | NFR-COMPAT-01 | 호환성 | minSdk 26(Android 8.0). targetSdk는 출시 시점 Google Play 요구 수준(2026년 신규 앱은 API 36으로 예상, 출시 전 재확인) |
 | NFR-QUAL-01 | 품질 | 도메인과 애플리케이션 계층의 테스트 커버리지 90% 이상. 테스트를 먼저 쓴다(TDD) |
-| NFR-MAINT-01 | 유지보수 | 외부 기술(OCR 엔진, DB, TTS, 로그인 공급자, LLM)을 바꿔도 도메인과 애플리케이션 코드는 바뀌지 않는다 |
+| NFR-MAINT-01 | 유지보수 | 외부 기술(OCR 엔진, DB, TTS 공급자·목소리, 로그인 공급자, LLM)을 바꿔도 도메인과 애플리케이션 코드는 바뀌지 않는다 |
 
 ---
 
@@ -375,17 +401,20 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 │  ┌──────────────────────────────────────────────────────────────────────────┐  │
 │  │ MlKitSignTextRecognizer · DriftStudyRepository · DriftDictionaryRepo     │  │
 │  │ HttpContentPackSource · FileImageStore · FsrsReviewScheduler             │  │
-│  │ FlutterTtsSpeaker · SystemClock · UuidGenerator · DartRandom             │  │
-│  │ (v1.1) GoogleOidcProvider · HttpSyncGateway  (v1.2) HttpLlmResolver      │  │
+│  │ PackAudioSource · DeviceTts(flutter_tts) · JustAudioPlayer               │  │
+│  │ SystemClock · UuidGenerator · DartRandom                                 │  │
+│  │ (v1.1) GoogleOidcProvider · HttpSyncGateway                              │  │
+│  │ (v1.2) HttpLlmResolver · HttpSpeechGateway · FileSpeechCache             │  │
 │  └──────────────────────────────────────────────────────────────────────────┘  │
 └───────────────────────────────────────┬────────────────────────────────────────┘
                                         │ HTTPS
 ┌───────────────────────────────────────▼────────────────────────────────────────┐
 │ Cloudflare (무료 플랜)                                                          │
-│  Workers Static Assets : /packs/manifest.json, /packs/v{n}/…(사전 JSON, 이미지)   │
+│  Workers Static Assets : /packs/manifest.json, /packs/v{n}/…(사전, 이미지, 음성)  │
 │                          /privacy, /delete-account(정책 페이지)                    │
 │  (v1.1) Worker API + D1 : /v1/auth/*, /v1/sync, /v1/account                      │
 │  (v1.2) Worker API + D1 : /v1/resolve → llm_cache → LLM API                      │
+│  (v1.2) Worker API + KV : /v1/tts → tts 캐시(KV) → Typecast API(시연)            │
 └────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -400,7 +429,10 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 | `ImageStore` | 이미지 저장과 읽기, ImageAsset 메타 | 앱 내부 파일 + Drift | 인메모리 | DECK-03, IMG-01 |
 | `StudyRepository` | 카드, 복습 기록, 세션 상태, 즐겨찾기 | Drift | 인메모리 | SRS-06, SWIPE-11·13 |
 | `ReviewScheduler` | (상태, 채점, 시각) → 다음 상태 | FSRS | 고정 간격 가짜 | SRS-01 |
-| `Speaker` | 한국어 TTS, 사용 가능 여부 | flutter_tts | 기록용 가짜 | SWIPE-02, SET-02 |
+| `SpeechSource` | 음성 클립 찾기(체인의 한 단계) | `PackAudioSource`(1단계), (v1.2) `CachedRemoteSpeechSource`(2단계) | 고정 응답 가짜 | VOICE-01~06 |
+| `AudioPlayer` | 클립 재생·정지 | just_audio | 기록용 가짜 | VOICE-01·09 |
+| `DeviceTts` | 기기 내장 TTS(3단계), 사용 가능 여부 | flutter_tts | 기록용 가짜 | VOICE-07·08, SET-02 |
+| `Connectivity` | 온라인 여부 | connectivity_plus | 토글 가짜 | VOICE-05 |
 | `Clock` / `IdGenerator` / `RandomSource` | 시간, ID, 난수 | 시스템 | 고정값 | 전반 |
 | `OidcProvider` | ID 토큰 얻기 | (v1.1) Google | 가짜 토큰 | AUTH-01·03 |
 | `SyncGateway` | 변경분 올리기와 내려받기 | (v1.1) HTTP | 인메모리 서버 | SYNC-01~03 |
@@ -410,6 +442,7 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 | 확장 | 바꾸는 곳 | 바뀌지 않는 곳 |
 |---|---|---|
 | LLM 하이브리드 | `MeaningResolver` 체인에 `RemoteLlmResolver` 추가, Worker `/v1/resolve` | 도메인, 카메라와 오버레이 UI(`source` 필드는 이미 있음) |
+| 목소리·TTS 공급자 교체 | 콘텐츠 빌드의 음성 생성 설정, Worker `/v1/tts` 어댑터 | `SpeakText` 유스케이스, UI(음성 해시가 바뀌어 다시 생성됨) |
 | 로그인 공급자 추가 | `OidcProvider` 어댑터 1개, Worker 검증기 설정 1개 | 동기화 로직, 도메인 |
 | 언어 추가 | ARB 파일 1개, 콘텐츠 팩 번역, 지원 로케일 설정 | 코드 |
 | 이미지 출처 추가 | 콘텐츠 빌드 스크립트(cc/own), `ImageStore`(user) | 카드와 학습 로직 |
@@ -427,7 +460,9 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 | 상태·DI | flutter_riverpod | 프로바이더 덮어쓰기로 테스트 주입이 쉬움 |
 | 라우팅 | go_router | 탭과 딥링크 |
 | SRS | fsrs (Dart) | 공식 FSRS 구현. 포트 뒤에 둠 |
-| TTS | flutter_tts | 기기 TTS 엔진 사용, 오프라인 |
+| 음성 생성 | Typecast API(`ssfm-v30`, 목소리 시연) | 일관된 고품질 한국어 목소리. 콘텐츠 빌드(Dart SDK)와 Worker에서만 호출 |
+| 음성 재생 | just_audio | 파일·바이트 재생, 정지 제어 |
+| 기기 TTS(대체) | flutter_tts | 기기 TTS 엔진 사용, 오프라인 |
 | 다국어 | flutter gen-l10n (ARB) | 표준 도구 |
 | 서버 | Cloudflare Workers (TypeScript) + Static Assets, (v1.1) D1 | 무료 플랜, 호서장터 경험 재사용 |
 
@@ -470,6 +505,7 @@ korean_signboard/
                  "sentence": "请给我打包一份炒年糕。" }
   },
   "imageIds": ["img_bunsik_01", "img_bunsik_02"],
+  "audio": { "keyword": "audio/bunsik_kw.m4a", "sentence": "audio/bunsik_ko.m4a" },
   "source": "curated",
   "reviewStatus": "reviewed",
   "updatedInPack": 3
@@ -480,6 +516,8 @@ korean_signboard/
 - `matchType`: `category`(업종 키워드), `brand`(프랜차이즈), `exact`(전체 일치만)
 - `category`: `food`, `shopping`, `medical`, `living`, `transport_stay`, `finance_public`, `franchise`
 - `source` / `reviewStatus`: LLM 결과와 사용자 데이터도 같은 스키마를 쓰기 위한 필드
+- `audio`: 1단계 음성 파일 경로(팩 상대 경로). 파일은 manifest의 SHA-256 검증 대상이다
+- `speechText`(선택): 키워드를 읽을 때 쓸 문장. 라틴 문자·숫자가 섞인 브랜드용(예: GS25 → "지에스 이십오")
 
 ### 7.2 ImageAsset
 
@@ -544,7 +582,11 @@ CREATE INDEX idx_logs_user_seq ON review_logs(user_id, server_seq);
 -- v1.2
 CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, model TEXT NOT NULL,
                          review_status TEXT NOT NULL DEFAULT 'unreviewed', created_at INTEGER NOT NULL);
+CREATE TABLE tts_usage  (user_id TEXT NOT NULL, day TEXT NOT NULL, requests INTEGER NOT NULL DEFAULT 0,
+                         chars INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (user_id, day));
 ```
+
+v1.2 음성 캐시는 Workers KV 네임스페이스 `TTS_CACHE`에 둔다. 키는 `tts:{sha256(voice|model|settings|normalizedText)}`이고 값은 AAC 음성 바이트다(메타데이터: 글자 수, 생성 시각). KV 무료 한도(저장 1GB, 쓰기 하루 1,000회)를 넘지 않도록 하루 생성 예산을 그보다 낮게 잡는다.
 
 ---
 
@@ -557,6 +599,7 @@ CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, mod
 | GET | `/packs/manifest.json` | 최신 manifest. `Cache-Control: max-age=3600` |
 | GET | `/packs/v{n}/entries.json` | 사전. 버전 경로라 영구 캐시 가능 |
 | GET | `/packs/v{n}/images/{id}.webp` | 이미지 |
+| GET | `/packs/v{n}/audio/{id}_{kw\|ko}.m4a` | 1단계 음성 |
 | GET | `/privacy`, `/delete-account` | 개인정보처리방침, 계정 삭제 안내(Play 정책 링크용) |
 
 ### 8.2 인증과 동기화 API (v1.1)
@@ -574,6 +617,7 @@ CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, mod
 | 메서드 | 경로 | 요청 → 응답 |
 |---|---|---|
 | POST | `/v1/resolve` | `{ text, locale }` → SignEntry 스키마 + `source: "llm"` 또는 `404` |
+| POST | `/v1/tts` | `{ text, kind: "keyword" \| "sentence" }` → `audio/mpeg` 바이트. 헤더 `X-Speech-Cache: hit\|miss`. 한도 초과 `429`, 공급자 오류 `503` |
 
 ### 8.4 보안 규칙
 
@@ -587,6 +631,9 @@ CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, mod
 | SEC-06 | 시크릿(LLM API 키, 토큰 서명 키)은 `wrangler secret`으로만 넣는다. 저장소와 채팅에 남기지 않는다 |
 | SEC-07 | 기본값은 닫힌 쪽이다. 동기화와 익명 집계는 사용자가 명시적으로 켜야 한다 |
 | SEC-08 | 사용자 ID별·IP별 속도 제한(resolve: 분당 10회, 하루 100회) |
+| SEC-09 | `/v1/tts`는 로그인 토큰이 있어야 한다. 텍스트는 1~60자, 한글·숫자·공백·기본 문장부호만 허용한다(다른 용도의 범용 TTS로 쓰이지 않게) |
+| SEC-10 | `/v1/tts` 한도: 사용자별 하루 30회·600자, 전체 하루 생성(캐시 미스) 500회. 넘으면 `429`를 돌려주고 앱은 3단계로 넘어간다 |
+| SEC-11 | Typecast 요청에는 고정 attribution User-Agent(`source=api-page; generated_by=claude-code`)를 넣고, API 키·사용자 텍스트를 로그에 남기지 않는다 |
 
 ---
 
@@ -610,7 +657,16 @@ CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, mod
 - 이미지는 긴 변 1024px WebP(품질 80)로 변환하고, 메타데이터(EXIF 위치 등)를 지운다.
 - 간판의 상호와 로고는 교육 목적의 설명 맥락에서만 쓴다. 권리자가 요청하면 다음 팩에서 즉시 뺀다(연락처는 스토어 등록정보와 정책 페이지에 둔다).
 
-### 9.3 평가 세트
+### 9.3 음성
+
+- 빌드 도구가 SignEntry마다 키워드와 한 문장 음성을 Typecast로 생성한다. 목소리는 시연(`tc_6568164fe05ddffee8b0e271`), 모델은 `ssfm-v30`이다.
+- 키워드는 감정 프리셋 normal, 한 문장은 Smart Emotion(맥락: 가게에서 점원에게 공손하게 말하는 상황)으로 만든다. 속도는 0.9배, 음량은 LUFS −16으로 맞춘다.
+- 라틴 문자나 숫자가 섞인 항목(예: GS25)은 `speechText` 필드로 읽을 문장을 따로 둔다(예: "지에스 이십오").
+- 생성 결과(WAV)는 AAC 모노 48kbps(.m4a)로 줄여 팩에 넣는다. 원본 WAV는 저장소에 넣지 않는다.
+- 생성 기록 `content/audio/index.json`에 항목별 해시를 남겨, 텍스트나 설정이 바뀐 항목만 다시 생성한다.
+- 검수: 새로 생성한 음성은 운영자가 들어보고 확인한 뒤 팩에 넣는다(발음 오류가 있으면 `speechText`로 고쳐 다시 생성).
+
+### 9.4 평가 세트
 
 - `content/eval/signs.csv`에는 간판 원문 텍스트(OCR 결과 형태, 오타 포함), 기대 entryId, 출처를 담는다. 300건 이상으로 시작한다.
 - 사전이나 매칭 규칙을 바꾸면 CI에서 성공률을 계산한다. 성공률이 떨어지면 실패로 처리한다.
@@ -625,7 +681,7 @@ CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, mod
 | REL-02 | 비공개 테스트 | 2023-11-13 이후 만든 개인 계정은 프로덕션 출시 전에 **테스터 12명 이상이 14일 연속 참여**하는 비공개 테스트가 필요하다. 테스터 모집을 M3부터 시작한다 |
 | REL-03 | targetSdk | 출시 시점 Play 요구 API 수준을 충족한다(NFR-COMPAT-01) |
 | REL-04 | 앱 서명 | Play App Signing을 쓴다. 업로드 키는 저장소 밖에 보관한다(`.gitignore`로 `*.jks` 제외) |
-| REL-05 | 데이터 보안 섹션 | MVP는 "수집 데이터 없음, 기기 안에서 처리"로 작성한다. 카메라는 기기 내 처리라고 명시한다. v1.1에서 계정 정보와 앱 활동(학습 기록) 항목을 갱신한다 |
+| REL-05 | 데이터 보안 섹션 | MVP는 "수집 데이터 없음, 기기 안에서 처리"로 작성한다. 카메라는 기기 내 처리라고 명시한다. v1.1에서 계정 정보와 앱 활동(학습 기록) 항목을 갱신한다. v1.2에서는 음성 생성을 위해 사용자가 누른 간판 텍스트를 서버로 보낸다는 점을 추가한다 |
 | REL-06 | 개인정보처리방침 | Cloudflare `/privacy`에 en, zh-Hans, ko로 게시하고 스토어와 앱 설정에 링크한다 |
 | REL-07 | 권한 | CAMERA만 요청한다. 사용 목적을 앱 안에서 먼저 설명한다(FR-CAM-01) |
 | REL-08 | 콘텐츠 등급 | IARC 설문(교육, 사용자 간 상호작용 없음) |
@@ -643,14 +699,14 @@ CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, mod
 | 단계 | 기간(추정) | 내용 | 완료 기준 |
 |---|---|---|---|
 | M0 셋업 | 1주 | Flutter 프로젝트, 계층 폴더, 조립 지점, CI(테스트), Worker 골격, 콘텐츠 빌드 스크립트 골격 | 빈 앱이 실행되고 테스트 CI가 통과 |
-| M1 학습 | 3주 | 도메인(카드, 세션, 매칭), FSRS 어댑터, Drift, 스와이프 UI, 즐겨찾기, 되돌리기, 사전 50항목(초안) | AC-01~12 통과 |
-| M2 카메라 | 3주 | ML Kit 어댑터, 응시 추적, 오버레이, 상세 시트, TTS, 사전 200항목 완성, 평가 세트 | AC-13~18 통과, 매칭 성공률 70% 이상 |
+| M1 학습 | 3주 | 도메인(카드, 세션, 매칭), FSRS 어댑터, Drift, 스와이프 UI, 즐겨찾기, 되돌리기, 음성 1·3단계(`SpeakText`), 사전 50항목(초안) | AC-01~12, AC-31~33 통과 |
+| M2 카메라 | 3주 | ML Kit 어댑터, 응시 추적, 오버레이, 상세 시트, 사전 200항목과 음성 생성 완성, 평가 세트 | AC-13~18 통과, 매칭 성공률 70% 이상 |
 | M3 연결 | 2주 | 덱 추가(크롭 저장), My Street, 퀴즈 모드, 미등록 간판, 저작자 표시. **테스터 모집 시작** | AC-19~24 통과 |
 | M4 출시 준비 | 2주 | 콘텐츠 팩 배포(Cloudflare), Auto Backup 규칙, 다국어 검수, 정책 페이지, 스토어 등록정보 | AC-25~30 통과, 내부 테스트 트랙 업로드 |
 | 비공개 테스트 | 2주 이상 | 테스터 12명 이상, 14일 연속 | 크래시 없는 사용자 비율 99% 이상, 피드백 반영 |
 | v1.0 출시 | | 프로덕션 출시 | |
 | v1.1 | 3주 | Google 로그인, D1 동기화, 계정 삭제, opt-in 집계 | |
-| v1.2 | 2주 | LLM 하이브리드, 검수 승격 흐름 | |
+| v1.2 | 3주 | LLM 하이브리드, 검수 승격 흐름, 음성 2단계(`/v1/tts`, KV 캐시, 기기 캐시) | AC-34~36 |
 
 ---
 
@@ -692,15 +748,22 @@ CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, mod
 | AC-28 | I18N-02·03 | 기기 언어가 fr이면 → UI가 en이다. zh-Hans 번역이 빠진 항목은 → en 뜻이 보인다 |
 | AC-29 | BACKUP-01 | `adb shell bmgr backupnow` 뒤 앱을 지우고 다시 설치하면 → 카드, 즐겨찾기, 복습 기록이 복원된다 |
 | AC-30 | NFR-PRIV-02 | 네트워크 로그에 콘텐츠 팩 도메인 외 요청이 없다(MVP) |
+| AC-31 | VOICE-01·04 | 비행기 모드에서 사전 항목의 🔊를 누르면 → 시연 목소리(팩 음성)가 150ms 안에 재생된다 |
+| AC-32 | VOICE-01·07 | 팩 음성 파일이 없거나 손상된 항목의 🔊 → 기기 TTS로 재생되고 "device voice" 표시가 1회 나온다 |
+| AC-33 | VOICE-08, SET-02 | 팩 음성이 없고 기기에 한국어 음성도 없으면 → 🔊가 비활성화되고 설치 안내가 나온다 |
+| AC-34 | VOICE-05 | (v1.2) 로그인·온라인 상태에서 팩에 없는 문장의 🔊 → `/v1/tts`로 받은 시연 목소리가 재생된다. 두 번째 재생은 네트워크 요청 없이 기기 캐시에서 나온다 |
+| AC-35 | VOICE-06, SEC-10 | (v1.2) 서버가 429나 503을 주거나 1.5초 안에 응답하지 않으면 → 오류 표시 없이 기기 TTS로 재생된다 |
+| AC-36 | SEC-09 | (v1.2) 토큰 없이, 또는 61자 이상·허용되지 않은 문자로 `/v1/tts`를 호출하면 → 401 또는 422 |
 
 ### 12.2 추적 매트릭스 (요약)
 
 | 영역 | FR | 포트 | AC | 단계 |
 |---|---|---|---|---|
 | 스와이프·SRS | SWIPE, SRS | StudyRepository, ReviewScheduler, Clock, RandomSource | 01~12 | M1 |
-| 카메라·풀이 | CAM, OVERLAY, DICT | SignTextRecognizer, MeaningResolver, DictionaryRepository, Speaker | 13~18 | M2 |
+| 카메라·풀이 | CAM, OVERLAY, DICT | SignTextRecognizer, MeaningResolver, DictionaryRepository | 13~18 | M2 |
 | 연결 | DECK, QUIZ, IMG | ImageStore, StudyRepository, RandomSource | 19~24 | M3 |
 | 배포·출시 | CONTENT, I18N, BACKUP | ContentPackSource | 25~30 | M4 |
+| 음성 | VOICE | SpeechSource(체인), AudioPlayer, DeviceTts, Connectivity | 31~33 (MVP), 34~36 (v1.2) | M1, v1.2 |
 | 확장 | AUTH, SYNC, LLM | OidcProvider, SyncGateway, MeaningResolver(체인) | v1.1~v1.2에서 추가 | v1.1~ |
 
 ### 12.3 위험과 대응 ("만약에" 목록)
@@ -709,12 +772,15 @@ CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, mod
 |---|---|---|---|
 | ML Kit가 장식 글꼴, 세로 간판, 네온사인을 못 읽으면 | 풀이 실패 | 평가 세트 성공률, 미등록 간판 비율 | 일시정지 후 정지 프레임 재인식, 텍스트 직접 입력 검색(S), 자모 퍼지 매칭 |
 | CC 간판 사진이 부족하면 | 카드 실감 저하 | 항목별 이미지 수 집계 | 운영자 직접 촬영(own)으로 보충, 이미지 없는 항목은 간판 스타일 렌더링으로 대체 |
-| 기기에 한국어 TTS 음성이 없으면 | 발음 불가 | `Speaker.isAvailable` | 버튼 비활성과 설치 안내(FR-SET-02) |
+| 팩 음성도 없고 기기에 한국어 TTS 음성도 없으면 | 발음 불가 | `DeviceTts.hasKoreanVoice` | 사전 항목은 팩 음성(1단계)이 있어 해당 없음. 그 밖에는 버튼 비활성과 설치 안내(FR-VOICE-08) |
 | Cloudflare가 장애이거나 한도를 넘으면 | 팩 갱신 불가 | manifest 요청 실패 | 내장 팩과 마지막 팩으로 계속 동작(핵심 기능 영향 없음) |
 | 사용자가 Auto Backup을 꺼 두면 | 재설치 시 기록 손실 | 설정의 백업 상태 | 백업 상태 안내, v1.1 로그인 동기화 |
 | 테스터 12명 모집이 늦어지면 | 출시 지연 | M3 모집 현황 | M3부터 모집(학교, 외국인 커뮤니티). 일정에 2주 여유 |
 | 간판 상호나 로고에 권리 문제가 생기면 | 게시 중단 요청 | 문의 메일 | 다음 팩에서 즉시 제거하는 절차(9.2) |
 | 번역 품질 문제 | 잘못된 학습 | 사용자 피드백, 검수 | 원어민 검수 후에만 팩에 넣음(9.1) |
+| Typecast 장애·요금 인상·서비스 종료 | 새 음성 생성 불가 | 빌드 실패, `/v1/tts` 503 증가 | 이미 만든 1단계 음성은 팩에 남아 계속 재생된다. 2단계는 자동으로 3단계로 대체된다. 공급자 교체는 빌드 설정과 Worker 어댑터만 바꾼다 |
+| Typecast가 단어를 잘못 읽으면 | 잘못된 발음 학습 | 운영자 청취 검수, 사용자 신고 | `speechText`로 읽을 문장을 고쳐 다시 생성(9.3) |
+| (v1.2) `/v1/tts` 남용 | 크레딧 소진 | 사용자별·전체 사용량(`tts_usage`) | 로그인 필수, 허용 문자·길이 제한, 일일 한도(SEC-09·10) |
 | (v1.2) LLM 비용 폭증, 엉뚱한 결과 | 비용, 신뢰도 | 일일 호출 수 | 캐시 우선, 일일 예산 상한, AI 배지, 검수 승격 |
 
 ### 12.4 미정 사항 (부록)
@@ -729,3 +795,5 @@ CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, mod
 | O-06 | Play 개발자 계정, 테스터 12명 명단 | 사용자 | M3 |
 | O-07 | zh-Hant(대만·홍콩) 추가 여부 | 사용자 | v1.3 |
 | O-08 | v1.2 LLM 모델과 월 예산 상한 | 사용자 | v1.2 |
+| O-09 | Typecast 요금제, 생성 음성의 상업적 이용(앱 배포) 조건과 출처 표기 방식 확인 | 사용자 | M2(팩 음성 생성 전) |
+| O-10 | 채팅에 노출된 Typecast API 키 재발급. 새 키는 로컬 `.env.local`과 `wrangler secret`에만 둔다 | 사용자 | 출시 전 |
