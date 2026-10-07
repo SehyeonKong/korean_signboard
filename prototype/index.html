@@ -97,8 +97,8 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .learn{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 14px 12px;gap:12px}
 .bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin:0 2px}
 .bar i{display:block;height:100%;background:var(--navy);border-radius:3px;transition:width .3s}
-.stack{flex:1;position:relative;min-height:0;margin-bottom:14px}
-.card{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;will-change:transform}
+.stack{flex:1;position:relative;min-height:0}
+.card{position:absolute;inset:0 0 30px 0;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;will-change:transform}
 .card.behind{pointer-events:none}
 .card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.3,.7,.3,1)}
 .card.flipped .card-inner{transform:rotateY(180deg)}
@@ -145,7 +145,7 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .stamp.good{left:24px;color:var(--good);transform:rotate(-14deg)}
 .stamp.again{right:24px;color:var(--again);transform:rotate(14deg)}
 .stamp.next{left:50%;margin-left:-62px;color:#13284B;transform:rotate(-6deg)}
-.controls{display:flex;justify-content:center;align-items:center;gap:26px}
+.controls{display:flex;justify-content:center;align-items:center;gap:26px;position:relative;z-index:10;flex-shrink:0}
 .cbtn{width:64px;height:64px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-sm),0 0 0 1px var(--line);display:grid;place-items:center;transition:transform .12s}
 .cbtn:active{transform:scale(.92)}
 .cbtn svg{width:30px;height:30px}
@@ -348,9 +348,9 @@ const ENTRIES = [
    en:['Tourist police','Police for visitors, posted in busy tourist areas. Many speak English, Chinese or Japanese.','I\'m lost. Please help me.'],
    zh:['旅游警察','在热门旅游区为游客服务的警察，很多会说英语、中文或日语。','我迷路了，请帮帮我。']},
   {id:'jjimjilbang',kw:'찜질방',ro:'jjimjilbang',cat:'services',ko:'한 명에 얼마예요?',photos:[{img:'jjimjilbang',box:[.45,.33,.15,.36]}],
-   en:['Korean bathhouse','A bathhouse with saunas and heated rooms. Many are open all night and are a cheap place to sleep.','How much for one person?'],
-   zh:['汗蒸房','带桑拿和汗蒸室的韩式澡堂，很多通宵营业，过夜也便宜。','一个人多少钱？']},
-  {id:'24si',kw:'24시',ro:'isipsa-si',cat:'info',ko:'24시간 해요?',photos:[{img:'jjimjilbang',box:[.42,.695,.19,.07]}],
+   en:['Korean bathhouse','A bathhouse with saunas and heated rooms, and a cheap place to sleep overnight. Signs often add 사우나 (sauna) and 24시 (open 24 hours).','How much for one person?'],
+   zh:['汗蒸房','带桑拿和汗蒸室的韩式澡堂，过夜也便宜。招牌上常一起写사우나（桑拿）和24시（24小时营业）。','一个人多少钱？']},
+  {id:'24si',deck:false,kw:'24시',ro:'isipsa-si',cat:'info',ko:'24시간 해요?',photos:[{img:'jjimjilbang',box:[.42,.695,.19,.07]}],
    en:['Open 24 hours','24시 on a sign means the place never closes. You\'ll also see 24시간.','Are you open 24 hours?'],
    zh:['24小时营业','招牌上的24시表示全天营业，也常写作24시간。','你们24小时营业吗？']},
   {id:'yakguk',kw:'약국',ro:'yakguk',cat:'medical',ko:'두통약 있어요?',photos:[{img:'yakguk',box:[.015,.27,.29,.11]},{img:'yakguk2',box:[.49,.17,.07,.43]}],
@@ -383,7 +383,7 @@ const ENTRIES = [
   {id:'dabang',kw:'다방',ro:'dabang',cat:'food',ko:'커피 한 잔 주세요.',photos:[{img:'dabang',box:[.34,.105,.44,.16]}],
    en:['Old-style café','A traditional coffee house from before modern cafés. Today most places say 카페.','One coffee, please.'],
    zh:['茶房','现代咖啡店出现以前的老式咖啡馆。现在多叫카페。','请给我一杯咖啡。']},
-  {id:'uiwon',kw:'의원',ro:'uiwon',cat:'medical',ko:'진료 받을 수 있어요?',photos:[{img:'yakguk',box:[.385,.395,.06,.06]}],
+  {id:'uiwon',deck:false,kw:'의원',ro:'uiwon',cat:'medical',ko:'진료 받을 수 있어요?',photos:[{img:'yakguk',box:[.385,.395,.06,.06]}],
    en:['Clinic','A small doctor\'s clinic, smaller than a 병원 (hospital).','Can I see a doctor?'],
    zh:['诊所','小型诊所，比병원（医院）小。','可以看病吗？']},
   {id:'odeng',kw:'오뎅',ro:'odeng',cat:'food',ko:'오뎅 하나 주세요.',photos:[{img:'hotteok',box:[.43,.74,.27,.06]}],
@@ -440,7 +440,7 @@ const S = { locale:'en', tab:'learn', newLimit:10, dwellMs:800, autoSpeak:false,
   cards:{}, priority:[], unknowns:[], session:null, lastSummary:null, deviceNoticeShown:false,
   cam:{scene:0, panX:null, quiz:false, flash:false, paused:false} };
 try{ const l=localStorage.getItem('ganpan.locale'); if(l==='zh'||l==='en') S.locale=l; }catch(e){}
-function freshCards(){ S.cards={}; ENTRIES.forEach(e=>S.cards[e.id]={fav:false,inDeck:true,street:[],phase:'new',due:0,ivl:0,reps:0,lapses:0}); S.priority=[]; S.unknowns=[]; S.session=null; S.lastSummary=null; }
+function freshCards(){ S.cards={}; ENTRIES.forEach(e=>S.cards[e.id]={fav:false,inDeck:e.deck!==false,street:[],phase:'new',due:0,ivl:0,reps:0,lapses:0}); S.priority=[]; S.unknowns=[]; S.session=null; S.lastSummary=null; }
 freshCards();
 
 const t = k => (T[S.locale][k] ?? T.en[k]);
@@ -891,8 +891,8 @@ function renderDeck(){
     ${c.fav?`<span class="fav">${I.starF}</span>`:''}<span class="k" lang="ko">${esc(e.kw)}</span><span class="l"><span class="dot" style="--cc:${catVar(e.cat)}"></span>${esc(tr(e)[0])}</span><span class="meta">${c.street.length?`<span class="pill street">${t('street')}</span>`:''}${dueLabel(c)}</span></button>`; };
   let body='';
   if(deckTab==='decks'){
-    const ids=ENTRIES.map(e=>e.id).filter(id=>deckCat==='all'||E[id].cat===deckCat);
-    body=`<div class="chips">${['all',...Object.keys(CATS)].map(k=>`<button class="chip" aria-pressed="${deckCat===k}" data-cat="${k}">${k==='all'?t('all'):`<span class="dot" style="--cc:${catVar(k)}"></span>${catName(k)}`} · ${ENTRIES.filter(e=>k==='all'||e.cat===k).length}</button>`).join('')}</div>
+    const ids=ENTRIES.map(e=>e.id).filter(id=>(E[id].deck!==false||S.cards[id].street.length)&&(deckCat==='all'||E[id].cat===deckCat));
+    body=`<div class="chips">${['all',...Object.keys(CATS)].map(k=>`<button class="chip" aria-pressed="${deckCat===k}" data-cat="${k}">${k==='all'?t('all'):`<span class="dot" style="--cc:${catVar(k)}"></span>${catName(k)}`} · ${ENTRIES.filter(e=>e.deck!==false&&(k==='all'||e.cat===k)).length}</button>`).join('')}</div>
       <div class="grid">${ids.map(cell).join('')}</div>`;
   } else if(deckTab==='favs'){
     const ids=ENTRIES.map(e=>e.id).filter(id=>S.cards[id].fav);
