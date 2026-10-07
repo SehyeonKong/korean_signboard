@@ -249,7 +249,7 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 | ID | 요구사항 | 우선 |
 |---|---|---|
 | FR-DICT-01 | `MeaningResolver`는 **체인 구조**로 만든다. MVP는 `LocalDictionaryResolver` 하나다. v1.2에서는 `CachedResolver → LocalDictionaryResolver → RemoteLlmResolver` 순으로 이어 붙인다 | M |
-| FR-DICT-02 | 텍스트 정규화: 유니코드 NFC, 공백·기호·라틴 문자 제거(브랜드 별칭은 예외), 숫자 제거 | M |
+| FR-DICT-02 | 텍스트 정규화: 유니코드 NFC, 공백·기호 제거. 브랜드 별칭(예: "GS25", "CU")은 라틴 문자와 숫자를 유지한 원문으로 먼저 대조하고, 그다음 라틴 문자와 숫자를 지운 한글 텍스트로 업종 키워드를 대조한다 | M |
 | FR-DICT-03 | 매칭 순서는 ① 정확 일치 → ② 별칭 일치 → ③ 부분 포함 최장 일치(Aho-Corasick) → ④ 자모 단위 편집거리 1 이내(키워드 3음절 이상만)이다. 먼저 걸린 결과를 쓴다 | M |
 | FR-DICT-04 | 한 텍스트에서 여러 키워드가 걸리면 매치 유형 우선순위(브랜드 > 업종 키워드 > 일반)와 길이로 하나를 고른다. 예: "OO약국 한의원"처럼 복수 업종이면 가장 긴 것 | M |
 | FR-DICT-05 | 풀이 결과에는 `source`(curated / llm / user)와 `reviewStatus`(reviewed / unreviewed)를 붙인다. UI는 `llm`이고 `unreviewed`인 결과에 "AI" 배지를 표시한다(v1.2) | M (필드) / L (배지) |
@@ -655,6 +655,8 @@ CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, mod
 
 ### 12.1 수용 기준 (AC)
 
+아래 표는 통합·인수 수준의 기준이다. 여기에 AC가 따로 없는 FR은 FR 문장 자체를 단위·위젯 테스트의 기준으로 쓴다.
+
 | AC | 관련 FR | 조건 → 기대 결과 |
 |---|---|---|
 | AC-01 | SWIPE-02 | 앞면 카드를 탭하면 → 뒷면에 키워드, 로마자, 🔊, 뜻, 한국어 문장과 번역이 보인다 |
@@ -671,7 +673,7 @@ CREATE TABLE llm_cache  (normalized TEXT PRIMARY KEY, payload TEXT NOT NULL, mod
 | AC-12 | SRS-05·07 | 세션 도중 앱을 껐다 켜면 → 같은 카드부터 이어진다. 끝나면 요약이 나온다 |
 | AC-13 | CAM-01 | 카메라 권한을 거부하면 → 설명 화면과 설정으로 가는 버튼이 나오고 앱은 크래시하지 않는다 |
 | AC-14 | CAM-03·04 | 고정 OCR 결과 재생기로 같은 블록을 0.8초 이상 주면 → resolve가 1회 호출된다. 0.7초에서 끊기면 → 호출되지 않는다 |
-| AC-15 | DICT-03 | "행복분식", "행복 분식!", "행복붐식"(OCR 오타) → 모두 `bunsik`으로 매칭된다. "식" 한 글자는 매칭되지 않는다 |
+| AC-15 | DICT-03 | "행복분식", "행복 분식!" → `bunsik`으로 매칭된다. "새탁소"(3음절 OCR 오타) → `setakso`로 매칭된다. "붐식"(2음절 오타) → 퍼지 매칭하지 않는다 |
 | AC-16 | DICT-04 | "OO약국" → `yakguk`. "GS25" → 브랜드 항목이 업종 키워드보다 우선한다 |
 | AC-17 | OVERLAY-01·03 | 기기를 가로로 돌려도 → 말풍선이 간판 박스 근처에 있다. 간판이 화면에서 사라지면 → 1초 뒤 사라진다 |
 | AC-18 | NFR-PERF-01 | 중급 기기에서 평가용 간판 20개 → 응시 후 표시까지 p90 1.5초 이하 |
