@@ -760,7 +760,7 @@ v1.2 음성 캐시는 Workers KV 네임스페이스 `TTS_CACHE`에 둔다. 키�
 | 영역 | FR | 포트 | AC | 단계 |
 |---|---|---|---|---|
 | 스와이프·SRS | SWIPE, SRS | StudyRepository, ReviewScheduler, Clock, RandomSource | 01~12 | M1 |
-| 카메라·풀이 | CAM, OVERLAY, DICT | SignTextRecognizer, MeaningResolver, DictionaryRepository, Speaker | 13~18 | M2 |
+| 카메라·풀이 | CAM, OVERLAY, DICT | SignTextRecognizer, MeaningResolver, DictionaryRepository | 13~18 | M2 |
 | 연결 | DECK, QUIZ, IMG | ImageStore, StudyRepository, RandomSource | 19~24 | M3 |
 | 배포·출시 | CONTENT, I18N, BACKUP | ContentPackSource | 25~30 | M4 |
 | 음성 | VOICE | SpeechSource(체인), AudioPlayer, DeviceTts, Connectivity | 31~33 (MVP), 34~36 (v1.2) | M1, v1.2 |
@@ -772,7 +772,7 @@ v1.2 음성 캐시는 Workers KV 네임스페이스 `TTS_CACHE`에 둔다. 키�
 |---|---|---|---|
 | ML Kit가 장식 글꼴, 세로 간판, 네온사인을 못 읽으면 | 풀이 실패 | 평가 세트 성공률, 미등록 간판 비율 | 일시정지 후 정지 프레임 재인식, 텍스트 직접 입력 검색(S), 자모 퍼지 매칭 |
 | CC 간판 사진이 부족하면 | 카드 실감 저하 | 항목별 이미지 수 집계 | 운영자 직접 촬영(own)으로 보충, 이미지 없는 항목은 간판 스타일 렌더링으로 대체 |
-| 기기에 한국어 TTS 음성이 없으면 | 발음 불가 | `Speaker.isAvailable` | 버튼 비활성과 설치 안내(FR-SET-02) |
+| 팩 음성도 없고 기기에 한국어 TTS 음성도 없으면 | 발음 불가 | `DeviceTts.hasKoreanVoice` | 사전 항목은 팩 음성(1단계)이 있어 해당 없음. 그 밖에는 버튼 비활성과 설치 안내(FR-VOICE-08) |
 | Cloudflare가 장애이거나 한도를 넘으면 | 팩 갱신 불가 | manifest 요청 실패 | 내장 팩과 마지막 팩으로 계속 동작(핵심 기능 영향 없음) |
 | 사용자가 Auto Backup을 꺼 두면 | 재설치 시 기록 손실 | 설정의 백업 상태 | 백업 상태 안내, v1.1 로그인 동기화 |
 | 테스터 12명 모집이 늦어지면 | 출시 지연 | M3 모집 현황 | M3부터 모집(학교, 외국인 커뮤니티). 일정에 2주 여유 |
