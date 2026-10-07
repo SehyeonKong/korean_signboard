@@ -27,3 +27,6 @@ key.properties
 node_modules/
 .wrangler/
 .dev.vars
+
+# local secrets
+.env.local

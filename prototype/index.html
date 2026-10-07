@@ -267,7 +267,7 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Camera.</b> Drag the view to aim, then hold still. Tap a bubble, add the sign to your deck, or switch on <b>Quiz</b>.</span></li>
     </ul>
     <p class="keys">Keyboard: <kbd>←</kbd> again · <kbd>→</kbd> got it · <kbd>Space</kbd> flip · <kbd>Z</kbd> undo</p>
-    <p class="credit-note">The camera is simulated with street photos. Photos come from Wikimedia Commons under CC0, CC BY and CC BY-SA, resized. Credits are in Settings.</p>
+    <p class="credit-note">The camera is simulated with street photos. Photos come from Wikimedia Commons under CC0, CC BY and CC BY-SA, resized. Korean audio is pre-generated with Typecast AI (voice 시연). Credits are in Settings.</p>
   </section>
 
   <div class="device" id="device">
@@ -363,7 +363,7 @@ const T = {
       readAs:'Read as',decks:'Decks',unknown:'Unknown',noFav:'No favorites yet. Tap the star on a card.',noStreet:'Nothing here yet. Add signs from the camera.',noUnknown:'Signs we couldn\'t explain will show up here.',
       removeDeck:'Remove from deck',restore:'Put back in deck',removed:'Removed from deck',restored:'Back in deck',newC:'New',dueC:'Due',inD:'in {n}d',today2:'today',
       lang:'Language',newPerDay:'New cards per day',dwell:'Hold time',dwellD:'How long to hold the camera still',autoSpeak:'Speak automatically',autoSpeakD:'Read the word when a card flips',
-      credits:'Photo credits',creditsD:'Wikimedia Commons, resized for the app.',about:'About this prototype',aboutD:'Everything here runs on sample data. The camera is simulated with street photos.',reset:'Reset progress',resetDone:'Progress reset',
+      credits:'Photo credits',creditsD:'Wikimedia Commons, resized for the app.',voice:'Voice',voiceD:'Korean audio by Typecast AI · voice 시연',about:'About this prototype',aboutD:'Everything here runs on sample data. The camera is simulated with street photos.',reset:'Reset progress',resetDone:'Progress reset',
       speakNA:'No Korean voice on this device',undoDone:'Undone'},
   zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',today:'今天',review:'张待复习',fresh:'张新卡',start:'开始',studyAgain:'继续学习',
       scope:'学习范围',all:'全部',favs:'收藏',street:'街头卡片',nextUp:'接下来',allDone:'今天的学习完成了。',goFind:'去街上找找招牌吧。',openCam:'打开相机',
@@ -375,7 +375,7 @@ const T = {
       readAs:'识别为',decks:'卡组',unknown:'未收录',noFav:'还没有收藏。点卡片上的星标。',noStreet:'这里还是空的。用相机添加招牌吧。',noUnknown:'无法解释的招牌会显示在这里。',
       removeDeck:'移出卡组',restore:'放回卡组',removed:'已移出卡组',restored:'已放回卡组',newC:'新',dueC:'待复习',inD:'{n}天后',today2:'今天',
       lang:'语言',newPerDay:'每天新卡数',dwell:'对准时间',dwellD:'相机需要保持不动的时间',autoSpeak:'自动朗读',autoSpeakD:'翻面时朗读韩语',
-      credits:'照片来源',creditsD:'来自维基共享资源，已为应用缩小尺寸。',about:'关于这个原型',aboutD:'这里使用的都是示例数据，相机用街景照片模拟。',reset:'重置进度',resetDone:'进度已重置',
+      credits:'照片来源',creditsD:'来自维基共享资源，已为应用缩小尺寸。',voice:'语音',voiceD:'韩语语音由 Typecast AI 生成 · 声音 시연',about:'关于这个原型',aboutD:'这里使用的都是示例数据，相机用街景照片模拟。',reset:'重置进度',resetDone:'进度已重置',
       speakNA:'此设备没有韩语语音',undoDone:'已撤销'},
 };
 
@@ -426,7 +426,14 @@ function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add(
 let koVoice=null;
 function loadVoices(){ try{ koVoice=(speechSynthesis.getVoices()||[]).find(v=>/^ko/i.test(v.lang))||null; }catch(e){} }
 try{ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }catch(e){}
-function speak(text){
+// Pre-generated Typecast audio (voice: 시연) in audio/<id>_kw.mp3 and audio/<id>_ko.mp3.
+// Falls back to the browser's Korean voice if a clip can't play.
+let clip=null;
+function speak(key){
+  const m=key.match(/^(.*)_(kw|ko)$/); const text=m?(m[2]==='kw'?E[m[1]].kw:E[m[1]].ko):key;
+  try{ if(clip) clip.pause(); clip=new Audio(`audio/${key}.mp3`); clip.play().catch(()=>speakTTS(text)); }catch(e){ speakTTS(text); }
+}
+function speakTTS(text){
   try{ if(!koVoice) loadVoices(); const u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; if(koVoice) u.voice=koVoice; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u); if(!koVoice) toast(t('speakNA')); }
   catch(e){ toast(t('speakNA')); }
 }
@@ -565,11 +572,11 @@ function cardHTML(id, behind){
       <div class="face back">
         <div class="back-body">
           <div class="kw-row"><span class="kw" lang="ko">${esc(e.kw)}</span><span class="roman">${esc(e.ro)}</span>
-            <button class="speak" data-speak="${esc(e.kw)}" aria-label="Play pronunciation">${I.speak}</button></div>
+            <button class="speak" data-speak="${e.id}_kw" aria-label="Play pronunciation">${I.speak}</button></div>
           <div class="lbl">${esc(label)}</div>
           <p class="meaning">${esc(meaning)}</p>
           <div class="say"><span class="s-cap">${t('say')}</span><span class="s-ko" lang="ko">${esc(e.ko)}</span><span class="s-tr">${esc(sent)}</span>
-            <button class="speak" style="margin:4px 0 0" data-speak="${esc(e.ko)}" aria-label="Play sentence">${I.speak}</button></div>
+            <button class="speak" style="margin:4px 0 0" data-speak="${e.id}_ko" aria-label="Play sentence">${I.speak}</button></div>
           <div class="credit">${t('photo')}: ${esc(im.author)} · ${esc(im.license)}</div>
         </div>
       </div>
@@ -659,9 +666,9 @@ function act(ev,card,behind){
   const fx=reduce(ev);
   const stamps={good:card.querySelector('.stamp.good'),again:card.querySelector('.stamp.again'),next:card.querySelector('.stamp.next')};
   for(const f of fx){
-    if(f.t==='flip'){ s.face=s.face==='front'?'back':'front'; card.classList.toggle('flipped',s.face==='back'); if(s.face==='back'&&S.autoSpeak) speak(E[id].kw); }
+    if(f.t==='flip'){ s.face=s.face==='front'?'back':'front'; card.classList.toggle('flipped',s.face==='back'); if(s.face==='back'&&S.autoSpeak) speak(id+'_kw'); }
     if(f.t==='grade'){ s.history.push(snapshot()); if(s.history.length>20) s.history.shift(); if(!(id in s.first)) s.first[id]=f.r; applyGrade(id,f.r); }
-    if(f.t==='springFlip'){ s.pre='again'; s.face='back'; springBack(card,behind,stamps); card.classList.add('flipped'); if(S.autoSpeak) speak(E[id].kw); $('#bUndo').disabled=false; }
+    if(f.t==='springFlip'){ s.pre='again'; s.face='back'; springBack(card,behind,stamps); card.classList.add('flipped'); if(S.autoSpeak) speak(id+'_kw'); $('#bUndo').disabled=false; }
     if(f.t==='dismiss'){
       if(!fx.some(x=>x.t==='grade')){ s.history.push(snapshot()); if(s.history.length>20) s.history.shift(); }
       busy=true; navigator.vibrate?.(8);
@@ -809,9 +816,10 @@ $('#scrim').addEventListener('click',closeSheet);
 function entryBlock(id){
   const e=E[id], [label,meaning,sent]=tr(e);
   return `<div class="kw-row"><span class="kw" lang="ko">${esc(e.kw)}</span><span class="roman">${esc(e.ro)}</span>
-      <button class="speak" data-speak="${esc(e.kw)}" aria-label="Play pronunciation">${I.speak}</button></div>
+      <button class="speak" data-speak="${e.id}_kw" aria-label="Play pronunciation">${I.speak}</button></div>
     <div class="lbl">${esc(label)}</div><p class="meaning">${esc(meaning)}</p>
-    <div class="say"><span class="s-cap">${t('say')}</span><span class="s-ko" lang="ko">${esc(e.ko)}</span><span class="s-tr">${esc(sent)}</span></div>`;
+    <div class="say"><span class="s-cap">${t('say')}</span><span class="s-ko" lang="ko">${esc(e.ko)}</span><span class="s-tr">${esc(sent)}</span>
+      <button class="speak" style="margin:4px 0 0" data-speak="${e.id}_ko" aria-label="Play sentence">${I.speak}</button></div>`;
 }
 function wireSheet(){ $('#sheet').querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(b.dataset.speak)); }
 function addToDeck(id,photo,fromQuizWrong){
@@ -906,6 +914,7 @@ function renderSettings(){
     <section class="panel" style="display:flex;flex-direction:column;gap:12px"><div><div class="t" style="font-weight:600">${t('credits')}</div><div class="d muted" style="font-size:13px">${t('creditsD')}</div></div>
       <div class="credits">${used.map(k=>{const im=IMG[k];return `<div class="c"><div class="thumb" style="background-image:url('${im.src}');background-size:cover;background-position:center"></div><div>${esc(im.author)} · ${esc(im.license)}<br><a href="${im.url}" target="_blank" rel="noopener">Wikimedia Commons</a></div></div>`;}).join('')}</div>
     </section>
+    <section class="panel"><div class="t" style="font-weight:600">${t('voice')}</div><div class="d muted" style="font-size:13px">${t('voiceD')}</div></section>
     <section class="panel" style="display:flex;flex-direction:column;gap:10px"><div class="t" style="font-weight:600">${t('about')}</div><p class="meaning">${t('aboutD')}</p>
       <button class="btn ghost" id="reset">${t('reset')}</button></section>
   </div>`;
