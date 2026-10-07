@@ -2,9 +2,10 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.0 |
+| 문서 버전 | v1.1 |
 | 작성일 | 2026-10-07 |
-| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.3 |
+| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.4 |
+| 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -60,7 +61,7 @@ korean_signboard/
 │  │  │  ├─ content/                     # BundledPackSource, HttpContentPackSource, FilePackStore
 │  │  │  ├─ images/                      # FileImageStore, Cropper(isolate)
 │  │  │  ├─ srs/                         # FsrsReviewScheduler
-│  │  │  ├─ tts/                         # FlutterTtsSpeaker
+│  │  │  ├─ voice/                       # PackAudioSource, FileSpeechCache, HttpSpeechGateway, JustAudioPlayer, FlutterDeviceTts
 │  │  │  └─ system/                      # SystemClock, UuidGenerator, DartRandomSource
 │  │  ├─ ui/
 │  │  │  ├─ providers.dart               # 유스케이스 프로바이더(기본값은 throw → bootstrap에서 주입)
@@ -323,7 +324,7 @@ abstract interface class ImageStore {
   Future<List<StoredFile>> userFiles();
   Future<void> moveToLocal(List<String> ids);
 }
-abstract interface class Speaker { Future<bool> isAvailable(); Future<void> speak(String ko); Future<void> stop(); }
+// 음성 포트는 15.3에 정의한다: SpeechSource, AudioPlayer, DeviceTts, Connectivity, SpeechSessionInfo
 
 // 콘텐츠 팩
 abstract interface class ContentPackSource {
@@ -361,6 +362,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | `SyncContentPack` | () → PackSyncResult | ContentPackSource, PackStore, Settings, Clock | 하루 1회, minAppVersion 확인, 데이터 절약 중 이미지 보류, 해시 불일치 시 설치 안 함. 설치 뒤 RematchUnknowns, 사라진 entry의 카드는 archived | CONTENT-02~05 |
 | `EnforceBackupBudget` | () → 옮긴 수 | ImageStore | 앱 시작과 사진 추가 뒤에 실행 | BACKUP-02 |
 | `ExportStats` | () → JSON | Study | 학습 세션 완료율 등 KPI 계산 | 1.5 KPI |
+| `SpeakText` / `StopSpeaking` | (SpeechRequest) → SpeakResult / () | SpeechSource 체인, AudioPlayer, DeviceTts, Connectivity, Clock | 1 → 2 → 3단계 대체, 2단계 1.5초 제한과 실패 후 10분 쉬기(15.4) | VOICE-01~09 |
 
 유스케이스는 예외 대신 `sealed` 결과 타입을 반환한다. 예: `PackSyncResult = upToDate | installed(v) | skipped(reason) | failed(error)`.
 
@@ -447,10 +449,9 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 - 복원 후 처음 실행할 때 DB의 `card_images`가 가리키는 파일이 없으면(local 사진) 그 이미지 참조를 지우고 내장 이미지로 대체한다.
 - 검증(AC-29): `adb shell bmgr enable true` → `adb shell bmgr backupnow com.sehyeonkong.ganpan` → 앱 삭제 → 재설치(`adb install`)하면 복원된다.
 
-### 6.7 TTS: `FlutterTtsSpeaker`
+### 6.7 음성
 
-- `setLanguage("ko-KR")`, `isLanguageAvailable("ko-KR")`로 사용 가능 여부를 확인한다. 음성이 없으면 `Speaker.isAvailable() = false`가 되고 UI는 🔊를 비활성화하고 안내한다(FR-SET-02).
-- 속도는 0.45로 둔다(학습용으로 약간 느리게).
+음성 재생은 3단계 대체 구조다. 어댑터와 Worker를 포함한 전체 설계는 15장에 있다.
 
 ### 6.8 시스템 어댑터
 
@@ -539,7 +540,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | OCR 예외(프레임 단위) | 그 프레임만 버리고 계속 진행. 연속 10회 실패하면 error 상태 |
 | 팩 갱신 실패 | 조용히 `failed`를 기록하고 다음 날 다시 시도. 사용자에게는 설정의 팩 버전 옆에만 표시 |
 | DB 오류 | 트랜잭션 롤백, 스낵바 "Couldn't save. Try again". 세션 상태는 메모리에 유지 |
-| TTS 없음 | 🔊 비활성화와 안내(FR-SET-02) |
+| 음성 재생 실패 | 다음 단계로 조용히 넘어간다(15.4). 3단계까지 실패하면 🔊 비활성화와 안내(FR-VOICE-08) |
 | 예상 못 한 예외 | `FlutterError.onError`와 `PlatformDispatcher.onError`에서 기기 내 로그 파일에 기록(최근 1MB 순환). 외부로 보내지 않음(NFR-PRIV-02). 설정 → "Export diagnostics"로 사용자가 직접 공유 |
 
 ---
@@ -579,7 +580,9 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | `FakeContentPackSource` | manifest와 파일 응답, 해시 불일치, 네트워크 오류 주입 |
 | `ScriptedRecognizer` | `F = FrameResult` 그대로 반환. 카메라 흐름 위젯 테스트 |
 | `FixedIntervalScheduler` | SRS를 단순화한 가짜(세션 로직 테스트용) |
-| `RecordingSpeaker` | 발화 기록 |
+| `FakeSpeechSource` | 단계별 응답(클립, 없음, 지연, 429, 503) 주입 |
+| `RecordingAudioPlayer` / `RecordingDeviceTts` | 재생·정지 호출 기록, 한국어 음성 유무 토글 |
+| `ToggleConnectivity` | 온라인·오프라인 전환 |
 
 빌더: `SignEntryBuilder().keyword('분식').category(Category.food).build()`처럼 기본값이 채워진 상태에서 필요한 필드만 바꾼다.
 
@@ -597,7 +600,9 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | ViewMapping | cover 가로·세로, 정사각형, 경계값 | 8 |
 | OverlayPicker / 말풍선 배치 | 상위 3개, 위쪽 공간 없음 → 아래, 화면 밖 자르기 | 8 |
 | QuizBuilder | 정답 1개, 다른 카테고리 우선, label 중복 없음, 카테고리 부족 대체, 순서 고정 | 8 |
-| PackManifest / PackValidator | 필수 필드, 경로 순회 차단, 해시 형식, 번역 누락, 별칭 충돌, NC 라이선스 거부 | 15 |
+| PackManifest / PackValidator | 필수 필드, 경로 순회 차단, 해시 형식, 번역 누락, 별칭 충돌, NC 라이선스 거부, 음성 파일 누락 | 16 |
+| SpeechPlan / SpeakText / FileSpeechCache | 15.9의 사례 | 25 |
+| Worker `/v1/tts` | 15.9의 사례 | 12 |
 | BackupBudgetPolicy | 15MB 이하 이동 없음, 초과 시 오래된 순, 경계값 | 6 |
 | 유스케이스 | GradeCard 트랜잭션, Undo 재계산, ToggleFavorite 지연 생성, AddSignToDeck 중복, SyncContentPack(최신/설치/해시 실패/minAppVersion/데이터 절약/하루 1회), Rematch | 30 |
 | Drift 어댑터 | StudyRepository 계약 + 마이그레이션 | 계약 수 + 3 |
@@ -658,6 +663,7 @@ server/public/
 - JWKS는 Worker 메모리와 Cache API에 캐시한다(`Cache-Control` 존중).
 - 마이그레이션: `server/migrations/0001_init.sql`(PRD 7.5), `wrangler d1 migrations apply`.
 - 정적 자산과 같은 Worker에서 서빙한다(`assets` + `main`, `run_worker_first: ["/v1/*"]`).
+- v1.2: `/v1/tts`(15.6). KV 네임스페이스 `TTS_CACHE` 바인딩, 시크릿 `TYPECAST_API_KEY`.
 
 ---
 
@@ -671,9 +677,10 @@ content/eval/signs.csv ─┘          │
                                    ├─ 2. PackValidator (core) — 실패하면 중단
                                    ├─ 3. 평가 세트 실행 (core SignMatcher) — 기준선 미달이면 중단
                                    ├─ 4. 이미지 변환: 긴 변 1024 WebP q80, EXIF 제거 (cwebp 사전 빌드 바이너리)
-                                   ├─ 5. SHA-256 계산 → manifest.json
-                                   ├─ 6. server/public/packs/v{N}/ + manifest.json 쓰기
-                                   └─ 7. app/assets/pack/ 쓰기 (entries + 항목당 첫 이미지 1장)
+                                   ├─ 5. 음성 생성: 해시가 바뀐 항목만 Typecast(시연) → WAV → AAC 48kbps m4a (15.7)
+                                   ├─ 6. SHA-256 계산 → manifest.json
+                                   ├─ 7. server/public/packs/v{N}/ + manifest.json 쓰기
+                                   └─ 8. app/assets/pack/ 쓰기 (entries + 항목당 첫 이미지 1장 + 전 항목 음성)
 ```
 
 - YAML 예:
@@ -690,6 +697,7 @@ content/eval/signs.csv ─┘          │
     en: { label: Snack bar, meaning: "Snack bar serving tteokbokki, gimbap and other quick Korean food", sentence: "One serving of tteokbokki to go, please." }
     zh-Hans: { label: 小吃店, meaning: "小吃店：卖炒年糕、紫菜包饭等简餐", sentence: "请给我打包一份炒年糕。" }
   images: [img_bunsik_01]
+  # speechText: 지에스 이십오   # 라틴 문자·숫자가 섞인 키워드만
   reviewStatus: reviewed
 ```
 
@@ -727,3 +735,198 @@ jobs:
 | FR-DECK-03 | 사용자 사진은 JPEG(품질 80), 약 120KB 이하 |
 | FR-CONTENT-01 | 내장 팩은 항목당 이미지 1장. 추가 이미지는 원격 팩으로 |
 | FR-BACKUP-02 | 백업 포함 사진 폴더를 15MB 이하로 유지(오래된 것부터 백업 제외 폴더로 이동). 25MB를 넘으면 백업 전체가 건너뛰어지기 때문 |
+
+---
+
+## 15. 음성: 3단계 대체 설계
+
+### 15.1 흐름
+
+```
+🔊 탭 / 자동 재생
+      │
+      ▼
+ SpeakText(SpeechRequest{text, kind, entryId?})
+      │  SpeechPlan이 시도 순서를 정함 (순수 함수)
+      ├─▶ 1단계 PackAudioSource ── 팩에 클립 있음? ──예──▶ AudioPlayer.play(file)   [시연, 오프라인]
+      │                                  │아니오
+      ├─▶ 2단계 CachedRemoteSpeechSource (v1.2, 로그인·온라인·쉬는 중 아님)
+      │        ├─ FileSpeechCache 적중 ──────────────▶ AudioPlayer.play(file)   [시연, 오프라인]
+      │        └─ HttpSpeechGateway → Worker /v1/tts (1.5초 제한)
+      │                 ├─ 200 → 캐시에 저장 ────────▶ AudioPlayer.play(bytes)  [시연]
+      │                 └─ 429·503·시간 초과 → 10분 쉬기 표시, 다음 단계로
+      └─▶ 3단계 DeviceTts ── 한국어 음성 있음? ──예──▶ speak(text)  [기기 목소리, "device voice" 1회 표시]
+                                          │아니오
+                                          ▼
+                              SpeakResult.unavailable → 🔊 비활성화 + 설치 안내
+```
+
+### 15.2 도메인 (`ganpan_core/domain/voice/`)
+
+```dart
+enum SpeechKind { keyword, sentence, raw }
+enum SpeechStage { pack, remote, device }
+
+final class SpeechRequest {
+  final String text;        // 실제로 읽을 문장(speechText가 있으면 그것)
+  final SpeechKind kind;
+  final String? entryId;    // 사전 항목이면 팩 음성 조회에 사용
+}
+
+final class VoiceProfile {   // 팩 빌드와 Worker가 같은 값을 써야 같은 목소리가 난다
+  final String provider;     // "typecast"
+  final String voiceId;      // "tc_6568164fe05ddffee8b0e271" (시연)
+  final String model;        // "ssfm-v30"
+  final double tempo;        // 0.9
+  final int targetLufs;      // -16
+  String cacheKey(SpeechRequest r); // sha256(provider|voiceId|model|tempo|lufs|kind|normalize(text))
+}
+
+/// 어떤 단계를 어떤 순서로 시도할지 정한다. 입력만으로 결과가 정해지는 순수 함수.
+final class SpeechPlan {
+  static List<SpeechStage> stages({
+    required bool hasPackClip,
+    required bool remoteEnabled,   // v1.2 기능 플래그
+    required bool online,
+    required bool signedIn,
+    required DateTime now,
+    required DateTime? remoteCooldownUntil,
+  });
+}
+```
+
+| 조건 | 결과 |
+|---|---|
+| 팩 클립 있음 | `[pack, device]` (팩 파일이 손상됐을 때를 대비해 device를 남김) |
+| 팩 클립 없음 + remoteEnabled + 온라인 + 로그인 + 쉬는 중 아님 | `[remote, device]` |
+| 그 밖 | `[device]` |
+
+- `normalize(text)`: NFC, 앞뒤 공백 제거, 연속 공백 1개로. 같은 문장이 다른 키로 저장되지 않게 하기 위해서다.
+- `VoiceProfile` 값은 `content/voice.json` 한 곳에 두고, 빌드 도구·Worker·앱이 같은 값을 읽는다(앱은 캐시 키 계산에만 사용).
+
+### 15.3 포트 (`ganpan_core/application/ports/`)
+
+```dart
+sealed class SpeechClip { }
+final class FileClip  extends SpeechClip { final String path; }
+final class BytesClip extends SpeechClip { final Uint8List bytes; final String mime; }
+
+abstract interface class SpeechSource {          // 1·2단계 공통
+  SpeechStage get stage;
+  Future<SpeechClip?> find(SpeechRequest r, {required Duration timeout});
+}
+abstract interface class AudioPlayer { Future<void> play(SpeechClip clip); Future<void> stop(); }
+abstract interface class DeviceTts {
+  Future<bool> hasKoreanVoice();
+  Future<void> speak(String text, {double rate});
+  Future<void> stop();
+}
+abstract interface class Connectivity { Future<bool> isOnline(); }
+abstract interface class SessionInfo { bool get signedIn; }        // v1.1 로그인 상태
+abstract interface class SpeechCooldownStore {                      // 2단계 실패 후 쉬기
+  DateTime? get until; void set(DateTime until);
+}
+```
+
+`HttpSpeechGateway`는 `SpeechSource`의 2단계 구현 안에서만 쓰는 어댑터 세부라 포트로 노출하지 않는다.
+
+### 15.4 유스케이스 `SpeakText`
+
+```
+SpeakText(request):
+  stop current playback (AudioPlayer.stop, DeviceTts.stop)          # FR-VOICE-09
+  stages = SpeechPlan.stages(...)
+  for stage in stages:
+    if stage == pack or remote:
+      clip = await source[stage].find(request, timeout: stage==remote ? 1.5s : 300ms)
+             on 429/503/timeout/network error (remote):
+                cooldown.set(now + 10min); continue                 # FR-VOICE-06
+      if clip != null:
+        try await player.play(clip); return Played(stage)
+        catch → continue                                            # 손상된 파일 등
+    if stage == device:
+      if await deviceTts.hasKoreanVoice():
+        await deviceTts.speak(request.text, rate: 0.9)
+        return Played(device, firstDeviceFallback: !settings.deviceVoiceNoticeShown)   # FR-VOICE-07
+  return Unavailable                                                # FR-VOICE-08
+```
+
+- 결과 타입: `sealed SpeakResult = Played(stage, firstDeviceFallback) | Unavailable`.
+- 재생 중 다른 🔊를 누르면 이전 요청은 취소된다(요청마다 토큰 증가, 늦게 도착한 2단계 응답은 버림).
+- 화면 이탈(라우트 pop, 앱 백그라운드) 때는 `StopSpeaking`을 호출한다.
+
+### 15.5 앱 어댑터 (`app/lib/adapters/voice/`)
+
+| 어댑터 | 구현 |
+|---|---|
+| `PackAudioSource` | 활성 팩의 `entries.json`에 있는 `audio.keyword`/`audio.sentence` 경로를 `FileClip`으로 돌려준다. 활성 팩이 내장 팩이면 asset 경로를 쓴다. 파일이 없으면 `null` |
+| `FileSpeechCache` | `getApplicationCacheDirectory()/speech/{cacheKey}.mp3`. LRU 20MB(접근 시각을 파일 mtime으로 기록, 넘으면 오래된 것부터 삭제). 캐시 디렉터리라 Auto Backup에 포함되지 않는다 |
+| `HttpSpeechGateway` | `POST {API}/v1/tts`, `Authorization: Bearer <access token>`, 본문 `{text, kind}`. 응답 `audio/mpeg`를 `BytesClip`으로. 401이면 토큰 갱신 1회 후 재시도 |
+| `CachedRemoteSpeechSource` | 캐시 → 게이트웨이 순서로 찾고, 받은 바이트를 캐시에 저장한다(2단계 `SpeechSource` 구현) |
+| `JustAudioPlayer` | `just_audio`. `FileClip`은 파일·asset 소스, `BytesClip`은 메모리 소스로 재생 |
+| `FlutterDeviceTts` | `flutter_tts`, `setLanguage("ko-KR")`, `isLanguageAvailable("ko-KR")`, 속도 0.45(flutter_tts 기준 약 0.9배) |
+
+UI(🔊 버튼) 상태: 대기 → 불러오는 중(300ms가 넘으면 작은 진행 표시) → 재생 중(파형 아이콘) → 대기. 3단계로 처음 재생되면 버튼 옆에 "device voice" 툴팁을 2초 보여주고 다시는 보여주지 않는다. 사용 불가면 비활성화한다.
+
+### 15.6 Worker `/v1/tts` (v1.2)
+
+```
+POST /v1/tts {text, kind}
+  ├─ 공통 미들웨어: 요청 ID → 속도 제한 → JWT 인증 → zod 검증        # SEC-09
+  │    text: 1~60자, /^[가-힣0-9\s.,?!~·()-]+$/u, kind: keyword|sentence|raw
+  ├─ key = VoiceProfile.cacheKey(normalize(text), kind)
+  ├─ KV TTS_CACHE.get(key) 적중 → 200 audio/mpeg, X-Speech-Cache: hit
+  ├─ 사용량 확인(D1 tts_usage): 사용자 하루 30회·600자, 전체 생성 하루 500회     # SEC-10
+  │    초과 → 429
+  ├─ Typecast POST /v1/text-to-speech (8초 제한, 15.7과 같은 요청 본문, mp3)
+  │    헤더 User-Agent: typecast-direct/1 fetch typecast-integration/1 (source=api-page; generated_by=claude-code)
+  │    실패(402·429·5xx·시간 초과) → 503 (앱은 3단계로)
+  ├─ KV put(key, bytes, metadata{chars, createdAt}), 사용량 증가
+  └─ 200 audio/mpeg, X-Speech-Cache: miss
+```
+
+- 포트(Worker 쪽): `SpeechProvider`(Typecast 어댑터), `SpeechCacheStore`(KV), `UsageRepo`(D1), `Clock`. 공급자를 바꾸면 `SpeechProvider` 어댑터만 바꾼다.
+- 로그에는 요청 ID, 캐시 적중 여부, 글자 수, 상태 코드만 남긴다. 텍스트와 키는 남기지 않는다(SEC-11).
+- 사전 항목의 음성은 항상 팩(1단계)에서 나오므로, Worker가 만드는 것은 LLM 풀이 결과와 미등록 간판 원문뿐이다. 그래서 생성량이 작다.
+- LLM 풀이(`/v1/resolve`)가 새 항목을 만들 때 키워드와 한 문장의 음성도 미리 생성해 KV에 넣어 둔다. 사용자가 🔊를 누르면 바로 캐시 적중이 된다.
+
+### 15.7 콘텐츠 빌드의 음성 생성 (파이프라인 5단계)
+
+```
+for entry in entries:
+  for (kind, text) in [(keyword, entry.speechText ?? entry.keyword), (sentence, entry.sentenceKo)]:
+    key = VoiceProfile.cacheKey(text, kind)
+    if content/audio/index.json[entry.id][kind].key == key and 파일 있음: 건너뜀
+    wav = Typecast TTS(voice 시연, ssfm-v30, language kor,
+                       prompt: keyword → preset normal / sentence → smart(맥락: 가게에서 점원에게 공손하게),
+                       output: wav, tempo 0.9, target_lufs -16)
+    afconvert -f m4af -d aac -b 48000 -c 1 → content/audio/{id}_{kw|ko}.m4a
+    index.json 갱신(key, 글자 수, 생성 시각, reviewed=false)
+```
+
+- 호출은 공식 **Dart SDK**로 한다(빌드 도구가 Dart이므로). attribution은 `source: "api-page"`, `generatedBy: "claude-code"`이다. 패키지 이름과 API는 착수할 때 SDK 문서(typecast.ai/docs/sdk/dart)에서 확인한다.
+- 키는 `TYPECAST_API_KEY` 환경변수나 저장소 루트의 `.env.local`(gitignore)에서 읽는다. CI에서는 음성을 생성하지 않는다. CI는 `index.json`과 파일이 맞는지만 검사한다.
+- 생성한 m4a와 `index.json`은 **저장소에 커밋**한다. 맥북과 아이맥 어느 쪽에서 빌드해도 크레딧을 다시 쓰지 않게 하기 위해서다. 200항목 기준 약 4MB다.
+- `reviewed=false` 음성은 `validate`가 경고를 내고, `build --release`에서는 실패한다. 운영자가 들어보고 `reviewed=true`로 바꾼다.
+- `afconvert`는 macOS 기본 도구라 따로 설치할 필요가 없다. 음성 생성은 맥에서만 한다.
+- 프로토타입의 `prototype/tools/gen_audio.py`는 데모용이다. 실제 파이프라인은 위 Dart 도구로 다시 만든다.
+
+### 15.8 비용과 한도
+
+| 항목 | 규모 |
+|---|---|
+| 팩 음성(1단계) | 200항목 × 2 = 400클립, 약 4,000자. 처음 1회 생성하고, 이후에는 바뀐 항목만 생성 |
+| 서버 생성(2단계) | 하루 최대 500회 생성(캐시 미스), 사용자별 30회. KV 쓰기 무료 한도(하루 1,000회) 안 |
+| 월 상한 | Typecast 요금제 확인 후 정한다(PRD O-09). 상한에 다가가면 전체 한도를 자동으로 낮추는 설정값을 Worker 환경변수로 둔다 |
+
+### 15.9 테스트
+
+| 대상 | 사례 |
+|---|---|
+| `SpeechPlan` | 팩 있음 → [pack, device] / 팩 없음 + 모든 조건 충족 → [remote, device] / 오프라인 · 로그아웃 · 쉬는 중 · 플래그 꺼짐 → [device] / 쉬기 끝난 직후 → remote 복귀 |
+| `VoiceProfile.cacheKey` | 공백 차이·NFC 차이는 같은 키, 목소리·속도·kind가 다르면 다른 키 |
+| `SpeakText` | 팩 적중 → player 1회 / 팩 파일 손상(play 예외) → device / remote 성공 → 캐시 저장 / remote 1.5초 초과 → device + 쉬기 설정 / 429 → 쉬기 / device 음성 없음 → Unavailable / 첫 device 재생만 알림 플래그 / 새 요청이 이전 재생을 멈춤 / 늦게 도착한 remote 응답 무시 |
+| `FileSpeechCache` | 저장·적중, 20MB 초과 시 오래된 것부터 삭제, 손상 파일 무시 |
+| `PackValidator` | 음성 경로 누락·해시 불일치 → 실패, reviewed=false → 경고(release 빌드는 실패) |
+| Worker `/v1/tts` (vitest, Miniflare KV·D1, 가짜 fetch) | 토큰 없음 401 / 61자·허용되지 않은 문자 422 / 캐시 적중이면 Typecast를 호출하지 않음 / 미스 → 호출 1회와 KV 저장 / 사용자 한도 429 / 전체 한도 429 / Typecast 402·5xx·시간 초과 → 503 / User-Agent attribution 헤더 포함 / 로그에 텍스트 없음 |
+| 통합(기기) | 비행기 모드에서 팩 음성 재생(AC-31), 팩 파일 삭제 후 기기 TTS(AC-32) |

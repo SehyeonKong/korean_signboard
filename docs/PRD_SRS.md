@@ -617,7 +617,7 @@ v1.2 음성 캐시는 Workers KV 네임스페이스 `TTS_CACHE`에 둔다. 키�
 | 메서드 | 경로 | 요청 → 응답 |
 |---|---|---|
 | POST | `/v1/resolve` | `{ text, locale }` → SignEntry 스키마 + `source: "llm"` 또는 `404` |
-| POST | `/v1/tts` | `{ text, kind: "keyword" \| "sentence" }` → `audio/mp4`(AAC) 바이트. 헤더 `X-Speech-Cache: hit\|miss`. 한도 초과 `429`, 공급자 오류 `503` |
+| POST | `/v1/tts` | `{ text, kind: "keyword" \| "sentence" }` → `audio/mpeg` 바이트. 헤더 `X-Speech-Cache: hit\|miss`. 한도 초과 `429`, 공급자 오류 `503` |
 
 ### 8.4 보안 규칙
 
