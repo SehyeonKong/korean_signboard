@@ -551,3 +551,179 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 - `supportedLocales`는 `SupportedLocales.all`(설정 상수 하나)에서 만든다. 로케일을 추가하면 ARB 파일과 이 목록 한 줄만 바꾼다(FR-I18N-04).
 - 콘텐츠 번역은 `SignEntry.translationFor(tag)`로 고른다. 순서는 `zh-Hans-CN` → `zh-Hans` → `zh` → `en`.
 - 한국어 학습 텍스트는 항상 `Locale('ko')`의 `TextStyle`(`locale` 지정)로 그려 한자 글리프가 섞이지 않게 한다. zh UI에서 한글이 중국어 폰트로 그려지는 문제를 막기 위해서다.
+
+---
+
+## 10. 테스트 전략
+
+### 10.1 층별 구성
+
+| 층 | 위치 | 도구 | 비중 | 실행 |
+|---|---|---|---|---|
+| 도메인·유스케이스 단위 | `packages/ganpan_core/test` | `package:test` | 가장 많음 | CI (Linux) |
+| 포트 계약 | `ganpan_core/test/contracts` (인메모리), `app/test/adapters` (Drift 등 같은 계약 재사용) | test, flutter_test | 포트마다 | CI |
+| 위젯 | `app/test/ui` | flutter_test, 가짜 프로바이더 덮어쓰기 | 화면별 | CI |
+| 골든 | `app/test/golden` | `matchesGoldenFile` | 카드 앞뒤 × 로케일 | CI (Linux에서만 갱신) |
+| 평가 세트 | `content/tools/test` | test (core 매칭기) | 300건 이상, 성공률 기준선 | CI |
+| 기기 통합 | `app/integration_test` | integration_test | 핵심 흐름 | 실기기·에뮬레이터 수동 |
+| 서버 | `server/test` | vitest (`@cloudflare/vitest-pool-workers`) | v1.1부터 | CI |
+
+### 10.2 가짜와 빌더
+
+| 가짜 | 용도 |
+|---|---|
+| `FixedClock` / `MutableClock` | 시간 고정과 이동(SRS, 하루 1회 팩 확인) |
+| `SeqIdGenerator` | `id-1`, `id-2` … |
+| `ScriptedRandom([2, 0, 1])` | 재삽입 위치, 퀴즈 보기 순서 고정 |
+| `InMemoryStudyRepository`, `InMemoryDictionary`, `InMemoryImageStore`, `InMemoryPackStore` | 유스케이스 테스트 |
+| `FakeContentPackSource` | manifest와 파일 응답, 해시 불일치, 네트워크 오류 주입 |
+| `ScriptedRecognizer` | `F = FrameResult` 그대로 반환. 카메라 흐름 위젯 테스트 |
+| `FixedIntervalScheduler` | SRS를 단순화한 가짜(세션 로직 테스트용) |
+| `RecordingSpeaker` | 발화 기록 |
+
+빌더: `SignEntryBuilder().keyword('분식').category(Category.food).build()`처럼 기본값이 채워진 상태에서 필요한 필드만 바꾼다.
+
+### 10.3 테스트 사례 카탈로그
+
+| 모듈 | 대표 사례 | 수(목표) |
+|---|---|---|
+| Normalizer | NFC 결합, 공백·기호·라틴·숫자 제거, 빈 문자열 | 10 |
+| Jamo | 종성 없는 글자, 쌍자음, 비한글 통과, 편집거리 0/1/2 | 10 |
+| SignMatcher | 정확, 별칭, 브랜드 선행(GS25), 최장 일치, 뒤쪽 우선(행복분식), 복수 업종, 퍼지(새탁소), 2음절 퍼지 금지(붐식), exact 유형 부분 매칭 금지, 매칭 없음 | 30 |
+| StudySession | plan 순서(priority → due → fresh), newLimit, again 재삽입 3~5(남은 0/1/2/8장), undo 20회 한도, summary, 빈 세션 | 20 |
+| CardInteraction | 3.4 표의 모든 행, 세로 드래그 무시, 도장 종류 | 15 |
+| ReviewScheduler 계약 | good 연속 증가, again 감소·lapses, replay 동등성, undone 무시 | 8 × 어댑터 2 |
+| DwellTracker | 0.79s 미발생 / 0.8s 발생, 1회만 발생, IoU 0.49/0.5, 텍스트 흔들림 다수결, 1s lost, 다중 트랙 | 15 |
+| ViewMapping | cover 가로·세로, 정사각형, 경계값 | 8 |
+| OverlayPicker / 말풍선 배치 | 상위 3개, 위쪽 공간 없음 → 아래, 화면 밖 자르기 | 8 |
+| QuizBuilder | 정답 1개, 다른 카테고리 우선, label 중복 없음, 카테고리 부족 대체, 순서 고정 | 8 |
+| PackManifest / PackValidator | 필수 필드, 경로 순회 차단, 해시 형식, 번역 누락, 별칭 충돌, NC 라이선스 거부 | 15 |
+| BackupBudgetPolicy | 15MB 이하 이동 없음, 초과 시 오래된 순, 경계값 | 6 |
+| 유스케이스 | GradeCard 트랜잭션, Undo 재계산, ToggleFavorite 지연 생성, AddSignToDeck 중복, SyncContentPack(최신/설치/해시 실패/minAppVersion/데이터 절약/하루 1회), Rematch | 30 |
+| Drift 어댑터 | StudyRepository 계약 + 마이그레이션 | 계약 수 + 3 |
+| FilePackStore | 원자적 교체, staging 정리, active 손상 시 내장 팩으로 | 6 |
+| 위젯 | SwipeCardStack(7.3 테스트 항목), Learn 홈 빈 상태, Camera 권한 거부, 말풍선 탭 → 상세 시트, 퀴즈 시트, 설정 언어 즉시 전환 | 25 |
+| 골든 | 카드 앞뒤 × en/zh-Hans, 말풍선 | 6 |
+| 통합(기기) | 첫 실행 오프라인(AC-25), 세션 완주, 카메라(샘플 이미지 → 실제 ML Kit 인식), 덱 추가 후 세션 등장, 백업 복원(수동) | 6 |
+
+### 10.4 TDD 작업 단위
+
+하나의 기능 단위마다 다음 순서를 따른다: 실패하는 테스트 작성 → 최소 구현 → 리팩터 → 커밋.
+- 커밋 메시지 예: `test: StudySession again 재삽입 위치`, `feat: StudySession.grade 재삽입 구현`.
+
+---
+
+## 11. Cloudflare 설계
+
+### 11.1 MVP: 정적 자산만
+
+```jsonc
+// server/wrangler.jsonc
+{
+  "name": "ganpan",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" }
+}
+```
+
+```
+server/public/
+├─ _headers
+├─ packs/
+│  ├─ manifest.json
+│  └─ v1/ entries.json, images/*.webp
+├─ privacy/index.html          # en, zh-Hans, ko 섹션
+└─ delete-account/index.html   # v1.1부터 실제 안내. MVP는 "계정 없음" 안내
+```
+
+```
+# _headers
+/packs/manifest.json
+  Cache-Control: public, max-age=3600
+/packs/v*
+  Cache-Control: public, max-age=31536000, immutable
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+```
+
+- 주소: 무료 `ganpan.<계정>.workers.dev`(도메인 구입 없음). 앱에는 `PACK_BASE_URL`로 넣는다.
+- 무료 플랜 한도: 정적 자산 요청은 무료이고 개수 제한이 없다. 버전당 파일 2만 개, 파일당 25MiB까지 가능하다. MVP 규모(파일 수백 개, 수십 MB)는 충분하다.
+- 배포: `npx wrangler deploy`(사용자 확인 후). 팩 디렉터리는 버전별로 바꾸지 않고, manifest만 새 버전을 가리킨다. 한 번의 deploy가 원자적으로 반영된다.
+
+### 11.2 v1.1~: API Worker
+
+- `src/` 구조도 경량 헥사고날로 한다. `domain/`(토큰 규칙, 동기화 병합), `application/`(유스케이스, 포트: UserRepo, LogRepo, TokenSigner, JwksFetcher, Clock), `adapters/`(D1, WebCrypto, fetch), `http/`(Hono 라우터와 공통 미들웨어).
+- 미들웨어 순서(앞단에서 한 번만): 요청 ID → 속도 제한 → 인증(JWT) → zod 검증 → 핸들러 → 오류 매핑.
+- JWKS는 Worker 메모리와 Cache API에 캐시한다(`Cache-Control` 존중).
+- 마이그레이션: `server/migrations/0001_init.sql`(PRD 7.5), `wrangler d1 migrations apply`.
+- 정적 자산과 같은 Worker에서 서빙한다(`assets` + `main`, `run_worker_first: ["/v1/*"]`).
+
+---
+
+## 12. 콘텐츠 파이프라인
+
+```
+content/entries/*.yaml ─┐
+content/images/images.yaml + 원본 이미지 ─┼─▶ dart run tools/bin/ganpan_content.dart build --version N
+content/eval/signs.csv ─┘          │
+                                   ├─ 1. YAML 파싱 → SignEntry (core 모델)
+                                   ├─ 2. PackValidator (core) — 실패하면 중단
+                                   ├─ 3. 평가 세트 실행 (core SignMatcher) — 기준선 미달이면 중단
+                                   ├─ 4. 이미지 변환: 긴 변 1024 WebP q80, EXIF 제거 (cwebp 사전 빌드 바이너리)
+                                   ├─ 5. SHA-256 계산 → manifest.json
+                                   ├─ 6. server/public/packs/v{N}/ + manifest.json 쓰기
+                                   └─ 7. app/assets/pack/ 쓰기 (entries + 항목당 첫 이미지 1장)
+```
+
+- YAML 예:
+
+```yaml
+- id: bunsik
+  keyword: 분식
+  aliases: [분식집]
+  matchType: category
+  category: food
+  romanization: bunsik
+  sentenceKo: 떡볶이 1인분 포장해 주세요.
+  translations:
+    en: { label: Snack bar, meaning: "Snack bar serving tteokbokki, gimbap and other quick Korean food", sentence: "One serving of tteokbokki to go, please." }
+    zh-Hans: { label: 小吃店, meaning: "小吃店：卖炒年糕、紫菜包饭等简餐", sentence: "请给我打包一份炒年糕。" }
+  images: [img_bunsik_01]
+  reviewStatus: reviewed
+```
+
+- `cwebp`는 이 맥(Intel)에서 brew가 소스 빌드로 빠질 수 있으므로 Google의 사전 빌드 libwebp 바이너리를 쓴다. 경로는 `CWEBP` 환경변수로 받는다.
+- 평가 기준선은 `content/eval/baseline.json`에 성공률을 기록한다. 기준선보다 떨어지면 실패한다. 기준선은 의도적으로 갱신할 때만 바꾼다.
+
+---
+
+## 13. CI (GitHub Actions, Linux 러너만)
+
+```yaml
+# .github/workflows/ci.yml (요약)
+on: [push, pull_request]
+jobs:
+  core:    { runs-on: ubuntu-latest, steps: [checkout, setup-dart, "dart analyze", "dart test", "tool/check_imports.sh"] }
+  app:     { runs-on: ubuntu-latest, steps: [checkout, setup-flutter, "flutter analyze", "flutter test"] }
+  content: { runs-on: ubuntu-latest, steps: [checkout, setup-dart, "dart run tools/bin/ganpan_content.dart validate"] }
+  # server: v1.1부터 npm test
+```
+
+- private 저장소 무료 한도(월 2,000분, Linux)를 고려해 macOS 러너는 쓰지 않는다. APK와 AAB 빌드는 로컬에서 한다.
+- 골든 파일은 CI(Linux) 렌더링 기준으로 둔다. 로컬(macOS)에서는 골든 테스트를 `--exclude-tags golden`으로 건너뛰고, 갱신은 CI 아티팩트로 한다.
+
+---
+
+## 14. PRD 반영 사항 (PRD v0.3)
+
+설계 과정에서 정해진 내용을 PRD에 반영한다.
+
+| PRD 위치 | 변경 |
+|---|---|
+| 7.1 SignEntry | `translations[*].label` 추가 |
+| 7.3 로컬 DB | `cards` 컬럼을 `favorite, in_deck, archived, street_added_at, updated_at`으로 변경. `entries`, `entry_index` 삭제(사전은 메모리 로드) |
+| FR-QUIZ-02 | 보기 = 정답 label 1개 + 다른 카테고리 항목의 label 3개 |
+| FR-DECK-03 | 사용자 사진은 JPEG(품질 80), 약 120KB 이하 |
+| FR-CONTENT-01 | 내장 팩은 항목당 이미지 1장. 추가 이미지는 원격 팩으로 |
+| FR-BACKUP-02 | 백업 포함 사진 폴더를 15MB 이하로 유지(오래된 것부터 백업 제외 폴더로 이동). 25MB를 넘으면 백업 전체가 건너뛰어지기 때문 |
