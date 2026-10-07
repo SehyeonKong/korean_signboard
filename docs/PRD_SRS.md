@@ -6,7 +6,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v0.2 |
+| 문서 버전 | v0.3 |
 | 작성일 | 2026-10-07 |
 | 대상 플랫폼 | Android (1차 출시). iOS는 확장 대상 |
 | 기술 스택 | Flutter, Google ML Kit Text Recognition(한국어, 온디바이스), Cloudflare Workers(무료 플랜) |
@@ -18,6 +18,7 @@
 |---|---|---|
 | v0.1 | 2026-10-07 | 최초 작성. 핵심 기능 3개, 사용자 확정 사항, 인증·저장 판단, 스와이프 UX 반영 |
 | v0.2 | 2026-10-07 | 앱 이름 Ganpan과 패키지명 확정(O-01). 저장소 구조를 `packages/ganpan_core`(순수 Dart) 분리 구조로 변경 |
+| v0.3 | 2026-10-07 | DESIGN v1.0 반영: 번역에 label 추가, 퀴즈 보기를 label로, 사용자 사진 JPEG, 내장 팩은 항목당 이미지 1장, 백업 예산 15MB, cards 컬럼 변경, 사전 DB 테이블 삭제 |
 
 ### 0.2 확정 전제 (사용자 결정)
 
@@ -230,7 +231,7 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 |---|---|---|
 | FR-DECK-01 | 기본 덱은 사전 카테고리별로 만든다. 음식, 쇼핑, 의료·약국, 생활 서비스, 교통·숙박, 금융·공공, 프랜차이즈 | M |
 | FR-DECK-02 | "My Street" 덱에는 카메라에서 추가한 카드가 모인다 | M |
-| FR-DECK-03 | 카메라에서 덱에 추가하면 크롭 이미지(긴 변 1024px, WebP, 약 80KB 이하)를 앱 내부 저장소에 저장하고 `ImageAsset(source=user)`로 등록해 카드에 연결한다 | M |
+| FR-DECK-03 | 카메라에서 덱에 추가하면 크롭 이미지(긴 변 1024px, JPEG 품질 80, 약 120KB 이하)를 앱 내부 저장소에 저장하고 `ImageAsset(source=user)`로 등록해 카드에 연결한다 | M |
 | FR-DECK-04 | 이미 덱에 있는 SignEntry를 다시 추가하면 새 카드를 만들지 않고 이미지만 추가한다. SRS 상태는 유지하고 "Photo added" 토스트를 띄운다 | M |
 | FR-DECK-05 | ★ 즐겨찾기 모아보기 필터를 둔다 | M |
 | FR-DECK-06 | 카드를 덱에서 빼면 학습 큐에서 빠진다. 복습 기록은 보존하고, 다시 추가하면 복원한다 | S |
@@ -241,7 +242,7 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 | ID | 요구사항 | 우선 |
 |---|---|---|
 | FR-QUIZ-01 | Camera 화면에 Quiz 토글을 둔다. 켜져 있으면 응시한 간판의 오버레이에 "?"만 표시한다 | M |
-| FR-QUIZ-02 | "?"를 탭하면 4지선다를 낸다. 정답 카테고리 설명 1개와, 다른 카테고리에서 고른 오답 3개로 구성한다. 보기 순서는 `RandomSource` 포트로 섞는다 | M |
+| FR-QUIZ-02 | "?"를 탭하면 4지선다를 낸다. 보기는 정답 항목의 짧은 이름(label) 1개와, 다른 카테고리 항목의 label 3개다(label이 서로 겹치지 않게). 보기 순서는 `RandomSource` 포트로 섞는다 | M |
 | FR-QUIZ-03 | 답을 고르면 정답과 오답을 색과 아이콘으로 보여주고, 뜻과 한 문장을 공개한다 | M |
 | FR-QUIZ-04 | 퀴즈 결과는 SRS 스케줄에 반영하지 않고 통계로만 저장한다. 덱에 없는 간판을 틀린 뒤 추가하면 FR-SRS-04에 따라 오늘 큐 맨 앞에 둔다 | M |
 
@@ -261,7 +262,7 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 
 | ID | 요구사항 | 우선 |
 |---|---|---|
-| FR-CONTENT-01 | 앱에 콘텐츠 팩 v1(사전 + 기본 이미지)을 내장한다. 첫 실행부터 오프라인으로 동작한다 | M |
+| FR-CONTENT-01 | 앱에 콘텐츠 팩 v1(사전 전체 + **항목당 이미지 1장**)을 내장한다. 첫 실행부터 오프라인으로 동작한다. 추가 이미지는 원격 팩으로 받는다 | M |
 | FR-CONTENT-02 | 앱 실행 시 하루 1회까지 Cloudflare에서 `manifest.json`을 확인한다. 더 높은 버전이 있고 `minAppVersion`을 충족하면 내려받는다 | M |
 | FR-CONTENT-03 | 받은 파일은 SHA-256으로 검증한다. 전부 성공하면 원자적으로 교체하고, 실패하면 이전 팩을 유지한다 | M |
 | FR-CONTENT-04 | 팩 교체 후에는 기존 카드와 복습 기록을 `entryId`로 유지한다. 삭제된 항목의 카드는 "보관됨" 상태가 되고, 학습 큐에서 빠진다 | M |
@@ -292,7 +293,7 @@ Settings : 언어, 하루 새 카드 수, 발음 자동 재생, 백업 상태, �
 | ID | 요구사항 | 우선 |
 |---|---|---|
 | FR-BACKUP-01 | Android Auto Backup을 켠다. 백업 규칙(`dataExtractionRules`, `fullBackupContent`)으로 학습 DB와 설정은 포함하고, 콘텐츠 팩 캐시는 뺀다(다시 받을 수 있음) | M |
-| FR-BACKUP-02 | 사용자 사진은 25MB 백업 한도 안에서 최근 것부터 포함한다. 한도를 넘는 사진은 빼고, 설정의 백업 상태에 그 사실을 표시한다 | S |
+| FR-BACKUP-02 | Auto Backup은 25MB를 넘으면 백업 전체를 건너뛴다. 그래서 사용자 사진을 백업 포함 폴더와 제외 폴더로 나누고, 포함 폴더를 15MB 이하로 유지한다(넘으면 오래된 사진부터 제외 폴더로 옮김). 설정의 백업 상태에 포함·제외 사진 수를 표시한다 | M |
 | FR-AUTH-01 | 선택적 로그인: Google(Android Credential Manager)로 ID 토큰을 받아 Worker에 보낸다. 로그인하지 않아도 모든 MVP 기능을 쓸 수 있다 | L (v1.1) |
 | FR-AUTH-02 | Worker는 공급자의 JWKS로 ID 토큰(iss, aud, exp, 서명)을 검증하고, 자체 액세스 토큰(1시간)과 리프레시 토큰(30일, 회전)을 발급한다 | L (v1.1) |
 | FR-AUTH-03 | 공급자는 `OidcProvider` 포트로 추상화한다. Kakao(OIDC)와 Apple은 어댑터만 추가해 지원한다. iOS를 출시하면 Apple 로그인이 필수다(App Store 가이드라인 4.8) | L |
@@ -461,9 +462,11 @@ korean_signboard/
   "romanization": "bunsik",
   "sentenceKo": "떡볶이 1인분 포장해 주세요.",
   "translations": {
-    "en":      { "meaning": "Snack bar serving tteokbokki, gimbap and other quick Korean food",
+    "en":      { "label": "Snack bar",
+                 "meaning": "Snack bar serving tteokbokki, gimbap and other quick Korean food",
                  "sentence": "One serving of tteokbokki to go, please." },
-    "zh-Hans": { "meaning": "小吃店：卖炒年糕、紫菜包饭等简餐",
+    "zh-Hans": { "label": "小吃店",
+                 "meaning": "小吃店：卖炒年糕、紫菜包饭等简餐",
                  "sentence": "请给我打包一份炒年糕。" }
   },
   "imageIds": ["img_bunsik_01", "img_bunsik_02"],
@@ -473,6 +476,7 @@ korean_signboard/
 }
 ```
 
+- `translations[*].label`: 짧은 이름(3단어 이내). 오버레이 1줄과 퀴즈 보기에 쓴다
 - `matchType`: `category`(업종 키워드), `brand`(프랜차이즈), `exact`(전체 일치만)
 - `category`: `food`, `shopping`, `medical`, `living`, `transport_stay`, `finance_public`, `franchise`
 - `source` / `reviewStatus`: LLM 결과와 사용자 데이터도 같은 스키마를 쓰기 위한 필드
@@ -498,7 +502,7 @@ korean_signboard/
 
 | 테이블 | 주요 컬럼 | 비고 |
 |---|---|---|
-| `cards` | entry_id(PK), origin(builtin / street), favorite, archived, added_at, updated_at | 카드 = SignEntry 1개 |
+| `cards` | entry_id(PK), favorite, in_deck, archived, street_added_at, updated_at | 카드 = SignEntry 1개. 처음 채점·즐겨찾기·덱 변경 시에 행을 만든다(지연 생성) |
 | `card_images` | entry_id, image_id, added_at | 카드 1 : 이미지 N |
 | `review_states` | entry_id(PK), state(new / learning / review / relearning), stability, difficulty, due, reps, lapses, last_review | 복습 기록에서 다시 계산할 수 있는 캐시 |
 | `review_logs` | id(UUID, PK), entry_id, rating(again / good), reviewed_at, session_id, undone | 추가 전용. 되돌리기는 undone=true 후 상태 재계산 |
@@ -506,7 +510,6 @@ korean_signboard/
 | `quiz_logs` | id, entry_id, correct, answered_at | 통계 전용 |
 | `unknown_signs` | id, raw_text, normalized, image_id, saved_at, matched_entry_id | S4 |
 | `image_assets` | id, source, license, author, source_url, attribution, keyword_box, path | |
-| `entries`, `entry_index` | 팩에서 불러온 사전과 매칭 색인 | 팩 교체 시 재구성 |
 
 ### 7.4 콘텐츠 팩 manifest
 
@@ -532,7 +535,7 @@ CREATE TABLE identities (provider TEXT, subject TEXT, user_id TEXT NOT NULL REFE
                          PRIMARY KEY (provider, subject));
 CREATE TABLE refresh_tokens (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, family_id TEXT NOT NULL,
                          expires_at INTEGER NOT NULL, revoked INTEGER NOT NULL DEFAULT 0);
-CREATE TABLE cards      (user_id TEXT, entry_id TEXT, origin TEXT, favorite INTEGER, archived INTEGER,
+CREATE TABLE cards      (user_id TEXT, entry_id TEXT, favorite INTEGER, in_deck INTEGER, archived INTEGER, street_added_at INTEGER,
                          updated_at INTEGER NOT NULL, PRIMARY KEY (user_id, entry_id));
 CREATE TABLE review_logs(id TEXT PRIMARY KEY, user_id TEXT NOT NULL, entry_id TEXT NOT NULL,
                          rating TEXT NOT NULL, reviewed_at INTEGER NOT NULL, undone INTEGER NOT NULL DEFAULT 0,
