@@ -3,10 +3,11 @@
 <meta name="description" content="Interactive prototype of Ganpan, an app that teaches Korean through street, subway and airport signs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&family=Nanum+Pen+Script&display=swap">
 <style>
-/* Layout: the app opens straight into a full-bleed photo card stack (Tinder-like).
-   Identity: Seoul wayfinding — navy ink, signal yellow highlight, category dots in subway-line colors. */
+/* Layout: the app opens straight into a swipeable card stack.
+   Identity (Learn, design E "sign passport"): boarding-pass progress, airmail postcard front, visa-page back.
+   Elsewhere: Seoul wayfinding — navy ink, signal yellow highlight, category dots in subway-line colors. */
 :root{
   --page:#E4E8EE; --app:#F3F5F8; --surface:#FFFFFF; --surface-2:#EDF0F5; --ink:#0F1B2D; --muted:#5E6A7C; --line:#D9DFE7;
   --navy:#13284B; --navy-ink:#FFFFFF; --signal:#FFC400; --signal-ink:#1C1500;
@@ -14,6 +15,9 @@
   --frame:#0A0F17; --cam-bg:#04070B; --bubble:#FFFFFF; --bubble-ink:#0F1B2D;
   --shadow:0 18px 40px -18px rgba(15,27,45,.45); --shadow-sm:0 4px 14px rgba(15,27,45,.12);
   --c-food:#EF7C1C; --c-medical:#00A5DE; --c-services:#996CAC; --c-chain:#CD7C2F; --c-transit:#00A84D; --c-info:#0052A4;
+  --accent:#E8553A; --air:#2A62C9; --pass:#FFFFFF; --gold:#F2C14E; --tag:#FFF4D6; --tag-ink:#5A4300;
+  --guil-a:rgba(42,98,201,.07); --guil-b:rgba(232,85,58,.06);
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace; --f-hand:"Nanum Pen Script","IBM Plex Sans KR",cursive;
   --f-display:"Black Han Sans","IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;
   --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   color-scheme:light;
@@ -21,10 +25,12 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --page:#05080D; --app:#0B111A; --surface:#151E2B; --surface-2:#1C2735; --ink:#EEF2F7; --muted:#97A3B4; --line:#283546;
   --navy:#C9D8FF; --navy-ink:#0B111A; --frame:#000; --bubble:#151E2B; --bubble-ink:#EEF2F7;
+  --accent:#FF7A5C; --air:#7FA7FF; --pass:#151E2B; --tag:#3A3218; --tag-ink:#F5DFA0; --guil-a:rgba(127,167,255,.06); --guil-b:rgba(255,122,92,.05);
   --shadow:0 18px 40px -16px rgba(0,0,0,.7); --shadow-sm:0 4px 14px rgba(0,0,0,.4); color-scheme:dark}}
 :root[data-theme="dark"]{
   --page:#05080D; --app:#0B111A; --surface:#151E2B; --surface-2:#1C2735; --ink:#EEF2F7; --muted:#97A3B4; --line:#283546;
   --navy:#C9D8FF; --navy-ink:#0B111A; --frame:#000; --bubble:#151E2B; --bubble-ink:#EEF2F7;
+  --accent:#FF7A5C; --air:#7FA7FF; --pass:#151E2B; --tag:#3A3218; --tag-ink:#F5DFA0; --guil-a:rgba(127,167,255,.06); --guil-b:rgba(255,122,92,.05);
   --shadow:0 18px 40px -16px rgba(0,0,0,.7); --shadow-sm:0 4px 14px rgba(0,0,0,.4); color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -93,64 +99,120 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .pill.street{background:var(--navy);color:var(--navy-ink)}
 .thumb{width:100%;aspect-ratio:4/3;border-radius:12px;background-color:#1d2633;background-repeat:no-repeat}
 
-/* learn */
-.learn{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 14px 12px;gap:12px}
-.bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin:0 2px}
-.bar i{display:block;height:100%;background:var(--navy);border-radius:3px;transition:width .3s}
+.kbox{position:absolute;border:3px dashed var(--accent);border-radius:10px;box-shadow:0 0 0 2px rgba(255,255,255,.85);pointer-events:none}
+/* learn — design E: sign passport */
+.learn{position:absolute;inset:0;display:flex;flex-direction:column;padding:4px 14px 12px;gap:10px;background-color:var(--app);background-image:repeating-radial-gradient(circle at 50% 115%,transparent 0 13px,var(--guil-a) 13px 14px),repeating-radial-gradient(circle at -10% 0%,transparent 0 17px,var(--guil-b) 17px 18px)}
+.learn>*{position:relative}
+.learn>.skyline{position:absolute;left:0;right:0;bottom:58px;width:100%;height:auto;color:var(--ink);opacity:.12;pointer-events:none}
+.pass{display:flex;height:80px;flex-shrink:0;background:var(--pass);border-radius:14px;box-shadow:var(--shadow-sm)}
+.pass::before,.pass::after{content:"";position:absolute;left:58px;width:16px;height:16px;border-radius:50%;background:var(--app)}
+.pass::before{top:-8px} .pass::after{bottom:-8px}
+.pass .stub{width:66px;border-radius:14px 0 0 14px;background:var(--accent);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pass .stub b{font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.mono{font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.pass .main{flex:1;min-width:0;padding:8px 14px 8px 16px;border-left:2px dashed var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.pass .head{display:flex;justify-content:space-between;color:var(--muted)}
+.route{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:13px;font-weight:700}
+.route .line{position:relative;flex:1;height:18px}
+.route .line::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:2px dashed var(--line)}
+.route .line i{position:absolute;left:0;top:8px;border-top:2px solid var(--accent)}
+.route .line svg{position:absolute;top:0;width:18px;height:18px;margin-left:-8px;transform:rotate(90deg);fill:var(--ink)}
+.route .to{color:var(--muted)}
+.pass .fields{display:flex;gap:16px;font-size:13px;font-weight:700}
+.pass .fields span{display:flex;flex-direction:column;line-height:1.2}
+.pass .fields .mono{font-size:9px;color:var(--muted)}
+.stamps{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;padding:0 2px}
+.stamps i{width:20px;height:20px;border-radius:50%;border:1.5px dashed var(--muted);opacity:.7}
+.stamps i:nth-child(even){border-radius:5px}
+.stamps i.got{border:0;opacity:1;background:var(--accent);transform:rotate(-12deg)}
+.stamps i.got:nth-child(even){background:var(--air);transform:rotate(10deg)}
+.stamps i.now{border:3px double var(--ink);background:var(--pass);opacity:1}
 .stack{flex:1;position:relative;min-height:0}
-.card{position:absolute;inset:0 0 30px 0;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;will-change:transform}
+.card{position:absolute;inset:0 0 14px 0;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;will-change:transform}
 .card.behind{pointer-events:none}
 .card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.3,.7,.3,1)}
 .card.flipped .card-inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:#151c27}
-.face.back{transform:rotateY(180deg);background:var(--surface);display:flex;flex-direction:column}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:var(--pass)}
+.face.back{transform:rotateY(180deg);display:flex;flex-direction:column}
 .photo{position:absolute;inset:0;overflow:hidden;background:#151c27}
 .photo .blur{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(.55) saturate(1.2)}
 .photo img{position:absolute;max-width:none;display:block;pointer-events:none}
-.kbox{position:absolute;border:3px solid var(--signal);border-radius:8px;box-shadow:0 0 0 2000px rgba(5,10,20,.32),0 0 18px rgba(255,196,0,.55);pointer-events:none}
-.shade{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(6,10,18,.88));pointer-events:none}
-.front-text{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 22px;color:#fff;display:flex;flex-direction:column;gap:6px}
-.front-text .q{font-size:26px;font-weight:700;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
-.front-text .hint{font-size:13px;opacity:.8;display:flex;align-items:center;gap:6px}
-.front-text .hint svg{width:16px;height:16px}
-.cat{position:absolute;top:14px;left:14px;z-index:4;height:30px;padding:0 12px 0 10px;border-radius:15px;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#fff;background:rgba(8,14,24,.55);backdrop-filter:blur(8px)}
-.cat .dot{width:9px;height:9px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
-.star{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(8,14,24,.5);color:#fff;z-index:6;backdrop-filter:blur(8px)}
-.star svg{width:24px;height:24px}
+/* front: airmail postcard */
+.post{border:6px solid transparent;background:linear-gradient(var(--pass),var(--pass)) padding-box,repeating-linear-gradient(-45deg,var(--accent) 0 10px,var(--pass) 10px 18px,var(--air) 18px 28px,var(--pass) 28px 36px) border-box;display:flex;flex-direction:column;gap:10px;padding:12px}
+.post-photo{position:relative;flex:1;min-height:0;border-radius:10px;overflow:hidden}
+.tag{position:absolute;left:10px;top:12px;z-index:2;height:28px;padding:0 12px 0 8px;display:inline-flex;align-items:center;gap:6px;background:var(--tag);color:var(--tag-ink);border-radius:4px 14px 14px 4px;transform:rotate(-6deg);box-shadow:0 2px 6px rgba(20,33,61,.3)}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}
+.post-text{flex-shrink:0;min-height:96px;padding-right:96px;display:flex;flex-direction:column;gap:3px}
+.post-text .cap{color:var(--muted)}
+.post-text .hand{font-family:var(--f-hand);font-size:23px;line-height:1;color:var(--air)}
+.post-text .q{font-family:var(--f-hand);font-size:29px;line-height:1;color:var(--ink);text-wrap:balance}
+.post-text .q:lang(zh){font-family:var(--f-body);font-size:19px;font-weight:700;line-height:1.3}
+.post-text .hint{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:2px}
+.post-text .hint svg{width:14px;height:14px}
+.pstamp{position:absolute;right:16px;bottom:74px;width:76px;height:88px;padding:6px;box-sizing:border-box;background:radial-gradient(circle,transparent 2.6px,#fff 3.2px) -4px -4px/9px 9px;filter:drop-shadow(0 3px 4px rgba(20,33,61,.35));transform:rotate(5deg);pointer-events:none}
+.pstamp>div{width:100%;height:100%;background:var(--accent);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 0 3px;box-sizing:border-box;font-family:var(--f-mono);font-size:8px;font-weight:700;letter-spacing:.12em}
+.pstamp svg{width:30px;height:30px}
+.pmark{position:absolute;right:2px;bottom:34px;width:124px;height:64px;color:var(--ink);opacity:.7;pointer-events:none}
+.star{position:absolute;top:26px;right:26px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--pass);color:var(--ink);z-index:6;box-shadow:0 2px 6px rgba(20,33,61,.25)}
+.star svg{width:22px;height:22px}
 .star.on{color:var(--fav)}
 .star.pop svg{animation:pop .24s ease}
 @keyframes pop{50%{transform:scale(1.4)}}
-.strip{position:relative;height:30%;flex-shrink:0;overflow:hidden;background:#151c27}
-.back-body{flex:1;overflow-y:auto;padding:16px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.card.flipped .star{top:0;right:8px;width:44px;height:34px;border-radius:0;background:transparent;color:#fff;box-shadow:none}
+.card.flipped .star svg{width:20px;height:20px}
+/* back: visa page */
+.visa-band{height:34px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#14213D;color:#fff}
+.visa-band .no{color:var(--gold);margin-right:40px}
+.visa-body{flex:1;overflow-y:auto;padding:20px 20px 16px;display:flex;flex-direction:column;gap:18px}
+.ans{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ans .kw{font-family:var(--f-body);font-size:var(--kws,60px);font-weight:700;line-height:1.05;letter-spacing:-.02em;word-break:keep-all}
+.ans .lbl{font-size:22px;margin-top:4px}
+.ring{width:96px;height:96px;flex-shrink:0;transform:rotate(-14deg);color:var(--accent)}
+.sec{display:flex;align-items:center;gap:14px;padding-top:16px;border-top:1.5px dashed var(--line)}
+.sec-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sec-txt .mono{color:var(--muted);font-size:11px}
+.sec-txt .mono.accent{color:var(--accent)}
+.sec .ro{font-size:22px;font-weight:700}
+.sec .pr{font-size:14px;color:var(--muted)}
+.sec .pr b{color:var(--ink)}
+.s-ko{font-size:20px;font-weight:700}
+.s-tr{font-size:14.5px;color:var(--muted)}
+.play{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--app);display:grid;place-items:center;flex-shrink:0}
+.play svg{width:22px;height:22px}
+.play.accent{background:var(--accent);color:#fff}
+.play.accent svg{width:18px;height:18px;margin-left:2px}
+.play.busy{animation:pulse .45s ease-in-out 2}
+@keyframes pulse{50%{transform:scale(.9)}}
+.visa-foot{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+.voice-note,.credit{font-size:11px;color:var(--muted)}
+/* swipe feedback stamps */
+.stamp{position:absolute;top:110px;z-index:7;padding:6px 14px;border:4px double;border-radius:10px;font-family:var(--f-mono);font-weight:700;font-size:22px;letter-spacing:.1em;opacity:0;pointer-events:none;background:rgba(255,255,255,.92)}
+.stamp.good{left:24px;color:var(--good);transform:rotate(-14deg)}
+.stamp.again{right:24px;color:var(--again);transform:rotate(14deg)}
+.stamp.next{left:50%;margin-left:-62px;color:#13284B;transform:rotate(-6deg)}
+/* entry block (deck & camera sheets) */
 .kw-row{display:flex;align-items:center;gap:14px}
 .kw-col{flex:1;min-width:0}
 .kw{font-family:var(--f-display);font-size:48px;line-height:1.05;letter-spacing:.01em;word-break:keep-all}
 .roman{font-size:14px;color:var(--muted)}
-.play{width:56px;height:56px;border-radius:50%;background:var(--signal);color:var(--signal-ink);display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 16px -6px rgba(255,180,0,.8)}
-.play svg{width:24px;height:24px;margin-left:3px}
-.play.sm{width:38px;height:38px;box-shadow:none}
-.play.sm svg{width:17px;height:17px}
-.play.busy{animation:pulse .45s ease-in-out 2}
-@keyframes pulse{50%{transform:scale(.9)}}
 .lbl{font-size:21px;font-weight:700;letter-spacing:-.01em}
 .meaning{margin:0;color:var(--muted);font-size:14.5px}
 .say{background:var(--surface-2);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
 .say .cap{grid-column:1/-1;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
-.say .s-ko{font-size:17px;font-weight:700}
-.say .s-tr{font-size:13.5px;color:var(--muted);grid-column:1}
+.say .s-ko{font-size:17px}
+.say .s-tr{font-size:13.5px;grid-column:1}
 .say .play{grid-row:2/4;grid-column:2}
-.voice-note{font-size:11px;color:var(--muted)}
-.credit{font-size:11px;color:var(--muted);margin-top:auto;padding-top:4px}
-.stamp{position:absolute;top:70px;z-index:7;padding:6px 14px;border:4px solid;border-radius:12px;font-weight:800;font-size:26px;letter-spacing:.05em;opacity:0;pointer-events:none;background:rgba(255,255,255,.92)}
-.stamp.good{left:24px;color:var(--good);transform:rotate(-14deg)}
-.stamp.again{right:24px;color:var(--again);transform:rotate(14deg)}
-.stamp.next{left:50%;margin-left:-62px;color:#13284B;transform:rotate(-6deg)}
-.controls{display:flex;justify-content:center;align-items:center;gap:26px;position:relative;z-index:10;flex-shrink:0}
-.cbtn{width:64px;height:64px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-sm),0 0 0 1px var(--line);display:grid;place-items:center;transition:transform .12s}
-.cbtn:active{transform:scale(.92)}
-.cbtn svg{width:30px;height:30px}
-.cbtn.again{color:var(--again)} .cbtn.good{color:var(--good)}
-.cbtn.undo{width:46px;height:46px;color:var(--muted)} .cbtn.undo svg{width:20px;height:20px}
+.play.sm{width:38px;height:38px}
+.play.sm svg{width:17px;height:17px;margin-left:2px}
+/* controls */
+.controls{display:flex;align-items:center;gap:10px;flex-shrink:0;z-index:10}
+.cbtn{flex:1;height:54px;border-radius:27px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
+.cbtn:active{transform:scale(.96)}
+.cbtn.again{border:2px solid var(--ink);background:var(--pass);color:var(--ink)}
+.cbtn.good{background:var(--ink);color:var(--app)}
+.cbtn.good svg{width:16px;height:16px;transform:rotate(90deg);fill:currentColor}
+.cbtn.undo{flex:0 0 54px;border-radius:50%;background:var(--pass);color:var(--ink)}
+.cbtn.undo svg{width:20px;height:20px}
 .cbtn[disabled]{opacity:.35;cursor:default}
 .done{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 22px 20px}
 .done .plate{font-family:var(--f-display);font-size:56px;line-height:1;color:var(--navy)}
@@ -318,18 +380,18 @@ const IMG = {
 };
 // Typecast clips in audio/ (stage 1). Entries without one fall back to the device voice (stage 3).
 const CLIPS = new Set(['yakguk','hotteok','iyongwon','bakery','gimbap','sujebi','chigwa','dabang','gs25','hansot','uiwon','odeng','parisbaguette']);
-// cat: transit | info | food | medical | services | chain
+// cat: transit | info | food | medical | services | chain · pr: how it is actually said, only when it differs from the spelling
 const ENTRIES = [
-  {id:'ipgukjang',kw:'입국장',ro:'ipgukjang',cat:'transit',ko:'입국장에서 만나요.',photos:[{img:'ipgukjang',box:[.255,.232,.11,.04]}],
+  {id:'ipgukjang',kw:'입국장',pr:'입꾹짱',ro:'ipgukjang',cat:'transit',ko:'입국장에서 만나요.',photos:[{img:'ipgukjang',box:[.255,.232,.11,.04]}],
    en:['Arrivals hall','Where you come out after immigration and baggage claim. A common place to meet people.','Let\'s meet in the arrivals hall.'],
    zh:['入境大厅','过海关、取完行李后出来的地方，常用作见面地点。','我们在入境大厅见吧。']},
-  {id:'naganeungot',kw:'나가는 곳',ro:'naganeun got',cat:'transit',ko:'나가는 곳이 어디예요?',photos:[{img:'naganeungot',box:[.455,.355,.135,.06]}],
+  {id:'naganeungot',kw:'나가는 곳',pr:'나가는 곧',ro:'naganeun got',cat:'transit',ko:'나가는 곳이 어디예요?',photos:[{img:'naganeungot',box:[.455,.355,.135,.06]}],
    en:['Way out','Signs pointing to the exit in stations and airports. Follow the yellow 나가는 곳 signs to get outside.','Where is the way out?'],
    zh:['出口方向','车站和机场里指向出口的牌子。跟着黄色的“나가는 곳”走就能出去。','出口在哪里？']},
   {id:'chulgu',kw:'출구',ro:'chulgu',cat:'transit',ko:'3번 출구가 어디예요?',photos:[{img:'chulgu',box:[.54,.525,.13,.165]}],
    en:['Exit','Subway exits are numbered, and people meet by number: "Exit 3" is 3번 출구. This sign says 출입구, entrance and exit.','Where is Exit 3?'],
    zh:['出口','地铁出口都有编号，约见面常说“3号出口”。这块牌子写的是출입구（出入口）。','3号出口在哪里？']},
-  {id:'garatanun',kw:'갈아타는 곳',ro:'garataneun got',cat:'transit',ko:'2호선 갈아타는 곳이 어디예요?',photos:[{img:'garatanun',box:[.355,.215,.225,.07]}],
+  {id:'garatanun',kw:'갈아타는 곳',pr:'가라타는 곧',ro:'garataneun got',cat:'transit',ko:'2호선 갈아타는 곳이 어디예요?',photos:[{img:'garatanun',box:[.355,.215,.225,.07]}],
    en:['Transfer','Where you change to another subway line. Follow the line\'s color and number.','Where do I transfer to Line 2?'],
    zh:['换乘','换乘其他地铁线的地方，跟着线路的颜色和号码走。','2号线在哪里换乘？']},
   {id:'chulbal',kw:'출발',ro:'chulbal',cat:'transit',ko:'출발 층이 몇 층이에요?',photos:[{img:'chulbal',box:[.425,.24,.075,.065]}],
@@ -347,16 +409,16 @@ const ENTRIES = [
   {id:'gwangwang',kw:'관광경찰',ro:'gwangwang gyeongchal',cat:'info',ko:'길을 잃었어요. 도와주세요.',photos:[{img:'gwangwang',box:[.16,.05,.16,.08]}],
    en:['Tourist police','Police for visitors, posted in busy tourist areas. Many speak English, Chinese or Japanese.','I\'m lost. Please help me.'],
    zh:['旅游警察','在热门旅游区为游客服务的警察，很多会说英语、中文或日语。','我迷路了，请帮帮我。']},
-  {id:'jjimjilbang',kw:'찜질방',ro:'jjimjilbang',cat:'services',ko:'한 명에 얼마예요?',photos:[{img:'jjimjilbang',box:[.45,.33,.15,.36]}],
+  {id:'jjimjilbang',kw:'찜질방',pr:'찜질빵',ro:'jjimjilbang',cat:'services',ko:'한 명에 얼마예요?',photos:[{img:'jjimjilbang',box:[.45,.33,.15,.36]}],
    en:['Korean bathhouse','A bathhouse with saunas and heated rooms, and a cheap place to sleep overnight. Signs often add 사우나 (sauna) and 24시 (open 24 hours).','How much for one person?'],
    zh:['汗蒸房','带桑拿和汗蒸室的韩式澡堂，过夜也便宜。招牌上常一起写사우나（桑拿）和24시（24小时营业）。','一个人多少钱？']},
   {id:'24si',deck:false,kw:'24시',ro:'isipsa-si',cat:'info',ko:'24시간 해요?',photos:[{img:'jjimjilbang',box:[.42,.695,.19,.07]}],
    en:['Open 24 hours','24시 on a sign means the place never closes. You\'ll also see 24시간.','Are you open 24 hours?'],
    zh:['24小时营业','招牌上的24시表示全天营业，也常写作24시간。','你们24小时营业吗？']},
-  {id:'yakguk',kw:'약국',ro:'yakguk',cat:'medical',ko:'두통약 있어요?',photos:[{img:'yakguk',box:[.015,.27,.29,.11]},{img:'yakguk2',box:[.49,.17,.07,.43]}],
+  {id:'yakguk',kw:'약국',pr:'약꾹',ro:'yakguk',cat:'medical',ko:'두통약 있어요?',photos:[{img:'yakguk',box:[.015,.27,.29,.11]},{img:'yakguk2',box:[.49,.17,.07,.43]}],
    en:['Pharmacy','Pharmacy. Look for the big 약 (medicine) character. Some stay open late or on weekends.','Do you have headache medicine?'],
    zh:['药店','药店。认准大大的“약”（药）字。有些营业到很晚或周末营业。','有头疼药吗？']},
-  {id:'chigwa',kw:'치과',ro:'chigwa',cat:'medical',ko:'이가 아파서 왔어요.',photos:[{img:'chigwa',box:[.21,.12,.185,.47]}],
+  {id:'chigwa',kw:'치과',pr:'치꽈',ro:'chigwa',cat:'medical',ko:'이가 아파서 왔어요.',photos:[{img:'chigwa',box:[.21,.12,.185,.47]}],
    en:['Dentist','Dental clinic. Usually on an upper floor, with the name lettered on the windows.','I have a toothache.'],
    zh:['牙科','牙科诊所，通常在楼上，名字贴在窗户上。','我牙疼。']},
   {id:'hotteok',kw:'호떡',ro:'hotteok',cat:'food',ko:'호떡 두 개 주세요.',photos:[{img:'hotteok',box:[.5,.795,.18,.065]}],
@@ -377,7 +439,7 @@ const ENTRIES = [
   {id:'sujebi',kw:'수제비',ro:'sujebi',cat:'food',ko:'수제비 2인분 주세요.',photos:[{img:'sujebi',box:[.18,.12,.72,.11]}],
    en:['Hand-torn noodle soup','Soup with hand-torn dough flakes. 전문 on a sign means the place specializes in it.','Sujebi for two, please.'],
    zh:['面片汤','手揪面片汤。招牌上的전문意思是“专门店”。','请给我两人份面片汤。']},
-  {id:'hansot',kw:'한솥',ro:'hansot',cat:'chain',ko:'치킨마요 하나 포장해 주세요.',photos:[{img:'hansot',box:[.45,.09,.15,.12]}],
+  {id:'hansot',kw:'한솥',pr:'한솓',ro:'hansot',cat:'chain',ko:'치킨마요 하나 포장해 주세요.',photos:[{img:'hansot',box:[.45,.09,.15,.12]}],
    en:['Lunch box shop','A chain selling cheap dosirak (lunch boxes) to take out.','One chicken-mayo bowl to go, please.'],
    zh:['便当店','卖平价便当的连锁店，可以外带。','一份鸡肉蛋黄酱盖饭，打包。']},
   {id:'dabang',kw:'다방',ro:'dabang',cat:'food',ko:'커피 한 잔 주세요.',photos:[{img:'dabang',box:[.34,.105,.44,.16]}],
@@ -408,7 +470,7 @@ const SCENES = [
 ];
 
 const T = {
-  en:{learn:'Learn',camera:'Camera',deck:'Deck',settings:'Settings',qPlace:'What kind of place is this?',qSign:'What does this sign mean?',tapFlip:'Tap to flip',
+  en:{learn:'Learn',camera:'Camera',deck:'Deck',settings:'Settings',qPlace:'What kind of place is this?',qSign:'What does this sign mean?',tapFlip:'Tap the card to flip',spotted:'Spotted on your trip —',howSay:'How to say it',said:'Written {kw}, said [{pr}]',againBtn:'Again',gotBtn:'Got it',sign:'Sign',of:'of',gate:'Gate',stamps:'Stamps',
       say:'Say it here',photo:'Photo',got:'GOT IT',again:'AGAIN',next:'NEXT',deviceVoice:'Device voice for now (studio voice coming soon)',
       doneTitle:'Nice work',firstTry:'right first try',relearned:'needed a second look',reviewTomorrow:'to review tomorrow',studyMore:'Learn 10 more',openCam:'Find signs with the camera',allDone:'You\'ve seen every card for now.',
       filter:'Cards',all:'All cards',favs:'Favorites',street:'My Street',travel:'Transit & airport',newPerDay:'New cards per round',apply:'Apply',
@@ -420,7 +482,7 @@ const T = {
       lang:'Language',dwell:'Hold time',dwellD:'How long to hold the camera still',autoSpeak:'Play sound on flip',autoSpeakD:'Hear the word when a card turns over',
       credits:'Photo credits',creditsD:'Wikimedia Commons, resized for the app.',voice:'Voice',voiceD:'Korean voice by Typecast AI (voice 시연). Words without a studio clip use this device\'s Korean voice for now.',
       about:'About this prototype',aboutD:'Everything runs on sample data. The camera is simulated with street photos.',reset:'Reset progress',resetDone:'Progress reset',speakNA:'No Korean voice on this device',undoDone:'Undone'},
-  zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',qPlace:'这是什么地方？',qSign:'这个标志是什么意思？',tapFlip:'点击翻面',
+  zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',qPlace:'这是什么地方？',qSign:'这个标志是什么意思？',tapFlip:'点击卡片翻面',spotted:'旅途中看到的 —',howSay:'怎么读',said:'写作{kw}，读作[{pr}]',againBtn:'再来',gotBtn:'记住了',sign:'第',of:'/',gate:'类别',stamps:'印章',
       say:'在这里这样说',photo:'照片',got:'记住了',again:'再来',next:'下一张',deviceVoice:'暂用设备语音（专业配音即将上线）',
       doneTitle:'做得好',firstTry:'一次答对',relearned:'需要再看一遍',reviewTomorrow:'明天复习',studyMore:'再学10张',openCam:'用相机找招牌',allDone:'目前所有卡片都学过了。',
       filter:'卡片',all:'全部',favs:'收藏',street:'街头卡片',travel:'交通·机场',newPerDay:'每轮新卡数',apply:'应用',
@@ -463,6 +525,8 @@ const I = {
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 10l5 5"/><path d="M4 10h10a5.5 5.5 0 0 1 0 11h-2"/></svg>',
+  speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  plane:'<svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>',
   playI:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l11.5-7z"/></svg>',
   flip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>',
   flash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>',
@@ -574,7 +638,7 @@ function render(){
   const top=$('#topbar'); top.hidden=S.tab==='camera';
   if(S.tab==='learn'){
     const s=S.session;
-    top.innerHTML=`<span class="brand" lang="ko">간판</span><h2></h2>${s?`<span class="count">${s.done} / ${s.total}</span>`:''}<button class="pill-btn" id="filterBtn">${I.settings}${t('filter')}</button>`;
+    top.innerHTML=`<span class="brand" lang="ko">간판</span><h2></h2><button class="pill-btn" id="filterBtn">${I.settings}${t('filter')}</button>`;
     $('#filterBtn').onclick=openFilter;
     s?renderSession():renderDone();
   } else {
@@ -596,27 +660,49 @@ function openFilter(){
   $('#applyF').onclick=()=>{ S.scope=scope; S.newLimit=n; closeSheet(); startSession(); render(); };
 }
 
-/* ---------- Learn: swipe stack ---------- */
+/* ---------- Learn: swipe stack (design E: sign passport) ---------- */
+// little pictures for the postage stamp, one per category (white on the accent color)
+const CAT_ICON = {
+  transit:'<path d="M27 21v-2l-8-5V8.5a1.5 1.5 0 0 0-3 0V14l-8 5v2l8-2.5V24l-2 1.5V27l3.5-1 3.5 1v-1.5L19 24v-5.5z" fill="#fff" transform="rotate(90 17.5 17)"/>',
+  info:'<circle cx="18" cy="15" r="11" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M18 13v8M18 9v.01" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  food:'<path d="M6 15h24a12 9 0 0 1-24 0z" fill="#fff"/><path d="M14 3l4 10M22 3l-2 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  medical:'<g transform="rotate(-25 18 15)"><rect x="3" y="9" width="30" height="12" rx="6" fill="#fff"/><rect x="3" y="9" width="15" height="12" rx="6" fill="#FFE1D8"/><path d="M18 9v12" stroke="currentColor" stroke-width="2"/></g>',
+  services:'<path d="M18 4l12 10v13H6V14z" fill="#fff"/><rect x="15" y="18" width="6" height="9" fill="currentColor"/>',
+  chain:'<path d="M5 12l3-7h20l3 7z" fill="#fff"/><path d="M7 13h22v14H7z" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="15" y="18" width="6" height="9" fill="#fff"/>',
+};
+const SKYLINE = '<svg class="skyline" viewBox="0 0 390 150" aria-hidden="true"><path fill="currentColor" d="M0 150V118h22V96h16v22h14V82h26v36h12V70l14-10 14 10v48h10V100h20v18h12V40h4V12h4v28h4v78h10V88h30v30h8V64h22v54h12V94h18v24h14V78l20-14 20 14v40h12V104h24v46z"/></svg>';
+const today = () => { const d=new Date(); return `${String(d.getMonth()+1).padStart(2,'0')}·${String(d.getDate()).padStart(2,'0')}`; };
+const kwSize = kw => { const n=kw.replace(/\s/g,'').length; return n<=2?60:n===3?52:n===4?42:34; };
+function postFront(id, p, withText){
+  const e=E[id];
+  return `<div class="face front post"><div class="post-photo">${photoHTML(p)}${withText?`<span class="tag mono">${esc(catName(e.cat))}</span>`:''}</div>
+    ${withText?`<div class="post-text"><span class="cap mono">Postcard · <span lang="ko">엽서</span></span><span class="hand">${t('spotted')}</span>
+      <span class="q" lang="${S.locale}">${question(e)}</span><span class="hint">${I.flip}${t('tapFlip')}</span></div>
+    <div class="pstamp" aria-hidden="true"><div><span>KOREA</span><svg viewBox="0 0 36 30" style="color:var(--accent)">${CAT_ICON[e.cat]}</svg><span>₩500</span></div></div>
+    <svg class="pmark" viewBox="0 0 130 70" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="96" cy="34" r="26" stroke-width="2"/><circle cx="96" cy="34" r="20"/><path stroke-width="2" d="M0 22q8-6 16 0t16 0 16 0 16 0M0 34q8-6 16 0t16 0 16 0 16 0M0 46q8-6 16 0t16 0 16 0 16 0"/></g><g fill="currentColor" font-family="IBM Plex Mono,monospace" font-weight="700" text-anchor="middle"><text x="96" y="31" font-size="8">KOREA</text><text x="96" y="42" font-size="8">${today()}</text></g></svg>`:''}
+  </div>`;
+}
 function cardHTML(id, depth){
-  const e=E[id], c=S.cards[id], [label,meaning,sent]=tr(e), p=photoFor(id), im=IMG[p.img];
-  const chip=`<span class="cat"><span class="dot" style="--cc:${catVar(e.cat)}"></span>${esc(catName(e.cat))}</span>`;
-  if(depth>0) return `<div class="card behind" data-id="${id}" aria-hidden="true" style="transform:translateY(${depth*14}px) scale(${1-depth*.05})"><div class="card-inner"><div class="face front">${photoHTML(p)}<div class="shade"></div></div></div></div>`;
+  const e=E[id], c=S.cards[id], [label,,sent]=tr(e), p=photoFor(id), im=IMG[p.img], n=S.session?S.session.done+1:1;
+  if(depth>0) return `<div class="card behind" data-id="${id}" aria-hidden="true" style="transform:translateY(${depth*12}px) scale(${1-depth*.05})"><div class="card-inner">${postFront(id,p,false)}</div></div>`;
   return `<div class="card" data-id="${id}">
     <div class="card-inner">
-      <div class="face front">${photoHTML(p)}<div class="shade"></div>${chip}
-        <div class="front-text"><div class="q">${question(e)}</div><div class="hint">${I.flip}${t('tapFlip')}</div></div>
-      </div>
+      ${postFront(id,p,true)}
       <div class="face back">
-        <div class="strip">${photoHTML(p)}${chip}</div>
-        <div class="back-body">
-          <div class="kw-row"><div class="kw-col"><div class="kw" lang="ko">${esc(e.kw)}</div><div class="roman">${esc(e.ro)}</div></div>
-            <button class="play" data-speak="${id}_kw" aria-label="Play pronunciation">${I.playI}</button></div>
-          <div class="lbl">${esc(label)}</div>
-          <p class="meaning">${esc(meaning)}</p>
-          <div class="say"><span class="cap">${t('say')}</span><span class="s-ko" lang="ko">${esc(e.ko)}</span><span class="s-tr">${esc(sent)}</span>
-            <button class="play sm" data-speak="${id}_ko" aria-label="Play sentence">${I.playI}</button></div>
-          ${CLIPS.has(id)?'':`<div class="voice-note">${t('deviceVoice')}</div>`}
-          <div class="credit">${t('photo')}: ${esc(im.author)} · ${esc(im.license)}</div>
+        <div class="visa-band mono"><span>Visa · <span lang="ko">사증</span></span><span class="no">No. ${String(n).padStart(4,'0')}</span></div>
+        <div class="visa-body">
+          <div class="ans"><div><div class="kw" lang="ko" style="--kws:${kwSize(e.kw)}px">${esc(e.kw)}</div><div class="lbl">${esc(label)}</div></div>
+            <svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="visaRing" d="M66 66m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
+              <g fill="none" stroke="currentColor"><circle cx="66" cy="66" r="62" stroke-width="3"/><circle cx="66" cy="66" r="56" stroke-width="1.2"/><circle cx="66" cy="66" r="36" stroke-width="1.2"/></g>
+              <text fill="currentColor" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2"><textPath href="#visaRing">FOUND IN KOREA · GANPAN ·</textPath></text>
+              <text fill="currentColor" x="66" y="62" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="700">No.</text>
+              <text fill="currentColor" x="66" y="84" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-size="22" font-weight="700">${n}</text></svg></div>
+          <div class="sec"><div class="sec-txt"><span class="mono">${t('howSay')}</span><span class="ro">${esc(e.ro)}</span>
+              ${e.pr?`<span class="pr">${esc(t('said')).replace('{kw}',`<span lang="ko">${esc(e.kw)}</span>`).replace('{pr}',`<b lang="ko">${esc(e.pr)}</b>`)}</span>`:''}</div>
+            <button class="play" data-speak="${id}_kw" aria-label="Play pronunciation">${I.speaker}</button></div>
+          <div class="sec"><div class="sec-txt"><span class="mono accent">${t('say')}</span><span class="s-ko" lang="ko">${esc(e.ko)}</span><span class="s-tr">${esc(sent)}</span></div>
+            <button class="play accent" data-speak="${id}_ko" aria-label="Play sentence">${I.playI}</button></div>
+          <div class="visa-foot">${CLIPS.has(id)?'':`<span class="voice-note">${t('deviceVoice')}</span>`}<span class="credit">${t('photo')}: ${esc(im.author)} · ${esc(im.license)}</span></div>
         </div>
       </div>
     </div>
@@ -624,18 +710,29 @@ function cardHTML(id, depth){
     <div class="stamp good">${t('got')} ✓</div><div class="stamp again">${t('again')} ✕</div><div class="stamp next">${t('next')} →</div>
   </div>`;
 }
-const layoutStack = st => st.querySelectorAll('.photo').forEach(ph=>layoutPhoto(ph, ph.closest('.strip')?1.6:1));
+function passHTML(s, id){
+  const n=s.done+1, pct=Math.min(1,s.done/Math.max(1,s.total))*100, slots=Math.min(s.total,14);
+  const got=Math.round(s.done/Math.max(1,s.total)*slots);
+  return `<div class="pass" role="group" aria-label="Card ${n} of ${s.total}">
+      <div class="stub"><span class="mono">${t('sign')}</span><b>${n}</b><span class="mono">${t('of')} ${s.total}</span></div>
+      <div class="main"><div class="head mono"><span>Ganpan Air</span><span>Boarding pass</span></div>
+        <div class="route" aria-hidden="true"><span>01</span><span class="line"><i style="width:${pct}%"></i><svg style="left:${pct}%">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></span><span class="to">${String(s.total).padStart(2,'0')}</span></div>
+        <div class="fields"><span><span class="mono">${t('gate')}</span>${esc(catName(E[id].cat))}</span><span><span class="mono">${t('stamps')}</span>${s.done}</span></div></div>
+    </div>
+    <div class="stamps" aria-hidden="true">${Array.from({length:slots},(_,i)=>`<i class="${i<got?'got':i===got?'now':''}"></i>`).join('')}</div>`;
+}
+const layoutStack = st => st.querySelectorAll('.photo').forEach(ph=>layoutPhoto(ph));
 function renderSession(){
   const s=S.session;
   if(!s.queue.length){ finishSession(); return; }
   const behindIds=s.queue.slice(1,3);
-  view.innerHTML=`<div class="learn">
-    <div class="bar"><i style="width:${s.done/s.total*100}%"></i></div>
+  view.innerHTML=`<div class="learn">${SKYLINE}
+    ${passHTML(s, s.queue[0])}
     <div class="stack" id="stack">${behindIds.map((id,i)=>cardHTML(id,i+1)).reverse().join('')}${cardHTML(s.queue[0],0)}</div>
     <div class="controls">
-      <button class="cbtn again" id="bAgain" aria-label="${t('again')}">${I.x}</button>
+      <button class="cbtn again" id="bAgain">${t('againBtn')}</button>
       <button class="cbtn undo" id="bUndo" aria-label="Undo" ${s.history.length?'':'disabled'}>${I.undo}</button>
-      <button class="cbtn good" id="bGood" aria-label="${t('got')}">${I.check}</button>
+      <button class="cbtn good" id="bGood">${t('gotBtn')}${I.plane}</button>
     </div></div>`;
   const stack=$('#stack'); layoutStack(stack);
   const card=stack.querySelector('.card:not(.behind)');
@@ -670,7 +767,7 @@ function bindCard(card,behind){
     card.style.transform=`translate(${p.dx}px,${p.dy*.3}px) rotate(${ang}deg)`;
     const pre=S.session.pre==='again';
     stamps.next.style.opacity=pre?prog:0; stamps.good.style.opacity=!pre&&p.dx>0?prog:0; stamps.again.style.opacity=!pre&&p.dx<0?prog:0;
-    if(behind){ behind.style.transition='none'; behind.style.transform=`translateY(${14-14*prog}px) scale(${.95+.05*prog})`; }
+    if(behind){ behind.style.transition='none'; behind.style.transform=`translateY(${12-12*prog}px) scale(${.95+.05*prog})`; }
   });
   const up=()=>{
     if(!p) return; const q=p; p=null;
@@ -684,7 +781,7 @@ function bindCard(card,behind){
 function springBack(card,behind,stamps,rest){
   card.style.transition='transform .34s cubic-bezier(.34,1.56,.64,1)'; card.style.transform='';
   Object.values(stamps).forEach(s=>{s.style.transition='opacity .2s';s.style.opacity=0;});
-  if(behind){ behind.style.transition='transform .3s'; behind.style.transform=rest||'translateY(14px) scale(.95)'; }
+  if(behind){ behind.style.transition='transform .3s'; behind.style.transform=rest||'translateY(12px) scale(.95)'; }
 }
 function act(ev,card,behind){
   if(busy) return; const s=S.session; const id=s.queue[0]; const fx=reduce(ev);
