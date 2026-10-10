@@ -3,35 +3,28 @@
 <meta name="description" content="Interactive prototype of Ganpan, an app that teaches Korean through street, subway and airport signs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&family=Nanum+Pen+Script&display=swap">
 <style>
 /* Layout: the app opens straight into a swipeable card stack.
-   Identity (Learn, design E "sign passport"): boarding-pass progress, airmail postcard front, visa-page back.
-   Elsewhere: Seoul wayfinding — navy ink, signal yellow highlight, category dots in subway-line colors. */
+   Identity: design E "sign passport" everywhere — passport-page guilloche, navy ink, coral stamp accent,
+   airmail stripes, boarding-pass progress, postcard fronts, visa-page backs, mono labels, handwritten notes.
+   Light only: the passport look is a paper look. */
 :root{
-  --page:#E4E8EE; --app:#F3F5F8; --surface:#FFFFFF; --surface-2:#EDF0F5; --ink:#0F1B2D; --muted:#5E6A7C; --line:#D9DFE7;
-  --navy:#13284B; --navy-ink:#FFFFFF; --signal:#FFC400; --signal-ink:#1C1500;
-  --good:#16A05D; --again:#EE6A3A; --fav:#FFB800; --danger:#D2483C;
-  --frame:#0A0F17; --cam-bg:#04070B; --bubble:#FFFFFF; --bubble-ink:#0F1B2D;
-  --shadow:0 18px 40px -18px rgba(15,27,45,.45); --shadow-sm:0 4px 14px rgba(15,27,45,.12);
+  --page:#D9E4F1; --app:#E9F0F8; --surface:#FFFFFF; --surface-2:#EEF3F9; --ink:#14213D; --muted:#5D6B85; --line:#D5DEEA;
+  --navy:#14213D; --navy-ink:#FFFFFF; --signal:#E8553A; --signal-ink:#FFFFFF;
+  --good:#0E9F6E; --again:#E8553A; --fav:#E9A100; --danger:#D2483C;
+  --frame:#14213D; --cam-bg:#0B1220; --bubble:#FFFFFF; --bubble-ink:#14213D;
+  --shadow:0 14px 30px -16px rgba(20,33,61,.55); --shadow-sm:0 6px 16px -10px rgba(20,33,61,.45);
   --c-food:#EF7C1C; --c-medical:#00A5DE; --c-services:#996CAC; --c-chain:#CD7C2F; --c-transit:#00A84D; --c-info:#0052A4;
   --accent:#E8553A; --air:#2A62C9; --pass:#FFFFFF; --gold:#F2C14E; --tag:#FFF4D6; --tag-ink:#5A4300;
   --guil-a:rgba(42,98,201,.07); --guil-b:rgba(232,85,58,.06);
+  --guilloche:repeating-radial-gradient(circle at 50% 115%,transparent 0 13px,var(--guil-a) 13px 14px),repeating-radial-gradient(circle at -10% 0%,transparent 0 17px,var(--guil-b) 17px 18px);
+  --airmail:repeating-linear-gradient(-45deg,var(--accent) 0 10px,#fff 10px 18px,var(--air) 18px 28px,#fff 28px 36px);
   --f-mono:"IBM Plex Mono",ui-monospace,monospace; --f-hand:"Nanum Pen Script","IBM Plex Sans KR",cursive;
-  --f-display:"Black Han Sans","IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;
+  --f-display:"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;
   --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --page:#05080D; --app:#0B111A; --surface:#151E2B; --surface-2:#1C2735; --ink:#EEF2F7; --muted:#97A3B4; --line:#283546;
-  --navy:#C9D8FF; --navy-ink:#0B111A; --frame:#000; --bubble:#151E2B; --bubble-ink:#EEF2F7;
-  --accent:#FF7A5C; --air:#7FA7FF; --pass:#151E2B; --tag:#3A3218; --tag-ink:#F5DFA0; --guil-a:rgba(127,167,255,.06); --guil-b:rgba(255,122,92,.05);
-  --shadow:0 18px 40px -16px rgba(0,0,0,.7); --shadow-sm:0 4px 14px rgba(0,0,0,.4); color-scheme:dark}}
-:root[data-theme="dark"]{
-  --page:#05080D; --app:#0B111A; --surface:#151E2B; --surface-2:#1C2735; --ink:#EEF2F7; --muted:#97A3B4; --line:#283546;
-  --navy:#C9D8FF; --navy-ink:#0B111A; --frame:#000; --bubble:#151E2B; --bubble-ink:#EEF2F7;
-  --accent:#FF7A5C; --air:#7FA7FF; --pass:#151E2B; --tag:#3A3218; --tag-ink:#F5DFA0; --guil-a:rgba(127,167,255,.06); --guil-b:rgba(255,122,92,.05);
-  --shadow:0 18px 40px -16px rgba(0,0,0,.7); --shadow-sm:0 4px 14px rgba(0,0,0,.4); color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -152,7 +145,7 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .pstamp{position:absolute;right:16px;bottom:74px;width:76px;height:88px;padding:6px;box-sizing:border-box;background:radial-gradient(circle,transparent 2.6px,#fff 3.2px) -4px -4px/9px 9px;filter:drop-shadow(0 3px 4px rgba(20,33,61,.35));transform:rotate(5deg);pointer-events:none}
 .pstamp>div{width:100%;height:100%;background:var(--accent);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 0 3px;box-sizing:border-box;font-family:var(--f-mono);font-size:8px;font-weight:700;letter-spacing:.12em}
 .pstamp svg{width:30px;height:30px}
-.pmark{position:absolute;right:2px;bottom:34px;width:124px;height:64px;color:var(--ink);opacity:.7;pointer-events:none}
+.pmark{position:absolute;right:58px;bottom:14px;width:124px;height:64px;color:var(--ink);opacity:.7;pointer-events:none}
 .star{position:absolute;top:26px;right:26px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--pass);color:var(--ink);z-index:6;box-shadow:0 2px 6px rgba(20,33,61,.25)}
 .star svg{width:22px;height:22px}
 .star.on{color:var(--fav)}
@@ -322,12 +315,122 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .sheet-actions .btn{flex:1}
 .toast{position:absolute;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;transition:all .25s;z-index:30;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== design E across the app ===== */
+body{background-color:var(--page);background-image:var(--guilloche)}
+button:focus-visible{outline-color:var(--accent)}
+.mono,.label,.count,kbd{font-family:var(--f-mono)}
+.hand{font-family:var(--f-hand)}
+/* intro: passport cover */
+.cover{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;background:var(--navy);color:var(--gold);box-shadow:var(--shadow)}
+.cover svg{width:54px;height:54px;flex-shrink:0}
+.cover b{display:block;font-size:34px;line-height:1;color:#fff}
+.cover .mono{font-size:11px;letter-spacing:.2em}
+.intro p{color:var(--muted)}
+.try .n{background:var(--accent);color:#fff;border-radius:50%;transform:rotate(-10deg);font-family:var(--f-mono)}
+.try li:nth-child(even) .n{background:var(--air);border-radius:6px;transform:rotate(8deg)}
+kbd{background:#fff;border-color:var(--line)}
+.note{border-top:1.5px dashed var(--line)}
+.device{border-color:var(--frame);background:var(--app)}
+.statusbar{background:transparent}
+.app{background-color:var(--app);background-image:var(--guilloche)}
+/* top bar */
+.topbar{padding:10px 16px 8px}
+.brand{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 10px;border-radius:8px;background:var(--navy);color:var(--gold);font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.brand b{font-family:var(--f-body);font-size:16px;letter-spacing:0;color:#fff}
+.topbar .titles{flex:1;display:flex;flex-direction:column}
+.topbar .titles .mono{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.topbar .titles h2{flex:none;font-size:24px}
+.pill-btn{border-radius:17px;border:0;background:#fff;box-shadow:var(--shadow-sm);font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+/* tab bar: tear-off strip */
+.tabbar{background:#fff;border-top:2px dashed var(--line)}
+.tab{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.tab[aria-selected="true"] .ico{background:var(--navy);color:#fff}
+.tab[aria-selected="true"]{color:var(--navy)}
+/* shared pieces */
+.panel{border-radius:14px;box-shadow:var(--shadow-sm)}
+.btn{border-radius:28px}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.signal{background:var(--accent);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:500}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.label{letter-spacing:.14em}
+.pill{font-family:var(--f-mono);letter-spacing:.06em;border-radius:4px}
+.pill.new{background:var(--tag);color:var(--tag-ink)}
+.pill.due{background:color-mix(in srgb,var(--accent) 16%,#fff);color:#B23A21}
+.pill.street{background:var(--air);color:#fff}
+.band{display:flex;align-items:center;justify-content:space-between;height:32px;margin:-16px -16px 4px;padding:0 16px;background:var(--navy);color:#fff;border-radius:14px 14px 0 0;font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.band .no{color:var(--gold)}
+.panel>.band+*{margin-top:8px}
+/* deck: a page of collected stamps */
+.seg{background:#fff;border-radius:22px;box-shadow:var(--shadow-sm)}
+.seg button{border-radius:18px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.seg button[aria-selected="true"]{background:var(--navy);color:#fff;box-shadow:none}
+.grid{gap:16px 14px;padding:4px 2px}
+.cell{border-radius:0;padding:10px 10px 12px;background:radial-gradient(circle,transparent 3px,#fff 3.6px) -5px -5px/11px 11px;box-shadow:none;filter:drop-shadow(0 4px 6px rgba(20,33,61,.18))}
+.cell::before{content:"";position:absolute;inset:6px;background:#fff;z-index:-1}
+.cell:nth-child(4n+1){transform:rotate(-1.2deg)} .cell:nth-child(4n+2){transform:rotate(1deg)} .cell:nth-child(4n+3){transform:rotate(.8deg)} .cell:nth-child(4n){transform:rotate(-.8deg)}
+.cell .thumb{border-radius:2px}
+.cell .k{font-family:var(--f-body);font-weight:700;font-size:21px}
+.cell .l{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.cell .fav{top:18px;right:18px}
+.empty svg{color:var(--accent)}
+/* settings: visa pages */
+.row{border-bottom:1.5px dashed var(--line)}
+.ptoggle[aria-pressed="true"]{background:var(--accent)}
+.credits .c{grid-template-columns:52px 1fr}
+.credits .thumb{border-radius:2px;outline:3px solid #fff;box-shadow:0 2px 6px rgba(20,33,61,.25)}
+/* sheets: airmail top edge + visa content */
+.scrim{background:rgba(20,33,61,.45)}
+.sheet{border-radius:20px 20px 0 0;border-top:7px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--airmail) border-box;gap:14px}
+.grab{background:var(--line)}
+.sheet .src{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em}
+.opt{border-radius:28px;background:#fff;border:2px solid var(--line)}
+.photos .thumb{border-radius:2px;outline:4px solid #fff;outline-offset:-4px;box-shadow:0 3px 8px rgba(20,33,61,.25)}
+.entry{display:flex;flex-direction:column;gap:14px}
+.entry .ans .kw{font-size:var(--kws,52px)}
+.entry .ring{width:84px;height:84px}
+.note-hand{margin:0;padding:10px 12px;border-radius:8px;background:#FFF8E5;border:1px solid #F2DFA8;font-family:var(--f-hand);font-size:21px;line-height:1.1;color:#2A3D7A}
+/* toast */
+.toast{background:var(--navy);color:#fff;border-radius:22px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em}
+/* done: arrival page */
+.done{gap:14px;align-items:stretch}
+.done .arrive{position:relative;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.done .arrive .band{margin:0;border-radius:0}
+.done .arrive .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.done .plate{font-family:var(--f-hand);font-size:44px;line-height:1.1;color:var(--ink);min-height:86px;padding-right:100px;display:flex;align-items:center}
+.done .ring{position:absolute;right:16px;top:44px;width:88px;height:88px;color:var(--accent);transform:rotate(-12deg)}
+.stats{gap:0;border-top:1.5px dashed var(--line);padding-top:12px}
+.stat{background:none;box-shadow:none;border-radius:0;padding:0 10px;border-left:1.5px dashed var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat span{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+/* camera: luggage tags on the street */
+.camtop{background:linear-gradient(rgba(11,18,32,.6),transparent)}
+.ibtn{background:#fff;color:var(--navy)}
+.ibtn[aria-pressed="true"]{background:var(--accent);color:#fff}
+.toggle{background:#fff;color:var(--navy);font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.sw{background:var(--line)}
+.toggle[aria-pressed="true"] .sw{background:var(--accent)}
+.blk.hit::before,.blk.hit::after{border-color:var(--accent)}
+.reticle .fill{stroke:var(--accent)}
+.bubble{border-radius:6px 14px 14px 6px;padding:8px 12px 8px 16px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.bubble::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;border:1.5px solid var(--muted)}
+.bubble .b1 .kk{font-family:var(--f-body);font-weight:700}
+.bubble .b2{font-family:var(--f-body)}
+.bubble.quiz{background:var(--accent);color:#fff}
+.bubble.quiz.above::after{border-top-color:var(--accent)} .bubble.quiz.below::after{border-bottom-color:var(--accent)}
+.bubble.quiz::before{border-color:#fff}
+.cambottom{background:linear-gradient(transparent,rgba(11,18,32,.75))}
+.hint-pill{background:var(--navy);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;border-radius:4px}
+.scene-name{font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.dots i.on{background:var(--accent)}
 @media (prefers-reduced-motion:reduce){.jitter{animation:none}.card-inner,.sheet,.toast{transition:none}.bubble{animation:none}}
 </style>
 
 <div class="page">
   <section class="intro" aria-label="About this prototype">
-    <div class="wordmark"><span class="plate" lang="ko">간판</span><span class="latin">Ganpan</span></div>
+    <div class="cover"><svg viewBox="0 0 54 54" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="27" cy="27" r="25" stroke-width="2"/><circle cx="27" cy="27" r="19"/><path d="M27 8a19 19 0 0 1 0 38M27 8a19 19 0 0 0 0 38M8 27h38M11 18h32M11 36h32" /></svg><div><span class="mono">Sign passport</span><b lang="ko">간판</b><span class="mono">Ganpan · Korea</span></div></div>
     <p>Learn Korean from the signs you meet on your trip: shops, subway exits, airport halls. Swipe through real sign photos, then point your camera at a sign to see what it means and what to say.</p>
     <ul class="try">
       <li><span class="n">1</span><span>Tap the card to flip it. Drag <b>right</b> if you knew it, <b>left</b> if you didn't.</span></li>
@@ -470,7 +573,7 @@ const SCENES = [
 ];
 
 const T = {
-  en:{learn:'Learn',camera:'Camera',deck:'Deck',settings:'Settings',qPlace:'What kind of place is this?',qSign:'What does this sign mean?',tapFlip:'Tap the card to flip',spotted:'Spotted on your trip —',howSay:'How to say it',said:'Written {kw}, said [{pr}]',againBtn:'Again',gotBtn:'Got it',sign:'Sign',of:'of',gate:'Gate',stamps:'Stamps',
+  en:{learn:'Learn',camera:'Camera',deck:'Deck',settings:'Settings',qPlace:'What kind of place is this?',qSign:'What does this sign mean?',tapFlip:'Tap the card to flip',spotted:'Spotted on your trip —',howSay:'How to say it',said:'Written {kw}, said [{pr}]',againBtn:'Again',gotBtn:'Got it',kCamera:'Passport control',kDeck:'Collected stamps',kSettings:'Traveler details',passport:'Sign passport',arrived:'Arrived',note:'Note',sign:'Sign',of:'of',gate:'Gate',stamps:'Stamps',
       say:'Say it here',photo:'Photo',got:'GOT IT',again:'AGAIN',next:'NEXT',deviceVoice:'Device voice for now (studio voice coming soon)',
       doneTitle:'Nice work',firstTry:'right first try',relearned:'needed a second look',reviewTomorrow:'to review tomorrow',studyMore:'Learn 10 more',openCam:'Find signs with the camera',allDone:'You\'ve seen every card for now.',
       filter:'Cards',all:'All cards',favs:'Favorites',street:'My Street',travel:'Transit & airport',newPerDay:'New cards per round',apply:'Apply',
@@ -482,7 +585,7 @@ const T = {
       lang:'Language',dwell:'Hold time',dwellD:'How long to hold the camera still',autoSpeak:'Play sound on flip',autoSpeakD:'Hear the word when a card turns over',
       credits:'Photo credits',creditsD:'Wikimedia Commons, resized for the app.',voice:'Voice',voiceD:'Korean voice by Typecast AI (voice 시연). Words without a studio clip use this device\'s Korean voice for now.',
       about:'About this prototype',aboutD:'Everything runs on sample data. The camera is simulated with street photos.',reset:'Reset progress',resetDone:'Progress reset',speakNA:'No Korean voice on this device',undoDone:'Undone'},
-  zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',qPlace:'这是什么地方？',qSign:'这个标志是什么意思？',tapFlip:'点击卡片翻面',spotted:'旅途中看到的 —',howSay:'怎么读',said:'写作{kw}，读作[{pr}]',againBtn:'再来',gotBtn:'记住了',sign:'第',of:'/',gate:'类别',stamps:'印章',
+  zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',qPlace:'这是什么地方？',qSign:'这个标志是什么意思？',tapFlip:'点击卡片翻面',spotted:'旅途中看到的 —',howSay:'怎么读',said:'写作{kw}，读作[{pr}]',againBtn:'再来',gotBtn:'记住了',kCamera:'边检',kDeck:'收集的印章',kSettings:'旅客信息',passport:'招牌护照',arrived:'已抵达',note:'备注',sign:'第',of:'/',gate:'类别',stamps:'印章',
       say:'在这里这样说',photo:'照片',got:'记住了',again:'再来',next:'下一张',deviceVoice:'暂用设备语音（专业配音即将上线）',
       doneTitle:'做得好',firstTry:'一次答对',relearned:'需要再看一遍',reviewTomorrow:'明天复习',studyMore:'再学10张',openCam:'用相机找招牌',allDone:'目前所有卡片都学过了。',
       filter:'卡片',all:'全部',favs:'收藏',street:'街头卡片',travel:'交通·机场',newPerDay:'每轮新卡数',apply:'应用',
@@ -638,11 +741,11 @@ function render(){
   const top=$('#topbar'); top.hidden=S.tab==='camera';
   if(S.tab==='learn'){
     const s=S.session;
-    top.innerHTML=`<span class="brand" lang="ko">간판</span><h2></h2><button class="pill-btn" id="filterBtn">${I.settings}${t('filter')}</button>`;
+    top.innerHTML=`<span class="brand"><b lang="ko">간판</b>${t('passport')}</span><h2></h2><button class="pill-btn" id="filterBtn">${I.settings}${t('filter')}</button>`;
     $('#filterBtn').onclick=openFilter;
     s?renderSession():renderDone();
   } else {
-    top.innerHTML=`<h2>${t(S.tab)}</h2>`;
+    top.innerHTML=`<div class="titles"><span class="mono">${t('k'+S.tab[0].toUpperCase()+S.tab.slice(1))}</span><h2>${t(S.tab)}</h2></div>`;
     if(S.tab==='camera') renderCamera(); else if(S.tab==='deck') renderDeck(); else renderSettings();
   }
 }
@@ -671,6 +774,21 @@ const CAT_ICON = {
   chain:'<path d="M5 12l3-7h20l3 7z" fill="#fff"/><path d="M7 13h22v14H7z" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="15" y="18" width="6" height="9" fill="#fff"/>',
 };
 const SKYLINE = '<svg class="skyline" viewBox="0 0 390 150" aria-hidden="true"><path fill="currentColor" d="M0 150V118h22V96h16v22h14V82h26v36h12V70l14-10 14 10v48h10V100h20v18h12V40h4V12h4v28h4v78h10V88h30v30h8V64h22v54h12V94h18v24h14V78l20-14 20 14v40h12V104h24v46z"/></svg>';
+const ringSVG = (center, sub, id) => `<svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="${id}" d="M66 66m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
+  <g fill="none" stroke="currentColor"><circle cx="66" cy="66" r="62" stroke-width="3"/><circle cx="66" cy="66" r="56" stroke-width="1.2"/><circle cx="66" cy="66" r="36" stroke-width="1.2"/></g>
+  <text fill="currentColor" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2"><textPath href="#${id}">FOUND IN KOREA · GANPAN ·</textPath></text>
+  <text fill="currentColor" x="66" y="62" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="700">${sub}</text>
+  <text fill="currentColor" x="66" y="84" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-size="${String(center).length>3?13:22}" font-weight="700">${center}</text></svg>`;
+// answer · how to say it · say it here — the same blocks on the card back and in sheets
+function answerHTML(id, ring){
+  const e=E[id], [label,,sent]=tr(e);
+  return `<div class="ans"><div><div class="kw" lang="ko" style="--kws:${kwSize(e.kw)}px">${esc(e.kw)}</div><div class="lbl">${esc(label)}</div></div>${ring}</div>
+    <div class="sec"><div class="sec-txt"><span class="mono">${t('howSay')}</span><span class="ro">${esc(e.ro)}</span>
+        ${e.pr?`<span class="pr">${esc(t('said')).replace('{kw}',`<span lang="ko">${esc(e.kw)}</span>`).replace('{pr}',`<b lang="ko">${esc(e.pr)}</b>`)}</span>`:''}</div>
+      <button class="play" data-speak="${id}_kw" aria-label="Play pronunciation">${I.speaker}</button></div>
+    <div class="sec"><div class="sec-txt"><span class="mono accent">${t('say')}</span><span class="s-ko" lang="ko">${esc(e.ko)}</span><span class="s-tr">${esc(sent)}</span></div>
+      <button class="play accent" data-speak="${id}_ko" aria-label="Play sentence">${I.playI}</button></div>`;
+}
 const today = () => { const d=new Date(); return `${String(d.getMonth()+1).padStart(2,'0')}·${String(d.getDate()).padStart(2,'0')}`; };
 const kwSize = kw => { const n=kw.replace(/\s/g,'').length; return n<=2?60:n===3?52:n===4?42:34; };
 function postFront(id, p, withText){
@@ -683,25 +801,15 @@ function postFront(id, p, withText){
   </div>`;
 }
 function cardHTML(id, depth){
-  const e=E[id], c=S.cards[id], [label,,sent]=tr(e), p=photoFor(id), im=IMG[p.img], n=S.session?S.session.done+1:1;
-  if(depth>0) return `<div class="card behind" data-id="${id}" aria-hidden="true" style="transform:translateY(${depth*12}px) scale(${1-depth*.05})"><div class="card-inner">${postFront(id,p,false)}</div></div>`;
+  const e=E[id], c=S.cards[id], p=photoFor(id), im=IMG[p.img], n=S.session?S.session.done+1:1;
+  if(depth>0) return `<div class="card behind" data-id="${id}" aria-hidden="true" style="transform:translateY(${depth*6}px) scale(${1-depth*.04})"><div class="card-inner">${postFront(id,p,false)}</div></div>`;
   return `<div class="card" data-id="${id}">
     <div class="card-inner">
       ${postFront(id,p,true)}
       <div class="face back">
         <div class="visa-band mono"><span>Visa · <span lang="ko">사증</span></span><span class="no">No. ${String(n).padStart(4,'0')}</span></div>
         <div class="visa-body">
-          <div class="ans"><div><div class="kw" lang="ko" style="--kws:${kwSize(e.kw)}px">${esc(e.kw)}</div><div class="lbl">${esc(label)}</div></div>
-            <svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="visaRing" d="M66 66m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
-              <g fill="none" stroke="currentColor"><circle cx="66" cy="66" r="62" stroke-width="3"/><circle cx="66" cy="66" r="56" stroke-width="1.2"/><circle cx="66" cy="66" r="36" stroke-width="1.2"/></g>
-              <text fill="currentColor" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2"><textPath href="#visaRing">FOUND IN KOREA · GANPAN ·</textPath></text>
-              <text fill="currentColor" x="66" y="62" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="700">No.</text>
-              <text fill="currentColor" x="66" y="84" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-size="22" font-weight="700">${n}</text></svg></div>
-          <div class="sec"><div class="sec-txt"><span class="mono">${t('howSay')}</span><span class="ro">${esc(e.ro)}</span>
-              ${e.pr?`<span class="pr">${esc(t('said')).replace('{kw}',`<span lang="ko">${esc(e.kw)}</span>`).replace('{pr}',`<b lang="ko">${esc(e.pr)}</b>`)}</span>`:''}</div>
-            <button class="play" data-speak="${id}_kw" aria-label="Play pronunciation">${I.speaker}</button></div>
-          <div class="sec"><div class="sec-txt"><span class="mono accent">${t('say')}</span><span class="s-ko" lang="ko">${esc(e.ko)}</span><span class="s-tr">${esc(sent)}</span></div>
-            <button class="play accent" data-speak="${id}_ko" aria-label="Play sentence">${I.playI}</button></div>
+          ${answerHTML(id, ringSVG(n,'No.','visaRing'))}
           <div class="visa-foot">${CLIPS.has(id)?'':`<span class="voice-note">${t('deviceVoice')}</span>`}<span class="credit">${t('photo')}: ${esc(im.author)} · ${esc(im.license)}</span></div>
         </div>
       </div>
@@ -767,7 +875,7 @@ function bindCard(card,behind){
     card.style.transform=`translate(${p.dx}px,${p.dy*.3}px) rotate(${ang}deg)`;
     const pre=S.session.pre==='again';
     stamps.next.style.opacity=pre?prog:0; stamps.good.style.opacity=!pre&&p.dx>0?prog:0; stamps.again.style.opacity=!pre&&p.dx<0?prog:0;
-    if(behind){ behind.style.transition='none'; behind.style.transform=`translateY(${12-12*prog}px) scale(${.95+.05*prog})`; }
+    if(behind){ behind.style.transition='none'; behind.style.transform=`translateY(${6-6*prog}px) scale(${.96+.04*prog})`; }
   });
   const up=()=>{
     if(!p) return; const q=p; p=null;
@@ -781,7 +889,7 @@ function bindCard(card,behind){
 function springBack(card,behind,stamps,rest){
   card.style.transition='transform .34s cubic-bezier(.34,1.56,.64,1)'; card.style.transform='';
   Object.values(stamps).forEach(s=>{s.style.transition='opacity .2s';s.style.opacity=0;});
-  if(behind){ behind.style.transition='transform .3s'; behind.style.transform=rest||'translateY(12px) scale(.95)'; }
+  if(behind){ behind.style.transition='transform .3s'; behind.style.transform=rest||'translateY(6px) scale(.96)'; }
 }
 function act(ev,card,behind){
   if(busy) return; const s=S.session; const id=s.queue[0]; const fx=reduce(ev);
@@ -823,9 +931,12 @@ function finishSession(){
 function renderDone(){
   const m=S.lastSummary, more=buildQueue().queue.length>0;
   view.innerHTML=`<div class="done">
-    ${m?`<div class="plate">${t('doneTitle')}</div>
-    <div class="stats"><div class="stat"><b>${m.firstGood}</b><span>${t('firstTry')}</span></div><div class="stat"><b>${m.relearn}</b><span>${t('relearned')}</span></div><div class="stat"><b>${m.tomorrow}</b><span>${t('reviewTomorrow')}</span></div></div>`
-    :`<div class="lbl">${t('allDone')}</div>`}
+    <div class="arrive"><div class="band"><span>${t('arrived')}</span><span class="no">${today()}</span></div>
+      <div class="body">
+      ${m?`<div class="plate">${t('doneTitle')}</div>${ringSVG('✓','',"doneRing")}
+      <div class="stats"><div class="stat"><b>${m.firstGood}</b><span>${t('firstTry')}</span></div><div class="stat"><b>${m.relearn}</b><span>${t('relearned')}</span></div><div class="stat"><b>${m.tomorrow}</b><span>${t('reviewTomorrow')}</span></div></div>`
+      :`<div class="plate">${t('allDone')}</div>`}
+      </div></div>
     ${more?`<button class="btn primary wide" id="more">${t('studyMore')}</button>`:''}
     <button class="btn signal wide" id="toCam">${I.camera}${t('openCam')}</button>
   </div>`;
@@ -931,12 +1042,9 @@ function openSheet(html){ const sh=$('#sheet'); sh.innerHTML=`<div class="grab">
 function closeSheet(){ $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); }
 $('#scrim').addEventListener('click',closeSheet);
 function entryBlock(id){
-  const e=E[id], [label,meaning,sent]=tr(e);
-  return `<div class="kw-row"><div class="kw-col"><div class="kw" lang="ko">${esc(e.kw)}</div><div class="roman">${esc(e.ro)}</div></div>
-      <button class="play" data-speak="${id}_kw" aria-label="Play pronunciation">${I.playI}</button></div>
-    <div class="lbl">${esc(label)}</div><p class="meaning">${esc(meaning)}</p>
-    <div class="say"><span class="cap">${t('say')}</span><span class="s-ko" lang="ko">${esc(e.ko)}</span><span class="s-tr">${esc(sent)}</span>
-      <button class="play sm" data-speak="${id}_ko" aria-label="Play sentence">${I.playI}</button></div>`;
+  const e=E[id], meaning=tr(e)[1];
+  return `<div class="entry">${answerHTML(id, ringSVG(catName(e.cat).split(/[ ·&]/)[0].slice(0,8),'',`ring-${id}`))}
+    <p class="note-hand">${esc(meaning)}</p></div>`;
 }
 function wireSheet(){ $('#sheet').querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(b.dataset.speak,b)); }
 function addToDeck(id,photo,fromQuizWrong){
@@ -1018,16 +1126,16 @@ function openCardSheet(id){
 /* ---------- Settings ---------- */
 function renderSettings(){
   view.innerHTML=`<div class="scroll">
-    <section class="panel rows">
+    <section class="panel rows"><div class="band"><span>${t('settings')}</span><span class="no">No. 01</span></div>
       <div class="row"><div class="t">${t('lang')}</div><div class="chips"><button class="chip" aria-pressed="${S.locale==='en'}" data-lang="en">English</button><button class="chip" aria-pressed="${S.locale==='zh'}" data-lang="zh">简体中文</button></div></div>
       <div class="row"><div><div class="t">${t('dwell')}</div><div class="d">${t('dwellD')}</div></div><div class="chips">${[500,800,1200].map(ms=>`<button class="chip" aria-pressed="${S.dwellMs===ms}" data-dwell="${ms}">${ms/1000}s</button>`).join('')}</div></div>
       <div class="row"><div><div class="t">${t('autoSpeak')}</div><div class="d">${t('autoSpeakD')}</div></div><button class="ptoggle" id="autoS" aria-pressed="${S.autoSpeak}" aria-label="${t('autoSpeak')}"></button></div>
     </section>
-    <section class="panel"><div class="t" style="font-weight:600">${t('voice')}</div><div class="d muted" style="font-size:13px">${t('voiceD')}</div></section>
-    <section class="panel" style="display:flex;flex-direction:column;gap:12px"><div><div class="t" style="font-weight:600">${t('credits')}</div><div class="d muted" style="font-size:13px">${t('creditsD')}</div></div>
+    <section class="panel"><div class="band"><span>${t('voice')}</span><span class="no">No. 02</span></div><div class="d muted" style="font-size:13px">${t('voiceD')}</div></section>
+    <section class="panel" style="display:flex;flex-direction:column;gap:12px"><div class="band"><span>${t('credits')}</span><span class="no">No. 03</span></div><div><div class="d muted" style="font-size:13px">${t('creditsD')}</div></div>
       <div class="credits">${Object.values(IMG).map(im=>`<div class="c"><div class="thumb" style="background-image:url('${im.src}');background-size:cover;background-position:center"></div><div>${esc(im.author)} · ${esc(im.license)}<br><a href="${im.url}" target="_blank" rel="noopener">Wikimedia Commons</a></div></div>`).join('')}</div>
     </section>
-    <section class="panel" style="display:flex;flex-direction:column;gap:10px"><div class="t" style="font-weight:600">${t('about')}</div><p class="meaning">${t('aboutD')}</p>
+    <section class="panel" style="display:flex;flex-direction:column;gap:10px"><div class="band"><span>${t('about')}</span><span class="no">No. 04</span></div><p class="meaning">${t('aboutD')}</p>
       <button class="btn ghost" id="reset">${t('reset')}</button></section>
   </div>`;
   view.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{S.locale=b.dataset.lang; try{localStorage.setItem('ganpan.locale',S.locale);}catch(e){} document.documentElement.lang=S.locale==='zh'?'zh-Hans':'en'; render();});
