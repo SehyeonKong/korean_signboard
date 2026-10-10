@@ -97,7 +97,7 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .learn{position:absolute;inset:0;display:flex;flex-direction:column;padding:4px 14px 12px;gap:10px;background-color:var(--app);background-image:repeating-radial-gradient(circle at 50% 115%,transparent 0 13px,var(--guil-a) 13px 14px),repeating-radial-gradient(circle at -10% 0%,transparent 0 17px,var(--guil-b) 17px 18px)}
 .learn>*{position:relative}
 .horizon{flex:1;min-height:0;z-index:0}
-.horizon .skyline{position:absolute;left:-14px;bottom:-42px;width:calc(100% + 28px);height:auto;color:var(--ink);opacity:.12;pointer-events:none}
+.horizon .skyline{position:absolute;left:-14px;bottom:-76px;width:calc(100% + 28px);height:196px;color:var(--ink);opacity:.12;pointer-events:none}
 .pass{display:flex;height:96px;flex-shrink:0;background:var(--pass);border-radius:14px;box-shadow:var(--shadow-sm)}
 .pass::before,.pass::after{content:"";position:absolute;left:66px;width:16px;height:16px;border-radius:50%;background:var(--app)}
 .pass::before{top:-8px} .pass::after{bottom:-8px}
@@ -781,7 +781,7 @@ const CAT_ICON = {
   services:'<path d="M18 4l12 10v13H6V14z" fill="#fff"/><rect x="15" y="18" width="6" height="9" fill="currentColor"/>',
   chain:'<path d="M5 12l3-7h20l3 7z" fill="#fff"/><path d="M7 13h22v14H7z" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="15" y="18" width="6" height="9" fill="#fff"/>',
 };
-const SKYLINE = '<svg class="skyline" viewBox="0 0 390 150" aria-hidden="true"><path fill="currentColor" d="M0 150V118h22V96h16v22h14V82h26v36h12V70l14-10 14 10v48h10V100h20v18h12V40h4V12h4v28h4v78h10V88h30v30h8V64h22v54h12V94h18v24h14V78l20-14 20 14v40h12V104h24v46z"/></svg>';
+const SKYLINE = '<svg class="skyline" viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 150V118h22V96h16v22h14V82h26v36h12V70l14-10 14 10v48h10V100h20v18h12V40h4V12h4v28h4v78h10V88h30v30h8V64h22v54h12V94h18v24h14V78l20-14 20 14v40h12V104h52v46z"/></svg>';
 const ringSVG = (center, sub, id) => `<svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="${id}" d="M66 66m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
   <g fill="none" stroke="currentColor"><circle cx="66" cy="66" r="62" stroke-width="3"/><circle cx="66" cy="66" r="56" stroke-width="1.2"/><circle cx="66" cy="66" r="36" stroke-width="1.2"/></g>
   <text fill="currentColor" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2"><textPath href="#${id}">FOUND IN KOREA · GANPAN ·</textPath></text>
