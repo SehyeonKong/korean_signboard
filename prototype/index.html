@@ -98,33 +98,23 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .learn>*{position:relative}
 .horizon{flex:1;min-height:0;z-index:0}
 .horizon .skyline{position:absolute;left:-14px;bottom:-76px;width:calc(100% + 28px);height:196px;color:var(--ink);opacity:.12;pointer-events:none}
-.pass{display:flex;height:96px;flex-shrink:0;background:var(--pass);border-radius:14px;box-shadow:var(--shadow-sm)}
-.pass::before,.pass::after{content:"";position:absolute;left:66px;width:16px;height:16px;border-radius:50%;background:var(--app)}
+.pass{display:flex;height:62px;flex-shrink:0;background:var(--pass);border-radius:14px;box-shadow:var(--shadow-sm)}
+.pass::before,.pass::after{content:"";position:absolute;left:58px;width:16px;height:16px;border-radius:50%;background:var(--app)}
 .pass::before{top:-8px} .pass::after{bottom:-8px}
-.pass .stub{width:74px;border-radius:14px 0 0 14px;background:var(--accent);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.pass .stub b{font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.pass .stub{width:66px;border-radius:14px 0 0 14px;background:var(--accent);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.pass .stub .mono{font-size:8px}
+.pass .stub b{font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
 .mono{font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.pass .main{flex:1;min-width:0;padding:10px 14px 10px 16px;border-left:2px dashed var(--line);display:flex;flex-direction:column;justify-content:space-between}
-.pass .head{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
-.pass-filter{display:inline-flex;align-items:center;gap:5px;margin:-10px -8px -10px 0;padding:10px 8px;color:var(--muted)}
-.pass-filter svg{width:13px;height:13px}
-.route{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:15px;font-weight:700}
-.route .line{position:relative;flex:1;height:18px}
-.route .line::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:2px dashed var(--line)}
-.route .line i{position:absolute;left:0;top:8px;border-top:2px solid var(--accent)}
-.route .line svg{position:absolute;top:0;width:18px;height:18px;margin-left:-8px;transform:rotate(90deg);fill:var(--ink)}
-.route .to{color:var(--muted)}
-.pass .fields{display:flex;gap:18px;font-size:14px;font-weight:700}
-.pass .fields span{display:flex;flex-direction:column;line-height:1.2}
-.pass .fields .mono{font-size:9px;color:var(--muted)}
-.stamps{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;padding:0 2px}
-.stamps i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--muted);opacity:.7}
-.stamps i:nth-child(even){border-radius:5px}
-.stamps i svg{width:12px;height:12px}
-.stamps i.got,.stamps i.now{width:26px;height:26px}
-.stamps i.got{border:0;opacity:1;background:var(--accent);transform:rotate(-12deg)}
-.stamps i.got:nth-child(even){background:var(--air);transform:rotate(10deg)}
-.stamps i.now{border:3px double var(--ink);background:var(--pass);opacity:1}
+.pass .main{flex:1;min-width:0;padding:0 10px 0 16px;border-left:2px dashed var(--line);display:flex;align-items:center;gap:12px}
+.route{position:relative;flex:1;height:28px}
+.route .track{position:absolute;left:9px;right:9px;top:13px;border-top:2px dashed var(--line)}
+.route .flown{position:absolute;left:9px;top:13px;border-top:2px solid var(--accent)}
+.route .stop{position:absolute;top:10px;width:8px;height:8px;margin-left:-4px;border-radius:50%;box-sizing:border-box;background:var(--pass);border:2px solid #B7C3D6}
+.route .stop.passed{background:var(--accent);border-color:var(--accent)}
+.route .stop.here{opacity:0}
+.route .plane{position:absolute;top:2px;width:22px;height:22px;margin-left:-11px;transform:rotate(90deg);fill:var(--ink)}
+.icon-filter{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:var(--surface-2);color:var(--ink);display:grid;place-items:center}
+.icon-filter svg{width:18px;height:18px}
 .stack{flex:none;height:436px;position:relative;z-index:2}
 .card{position:absolute;inset:0 0 6px 0;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;will-change:transform}
 .card.behind{pointer-events:none}
@@ -581,10 +571,10 @@ const SCENES = [
 ];
 
 const T = {
-  en:{learn:'Learn',camera:'Camera',deck:'Deck',settings:'Settings',qPlace:'What kind of place is this?',qSign:'What does this sign mean?',tapFlip:'Tap the card to flip',spotted:'Spotted on your trip —',howSay:'How to say it',said:'Written {kw}, said [{pr}]',againBtn:'Again',gotBtn:'Got it',kCamera:'Passport control',kDeck:'Collected stamps',kSettings:'Traveler details',passport:'Sign passport',arrived:'Arrived',note:'Note',sign:'Sign',of:'of',gate:'Gate',stamps:'Stamps',
+  en:{learn:'Learn',camera:'Camera',deck:'Deck',settings:'Settings',qPlace:'What kind of place is this?',qSign:'What does this sign mean?',tapFlip:'Tap the card to flip',spotted:'Spotted on your trip —',howSay:'How to say it',said:'Written {kw}, said [{pr}]',againBtn:'Again',gotBtn:'Got it',kCamera:'Passport control',kDeck:'Collected stamps',kSettings:'Traveler details',passport:'Sign passport',arrived:'Arrived',note:'Note',round:'Round',
       say:'Say it here',photo:'Photo',got:'GOT IT',again:'AGAIN',next:'NEXT',deviceVoice:'Device voice for now (studio voice coming soon)',
       doneTitle:'Nice work',firstTry:'right first try',relearned:'needed a second look',reviewTomorrow:'to review tomorrow',studyMore:'Learn 10 more',openCam:'Find signs with the camera',allDone:'You\'ve seen every card for now.',
-      filter:'Cards',all:'All cards',favs:'Favorites',street:'My Street',travel:'Transit & airport',newPerDay:'New cards per round',apply:'Apply',
+      filter:'Cards',all:'All cards',favs:'Favorites',street:'My Street',travel:'Transit & airport',apply:'Apply',
       hold:'Hold steady on a sign',moving:'Hold still…',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
       add:'Add to deck',inDeck:'In deck · add this photo',added:'Added to My Street',photoAdded:'Photo added',studyFirst:'Add and study it first',
       quizQ:'What does this sign mean?',correct:'Correct!',wrong:'Not quite.',saveLater:'Save for later',saved:'Saved for later',unknownDesc:'We can\'t explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.',
@@ -593,10 +583,10 @@ const T = {
       lang:'Language',dwell:'Hold time',dwellD:'How long to hold the camera still',autoSpeak:'Play sound on flip',autoSpeakD:'Hear the word when a card turns over',
       credits:'Photo credits',creditsD:'Wikimedia Commons, resized for the app.',voice:'Voice',voiceD:'Korean voice by Typecast AI (voice 시연). Words without a studio clip use this device\'s Korean voice for now.',
       about:'About this prototype',aboutD:'Everything runs on sample data. The camera is simulated with street photos.',reset:'Reset progress',resetDone:'Progress reset',speakNA:'No Korean voice on this device',undoDone:'Undone'},
-  zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',qPlace:'这是什么地方？',qSign:'这个标志是什么意思？',tapFlip:'点击卡片翻面',spotted:'旅途中看到的 —',howSay:'怎么读',said:'写作{kw}，读作[{pr}]',againBtn:'再来',gotBtn:'记住了',kCamera:'边检',kDeck:'收集的印章',kSettings:'旅客信息',passport:'招牌护照',arrived:'已抵达',note:'备注',sign:'第',of:'/',gate:'类别',stamps:'印章',
+  zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',qPlace:'这是什么地方？',qSign:'这个标志是什么意思？',tapFlip:'点击卡片翻面',spotted:'旅途中看到的 —',howSay:'怎么读',said:'写作{kw}，读作[{pr}]',againBtn:'再来',gotBtn:'记住了',kCamera:'边检',kDeck:'收集的印章',kSettings:'旅客信息',passport:'招牌护照',arrived:'已抵达',note:'备注',round:'轮次',
       say:'在这里这样说',photo:'照片',got:'记住了',again:'再来',next:'下一张',deviceVoice:'暂用设备语音（专业配音即将上线）',
       doneTitle:'做得好',firstTry:'一次答对',relearned:'需要再看一遍',reviewTomorrow:'明天复习',studyMore:'再学10张',openCam:'用相机找招牌',allDone:'目前所有卡片都学过了。',
-      filter:'卡片',all:'全部',favs:'收藏',street:'街头卡片',travel:'交通·机场',newPerDay:'每轮新卡数',apply:'应用',
+      filter:'卡片',all:'全部',favs:'收藏',street:'街头卡片',travel:'交通·机场',apply:'应用',
       hold:'对准招牌保持不动',moving:'请保持不动…',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
       add:'加入卡组',inDeck:'已在卡组 · 添加这张照片',added:'已加入街头卡片',photoAdded:'照片已添加',studyFirst:'加入并优先学习',
       quizQ:'这个标志是什么意思？',correct:'答对了！',wrong:'不太对。',saveLater:'稍后再看',saved:'已保存',unknownDesc:'暂时无法解释这个招牌。保存后，词典更新收录它时会自动匹配。',
@@ -609,11 +599,12 @@ const T = {
 
 /* ---------- state ---------- */
 const DAY = 86400000;
-const S = { locale:'en', tab:'learn', newLimit:10, dwellMs:800, autoSpeak:false, scope:'all',
+const ROUND = 10; // cards per round; "Learn 10 more" starts the next round
+const S = { locale:'en', tab:'learn', round:0, dwellMs:800, autoSpeak:false, scope:'all',
   cards:{}, priority:[], unknowns:[], session:null, lastSummary:null, deviceNoticeShown:false,
   cam:{scene:0, panX:null, quiz:false, flash:false, paused:false} };
 try{ const l=localStorage.getItem('ganpan.locale'); if(l==='zh'||l==='en') S.locale=l; }catch(e){}
-function freshCards(){ S.cards={}; ENTRIES.forEach(e=>S.cards[e.id]={fav:false,inDeck:e.deck!==false,street:[],phase:'new',due:0,ivl:0,reps:0,lapses:0}); S.priority=[]; S.unknowns=[]; S.session=null; S.lastSummary=null; }
+function freshCards(){ S.cards={}; ENTRIES.forEach(e=>S.cards[e.id]={fav:false,inDeck:e.deck!==false,street:[],phase:'new',due:0,ivl:0,reps:0,lapses:0}); S.priority=[]; S.unknowns=[]; S.session=null; S.lastSummary=null; S.round=0; }
 freshCards();
 
 const t = k => (T[S.locale][k] ?? T.en[k]);
@@ -718,11 +709,13 @@ function buildQueue(){
   const ids=ENTRIES.map(e=>e.id).filter(inScope), now=Date.now();
   const pri=S.priority.filter(id=>ids.includes(id));
   const due=ids.filter(id=>!pri.includes(id)&&S.cards[id].phase!=='new'&&S.cards[id].due<=now).sort((a,b)=>S.cards[a].due-S.cards[b].due);
-  const fresh=ids.filter(id=>!pri.includes(id)&&S.cards[id].phase==='new').slice(0,S.newLimit);
-  return {pri,queue:[...pri,...due,...fresh]};
+  const fresh=ids.filter(id=>!pri.includes(id)&&S.cards[id].phase==='new');
+  return {pri,queue:[...pri,...due,...fresh].slice(0,ROUND)};
 }
 function startSession(){
   const {pri,queue}=buildQueue();
+  // a round that was restarted before any card was finished keeps its number
+  if(queue.length && !(S.session && S.session.done===0)) S.round++;
   S.priority=S.priority.filter(id=>!pri.includes(id));
   S.session = queue.length ? {queue,total:queue.length,done:0,first:{},face:'front',pre:null,history:[]} : null;
   S.lastSummary = null;
@@ -762,13 +755,10 @@ $('#tabbar').addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(
 function openFilter(){
   openSheet(`<div class="lbl">${t('filter')}</div>
     <div class="chips">${['all','travel','favs','street'].map(k=>`<button class="chip" aria-pressed="${S.scope===k}" data-scope="${k}">${k==='travel'?'<span class="dot" style="--cc:var(--c-transit)"></span>':''}${t(k)}</button>`).join('')}</div>
-    <div class="row" style="border:0"><span class="t">${t('newPerDay')}</span><div class="stepper"><button id="nMinus" aria-label="Fewer">−</button><span id="nVal">${S.newLimit}</span><button id="nPlus" aria-label="More">+</button></div></div>
     <button class="btn primary wide" id="applyF">${t('apply')}</button>`);
-  let scope=S.scope, n=S.newLimit;
+  let scope=S.scope;
   $('#sheet').querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{ scope=b.dataset.scope; $('#sheet').querySelectorAll('[data-scope]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
-  $('#nMinus').onclick=()=>{ n=Math.max(5,n-5); $('#nVal').textContent=n; };
-  $('#nPlus').onclick=()=>{ n=Math.min(30,n+5); $('#nVal').textContent=n; };
-  $('#applyF').onclick=()=>{ S.scope=scope; S.newLimit=n; closeSheet(); startSession(); render(); };
+  $('#applyF').onclick=()=>{ S.scope=scope; closeSheet(); startSession(); render(); };
 }
 
 /* ---------- Learn: swipe stack (design E: sign passport) ---------- */
@@ -826,17 +816,15 @@ function cardHTML(id, depth){
     <div class="stamp good">${t('got')} ✓</div><div class="stamp again">${t('again')} ✕</div><div class="stamp next">${t('next')} →</div>
   </div>`;
 }
-function passHTML(s, id){
-  const n=s.done+1, pct=Math.min(1,s.done/Math.max(1,s.total))*100, slots=Math.min(s.total,14);
-  const got=Math.round(s.done/Math.max(1,s.total)*slots), d=new Date(), pad=v=>String(v).padStart(2,'0');
-  const month=d.toLocaleString(S.locale==='zh'?'zh-CN':'en',{month:'short'});
-  return `<div class="pass" role="group" aria-label="Card ${n} of ${s.total}">
-      <div class="stub"><span class="mono">${esc(month)}</span><b>${d.getDate()}</b><span class="mono">Korea</span></div>
-      <div class="main"><div class="head mono"><span>Ganpan Air</span><button class="pass-filter mono" id="filterBtn" aria-label="${t('filter')}">Boarding pass${I.settings}</button></div>
-        <div class="route" aria-hidden="true"><span>01</span><span class="line"><i style="width:${pct}%"></i><svg style="left:${pct}%">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></span><span class="to">${pad(s.total)}</span></div>
-        <div class="fields"><span><span class="mono">${t('sign')}</span>${pad(n)} / ${pad(s.total)}</span><span><span class="mono">${t('gate')}</span>${esc(catName(E[id].cat))}</span><span><span class="mono">${t('stamps')}</span>${s.done}</span></div></div>
-    </div>
-    <div class="stamps" aria-hidden="true">${Array.from({length:slots},(_,i)=>i<got?`<i class="got">${I.check}</i>`:`<i class="${i===got?'now':''}"></i>`).join('')}</div>`;
+function passHTML(s){
+  const N=s.total, i=Math.min(s.done,N-1), at=k=>N>1?`calc(9px + (100% - 18px) * ${k/(N-1)})`:'50%';
+  return `<div class="pass" role="group" aria-label="${t('round')} ${S.round}, card ${s.done+1} of ${N}">
+      <div class="stub"><span class="mono">${t('round')}</span><b>${String(S.round).padStart(2,'0')}</b></div>
+      <div class="main"><div class="route" aria-hidden="true"><span class="track"></span><span class="flown" style="width:${N>1?`calc((100% - 18px) * ${i/(N-1)})`:'0'}"></span>
+          ${Array.from({length:N},(_,k)=>`<i class="stop ${k<i?'passed':k===i?'here':''}" style="left:${at(k)}"></i>`).join('')}
+          <svg class="plane" style="left:${at(i)}" viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></div>
+        <button class="icon-filter" id="filterBtn" aria-label="${t('filter')}">${I.settings}</button></div>
+    </div>`;
 }
 const layoutStack = st => st.querySelectorAll('.photo').forEach(ph=>layoutPhoto(ph));
 function renderSession(){
@@ -844,7 +832,7 @@ function renderSession(){
   if(!s.queue.length){ finishSession(); return; }
   const behindIds=s.queue.slice(1,3);
   view.innerHTML=`<div class="learn">
-    ${passHTML(s, s.queue[0])}
+    ${passHTML(s)}
     <div class="stack" id="stack">${behindIds.map((id,i)=>cardHTML(id,i+1)).reverse().join('')}${cardHTML(s.queue[0],0)}</div>
     <div class="horizon">${SKYLINE}</div>
     <div class="controls">
@@ -942,7 +930,7 @@ function finishSession(){
 function renderDone(){
   const m=S.lastSummary, more=buildQueue().queue.length>0;
   view.innerHTML=`<div class="done">
-    <div class="arrive"><div class="band"><span>${t('arrived')}</span><span class="no">${today()}</span></div>
+    <div class="arrive"><div class="band"><span>${t('arrived')} · ${t('round')} ${String(S.round).padStart(2,'0')}</span><span class="no">${today()}</span></div>
       <div class="body">
       ${m?`<div class="plate">${t('doneTitle')}</div>${ringSVG('✓','',"doneRing")}
       <div class="stats"><div class="stat"><b>${m.firstGood}</b><span>${t('firstTry')}</span></div><div class="stat"><b>${m.relearn}</b><span>${t('relearned')}</span></div><div class="stat"><b>${m.tomorrow}</b><span>${t('reviewTomorrow')}</span></div></div>`
