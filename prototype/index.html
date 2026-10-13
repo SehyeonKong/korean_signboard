@@ -117,9 +117,11 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .route .stop{transition:background-color .3s .2s,border-color .3s .2s}
 .icon-filter{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:var(--surface-2);color:var(--ink);display:grid;place-items:center}
 .icon-filter svg{width:18px;height:18px}
-.stack{flex:none;height:436px;margin-top:30px;position:relative;z-index:2}
-.card{position:absolute;inset:0 0 6px 0;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;will-change:transform}
+.stack{flex:none;height:452px;margin-top:30px;position:relative;z-index:2}
+.card{position:absolute;inset:0 0 22px 0;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;will-change:transform}
 .card.behind{pointer-events:none}
+.card.behind.arrive{animation:arrive .3s ease-out both}
+@keyframes arrive{from{opacity:0}}
 .card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.3,.7,.3,1)}
 .card.flipped .card-inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:var(--pass)}
@@ -800,9 +802,10 @@ function postFront(id, p, withText){
     <svg class="pmark" viewBox="0 0 130 70" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="96" cy="34" r="26" stroke-width="2"/><circle cx="96" cy="34" r="20"/><path stroke-width="2" d="M0 22q8-6 16 0t16 0 16 0 16 0M0 34q8-6 16 0t16 0 16 0 16 0M0 46q8-6 16 0t16 0 16 0 16 0"/></g><g fill="currentColor" font-family="IBM Plex Mono,monospace" font-weight="700" text-anchor="middle"><text x="96" y="31" font-size="8">KOREA</text><text x="96" y="42" font-size="8">${today()}</text></g></svg>`:''}
   </div>`;
 }
+const peek = depth => depth ? `translateY(${depth*10}px) scale(${1-depth*.045})` : 'none';
 function cardHTML(id, depth){
   const e=E[id], c=S.cards[id], p=photoFor(id), im=IMG[p.img], n=S.session?S.session.done+1:1;
-  if(depth>0) return `<div class="card behind" data-id="${id}" aria-hidden="true" style="transform:scale(${1-depth*.04})"><div class="card-inner">${postFront(id,p,true)}</div></div>`;
+  if(depth>0) return `<div class="card behind" data-id="${id}" aria-hidden="true" style="transform:${peek(depth)}"><div class="card-inner">${postFront(id,p,true)}</div><span class="star ${c.fav?'on':''}">${c.fav?I.starF:I.star}</span></div>`;
   return `<div class="card" data-id="${id}">
     <div class="card-inner">
       ${postFront(id,p,true)}
@@ -857,6 +860,7 @@ function renderSession(){
   const stack=$('#stack'); layoutStack(stack);
   const card=stack.querySelector('.card:not(.behind)');
   const nearest=[...stack.querySelectorAll('.card.behind')].pop()||null;
+  if(s.slid){ s.slid=false; const w=stack.querySelectorAll('.card.behind'); if(w.length===2) w[0].classList.add('arrive'); }
   if(s.face==='back') card.classList.add('flipped');
   if(s.enterFrom){ s.enterFrom=null; card.style.transition='none'; card.style.transform='translateX(-150%) rotate(-20deg)'; setTimeout(()=>{card.style.transition='transform .25s ease-out';card.style.transform='';},20); }
   bindCard(card,nearest);
@@ -887,7 +891,7 @@ function bindCard(card,behind){
     card.style.transform=`translate(${p.dx}px,${p.dy*.3}px) rotate(${ang}deg)`;
     const pre=S.session.pre==='again';
     stamps.next.style.opacity=pre?prog:0; stamps.good.style.opacity=!pre&&p.dx>0?prog:0; stamps.again.style.opacity=!pre&&p.dx<0?prog:0;
-    if(behind){ behind.style.transition='none'; behind.style.transform=`scale(${.96+.04*prog})`; }
+    if(behind){ behind.style.transition='none'; behind.style.transform=`translateY(${10-10*prog}px) scale(${.955+.045*prog})`; }
   });
   const up=()=>{
     if(!p) return; const q=p; p=null;
@@ -901,7 +905,7 @@ function bindCard(card,behind){
 function springBack(card,behind,stamps,rest){
   card.style.transition='transform .34s cubic-bezier(.34,1.56,.64,1)'; card.style.transform='';
   Object.values(stamps).forEach(s=>{s.style.transition='opacity .2s';s.style.opacity=0;});
-  if(behind){ behind.style.transition='transform .3s'; behind.style.transform=rest||'scale(.96)'; }
+  if(behind){ behind.style.transition='transform .3s'; behind.style.transform=rest||peek(1); }
 }
 function act(ev,card,behind){
   if(busy) return; const s=S.session; const id=s.queue[0]; const fx=reduce(ev);
@@ -917,11 +921,11 @@ function act(ev,card,behind){
       (s.pre==='again'?stamps.next:(sign>0?stamps.good:stamps.again)).style.opacity=1;
       const dy=parseFloat((card.style.transform.match(/,\s*(-?[\d.]+)px/)||[])[1])||0;
       card.style.transition='transform .26s ease-out'; card.style.transform=`translate(${sign*1.5*w}px,${dy}px) rotate(${sign*24}deg)`;
-      if(behind){ behind.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)'; behind.style.transform='none'; }
+      [...card.parentNode.querySelectorAll('.card.behind')].reverse().forEach((b,k)=>{ b.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)'; b.style.transform=peek(k); });
       setTimeout(()=>{
         busy=false; s.queue.shift();
         if(f.requeue){ const n=s.queue.length; s.queue.splice(n===0?0:Math.min(n,3+Math.floor(Math.random()*3)),0,id); } else s.done++;
-        s.face='front'; s.pre=null; render();
+        s.face='front'; s.pre=null; s.slid=true; render();
       },260);
     }
   }
