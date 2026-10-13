@@ -112,7 +112,9 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .route .stop{position:absolute;top:10px;width:8px;height:8px;margin-left:-4px;border-radius:50%;box-sizing:border-box;background:var(--pass);border:2px solid #B7C3D6}
 .route .stop.passed{background:var(--accent);border-color:var(--accent)}
 .route .stop.here{opacity:0}
-.route .plane{position:absolute;top:2px;width:22px;height:22px;margin-left:-11px;transform:rotate(90deg);fill:var(--ink)}
+.route .plane{position:absolute;top:2px;width:22px;height:22px;margin-left:-11px;transform:rotate(90deg);fill:var(--ink);transition:left .5s cubic-bezier(.3,.7,.3,1)}
+.route .flown{transition:width .5s cubic-bezier(.3,.7,.3,1)}
+.route .stop{transition:background-color .3s .2s,border-color .3s .2s}
 .icon-filter{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:var(--surface-2);color:var(--ink);display:grid;place-items:center}
 .icon-filter svg{width:18px;height:18px}
 .stack{flex:none;height:436px;margin-top:30px;position:relative;z-index:2}
@@ -423,7 +425,7 @@ kbd{background:#fff;border-color:var(--line)}
 .hint-pill{background:var(--navy);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;border-radius:4px}
 .scene-name{font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
 .dots i.on{background:var(--accent)}
-@media (prefers-reduced-motion:reduce){.jitter{animation:none}.card-inner,.sheet,.toast{transition:none}.bubble{animation:none}}
+@media (prefers-reduced-motion:reduce){.jitter{animation:none}.card-inner,.sheet,.toast,.route .plane,.route .flown{transition:none}.bubble{animation:none}}
 </style>
 
 <div class="page">
@@ -800,7 +802,7 @@ function postFront(id, p, withText){
 }
 function cardHTML(id, depth){
   const e=E[id], c=S.cards[id], p=photoFor(id), im=IMG[p.img], n=S.session?S.session.done+1:1;
-  if(depth>0) return `<div class="card behind" data-id="${id}" aria-hidden="true" style="transform:scale(${1-depth*.04})"><div class="card-inner">${postFront(id,p,false)}</div></div>`;
+  if(depth>0) return `<div class="card behind" data-id="${id}" aria-hidden="true" style="transform:scale(${1-depth*.04})"><div class="card-inner">${postFront(id,p,true)}</div></div>`;
   return `<div class="card" data-id="${id}">
     <div class="card-inner">
       ${postFront(id,p,true)}
@@ -816,15 +818,26 @@ function cardHTML(id, depth){
     <div class="stamp good">${t('got')} ✓</div><div class="stamp again">${t('again')} ✕</div><div class="stamp next">${t('next')} →</div>
   </div>`;
 }
+const stopAt = (N,k) => N>1?`calc(9px + (100% - 18px) * ${k/(N-1)})`:'50%';
+const flownW = (N,k) => N>1?`calc((100% - 18px) * ${k/(N-1)})`:'0px';
+// drawn at the previous stop (s.planeI); renderSession then glides it to the current one
 function passHTML(s){
-  const N=s.total, i=Math.min(s.done,N-1), at=k=>N>1?`calc(9px + (100% - 18px) * ${k/(N-1)})`:'50%';
+  const N=s.total, i=s.planeI ?? Math.min(s.done,N-1);
   return `<div class="pass" role="group" aria-label="${t('round')} ${S.round}, card ${s.done+1} of ${N}">
       <div class="stub"><span class="mono">${t('round')}</span><b>${String(S.round).padStart(2,'0')}</b></div>
-      <div class="main"><div class="route" aria-hidden="true"><span class="track"></span><span class="flown" style="width:${N>1?`calc((100% - 18px) * ${i/(N-1)})`:'0'}"></span>
-          ${Array.from({length:N},(_,k)=>`<i class="stop ${k<i?'passed':k===i?'here':''}" style="left:${at(k)}"></i>`).join('')}
-          <svg class="plane" style="left:${at(i)}" viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></div>
+      <div class="main"><div class="route" aria-hidden="true"><span class="track"></span><span class="flown" style="width:${flownW(N,i)}"></span>
+          ${Array.from({length:N},(_,k)=>`<i class="stop ${k<i?'passed':k===i?'here':''}" style="left:${stopAt(N,k)}"></i>`).join('')}
+          <svg class="plane" style="left:${stopAt(N,i)}" viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></div>
         <button class="icon-filter" id="filterBtn" aria-label="${t('filter')}">${I.settings}</button></div>
     </div>`;
+}
+function glidePlane(s){
+  const N=s.total, to=Math.min(s.done,N-1), from=s.planeI; s.planeI=to;
+  if(from===undefined||from===to) return;
+  const r=view.querySelector('.route'); if(!r) return;
+  void r.offsetWidth; // commit the old stop so the change below transitions
+  r.querySelector('.plane').style.left=stopAt(N,to); r.querySelector('.flown').style.width=flownW(N,to);
+  r.querySelectorAll('.stop').forEach((el,k)=>el.className=`stop ${k<to?'passed':k===to?'here':''}`);
 }
 const layoutStack = st => st.querySelectorAll('.photo').forEach(ph=>layoutPhoto(ph));
 function renderSession(){
@@ -840,7 +853,7 @@ function renderSession(){
       <button class="cbtn undo" id="bUndo" aria-label="Undo" ${s.history.length?'':'disabled'}>${I.undo}</button>
       <button class="cbtn good" id="bGood">${t('gotBtn')}${I.plane}</button>
     </div></div>`;
-  $('#filterBtn').onclick=openFilter;
+  $('#filterBtn').onclick=openFilter; glidePlane(s);
   const stack=$('#stack'); layoutStack(stack);
   const card=stack.querySelector('.card:not(.behind)');
   const nearest=[...stack.querySelectorAll('.card.behind')].pop()||null;
@@ -904,7 +917,7 @@ function act(ev,card,behind){
       (s.pre==='again'?stamps.next:(sign>0?stamps.good:stamps.again)).style.opacity=1;
       const dy=parseFloat((card.style.transform.match(/,\s*(-?[\d.]+)px/)||[])[1])||0;
       card.style.transition='transform .26s ease-out'; card.style.transform=`translate(${sign*1.5*w}px,${dy}px) rotate(${sign*24}deg)`;
-      if(behind){ behind.style.transition='transform .26s'; behind.style.transform='none'; }
+      if(behind){ behind.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)'; behind.style.transform='none'; }
       setTimeout(()=>{
         busy=false; s.queue.shift();
         if(f.requeue){ const n=s.queue.length; s.queue.splice(n===0?0:Math.min(n,3+Math.floor(Math.random()*3)),0,id); } else s.done++;
