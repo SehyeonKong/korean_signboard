@@ -578,6 +578,44 @@ kbd{background:#fff;border-color:var(--line)}
 .arr .blurb{color:#F7E7B8}
 .pass .route .dest,.arr .next .disc{background:#29325A;border-color:#3D4874;color:var(--ink)}
 }
+.onb{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:12px;padding:22px 16px 18px;background-color:var(--app);background-image:var(--gr);color:var(--g-ink)}
+.onb-top{display:flex;align-items:center;justify-content:space-between;min-height:32px}
+.onb-top .mono{color:var(--g-muted)}
+.onb-skip{font-size:13px;font-weight:600;color:var(--g-ink);text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
+.onb-body{flex:1;min-height:0;display:flex;align-items:center}
+.onb-card{width:100%;display:flex;flex-direction:column;gap:10px;padding:22px 20px;color:var(--ink)}
+.onb-card h2{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+.onb-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+.onb-card .mono{color:var(--accent)}
+.onb-card .ill{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 0 8px;min-height:150px;justify-content:center}
+.onb-plate{font-family:var(--f-display);font-size:56px;line-height:1;background:var(--signal);color:var(--signal-ink);padding:12px 20px 8px;border-radius:12px;box-shadow:var(--shadow)}
+.onb-flip{display:flex;align-items:center;gap:10px}
+.onb-flip .mini{width:92px;height:116px;border-radius:10px;border:4px solid transparent;background:linear-gradient(var(--pass),var(--pass)) padding-box,var(--airmail) border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:var(--shadow-sm)}
+.onb-flip .mini b{font-size:24px} .onb-flip .mini span{font-size:12px;color:var(--muted)}
+.onb-flip .front .ph{width:62px;height:38px;border-radius:4px;background:linear-gradient(135deg,#3B6FB6,#7FA8D9)}
+.onb-flip .onb-arrow svg{width:22px;height:22px;color:var(--muted)}
+.onb-swipe{display:flex;gap:10px} .onb-swipe span{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:14px}
+.onb-swipe svg{width:14px;height:14px}
+.onb-swipe .ag{color:var(--again);border:2px solid var(--again)} .onb-swipe .gt{color:var(--good);border:2px solid var(--good)}
+.onb-ticket{display:flex;align-items:center;gap:10px;background:var(--pass);border-radius:10px;padding:8px 12px 8px 8px;box-shadow:var(--shadow-sm);width:100%;max-width:270px}
+.onb-ticket .no{font-family:var(--f-mono);font-weight:700;font-size:18px;background:var(--accent);color:#fff;border-radius:6px;padding:6px 8px}
+.onb-ticket .line{position:relative;flex:1;display:flex;justify-content:space-between;align-items:center}
+.onb-ticket .line i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line);background:var(--pass)} .onb-ticket .line i.on{background:var(--accent);border-color:var(--accent)}
+.onb-ticket .pl{position:absolute;left:58%;top:50%;transform:translate(-50%,-55%);color:var(--navy)} .onb-ticket .pl svg{width:18px;height:18px}
+.onb-stops{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink)} .onb-stops .dash{width:40px;border-top:2px dashed var(--muted)}
+.onb-cam{display:flex;flex-direction:column;align-items:center;gap:8px}
+.onb-cam .sign{width:210px;height:120px;border-radius:10px;background:#1B2333;display:grid;place-items:center}
+.onb-cam .board{position:relative;font-weight:700;font-size:22px;color:#111;background:#F1D34B;padding:8px 18px;border-radius:4px;box-shadow:inset 0 -3px 0 var(--c-medical)}
+.onb-cam .board i{position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1.5px solid var(--c-medical);color:#14213D} .onb-cam .board i svg{width:11px;height:11px}
+.onb-cam .cap{font-size:12px;color:var(--muted)}
+.onb-opts{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.onb-opt{display:flex;flex-direction:column;gap:2px;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.onb-opt b{font-size:15.5px} .onb-opt span{font-size:12.5px;color:var(--muted)}
+.onb-opt[aria-checked="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.onb-foot{display:flex;flex-direction:column;align-items:center;gap:12px}
+.onb-foot .dots{display:flex;gap:6px} .onb-foot .dots i{width:7px;height:7px;border-radius:50%;background:var(--g-line)} .onb-foot .dots i.on{background:var(--accent)}
+.onb-btns{display:flex;gap:10px;width:100%} .onb-btns .btn{flex:1}
+.onb-btns .btn[disabled]{opacity:.45;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){.jitter{animation:none}.card-inner,.sheet,.toast,.route .plane,.route .flown{transition:none}.plate,.qbadge{animation:none}}
 </style>
 
@@ -849,6 +887,10 @@ LOCAL.forEach(({box,...e})=>{
   ENTRIES.push({...e,photos:[{img:key,box}]});
 });
 const E = Object.fromEntries(ENTRIES.map(e=>[e.id,e]));
+// basic = survival signs a first-time visitor meets from day one (PRD FR-ONBOARD-04)
+const BASIC = new Set(['ipgukjang','naganeungot','chulgu','garatanun','chulbal','dochak','hwajangsil','hwanjeon','gwangwang','yakguk','gs25',
+  'ipguksimsa','suhamul','arex','maepyoso','churipgeumji','pyeonuijeom','jeongnyujang']);
+ENTRIES.forEach(e=>{ e.basic=BASIC.has(e.id); });
 const CATS = {transit:['Transit & airport','交通·机场','--c-transit'],info:['Useful signs','实用标志','--c-info'],food:['Food','餐饮','--c-food'],medical:['Medical','医疗','--c-medical'],services:['Services','生活服务','--c-services'],chain:['Chains','连锁店','--c-chain']};
 const PLACE_CATS = new Set(['food','medical','services','chain']);
 // camera scenes: one entry per OCR line (DESIGN 3.5). box = unrotated rect (0~1), a = tilt in degrees,
@@ -898,7 +940,14 @@ const T = {
       say:'Say it here',photo:'Photo',got:'GOT IT',again:'AGAIN',next:'NEXT',deviceVoice:'Device voice for now (studio voice coming soon)',
       doneTitle:'Nice work',firstTry:'right first try',relearned:'needed a second look',reviewTomorrow:'to review tomorrow',studyMore:'Learn 10 more',openCam:'Find signs with the camera',allDone:'You\'ve seen every card for now.',
       filter:'Cards',all:'All cards',favs:'Favorites',street:'My Street',travel:'Transit & airport',apply:'Apply',
-      hold:'Point at Korean text',moving:'Hold still to translate…',original:'Original',inDeckOnly:'In your deck',theme:'Theme',themeD:'Match device follows your phone\'s light or dark setting',th_light:'Light',th_dark:'Dark',th_system:'Match device',quizHint:'Tap a ? to guess what the sign means',mtLabel:'Machine translation',dlTitle:'Download translation (≈30 MB)',dlD:'Until then, only signs in our dictionary are translated.',dlBtn:'Download',dlBusy:'Downloading…',dlDone:'Translation ready',similar:'Similar signs',back:'Back',stable:'Stable time',stableD:'How long text must stay still before it is translated',model:'Translation model',modelReady:'Korean → English · Downloaded (≈30 MB)',modelMissing:'Not downloaded. Get it from the camera.',del:'Delete',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
+      hold:'Point at Korean text',moving:'Hold still to translate…',original:'Original',inDeckOnly:'In your deck',introTitle:'How Ganpan works',skipIntro:'Skip',next:'Next',done:'Done',close:'Close',startTrip:'Start my trip',skipQ:'Skip this question',
+      introKick0:'Welcome',introT0:'Learn Korean from street signs',introB0:'For travelers who can read Hangul. Learn what shops and signs mean, and what to say there.',
+      introKick1:'Cards',introT1:'Tap to flip, swipe to sort',introB1:'Swipe right if you knew it. Swipe left to see it again a few cards later.',
+      introKick2:'Your trip',introT2:'10 cards = one flight',introB2:'Finish a round to land at the next stop on your Korea trip and earn up to three stars.',
+      introKick3:'Camera',introT3:'Point your camera at a sign',introB3:'Korean text is covered with a translation. Tap a sign with the book mark to learn it.',introCamCap:'약국 → Pharmacy',
+      visitKick:'One question',visitQ:'How many times have you been to Korea?',visitD:'We use this to choose which signs come first. You can change it in Settings.',
+      vs_first:'First time',vs_once:'Once before',vs_repeat:'Twice or more',vh_first:'Airport, subway and toilet signs come first',vh_once:'A mix, with more shops and food',vh_repeat:'Basic signs start as already known',
+      visitQ2:'Trips to Korea',visitD2:'Decides which signs come first',visitKnown:'{n} basic signs marked as known',visitSaved:'Applies from your next round',introAgain:'Show intro again',introAgainD:'The 4 cards you saw on first launch',show:'Show',theme:'Theme',themeD:'Match device follows your phone\'s light or dark setting',th_light:'Light',th_dark:'Dark',th_system:'Match device',quizHint:'Tap a ? to guess what the sign means',mtLabel:'Machine translation',dlTitle:'Download translation (≈30 MB)',dlD:'Until then, only signs in our dictionary are translated.',dlBtn:'Download',dlBusy:'Downloading…',dlDone:'Translation ready',similar:'Similar signs',back:'Back',stable:'Stable time',stableD:'How long text must stay still before it is translated',model:'Translation model',modelReady:'Korean → English · Downloaded (≈30 MB)',modelMissing:'Not downloaded. Get it from the camera.',del:'Delete',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
       add:'Add to deck',inDeck:'In deck · add this photo',added:'Added to My Street',photoAdded:'Photo added',studyFirst:'Add and study it first',
       quizQ:'What does this sign mean?',correct:'Correct!',wrong:'Not quite.',saveLater:'Save for later',saved:'Saved for later',unknownDesc:'We can\'t explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.',
       readAs:'Read as',decks:'Decks',unknown:'Unknown',noFav:'No favorites yet. Tap the star on a card.',noStreet:'Nothing here yet. Add signs from the camera.',noUnknown:'Signs we couldn\'t explain will show up here.',
@@ -910,7 +959,14 @@ const T = {
       say:'在这里这样说',photo:'照片',got:'记住了',again:'再来',next:'下一张',deviceVoice:'暂用设备语音（专业配音即将上线）',
       doneTitle:'做得好',firstTry:'一次答对',relearned:'需要再看一遍',reviewTomorrow:'明天复习',studyMore:'再学10张',openCam:'用相机找招牌',allDone:'目前所有卡片都学过了。',
       filter:'卡片',all:'全部',favs:'收藏',street:'街头卡片',travel:'交通·机场',apply:'应用',
-      hold:'对准韩文',moving:'保持不动即可翻译…',original:'原文',inDeckOnly:'已在卡组中',theme:'主题',themeD:'“跟随系统”会随手机的浅色/深色设置变化',th_light:'浅色',th_dark:'深色',th_system:'跟随系统',quizHint:'点“?”猜猜招牌的意思',mtLabel:'机器翻译',dlTitle:'下载翻译模型（约30 MB）',dlD:'下载前只翻译词典里的招牌。',dlBtn:'下载',dlBusy:'下载中…',dlDone:'翻译已就绪',similar:'相似招牌',back:'返回',stable:'稳定时间',stableD:'文字保持多久不动后开始翻译',model:'翻译模型',modelReady:'韩语 → 中文 · 已下载（约30 MB）',modelMissing:'未下载。可在相机里下载。',del:'删除',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
+      hold:'对准韩文',moving:'保持不动即可翻译…',original:'原文',inDeckOnly:'已在卡组中',introTitle:'使用说明',skipIntro:'跳过',next:'下一步',done:'完成',close:'关闭',startTrip:'开始旅程',skipQ:'跳过这个问题',
+      introKick0:'欢迎',introT0:'从街头招牌学韩语',introB0:'适合能读韩文的旅行者。学习招牌和店铺的意思，以及在那里该怎么说。',
+      introKick1:'卡片',introT1:'点一下翻面，滑动分类',introB1:'认识就向右滑，不认识就向左滑，过几张会再出现。',
+      introKick2:'你的旅程',introT2:'10张卡片 = 一次飞行',introB2:'学完一轮就会飞到韩国旅程的下一站，最多获得三颗星。',
+      introKick3:'相机',introT3:'用相机对准招牌',introB3:'韩文会被翻译覆盖。点带书本标记的招牌就能学习。',introCamCap:'약국 → 药店',
+      visitKick:'一个问题',visitQ:'你来过韩国几次？',visitD:'我们会据此决定先学哪些招牌，之后可以在设置里修改。',
+      vs_first:'第一次',vs_once:'来过一次',vs_repeat:'两次以上',vh_first:'先学机场、地铁和洗手间等标志',vh_once:'混合学习，店铺和美食更多',vh_repeat:'基础标志直接算作已认识',
+      visitQ2:'来韩国的次数',visitD2:'决定先学哪些招牌',visitKnown:'已把{n}个基础标志标为认识',visitSaved:'从下一轮开始生效',introAgain:'再看一遍使用说明',introAgainD:'首次打开时看到的4张说明',show:'查看',theme:'主题',themeD:'“跟随系统”会随手机的浅色/深色设置变化',th_light:'浅色',th_dark:'深色',th_system:'跟随系统',quizHint:'点“?”猜猜招牌的意思',mtLabel:'机器翻译',dlTitle:'下载翻译模型（约30 MB）',dlD:'下载前只翻译词典里的招牌。',dlBtn:'下载',dlBusy:'下载中…',dlDone:'翻译已就绪',similar:'相似招牌',back:'返回',stable:'稳定时间',stableD:'文字保持多久不动后开始翻译',model:'翻译模型',modelReady:'韩语 → 中文 · 已下载（约30 MB）',modelMissing:'未下载。可在相机里下载。',del:'删除',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
       add:'加入卡组',inDeck:'已在卡组 · 添加这张照片',added:'已加入街头卡片',photoAdded:'照片已添加',studyFirst:'加入并优先学习',
       quizQ:'这个标志是什么意思？',correct:'答对了！',wrong:'不太对。',saveLater:'稍后再看',saved:'已保存',unknownDesc:'暂时无法解释这个招牌。保存后，词典更新收录它时会自动匹配。',
       readAs:'识别为',decks:'卡组',unknown:'未收录',noFav:'还没有收藏。点卡片上的星标。',noStreet:'这里还是空的。用相机添加招牌吧。',noUnknown:'无法解释的招牌会显示在这里。',
@@ -1016,6 +1072,16 @@ const S = { locale:'en', tab:'learn', round:0, stop:0, trip:{}, view:'session', 
 try{ const l=localStorage.getItem('ganpan.locale'); if(l==='zh'||l==='en') S.locale=l; }catch(e){}
 // Theme setting (FR-SET-01): light | dark | system. The dark styles live in @media (prefers-color-scheme: dark)
 // blocks; forcing a theme just rewrites those blocks' media query (all = always on, not all = off).
+S.visit=null; S.onboarded=false;
+try{ const v=localStorage.getItem('ganpan.visit'); if(['first','once','repeat'].includes(v)) S.visit=v; S.onboarded=localStorage.getItem('ganpan.onboarded')==='1'; }catch(e){}
+// repeat visitors: basic signs they have not seen yet start as known (review, due in 7 days). Cards already seen stay as they are.
+function applyVisit(v){
+  S.visit=v; try{ v?localStorage.setItem('ganpan.visit',v):localStorage.removeItem('ganpan.visit'); }catch(e){}
+  if(v!=='repeat') return 0;
+  let n=0; const now=Date.now();
+  ENTRIES.forEach(e=>{ const c=S.cards[e.id]; if(e.basic&&c&&c.phase==='new'){ c.phase='review'; c.ivl=7; c.due=now+7*86400000; c.reps=1; n++; } });
+  return n;
+}
 S.theme='system';
 try{ const th=localStorage.getItem('ganpan.theme'); if(th==='light'||th==='dark'||th==='system') S.theme=th; }catch(e){}
 const darkRules=[];
@@ -1139,7 +1205,13 @@ function buildQueue(){
   const local=ids.filter(id=>isNew(id)&&E[id].stop===here);
   const missed=ids.filter(id=>isNew(id)&&E[id].stop&&E[id].stop!==here&&reached.has(E[id].stop));
   const general=ids.filter(id=>isNew(id)&&!E[id].stop);
-  let queue=[...pri,...local,...due,...missed,...general].slice(0,ROUND);
+  // visit experience (FR-ONBOARD-04): first = basic signs right after this stop's cards and reviews;
+  // once / repeat / skipped = basic signs go to the back of the general deck
+  const isB=id=>E[id].basic, notB=id=>!E[id].basic;
+  const order = S.visit==='first'
+    ? [...pri,...local,...due,...missed.filter(isB),...general.filter(isB),...missed.filter(notB),...general.filter(notB)]
+    : [...pri,...local,...due,...missed,...general.filter(notB),...general.filter(isB)];
+  let queue=order.slice(0,ROUND);
   // a short round is topped up with cards already seen, soonest-due first, as an early review
   if(queue.length&&queue.length<ROUND) queue=[...queue,...ids.filter(id=>!queue.includes(id)&&S.cards[id].phase!=='new').sort((a,b)=>S.cards[a].due-S.cards[b].due)].slice(0,ROUND);
   return {pri,queue};
@@ -1435,7 +1507,7 @@ function renderArrive(){
   $('#nextFlight').onclick=()=>{ S.stop=(m.stop+1)%STOPS.length; S.lastSummary=null; S.view='route'; render(); };
 }
 document.addEventListener('keydown',e=>{
-  if(S.tab!=='learn'||S.view!=='session'||!S.session||$('#sheet').classList.contains('on')) return;
+  if($('#onb')||S.tab!=='learn'||S.view!=='session'||!S.session||$('#sheet').classList.contains('on')) return;
   const card=$('#stack .card:not(.behind)'); if(!card) return;
   const b=[...document.querySelectorAll('#stack .card.behind')].pop()||null;
   if(e.key==='ArrowRight'){e.preventDefault();act('right',card,b);}
@@ -1698,6 +1770,8 @@ function renderSettings(){
   view.innerHTML=`<div class="scroll">
     <section class="panel rows"><div class="band"><span>${t('settings')}</span><span class="no">No. 01</span></div>
       <div class="row"><div class="t">${t('lang')}</div><div class="chips"><button class="chip" aria-pressed="${S.locale==='en'}" data-lang="en">English</button><button class="chip" aria-pressed="${S.locale==='zh'}" data-lang="zh">简体中文</button></div></div>
+      <div class="row"><div><div class="t">${t('visitQ2')}</div><div class="d">${t('visitD2')}</div></div><div class="chips">${['first','once','repeat'].map(k=>`<button class="chip" aria-pressed="${(S.visit||'once')===k}" data-visit="${k}">${t('vs_'+k)}</button>`).join('')}</div></div>
+      <div class="row"><div><div class="t">${t('introAgain')}</div><div class="d">${t('introAgainD')}</div></div><button class="chip" id="introAgain">${t('show')}</button></div>
       <div class="row"><div><div class="t">${t('theme')}</div><div class="d">${t('themeD')}</div></div><div class="chips">${['light','dark','system'].map(k=>`<button class="chip" aria-pressed="${S.theme===k}" data-theme="${k}">${t('th_'+k)}</button>`).join('')}</div></div>
       <div class="row"><div><div class="t">${t('stable')}</div><div class="d">${t('stableD')}</div></div><div class="chips">${[200,400,800].map(ms=>`<button class="chip" aria-pressed="${S.stableMs===ms}" data-dwell="${ms}">${ms/1000}s</button>`).join('')}</div></div>
       <div class="row"><div><div class="t">${t('model')}</div><div class="d">${S.cam.model==='ready'?t('modelReady'):t('modelMissing')}</div></div>${S.cam.model==='ready'?`<button class="chip" id="delModel">${t('del')}</button>`:''}</div>
@@ -1711,6 +1785,8 @@ function renderSettings(){
       <button class="btn ghost" id="reset">${t('reset')}</button></section>
   </div>`;
   view.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{S.locale=b.dataset.lang; try{localStorage.setItem('ganpan.locale',S.locale);}catch(e){} document.documentElement.lang=S.locale==='zh'?'zh-Hans':'en'; render();});
+  view.querySelectorAll('[data-visit]').forEach(b=>b.onclick=()=>{ const n=applyVisit(b.dataset.visit); toast(n?t('visitKnown').replace('{n}',n):t('visitSaved')); renderSettings(); });
+  $('#introAgain').onclick=()=>openIntro(true);
   view.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.theme; try{localStorage.setItem('ganpan.theme',S.theme);}catch(e){} applyTheme(); renderSettings();});
   view.querySelectorAll('[data-dwell]').forEach(b=>b.onclick=()=>{S.stableMs=+b.dataset.dwell;renderSettings();});
   if($('#delModel')) $('#delModel').onclick=()=>{S.cam.model='missing';renderSettings();};
@@ -1722,7 +1798,51 @@ const fitDevice=()=>{ const d=$('.device'); d.style.zoom=innerWidth<=520?1:Math.
 fitDevice(); window.addEventListener('resize',fitDevice);
 window.addEventListener('resize',()=>{ if(S.tab==='learn'&&S.session&&!busy){ const st=$('#stack'); if(st) layoutStack(st); } });
 document.documentElement.lang=S.locale==='zh'?'zh-Hans':'en';
+/* ---------- first-run intro + trips-to-Korea question (PRD FR-ONBOARD) ---------- */
+function openIntro(replay){
+  let i=0, pick=null; const N=4;
+  const el=document.createElement('div'); el.id='onb'; el.className='onb'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label',t('introTitle'));
+  $('#app').appendChild(el);
+  const ill=k=>({
+    0:`<div class="onb-plate" lang="ko">간판</div>`,
+    1:`<div class="onb-flip"><div class="mini front"><span class="ph"></span><b lang="ko">약국</b></div><span class="onb-arrow">${I.flip}</span><div class="mini back"><b lang="ko">약국</b><span>Pharmacy</span></div></div>
+       <div class="onb-swipe"><span class="ag">${I.x} ${t('againBtn')}</span><span class="gt">${t('gotBtn')} ${I.check}</span></div>`,
+    2:`<div class="onb-ticket"><span class="no">01</span><span class="line">${Array.from({length:10},(_,k)=>`<i class="${k<6?'on':''}"></i>`).join('')}<span class="pl">${I.plane}</span></span></div>
+       <div class="onb-stops"><span lang="ko">인천공항</span><span class="dash"></span><span lang="ko">차이나타운</span></div>`,
+    3:`<div class="onb-cam"><div class="sign"><span class="board">Pharmacy<i>${I.book}</i></span></div><span class="cap">${t('introCamCap')}</span></div>`
+  })[k];
+  const slide=k=>`<div class="onb-card panel"><div class="ill">${ill(k)}</div><span class="mono">${t('introKick'+k)}</span><h2>${t('introT'+k)}</h2><p>${t('introB'+k)}</p>
+    ${k===0?`<div class="chips" role="group" aria-label="${t('lang')}"><button class="chip" aria-pressed="${S.locale==='en'}" data-l="en">English</button><button class="chip" aria-pressed="${S.locale==='zh'}" data-l="zh">简体中文</button></div>`:''}</div>`;
+  const question=()=>`<div class="onb-card panel"><span class="mono">${t('visitKick')}</span><h2 id="vq">${t('visitQ')}</h2><p>${t('visitD')}</p>
+    <div class="onb-opts" role="radiogroup" aria-labelledby="vq">${['first','once','repeat'].map(k=>`<button class="onb-opt" role="radio" aria-checked="${pick===k}" data-v="${k}"><b>${t('vs_'+k)}</b><span>${t('vh_'+k)}</span></button>`).join('')}</div></div>`;
+  function draw(){
+    const q=i===N;
+    el.innerHTML=`<div class="onb-top"><span class="mono">${q?'':`${i+1} / ${N}`}</span>${q?'':`<button class="onb-skip" id="oSkip">${replay?t('close'):t('skipIntro')}</button>`}</div>
+      <div class="onb-body">${q?question():slide(i)}</div>
+      <div class="onb-foot">${q?'':`<div class="dots" aria-hidden="true">${Array.from({length:N},(_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`}
+        <div class="onb-btns">${i>0?`<button class="btn ghost" id="oBack">${t('back')}</button>`:''}
+        ${q?`<button class="btn primary" id="oStart" ${pick?'':'disabled'}>${t('startTrip')}</button>`:`<button class="btn primary" id="oNext">${i===N-1&&replay?t('done'):t('next')}</button>`}</div>
+        ${q?`<button class="onb-skip" id="oQSkip">${t('skipQ')}</button>`:''}</div>`;
+    el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ S.locale=b.dataset.l; try{localStorage.setItem('ganpan.locale',S.locale);}catch(e){} document.documentElement.lang=S.locale==='zh'?'zh-Hans':'en'; render(); draw(); });
+    el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ pick=b.dataset.v; draw(); el.querySelector(`[data-v="${pick}"]`).focus(); });
+    const go=k=>{ i=k; draw(); };
+    if($('#oNext')) $('#oNext').onclick=()=>{ if(replay&&i===N-1) return finish(); go(i+1); };
+    if($('#oBack')) $('#oBack').onclick=()=>go(i-1);
+    if($('#oSkip')) $('#oSkip').onclick=()=>replay?finish():go(N);
+    if($('#oStart')) $('#oStart').onclick=()=>finish(pick);
+    if($('#oQSkip')) $('#oQSkip').onclick=()=>finish(null);
+  }
+  function finish(v){
+    el.remove();
+    if(replay){ return; }
+    S.onboarded=true; try{ localStorage.setItem('ganpan.onboarded','1'); }catch(e){}
+    applyVisit(v);
+    S.tab='learn'; startSession(); render();
+  }
+  draw();
+}
 startSession();
 render();
+if(!S.onboarded) openIntro(false);
 })();
 </script>
