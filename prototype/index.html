@@ -3,29 +3,29 @@
 <meta name="description" content="Interactive prototype of Ganpan, an app that teaches Korean through street, subway and airport signs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&family=Nanum+Pen+Script&display=swap">
 <style>
-/* Layout: the app opens straight into a full-bleed photo card stack (Tinder-like).
-   Identity: Seoul wayfinding — navy ink, signal yellow highlight, category dots in subway-line colors. */
+/* Layout: the app opens straight into a swipeable card stack.
+   Identity: design E "sign passport" everywhere — passport-page guilloche, navy ink, coral stamp accent,
+   airmail stripes, boarding-pass progress, postcard fronts, visa-page backs, mono labels, handwritten notes.
+   Ground (behind the paper): light = G6 "bright sky", dark = G2 "sunset horizon", following the device setting.
+   Paper pieces (postcard, ticket, sheets, panels): white in light, D1 navy "night paper" in dark. */
 :root{
-  --page:#E4E8EE; --app:#F3F5F8; --surface:#FFFFFF; --surface-2:#EDF0F5; --ink:#0F1B2D; --muted:#5E6A7C; --line:#D9DFE7;
-  --navy:#13284B; --navy-ink:#FFFFFF; --signal:#FFC400; --signal-ink:#1C1500;
-  --good:#16A05D; --again:#EE6A3A; --fav:#FFB800; --danger:#D2483C;
-  --frame:#0A0F17; --cam-bg:#04070B; --bubble:#FFFFFF; --bubble-ink:#0F1B2D;
-  --shadow:0 18px 40px -18px rgba(15,27,45,.45); --shadow-sm:0 4px 14px rgba(15,27,45,.12);
+  --page:#D9E4F1; --app:#E9F0F8; --surface:#FFFFFF; --surface-2:#EEF3F9; --ink:#14213D; --muted:#5D6B85; --line:#D5DEEA;
+  --navy:#14213D; --navy-ink:#FFFFFF; --signal:#E8553A; --signal-ink:#FFFFFF;
+  --good:#0E9F6E; --again:#E8553A; --fav:#E9A100; --danger:#D2483C;
+  --frame:#14213D; --cam-bg:#0B1220;
+  --shadow:0 14px 30px -16px rgba(20,33,61,.55); --shadow-sm:0 6px 16px -10px rgba(20,33,61,.45);
   --c-food:#EF7C1C; --c-medical:#00A5DE; --c-services:#996CAC; --c-chain:#CD7C2F; --c-transit:#00A84D; --c-info:#0052A4;
-  --f-display:"Black Han Sans","IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;
+  --accent:#E8553A; --air:#2A62C9; --pass:#FFFFFF; --gold:#F2C14E; --tag:#FFF4D6; --tag-ink:#5A4300;
+  --guil-a:rgba(42,98,201,.07); --guil-b:rgba(232,85,58,.06);
+  --guilloche:repeating-radial-gradient(circle at 50% 115%,transparent 0 13px,var(--guil-a) 13px 14px),repeating-radial-gradient(circle at -10% 0%,transparent 0 17px,var(--guil-b) 17px 18px);
+  --airmail:repeating-linear-gradient(-45deg,var(--accent) 0 10px,#fff 10px 18px,var(--air) 18px 28px,#fff 28px 36px);
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace; --f-hand:"Nanum Pen Script","IBM Plex Sans KR",cursive;
+  --f-display:"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;
   --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  color-scheme:light;
+  color-scheme:light dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --page:#05080D; --app:#0B111A; --surface:#151E2B; --surface-2:#1C2735; --ink:#EEF2F7; --muted:#97A3B4; --line:#283546;
-  --navy:#C9D8FF; --navy-ink:#0B111A; --frame:#000; --bubble:#151E2B; --bubble-ink:#EEF2F7;
-  --shadow:0 18px 40px -16px rgba(0,0,0,.7); --shadow-sm:0 4px 14px rgba(0,0,0,.4); color-scheme:dark}}
-:root[data-theme="dark"]{
-  --page:#05080D; --app:#0B111A; --surface:#151E2B; --surface-2:#1C2735; --ink:#EEF2F7; --muted:#97A3B4; --line:#283546;
-  --navy:#C9D8FF; --navy-ink:#0B111A; --frame:#000; --bubble:#151E2B; --bubble-ink:#EEF2F7;
-  --shadow:0 18px 40px -16px rgba(0,0,0,.7); --shadow-sm:0 4px 14px rgba(0,0,0,.4); color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -36,7 +36,7 @@ button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 :lang(ko){font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 
 /* page */
-.page{min-height:100%;display:flex;align-items:center;justify-content:center;gap:64px;padding-block:24px;padding-inline:24px}
+.page{min-height:100%;display:flex;align-items:center;justify-content:center;gap:64px;padding-block:12px;padding-inline:24px}
 .intro{max-width:340px;display:flex;flex-direction:column;gap:18px}
 .wordmark{display:flex;align-items:center;gap:12px}
 .wordmark .plate{font-family:var(--f-display);font-size:44px;line-height:1;background:var(--signal);color:var(--signal-ink);padding:8px 14px 4px;border-radius:10px}
@@ -49,12 +49,12 @@ button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--surface)}
 .note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 
-.device{width:392px;height:min(840px,calc(100vh - 48px));min-height:660px;border:11px solid var(--frame);border-radius:50px;overflow:hidden;position:relative;background:var(--app);box-shadow:0 40px 80px -30px rgba(10,20,40,.55);flex-shrink:0}
+.device{width:412px;height:866px;flex-shrink:0;border:11px solid var(--frame);border-radius:50px;overflow:hidden;position:relative;background:var(--app);box-shadow:0 40px 80px -30px rgba(10,20,40,.55);flex-shrink:0}
 .statusbar{height:36px;display:flex;align-items:center;justify-content:space-between;padding-inline:28px;font-size:13px;font-weight:600;background:var(--app)}
 .statusbar.dark{background:var(--cam-bg);color:#fff}
 .app{position:absolute;inset:36px 0 0 0;display:flex;flex-direction:column;background:var(--app)}
 @media (max-width:880px){.intro{display:none}.page{padding:0;gap:0}}
-@media (max-width:520px){.device{width:100%;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}.statusbar{display:none}.app{inset:0}}
+@media (max-width:520px){.device{width:100%;height:100dvh;min-height:0;zoom:1!important;border:0;border-radius:0;box-shadow:none}.statusbar{display:none}.app{inset:0}}
 
 /* header + tabs */
 .topbar{display:flex;align-items:center;gap:10px;padding:10px 16px 6px}
@@ -93,64 +93,119 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .pill.street{background:var(--navy);color:var(--navy-ink)}
 .thumb{width:100%;aspect-ratio:4/3;border-radius:12px;background-color:#1d2633;background-repeat:no-repeat}
 
-/* learn */
-.learn{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 14px 12px;gap:12px}
-.bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin:0 2px}
-.bar i{display:block;height:100%;background:var(--navy);border-radius:3px;transition:width .3s}
-.stack{flex:1;position:relative;min-height:0}
-.card{position:absolute;inset:0 0 30px 0;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;will-change:transform}
+.kbox{position:absolute;border:3px dashed var(--accent);border-radius:10px;box-shadow:0 0 0 2px rgba(255,255,255,.85);pointer-events:none}
+/* learn — design E: sign passport */
+.learn{position:absolute;inset:0;display:flex;flex-direction:column;padding:4px 14px 12px;gap:10px;background-color:var(--app);background-image:repeating-radial-gradient(circle at 50% 115%,transparent 0 13px,var(--guil-a) 13px 14px),repeating-radial-gradient(circle at -10% 0%,transparent 0 17px,var(--guil-b) 17px 18px)}
+.learn>*{position:relative}
+.horizon{flex:1;min-height:0;z-index:0}
+.horizon .skyline{position:absolute;left:-14px;bottom:-76px;width:calc(100% + 28px);height:196px;color:var(--ink);opacity:.12;pointer-events:none}
+.pass{display:flex;height:62px;flex-shrink:0;background:var(--pass);border-radius:14px;box-shadow:var(--shadow-sm)}
+.pass::before,.pass::after{content:"";position:absolute;left:58px;width:16px;height:16px;border-radius:50%;background:var(--app)}
+.pass::before{top:-8px} .pass::after{bottom:-8px}
+.pass .stub{width:66px;border-radius:14px 0 0 14px;background:var(--accent);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.pass .stub .mono{font-size:8px}
+.pass .stub b{font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.mono{font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.pass .main{flex:1;min-width:0;padding:0 10px 0 16px;border-left:2px dashed var(--line);display:flex;align-items:center;gap:12px}
+.route{position:relative;flex:1;height:28px}
+.route .track{position:absolute;left:9px;right:9px;top:13px;border-top:2px dashed var(--line)}
+.route .flown{position:absolute;left:9px;top:13px;border-top:2px solid var(--accent)}
+.route .stop{position:absolute;top:10px;width:8px;height:8px;margin-left:-4px;border-radius:50%;box-sizing:border-box;background:var(--pass);border:2px solid #B7C3D6}
+.route .stop.passed{background:var(--accent);border-color:var(--accent)}
+.route .stop.here{opacity:0}
+.route .plane{position:absolute;top:2px;width:22px;height:22px;margin-left:-11px;transform:rotate(90deg);fill:var(--ink);transition:left .5s cubic-bezier(.3,.7,.3,1)}
+.route .flown{transition:width .5s cubic-bezier(.3,.7,.3,1)}
+.route .stop{transition:background-color .3s .2s,border-color .3s .2s}
+.icon-filter{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:var(--surface-2);color:var(--ink);display:grid;place-items:center}
+.icon-filter svg{width:18px;height:18px}
+.stack{flex:none;height:452px;margin-top:30px;position:relative;z-index:2}
+.card{position:absolute;inset:0 0 22px 0;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;will-change:transform}
 .card.behind{pointer-events:none}
+.card.behind.arrive{animation:arrive .3s ease-out both}
+@keyframes arrive{from{opacity:0}}
 .card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.3,.7,.3,1)}
 .card.flipped .card-inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:#151c27}
-.face.back{transform:rotateY(180deg);background:var(--surface);display:flex;flex-direction:column}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:var(--pass)}
+.face.back{transform:rotateY(180deg);display:flex;flex-direction:column}
 .photo{position:absolute;inset:0;overflow:hidden;background:#151c27}
 .photo .blur{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(.55) saturate(1.2)}
 .photo img{position:absolute;max-width:none;display:block;pointer-events:none}
-.kbox{position:absolute;border:3px solid var(--signal);border-radius:8px;box-shadow:0 0 0 2000px rgba(5,10,20,.32),0 0 18px rgba(255,196,0,.55);pointer-events:none}
-.shade{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(6,10,18,.88));pointer-events:none}
-.front-text{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 22px;color:#fff;display:flex;flex-direction:column;gap:6px}
-.front-text .q{font-size:26px;font-weight:700;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
-.front-text .hint{font-size:13px;opacity:.8;display:flex;align-items:center;gap:6px}
-.front-text .hint svg{width:16px;height:16px}
-.cat{position:absolute;top:14px;left:14px;z-index:4;height:30px;padding:0 12px 0 10px;border-radius:15px;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#fff;background:rgba(8,14,24,.55);backdrop-filter:blur(8px)}
-.cat .dot{width:9px;height:9px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
-.star{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(8,14,24,.5);color:#fff;z-index:6;backdrop-filter:blur(8px)}
-.star svg{width:24px;height:24px}
+/* front: airmail postcard */
+.post{border:6px solid transparent;background:linear-gradient(var(--pass),var(--pass)) padding-box,repeating-linear-gradient(-45deg,var(--accent) 0 10px,var(--pass) 10px 18px,var(--air) 18px 28px,var(--pass) 28px 36px) border-box;display:flex;flex-direction:column;gap:10px;padding:12px}
+.post-photo{position:relative;flex:1;min-height:0;border-radius:10px;overflow:hidden}
+.tag{position:absolute;left:10px;top:12px;z-index:2;height:28px;padding:0 12px 0 8px;display:inline-flex;align-items:center;gap:6px;background:var(--tag);color:var(--tag-ink);border-radius:4px 14px 14px 4px;transform:rotate(-6deg);box-shadow:0 2px 6px rgba(20,33,61,.3)}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}
+.post-text{flex-shrink:0;min-height:120px;padding-right:112px;display:flex;flex-direction:column;gap:3px}
+.post-text .cap{color:var(--muted)}
+.post-text .hand{font-family:var(--f-hand);font-size:24px;line-height:1;color:var(--air)}
+.post-text .q{font-family:var(--f-hand);font-size:31px;line-height:1;color:var(--ink);text-wrap:balance}
+.post-text .q:lang(zh){font-family:var(--f-body);font-size:19px;font-weight:700;line-height:1.3}
+.post-text .hint{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:2px}
+.post-text .hint svg{width:14px;height:14px}
+.pstamp{position:absolute;right:16px;bottom:100px;width:76px;height:88px;padding:6px;box-sizing:border-box;background:radial-gradient(circle,transparent 2.6px,#fff 3.2px) -4px -4px/9px 9px;filter:drop-shadow(0 3px 4px rgba(20,33,61,.35));transform:rotate(5deg);pointer-events:none}
+.pstamp>div{width:100%;height:100%;background:var(--accent);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 0 3px;box-sizing:border-box;font-family:var(--f-mono);font-size:8px;font-weight:700;letter-spacing:.12em}
+.pstamp svg{width:30px;height:30px}
+.pmark{position:absolute;right:2px;bottom:74px;width:124px;height:64px;color:var(--ink);opacity:.7;pointer-events:none}
+.star{position:absolute;top:26px;right:26px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--pass);color:var(--ink);z-index:6;box-shadow:0 2px 6px rgba(20,33,61,.25)}
+.star svg{width:22px;height:22px}
 .star.on{color:var(--fav)}
 .star.pop svg{animation:pop .24s ease}
 @keyframes pop{50%{transform:scale(1.4)}}
-.strip{position:relative;height:30%;flex-shrink:0;overflow:hidden;background:#151c27}
-.back-body{flex:1;overflow-y:auto;padding:16px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.card.flipped .star{top:0;right:8px;width:44px;height:34px;border-radius:0;background:transparent;color:#fff;box-shadow:none}
+.card.flipped .star svg{width:20px;height:20px}
+/* back: visa page */
+.visa-band{height:34px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#14213D;color:#fff}
+.visa-band .no{color:var(--gold);margin-right:40px}
+.visa-body{flex:1;overflow-y:auto;padding:20px 20px 16px;display:flex;flex-direction:column;gap:18px}
+.ans{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ans .kw{font-family:var(--f-body);font-size:var(--kws,60px);font-weight:700;line-height:1.05;letter-spacing:-.02em;word-break:keep-all}
+.ans .lbl{font-size:22px;margin-top:4px}
+.ring{width:96px;height:96px;flex-shrink:0;transform:rotate(-14deg);color:var(--accent)}
+.sec{display:flex;align-items:center;gap:14px;padding-top:16px;border-top:1.5px dashed var(--line)}
+.sec-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sec-txt .mono{color:var(--muted);font-size:11px}
+.sec-txt .mono.accent{color:var(--accent)}
+.sec .ro{font-size:22px;font-weight:700}
+.sec .pr{font-size:14px;color:var(--muted)}
+.sec .pr b{color:var(--ink)}
+.s-ko{font-size:20px;font-weight:700}
+.s-tr{font-size:14.5px;color:var(--muted)}
+.play{width:54px;height:54px;border-radius:50%;background:var(--ink);color:#FFFFFF;display:grid;place-items:center;flex-shrink:0}
+.play svg{width:22px;height:22px}
+.play.accent{background:var(--accent);color:#fff}
+.play.accent svg{width:18px;height:18px;margin-left:2px}
+.play.busy{animation:pulse .45s ease-in-out 2}
+@keyframes pulse{50%{transform:scale(.9)}}
+.visa-foot{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+.voice-note,.credit{font-size:11px;color:var(--muted)}
+/* swipe feedback stamps */
+.stamp{position:absolute;top:110px;z-index:7;padding:6px 14px;border:4px double;border-radius:10px;font-family:var(--f-mono);font-weight:700;font-size:22px;letter-spacing:.1em;opacity:0;pointer-events:none;background:rgba(255,255,255,.92)}
+.stamp.good{left:24px;color:var(--good);transform:rotate(-14deg)}
+.stamp.again{right:24px;color:var(--again);transform:rotate(14deg)}
+.stamp.next{left:50%;margin-left:-62px;color:#13284B;transform:rotate(-6deg)}
+/* entry block (deck & camera sheets) */
 .kw-row{display:flex;align-items:center;gap:14px}
 .kw-col{flex:1;min-width:0}
 .kw{font-family:var(--f-display);font-size:48px;line-height:1.05;letter-spacing:.01em;word-break:keep-all}
 .roman{font-size:14px;color:var(--muted)}
-.play{width:56px;height:56px;border-radius:50%;background:var(--signal);color:var(--signal-ink);display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 16px -6px rgba(255,180,0,.8)}
-.play svg{width:24px;height:24px;margin-left:3px}
-.play.sm{width:38px;height:38px;box-shadow:none}
-.play.sm svg{width:17px;height:17px}
-.play.busy{animation:pulse .45s ease-in-out 2}
-@keyframes pulse{50%{transform:scale(.9)}}
 .lbl{font-size:21px;font-weight:700;letter-spacing:-.01em}
 .meaning{margin:0;color:var(--muted);font-size:14.5px}
 .say{background:var(--surface-2);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
 .say .cap{grid-column:1/-1;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
-.say .s-ko{font-size:17px;font-weight:700}
-.say .s-tr{font-size:13.5px;color:var(--muted);grid-column:1}
+.say .s-ko{font-size:17px}
+.say .s-tr{font-size:13.5px;grid-column:1}
 .say .play{grid-row:2/4;grid-column:2}
-.voice-note{font-size:11px;color:var(--muted)}
-.credit{font-size:11px;color:var(--muted);margin-top:auto;padding-top:4px}
-.stamp{position:absolute;top:70px;z-index:7;padding:6px 14px;border:4px solid;border-radius:12px;font-weight:800;font-size:26px;letter-spacing:.05em;opacity:0;pointer-events:none;background:rgba(255,255,255,.92)}
-.stamp.good{left:24px;color:var(--good);transform:rotate(-14deg)}
-.stamp.again{right:24px;color:var(--again);transform:rotate(14deg)}
-.stamp.next{left:50%;margin-left:-62px;color:#13284B;transform:rotate(-6deg)}
-.controls{display:flex;justify-content:center;align-items:center;gap:26px;position:relative;z-index:10;flex-shrink:0}
-.cbtn{width:64px;height:64px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-sm),0 0 0 1px var(--line);display:grid;place-items:center;transition:transform .12s}
-.cbtn:active{transform:scale(.92)}
-.cbtn svg{width:30px;height:30px}
-.cbtn.again{color:var(--again)} .cbtn.good{color:var(--good)}
-.cbtn.undo{width:46px;height:46px;color:var(--muted)} .cbtn.undo svg{width:20px;height:20px}
+.play.sm{width:38px;height:38px}
+.play.sm svg{width:17px;height:17px;margin-left:2px}
+/* controls */
+.controls{display:flex;align-items:center;gap:10px;flex-shrink:0;z-index:10}
+.cbtn{flex:1;height:54px;border-radius:27px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
+.cbtn:active{transform:scale(.96)}
+.cbtn.again{border:2px solid var(--ink);background:var(--pass);color:var(--ink)}
+.cbtn.good{background:var(--ink);color:var(--app)}
+.cbtn.good svg{width:16px;height:16px;transform:rotate(90deg);fill:currentColor}
+.cbtn.undo{flex:0 0 54px;border-radius:50%;background:var(--pass);color:var(--ink)}
+.cbtn.undo svg{width:20px;height:20px}
 .cbtn[disabled]{opacity:.35;cursor:default}
 .done{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 22px 20px}
 .done .plate{font-family:var(--f-display);font-size:56px;line-height:1;color:var(--navy)}
@@ -168,28 +223,31 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .stage{position:absolute;left:0;top:0}
 .stage img{width:100%;height:100%;display:block;pointer-events:none;transition:filter .3s}
 .cam.flash .stage img{filter:brightness(1.18) contrast(1.05)}
-.blk{position:absolute;pointer-events:none;opacity:0;transition:opacity .2s}
-.blk.scan{opacity:1}
-.blk::before,.blk::after{content:"";position:absolute;inset:-4px;border:2px solid rgba(255,255,255,.9);border-radius:4px;clip-path:polygon(0 0,14px 0,14px 2px,2px 2px,2px 14px,0 14px,0 100%,14px 100%,14px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 14px),0 calc(100% - 14px))}
-.blk::after{transform:scale(-1,1)}
-.blk.hit::before,.blk.hit::after{border-color:var(--signal)}
-.reticle{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;pointer-events:none;opacity:.85}
-.reticle circle{fill:none;stroke-width:3}
-.reticle .track{stroke:rgba(255,255,255,.35)}
-.reticle .fill{stroke:var(--signal);stroke-dasharray:151;stroke-dashoffset:151;transform:rotate(-90deg);transform-origin:50% 50%}
-.bubbles{position:absolute;inset:0;pointer-events:none}
-.bubble{position:absolute;pointer-events:auto;max-width:72%;background:var(--bubble);color:var(--bubble-ink);border-radius:14px;padding:8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left;animation:bub .22s ease-out both;display:flex;flex-direction:column;gap:1px}
-.bubble::after{content:"";position:absolute;left:var(--tail,50%);margin-left:-7px;border:7px solid transparent}
-.bubble.above::after{top:100%;border-top-color:var(--bubble)}
-.bubble.below::after{bottom:100%;border-bottom-color:var(--bubble)}
-.bubble .b1{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bubble .b1 .kk{font-family:var(--f-display);font-weight:400;font-size:18px;margin-right:5px}
-.bubble .b2{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bubble.quiz{min-width:52px;align-items:center;background:var(--signal);color:var(--signal-ink)}
-.bubble.quiz.above::after{border-top-color:var(--signal)} .bubble.quiz.below::after{border-bottom-color:var(--signal)}
-.bubble.quiz .b1{font-size:22px}
-.bubble.unknown .b1{font-weight:600;font-size:13px}
-@keyframes bub{from{opacity:0;transform:translateY(6px) scale(.92)}}
+.plates{position:absolute;left:0;top:0}
+/* a plate covers one Korean line with the colour around it and writes the translation on top (FR-OVERLAY) */
+.plate{position:absolute;display:flex;align-items:center;justify-content:center;padding:0 .12em;font-weight:700;line-height:1.08;text-align:center;letter-spacing:-.01em;transform-origin:50% 50%;box-shadow:0 0 4px 2px var(--pbg,transparent);animation:plateIn .22s ease-out both;transition:opacity .12s;cursor:pointer;overflow:visible}
+.plate span{display:block;overflow:hidden;text-overflow:ellipsis;max-height:2.3em;word-break:keep-all}
+.plate.dict{box-shadow:0 0 4px 2px var(--pbg,transparent),inset 0 -3px 0 var(--cc)}
+.plate .book{position:absolute;top:-8px;right:-8px;width:17px;height:17px;border-radius:50%;background:#fff;color:#14213D;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.45);border:1.5px solid var(--cc)}
+.plate .book svg{width:11px;height:11px}
+.plate.gone,.qbadge.gone{opacity:0}
+.cam.orig .plate{opacity:0;pointer-events:none}
+@keyframes plateIn{from{opacity:0}}
+.qbadge{position:absolute;display:grid;place-items:center;border-radius:6px;outline:2px dashed rgba(255,255,255,.85);outline-offset:3px;animation:plateIn .22s ease-out both}
+.qbadge span{width:30px;height:30px;border-radius:50%;background:var(--signal);color:var(--signal-ink);font-weight:800;font-size:18px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.mbanner{position:absolute;left:12px;right:12px;top:68px;z-index:3;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(11,18,32,.82);color:#fff;font-size:12.5px;line-height:1.3}
+.mbanner>div{flex:1;display:flex;flex-direction:column;gap:2px}
+.mbanner b{font-size:13.5px}
+.mbanner .btn{height:36px;padding-inline:14px;font-size:13px;flex-shrink:0}
+.mbanner .prog{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin-top:6px;overflow:hidden}
+.mbanner .prog i{display:block;height:100%;width:100%;background:var(--signal);transform-origin:0 50%;animation:prog 1.8s linear both}
+@keyframes prog{from{transform:scaleX(0)}}
+.camrow{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;min-height:34px}
+.camrow .aim{font-size:11px;opacity:.75;flex:1;text-align:right}
+.attrib{font-size:10.5px;opacity:.85;flex:1;white-space:nowrap}
+.camrow .attrib[hidden]{display:block;visibility:hidden}
+.origbtn{height:34px;padding:0 14px;border-radius:17px;background:rgba(0,0,0,.5);color:#fff;font-size:13px;font-weight:700;border:1.5px solid rgba(255,255,255,.6)}
+.origbtn[aria-pressed="true"]{background:#fff;color:#0B1220}
 .camtop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(rgba(0,0,0,.55),transparent);z-index:3}
 .camtop .group{display:flex;gap:8px;align-items:center}
 .ibtn{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;color:#fff}
@@ -255,23 +313,283 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .opt.wrong{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
 .opt svg{width:20px;height:20px}
 .photos{display:flex;gap:8px;overflow-x:auto}
+.mtline{display:flex;align-items:center;gap:10px;font-size:26px}
+.mtline .spk{width:40px;height:40px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;color:var(--ink)}
+.mtline .spk svg{width:20px;height:20px}
+.mttext{font-size:20px;font-weight:700;margin-top:-6px}
+.mtnote{font-size:12px;color:var(--muted);margin-top:-8px}
+.simblock{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:12px}
+.simhead{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.simlist{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.sim{flex:0 0 104px;display:flex;flex-direction:column;gap:3px;text-align:left;scroll-snap-align:start;color:var(--ink)}
+.sim .thumb{aspect-ratio:1;border-radius:10px}
+.sim .k{font-size:16px;font-weight:700;line-height:1.15}
+.sim .l{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simback{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:-4px}
+.simback svg{width:16px;height:16px}
 .photos .thumb{flex:0 0 120px}
 .sheet-actions{display:flex;gap:10px}
 .sheet-actions .btn{flex:1}
 .toast{position:absolute;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;transition:all .25s;z-index:30;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){.jitter{animation:none}.card-inner,.sheet,.toast{transition:none}.bubble{animation:none}}
+
+/* ===== design E across the app ===== */
+/* no fake status bar: the full 844px goes to the app, as in the artboards */
+.statusbar{display:none} .app{inset:0}
+.learn{padding-top:22px} .topbar{padding-top:22px} .camtop{padding-top:22px}
+body{background-color:var(--page);background-image:var(--guilloche)}
+button:focus-visible{outline-color:var(--accent)}
+.mono,.label,.count,kbd{font-family:var(--f-mono)}
+.hand{font-family:var(--f-hand)}
+/* intro: passport cover */
+.cover{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;background:var(--navy);color:var(--gold);box-shadow:var(--shadow)}
+.cover svg{width:54px;height:54px;flex-shrink:0}
+.cover b{display:block;font-size:34px;line-height:1;color:#fff}
+.cover .mono{font-size:11px;letter-spacing:.2em}
+.intro p{color:var(--muted)}
+.try .n{background:var(--accent);color:#fff;border-radius:50%;transform:rotate(-10deg);font-family:var(--f-mono)}
+.try li:nth-child(even) .n{background:var(--air);border-radius:6px;transform:rotate(8deg)}
+kbd{background:#fff;border-color:var(--line)}
+.note{border-top:1.5px dashed var(--line)}
+.device{border-color:var(--frame);background:var(--app)}
+.statusbar{background:transparent}
+.app{background-color:var(--app);background-image:var(--guilloche)}
+/* top bar */
+.topbar{padding:10px 16px 8px}
+.brand{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 10px;border-radius:8px;background:var(--navy);color:var(--gold);font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.brand b{font-family:var(--f-body);font-size:16px;letter-spacing:0;color:#fff}
+.topbar .titles{flex:1;display:flex;flex-direction:column}
+.topbar .titles .mono{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.topbar .titles h2{flex:none;font-size:24px}
+.pill-btn{border-radius:17px;border:0;background:#fff;box-shadow:var(--shadow-sm);font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+/* tab bar: tear-off strip */
+.tabbar{background:#fff;border-top:2px dashed var(--line)}
+.tab{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.tab[aria-selected="true"] .ico{background:var(--navy);color:#fff}
+.tab[aria-selected="true"]{color:var(--navy)}
+/* shared pieces */
+.panel{border-radius:14px;box-shadow:var(--shadow-sm)}
+.btn{border-radius:28px}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.signal{background:var(--accent);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:500}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.label{letter-spacing:.14em}
+.pill{font-family:var(--f-mono);letter-spacing:.06em;border-radius:4px}
+.pill.new{background:var(--tag);color:var(--tag-ink)}
+.pill.due{background:color-mix(in srgb,var(--accent) 16%,#fff);color:#B23A21}
+.pill.street{background:var(--air);color:#fff}
+.band{display:flex;align-items:center;justify-content:space-between;height:32px;margin:-16px -16px 4px;padding:0 16px;background:var(--navy);color:#fff;border-radius:14px 14px 0 0;font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.band .no{color:var(--gold)}
+.panel>.band+*{margin-top:8px}
+/* deck: a page of collected stamps */
+.seg{background:#fff;border-radius:22px;box-shadow:var(--shadow-sm)}
+.seg button{border-radius:18px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.seg button[aria-selected="true"]{background:var(--navy);color:#fff;box-shadow:none}
+.grid{gap:16px 14px;padding:4px 2px}
+.cell{border-radius:0;padding:10px 10px 12px;background:radial-gradient(circle,transparent 3px,#fff 3.6px) -5px -5px/11px 11px;box-shadow:none;filter:drop-shadow(0 4px 6px rgba(20,33,61,.18))}
+.cell::before{content:"";position:absolute;inset:6px;background:#fff;z-index:-1}
+.cell:nth-child(4n+1){transform:rotate(-1.2deg)} .cell:nth-child(4n+2){transform:rotate(1deg)} .cell:nth-child(4n+3){transform:rotate(.8deg)} .cell:nth-child(4n){transform:rotate(-.8deg)}
+.cell .thumb{border-radius:2px}
+.cell .k{font-family:var(--f-body);font-weight:700;font-size:21px}
+.cell .l{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.cell .fav{top:18px;right:18px}
+.empty svg{color:var(--accent)}
+/* settings: visa pages */
+.row{border-bottom:1.5px dashed var(--line)}
+.ptoggle[aria-pressed="true"]{background:var(--accent)}
+.credits .c{grid-template-columns:52px 1fr}
+.credits .thumb{border-radius:2px;outline:3px solid #fff;box-shadow:0 2px 6px rgba(20,33,61,.25)}
+/* sheets: airmail top edge + visa content */
+.scrim{background:rgba(20,33,61,.45)}
+.sheet{border-radius:20px 20px 0 0;border-top:7px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--airmail) border-box;gap:14px}
+.grab{background:var(--line)}
+.sheet .src{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em}
+.opt{border-radius:28px;background:#fff;border:2px solid var(--line)}
+.photos .thumb{border-radius:2px;outline:4px solid #fff;outline-offset:-4px;box-shadow:0 3px 8px rgba(20,33,61,.25)}
+.entry{display:flex;flex-direction:column;gap:14px}
+.entry .ans .kw{font-size:var(--kws,52px)}
+.entry .ring{width:84px;height:84px}
+.note-hand{margin:0;padding:10px 12px;border-radius:8px;background:#FFF8E5;border:1px solid #F2DFA8;font-family:var(--f-hand);font-size:21px;line-height:1.1;color:#2A3D7A}
+/* toast */
+.toast{background:var(--navy);color:#fff;border-radius:22px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em}
+/* done: arrival page */
+.done{gap:14px;align-items:stretch}
+.done .arrive{position:relative;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.done .arrive .band{margin:0;border-radius:0}
+.done .arrive .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.done .plate{font-family:var(--f-hand);font-size:44px;line-height:1.1;color:var(--ink);min-height:86px;padding-right:100px;display:flex;align-items:center}
+.done .ring{position:absolute;right:16px;top:44px;width:88px;height:88px;color:var(--accent);transform:rotate(-12deg)}
+.stats{gap:0;border-top:1.5px dashed var(--line);padding-top:12px}
+.stat{background:none;box-shadow:none;border-radius:0;padding:0 10px;border-left:1.5px dashed var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat span{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+/* camera: luggage tags on the street */
+.camtop{background:linear-gradient(rgba(11,18,32,.6),transparent)}
+.ibtn{background:#fff;color:var(--navy)}
+.ibtn[aria-pressed="true"]{background:var(--accent);color:#fff}
+.toggle{background:#fff;color:var(--navy);font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.sw{background:var(--line)}
+.toggle[aria-pressed="true"] .sw{background:var(--accent)}
+.blk.hit::before,.blk.hit::after{border-color:var(--accent)}
+.reticle .fill{stroke:var(--accent)}
+.cambottom{background:linear-gradient(transparent,rgba(11,18,32,.75))}
+.hint-pill{background:var(--navy);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;border-radius:4px}
+.scene-name{font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.dots i.on{background:var(--accent)}
+
+
+/* ===== travel route: one stop per round ===== */
+.rt-wrap{position:absolute;inset:0}
+.rt-body{position:absolute;inset:0;overflow-y:auto;padding:0 16px 104px}
+.rt-sum{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;margin:2px 0 8px;background:#fff;border-radius:20px;box-shadow:var(--shadow-sm);font-size:13px;font-weight:700}
+.rt-sum .bar{flex:1;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.rt-sum .bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.rt-sum .mono{color:var(--muted)}
+.rt-map{position:relative}
+.rt-map .path{position:absolute;left:0;top:0;overflow:visible}
+.stn{position:absolute;width:176px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.stn .disc{position:relative;width:70px;height:70px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow-sm);border:3px solid #fff}
+.stn .ill{width:46px;height:46px}
+.stn .no{font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stn .en{font-size:14px;font-weight:700;line-height:1.2}
+.stn .ko{font-size:12px;color:var(--muted)}
+.stn.cleared .disc{border-color:var(--accent)}
+.stn.cleared .chk{position:absolute;right:-4px;top:-4px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;transform:rotate(-10deg);box-shadow:0 2px 4px rgba(20,33,61,.3)}
+.stn.cleared .chk svg{width:14px;height:14px}
+.stn.now .disc{width:92px;height:92px;border:4px solid var(--navy);box-shadow:0 0 0 6px rgba(232,85,58,.18),var(--shadow)}
+.stn.now .ill{width:62px;height:62px}
+.stn.now .tag2{text-transform:uppercase;height:22px;padding:0 10px;border-radius:11px;background:var(--navy);color:var(--gold);display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:9px;font-weight:700;letter-spacing:.14em}
+.stn.now .plane-badge{position:absolute;left:-14px;top:-10px;width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;transform:rotate(45deg);box-shadow:0 2px 6px rgba(20,33,61,.35)}
+.stn.now .plane-badge svg{width:20px;height:20px;fill:#fff}
+.stn.locked .disc{background:#F2F5F9;color:#9AA7BA;box-shadow:none;border:2px dashed #C3CEDD}
+.stn.locked .en{color:#6B7891}
+.stars{display:inline-flex;gap:1px}
+.stars i{width:13px;height:13px;color:#D5DEEA}
+.stars i svg{width:100%;height:100%;fill:currentColor}
+.stars i.on{color:var(--gold)}
+.rt-cta[disabled]{opacity:.6}
+.rt-cta{position:absolute;left:16px;right:16px;bottom:12px;height:58px;border-radius:29px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:0 8px 0 22px;box-shadow:var(--shadow);font-weight:700;font-size:16px}
+.rt-cta .sub{flex:1;display:flex;flex-direction:column;line-height:1.2;text-align:left}
+.rt-cta .sub .mono{color:var(--gold);font-size:9px}
+.rt-cta .go{width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.rt-cta .go svg{width:20px;height:20px;fill:#fff;transform:rotate(90deg)}
+.rt-fade{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--gr-bot) 75%);pointer-events:none}
+/* ticket heading to a destination */
+.pass .route .dest{position:absolute;right:-6px;top:-4px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.pass .route .dest .ill{width:22px;height:22px}
+.pass .main{flex-direction:row}
+.pass .dest-name{position:absolute;left:9px;bottom:-14px;font-family:var(--f-mono);font-size:8.5px;font-weight:700;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.pass .route{margin-top:-10px}
+/* arrival */
+.arr{position:absolute;inset:0;padding:22px 16px 14px;display:flex;flex-direction:column;gap:14px}
+.arr .pc{position:relative;border:6px solid transparent;border-radius:18px;background:linear-gradient(#fff,#fff) padding-box,var(--airmail) border-box;box-shadow:var(--shadow)}
+.arr .pc-in{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px}
+.arr .scene{position:relative;height:176px;border-radius:10px;background:linear-gradient(#DCE8F6,#F4F8FC);display:grid;place-items:center;color:var(--ink);overflow:hidden}
+.arr .scene .ill{width:150px;height:150px}
+.arr .scene .ground{position:absolute;left:0;right:0;bottom:0;height:26px;background:#E3EBF4}
+.arr .kick{display:flex;align-items:center;justify-content:space-between}
+.arr .kick .mono{color:var(--accent)}
+.arr h3{margin:0;font-size:26px;line-height:1.15}
+.arr h3 small{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:2px}
+.arr .blurb{margin:0;font-family:var(--f-hand);font-size:21px;line-height:1.1;color:#2A3D7A}
+.arr .ring{position:absolute;right:16px;top:128px;width:104px;height:104px;color:var(--accent);transform:rotate(-14deg)}
+.arr .res{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1.5px dashed var(--line)}
+.arr .res .stars i{width:26px;height:26px}
+.arr .res .mono{color:var(--muted)}
+.arr .res b{font-size:20px}
+.arr .next{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:var(--shadow-sm)}
+.arr .next .disc{width:52px;height:52px;border-radius:50%;background:#F2F5F9;display:grid;place-items:center;color:var(--ink);flex-shrink:0}
+.arr .next .disc .ill{width:36px;height:36px}
+.arr .next .t{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.arr .next .t .mono{color:var(--muted);font-size:9px}
+.arr .btns{display:flex;gap:10px;margin-top:auto}
+.arr .btns .btn{flex:1;height:54px}
+
+.pass .route .dest{cursor:pointer;padding:0}
+.arr .pass{position:relative}
+/* ground-level colours for the route (light = G6, dark = G2 via the tokens above) */
+.stn .en{color:var(--g-ink)} .stn .ko,.stn .no{color:var(--g-muted)}
+.stn.locked .en{color:var(--g-muted)} .stn.locked .disc{background:var(--locked-bg);border-color:var(--g-line);color:var(--g-muted)}
+.rt-map .path .todo{stroke:var(--g-line)}
+.rt-region{position:absolute;left:0;right:0;height:24px;display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--g-muted)}
+.rt-region::before,.rt-region::after{content:"";flex:1;border-top:1.5px dashed var(--g-line)}
+.rt-region span{padding:3px 10px;border-radius:12px;background:var(--locked-bg)}
+.stn.now .disc{border-color:var(--now-ring)}
+.rt-cta{background:var(--cta);color:var(--cta-ink)} .rt-cta .sub .mono{color:var(--gold)} .rt-cta .go{background:var(--accent)}
+.arr .btns .btn.ghost{background:var(--again-bg);border-color:var(--g-ink);color:var(--g-ink)}
+
+/* ===== ground: G6 bright sky (light) / G2 sunset horizon (dark) ===== */
+:root{
+  --gr-top:#A9CFF2; --gr:linear-gradient(180deg,#A9CFF2 0%,#DCEBF8 55%,#FCE6D4 100%); --gr-lines:rgba(255,255,255,.3);
+  --g-ink:#13284B; --g-muted:#46607F; --g-line:#8FAACB;
+  --sky-ink:#13284B; --sky-op:.16;
+  --bar:#FFFFFF; --bar-ink:#5D6B85; --bar-line:var(--line); --sel:#13284B; --sel-ink:#FFFFFF; --sel-label:#13284B;
+  --cta:#13284B; --cta-ink:#FFFFFF; --again-bg:#FFFFFF; --undo-bg:#FFFFFF;
+  --gr-bot:#FCE6D4; --locked-bg:rgba(255,255,255,.55); --now-ring:var(--navy);
+}
+@media (prefers-color-scheme: dark){:root{
+  --gr-top:#141B3A; --gr:linear-gradient(180deg,#141B3A 0%,#2E2550 40%,#6B3A6E 62%,#C8576B 82%,#F39A6B 100%); --gr-lines:rgba(255,255,255,.035);
+  --g-ink:#F6F0FA; --g-muted:#B9A9CF; --g-line:#5A4A7A;
+  --sky-ink:#120F2A; --sky-op:.62;
+  --bar:#141B3A; --bar-ink:#9E95BB; --bar-line:rgba(255,255,255,.12); --sel:var(--accent); --sel-ink:#FFFFFF; --sel-label:#F6F0FA;
+  --cta:#141B3A; --cta-ink:#FFFFFF; --again-bg:rgba(20,16,40,.55); --undo-bg:rgba(20,16,40,.55);
+  --gr-bot:#F39A6B; --locked-bg:rgba(255,255,255,.07); --now-ring:var(--accent);
+}
+  body{background-color:#0D1226;background-image:none}
+  .intro{color:#EDE9F6}
+  .intro p,.keys,.note{color:#A9A3C4} .note{border-top-color:#3A3F66}
+  kbd{background:#1E2442;border-color:#3A3F66;color:#EDE9F6}
+  .device{border-color:#05070F}
+  .btn.primary{background:#FFFFFF;color:#141B3A}
+}
+.app,.learn{background-color:var(--gr-top);background-image:repeating-radial-gradient(circle at 50% 115%,transparent 0 13px,var(--gr-lines) 13px 14px),var(--gr)}
+.app{--app:var(--gr-top)}
+.topbar .titles h2,.topbar h2{color:var(--g-ink)} .topbar .titles .mono{color:var(--g-muted)}
+.empty{color:var(--g-muted)}
+.horizon .skyline{color:var(--sky-ink);opacity:var(--sky-op)}
+.cbtn.again{background:var(--again-bg);border-color:var(--g-ink);color:var(--g-ink)}
+.cbtn.undo{background:var(--undo-bg);color:var(--g-ink)}
+.cbtn.good{background:var(--cta);color:var(--cta-ink)}
+.tabbar{background:var(--bar);border-top-color:var(--bar-line)}
+.tab{color:var(--bar-ink)} .tab[aria-selected="true"]{color:var(--sel-label)}
+.tab[aria-selected="true"] .ico{background:var(--sel);color:var(--sel-ink)}
+
+/* ===== dark mode paper: D1 night paper (navy) — postcard, ticket, sheets, panels ===== */
+@media (prefers-color-scheme: dark){
+
+.pass,.face,.sheet,.panel,.cell,.rt-sum,.stn .disc,.arr .pc,.arr .next,.chip,.seg,.pill-btn,.opt,.btn.ghost,.icon-filter{--pass:#1F2748;--surface:#1F2748;--surface-2:#29325A;--ink:#F1F3FA;--muted:#A9B2CE;--line:#3D4874;--air:#8FB0FF;
+  --airmail:repeating-linear-gradient(-45deg,var(--accent) 0 10px,#1F2748 10px 18px,#8FB0FF 18px 28px,#1F2748 28px 36px);color:var(--ink)}
+.pass,.panel,.rt-sum,.stn .disc,.arr .next,.chip,.seg,.pill-btn,.opt,.btn.ghost{background:#1F2748}
+.chip[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.icon-filter{background:#29325A}
+.sheet{background:linear-gradient(#1F2748,#1F2748) padding-box,var(--airmail) border-box}
+.arr .pc{background:linear-gradient(#1F2748,#1F2748) padding-box,var(--airmail) border-box}
+.arr .scene{background:linear-gradient(#29325A,#1F2748);color:var(--ink)} .arr .scene .ground{background:#29325A}
+.cell{background:radial-gradient(circle,transparent 3px,#1F2748 3.6px) -5px -5px/11px 11px} .cell::before{background:#1F2748}
+.route .stop{background:#1F2748;border-color:#3D4874} .route .plane{fill:var(--ink)}
+.stn.locked .disc{background:var(--locked-bg)}
+.play:not(.accent){background:#FFFFFF;color:#14213D}
+.visa-band,.band{background:rgba(0,0,0,.28)}
+.btn.primary{background:#FFFFFF;color:#14213D}
+.note-hand{background:rgba(255,248,229,.12);border-color:rgba(242,223,168,.35);color:#F7E7B8}
+.tag{background:#FFF4D6;color:#5A4300}
+.arr .blurb{color:#F7E7B8}
+.pass .route .dest,.arr .next .disc{background:#29325A;border-color:#3D4874;color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){.jitter{animation:none}.card-inner,.sheet,.toast,.route .plane,.route .flown{transition:none}.plate,.qbadge{animation:none}}
 </style>
 
 <div class="page">
   <section class="intro" aria-label="About this prototype">
-    <div class="wordmark"><span class="plate" lang="ko">간판</span><span class="latin">Ganpan</span></div>
+    <div class="cover"><svg viewBox="0 0 54 54" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="27" cy="27" r="25" stroke-width="2"/><circle cx="27" cy="27" r="19"/><path d="M27 8a19 19 0 0 1 0 38M27 8a19 19 0 0 0 0 38M8 27h38M11 18h32M11 36h32" /></svg><div><span class="mono">Sign passport</span><b lang="ko">간판</b><span class="mono">Ganpan · Korea</span></div></div>
     <p>Learn Korean from the signs you meet on your trip: shops, subway exits, airport halls. Swipe through real sign photos, then point your camera at a sign to see what it means and what to say.</p>
     <ul class="try">
       <li><span class="n">1</span><span>Tap the card to flip it. Drag <b>right</b> if you knew it, <b>left</b> if you didn't.</span></li>
       <li><span class="n">2</span><span>Drag left on the <b>front</b>: the card flips to show the answer and comes back 3–5 cards later.</span></li>
       <li><span class="n">3</span><span>Tap ▶ to hear the word and the sentence. Tap ☆ to save a favorite.</span></li>
-      <li><span class="n">4</span><span><b>Camera</b>: drag to aim, hold still, tap a bubble. Try <b>Quiz</b> and the airport and subway scenes.</span></li>
+      <li><span class="n">4</span><span><b>Camera</b>: drag to aim. Korean text is replaced with a translation, like a phone translate camera. Tap a 📖 sign to learn it, hold <b>Original</b> to see the Korean, and try <b>Quiz</b>.</span></li>
     </ul>
     <p class="keys"><kbd>←</kbd> again · <kbd>→</kbd> got it · <kbd>Space</kbd> flip · <kbd>Z</kbd> undo</p>
     <p class="note">The camera is simulated with street photos from Wikimedia Commons (CC0 / CC BY / CC BY-SA, resized). Korean voice: Typecast AI, voice 시연. A few new words use your browser's Korean voice for now.</p>
@@ -318,18 +636,18 @@ const IMG = {
 };
 // Typecast clips in audio/ (stage 1). Entries without one fall back to the device voice (stage 3).
 const CLIPS = new Set(['yakguk','hotteok','iyongwon','bakery','gimbap','sujebi','chigwa','dabang','gs25','hansot','uiwon','odeng','parisbaguette']);
-// cat: transit | info | food | medical | services | chain
+// cat: transit | info | food | medical | services | chain · pr: how it is actually said, only when it differs from the spelling
 const ENTRIES = [
-  {id:'ipgukjang',kw:'입국장',ro:'ipgukjang',cat:'transit',ko:'입국장에서 만나요.',photos:[{img:'ipgukjang',box:[.255,.232,.11,.04]}],
+  {id:'ipgukjang',kw:'입국장',pr:'입꾹짱',ro:'ipgukjang',cat:'transit',ko:'입국장에서 만나요.',photos:[{img:'ipgukjang',box:[.255,.232,.11,.04]}],
    en:['Arrivals hall','Where you come out after immigration and baggage claim. A common place to meet people.','Let\'s meet in the arrivals hall.'],
    zh:['入境大厅','过海关、取完行李后出来的地方，常用作见面地点。','我们在入境大厅见吧。']},
-  {id:'naganeungot',kw:'나가는 곳',ro:'naganeun got',cat:'transit',ko:'나가는 곳이 어디예요?',photos:[{img:'naganeungot',box:[.455,.355,.135,.06]}],
+  {id:'naganeungot',kw:'나가는 곳',pr:'나가는 곧',ro:'naganeun got',cat:'transit',ko:'나가는 곳이 어디예요?',photos:[{img:'naganeungot',box:[.455,.355,.135,.06]}],
    en:['Way out','Signs pointing to the exit in stations and airports. Follow the yellow 나가는 곳 signs to get outside.','Where is the way out?'],
    zh:['出口方向','车站和机场里指向出口的牌子。跟着黄色的“나가는 곳”走就能出去。','出口在哪里？']},
   {id:'chulgu',kw:'출구',ro:'chulgu',cat:'transit',ko:'3번 출구가 어디예요?',photos:[{img:'chulgu',box:[.54,.525,.13,.165]}],
    en:['Exit','Subway exits are numbered, and people meet by number: "Exit 3" is 3번 출구. This sign says 출입구, entrance and exit.','Where is Exit 3?'],
    zh:['出口','地铁出口都有编号，约见面常说“3号出口”。这块牌子写的是출입구（出入口）。','3号出口在哪里？']},
-  {id:'garatanun',kw:'갈아타는 곳',ro:'garataneun got',cat:'transit',ko:'2호선 갈아타는 곳이 어디예요?',photos:[{img:'garatanun',box:[.355,.215,.225,.07]}],
+  {id:'garatanun',kw:'갈아타는 곳',pr:'가라타는 곧',ro:'garataneun got',cat:'transit',ko:'2호선 갈아타는 곳이 어디예요?',photos:[{img:'garatanun',box:[.355,.215,.225,.07]}],
    en:['Transfer','Where you change to another subway line. Follow the line\'s color and number.','Where do I transfer to Line 2?'],
    zh:['换乘','换乘其他地铁线的地方，跟着线路的颜色和号码走。','2号线在哪里换乘？']},
   {id:'chulbal',kw:'출발',ro:'chulbal',cat:'transit',ko:'출발 층이 몇 층이에요?',photos:[{img:'chulbal',box:[.425,.24,.075,.065]}],
@@ -347,16 +665,16 @@ const ENTRIES = [
   {id:'gwangwang',kw:'관광경찰',ro:'gwangwang gyeongchal',cat:'info',ko:'길을 잃었어요. 도와주세요.',photos:[{img:'gwangwang',box:[.16,.05,.16,.08]}],
    en:['Tourist police','Police for visitors, posted in busy tourist areas. Many speak English, Chinese or Japanese.','I\'m lost. Please help me.'],
    zh:['旅游警察','在热门旅游区为游客服务的警察，很多会说英语、中文或日语。','我迷路了，请帮帮我。']},
-  {id:'jjimjilbang',kw:'찜질방',ro:'jjimjilbang',cat:'services',ko:'한 명에 얼마예요?',photos:[{img:'jjimjilbang',box:[.45,.33,.15,.36]}],
+  {id:'jjimjilbang',kw:'찜질방',pr:'찜질빵',ro:'jjimjilbang',cat:'services',ko:'한 명에 얼마예요?',photos:[{img:'jjimjilbang',box:[.45,.33,.15,.36]}],
    en:['Korean bathhouse','A bathhouse with saunas and heated rooms, and a cheap place to sleep overnight. Signs often add 사우나 (sauna) and 24시 (open 24 hours).','How much for one person?'],
    zh:['汗蒸房','带桑拿和汗蒸室的韩式澡堂，过夜也便宜。招牌上常一起写사우나（桑拿）和24시（24小时营业）。','一个人多少钱？']},
   {id:'24si',deck:false,kw:'24시',ro:'isipsa-si',cat:'info',ko:'24시간 해요?',photos:[{img:'jjimjilbang',box:[.42,.695,.19,.07]}],
    en:['Open 24 hours','24시 on a sign means the place never closes. You\'ll also see 24시간.','Are you open 24 hours?'],
    zh:['24小时营业','招牌上的24시表示全天营业，也常写作24시간。','你们24小时营业吗？']},
-  {id:'yakguk',kw:'약국',ro:'yakguk',cat:'medical',ko:'두통약 있어요?',photos:[{img:'yakguk',box:[.015,.27,.29,.11]},{img:'yakguk2',box:[.49,.17,.07,.43]}],
+  {id:'yakguk',kw:'약국',pr:'약꾹',ro:'yakguk',cat:'medical',ko:'두통약 있어요?',photos:[{img:'yakguk',box:[.015,.27,.29,.11]},{img:'yakguk2',box:[.49,.17,.07,.43]}],
    en:['Pharmacy','Pharmacy. Look for the big 약 (medicine) character. Some stay open late or on weekends.','Do you have headache medicine?'],
    zh:['药店','药店。认准大大的“약”（药）字。有些营业到很晚或周末营业。','有头疼药吗？']},
-  {id:'chigwa',kw:'치과',ro:'chigwa',cat:'medical',ko:'이가 아파서 왔어요.',photos:[{img:'chigwa',box:[.21,.12,.185,.47]}],
+  {id:'chigwa',kw:'치과',pr:'치꽈',ro:'chigwa',cat:'medical',ko:'이가 아파서 왔어요.',photos:[{img:'chigwa',box:[.21,.12,.185,.47]}],
    en:['Dentist','Dental clinic. Usually on an upper floor, with the name lettered on the windows.','I have a toothache.'],
    zh:['牙科','牙科诊所，通常在楼上，名字贴在窗户上。','我牙疼。']},
   {id:'hotteok',kw:'호떡',ro:'hotteok',cat:'food',ko:'호떡 두 개 주세요.',photos:[{img:'hotteok',box:[.5,.795,.18,.065]}],
@@ -377,7 +695,7 @@ const ENTRIES = [
   {id:'sujebi',kw:'수제비',ro:'sujebi',cat:'food',ko:'수제비 2인분 주세요.',photos:[{img:'sujebi',box:[.18,.12,.72,.11]}],
    en:['Hand-torn noodle soup','Soup with hand-torn dough flakes. 전문 on a sign means the place specializes in it.','Sujebi for two, please.'],
    zh:['面片汤','手揪面片汤。招牌上的전문意思是“专门店”。','请给我两人份面片汤。']},
-  {id:'hansot',kw:'한솥',ro:'hansot',cat:'chain',ko:'치킨마요 하나 포장해 주세요.',photos:[{img:'hansot',box:[.45,.09,.15,.12]}],
+  {id:'hansot',kw:'한솥',pr:'한솓',ro:'hansot',cat:'chain',ko:'치킨마요 하나 포장해 주세요.',photos:[{img:'hansot',box:[.45,.09,.15,.12]}],
    en:['Lunch box shop','A chain selling cheap dosirak (lunch boxes) to take out.','One chicken-mayo bowl to go, please.'],
    zh:['便当店','卖平价便当的连锁店，可以外带。','一份鸡肉蛋黄酱盖饭，打包。']},
   {id:'dabang',kw:'다방',ro:'dabang',cat:'food',ko:'커피 한 잔 주세요.',photos:[{img:'dabang',box:[.34,.105,.44,.16]}],
@@ -393,54 +711,310 @@ const ENTRIES = [
    en:['Bakery chain','Korea\'s biggest bakery chain: bread, cakes and coffee.','Can I order a cake in advance?'],
    zh:['面包连锁店','韩国最大的面包连锁店，有面包、蛋糕和咖啡。','可以预订蛋糕吗？']},
 ];
+// signs met at each route stop (3 per stop); photo = a drawn stand-in until real photos replace them
+const LOCAL = [
+  {"id": "ipguksimsa", "stop": "incheon", "kw": "입국심사", "ro": "ipguk simsa", "cat": "transit", "ko": "입국심사는 어디서 해요?", "box": [0.385, 0.2963, 0.405, 0.1495], "en": ["Immigration", "Passport control when you arrive. Have your passport and arrival details ready.", "Where is immigration?"], "zh": ["入境审查", "下飞机后先过入境审查，准备好护照。", "入境审查在哪里？"], "pr": "입꾹씸사"},
+  {"id": "suhamul", "stop": "incheon", "kw": "수하물 찾는 곳", "ro": "suhamul channeun got", "cat": "transit", "ko": "수하물 찾는 곳이 어디예요?", "box": [0.2658, 0.3191, 0.6435, 0.1205], "en": ["Baggage claim", "Where you pick up checked bags after immigration.", "Where is baggage claim?"], "zh": ["行李提取处", "过完入境后在这里取托运行李。", "行李提取处在哪里？"], "pr": "수하물 찬는 곧"},
+  {"id": "arex", "stop": "incheon", "kw": "공항철도", "ro": "gonghang cheoldo", "cat": "transit", "ko": "서울역 가는 공항철도 어디서 타요?", "box": [0.3312, 0.3287, 0.475, 0.1763], "en": ["Airport Railroad (AREX)", "The train between the airport and Seoul Station.", "Where do I take the airport train to Seoul Station?"], "zh": ["机场铁路", "往返机场和首尔站的列车。", "去首尔站的机场铁路在哪里坐？"], "pr": "공항철또"},
+  {"id": "jjajangmyeon", "stop": "chinatown", "kw": "짜장면", "ro": "jjajangmyeon", "cat": "food", "ko": "짜장면 하나 주세요.", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Black-bean noodles", "Noodles in black-bean sauce. Incheon's Chinatown is where the Korean version began.", "One jjajangmyeon, please."], "zh": ["炸酱面", "黑酱拌面，韩式炸酱面就起源于仁川中华街。", "请给我一份炸酱面。"]},
+  {"id": "tangsuyuk", "stop": "chinatown", "kw": "탕수육", "ro": "tangsuyuk", "cat": "food", "ko": "탕수육 작은 거 하나 주세요.", "box": [0.3125, 0.231, 0.375, 0.184], "en": ["Sweet and sour pork", "Crispy fried pork with sweet and sour sauce, often shared with jjajangmyeon.", "A small sweet and sour pork, please."], "zh": ["糖醋肉", "酥炸猪肉配酸甜酱，常和炸酱面一起点。", "请给我一份小份糖醋肉。"]},
+  {"id": "incheonyeok", "stop": "chinatown", "kw": "인천역", "ro": "incheon-yeok", "cat": "transit", "ko": "인천역에서 내려요.", "box": [0.3887, 0.3287, 0.36, 0.1763], "en": ["Incheon Station", "Last stop of Seoul Subway Line 1, right across from Chinatown.", "I get off at Incheon Station."], "zh": ["仁川站", "首尔地铁1号线终点站，出来就是中华街。", "我在仁川站下车。"]},
+  {"id": "myeonsejeom", "stop": "myeongdong", "kw": "면세점", "ro": "myeonsejeom", "cat": "services", "ko": "여권 필요해요?", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Duty-free shop", "Tax-free shopping for travellers. Bring your passport.", "Do I need my passport?"], "zh": ["免税店", "游客免税购物的地方，记得带护照。", "需要护照吗？"]},
+  {"id": "hwajangpum", "stop": "myeongdong", "kw": "화장품", "ro": "hwajangpum", "cat": "services", "ko": "샘플 있어요?", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Cosmetics", "Myeong-dong is lined with Korean cosmetics shops.", "Do you have samples?"], "zh": ["化妆品", "明洞到处都是韩国化妆品店。", "有试用装吗？"]},
+  {"id": "gilgeori", "stop": "myeongdong", "kw": "길거리 음식", "ro": "gilgeori eumsik", "cat": "food", "ko": "이거 얼마예요?", "box": [0.1162, 0.3328, 0.7677, 0.1924], "en": ["Street food", "Food stalls that fill the main street every evening.", "How much is this?"], "zh": ["街头小吃", "每天傍晚摆满主街的小吃摊。", "这个多少钱？"], "pr": "길꺼리 음식"},
+  {"id": "sungnyemun", "stop": "namdaemun", "kw": "숭례문", "ro": "sungnyemun", "cat": "info", "ko": "숭례문이 어디예요?", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Sungnyemun Gate", "Seoul's Great South Gate, also called Namdaemun.", "Where is Sungnyemun Gate?"], "zh": ["崇礼门", "首尔的南大门，也叫南大门。", "崇礼门在哪里？"], "pr": "숭녜문"},
+  {"id": "galchijorim", "stop": "namdaemun", "kw": "갈치조림", "ro": "galchi jorim", "cat": "food", "ko": "갈치조림 2인분 주세요.", "box": [0.2525, 0.231, 0.495, 0.184], "en": ["Braised cutlassfish", "Spicy braised fish, the dish of Namdaemun's famous food alley.", "Braised cutlassfish for two, please."], "zh": ["辣炖带鱼", "辣味炖带鱼，南大门美食胡同的招牌菜。", "请给我两人份辣炖带鱼。"]},
+  {"id": "domae", "stop": "namdaemun", "kw": "도매", "ro": "domae", "cat": "services", "ko": "낱개로도 팔아요?", "box": [0.3475, 0.3093, 0.305, 0.2223], "en": ["Wholesale", "Wholesale shops. Some sell only in bulk.", "Do you sell single items too?"], "zh": ["批发", "批发店，有的只按批卖。", "也零卖吗？"]},
+  {"id": "maepyoso", "stop": "gyeongbokgung", "kw": "매표소", "ro": "maepyoso", "cat": "info", "ko": "어른 표 두 장 주세요.", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Ticket office", "Buy entry tickets here.", "Two adult tickets, please."], "zh": ["售票处", "在这里买门票。", "请给我两张成人票。"]},
+  {"id": "hanbokdaeyeo", "stop": "gyeongbokgung", "kw": "한복 대여", "ro": "hanbok daeyeo", "cat": "services", "ko": "한복 대여 얼마예요?", "box": [0.1175, 0.22, 0.765, 0.23], "en": ["Hanbok rental", "Rent traditional clothes. Palaces let hanbok wearers in free.", "How much is hanbok rental?"], "zh": ["韩服租赁", "租传统服装，穿韩服进宫免门票。", "租韩服多少钱？"]},
+  {"id": "gyodaesik", "stop": "gyeongbokgung", "kw": "수문장 교대식", "ro": "sumunjang gyodaesik", "cat": "info", "ko": "교대식은 몇 시에 해요?", "box": [0.2249, 0.2747, 0.6001, 0.1282], "en": ["Changing of the guard", "The royal gate-guard ceremony at the palace gate.", "What time is the guard ceremony?"], "zh": ["守门将交接仪式", "宫门前的王宫守卫换岗仪式。", "交接仪式几点开始？"]},
+  {"id": "joyonghi", "stop": "bukchon", "kw": "조용히", "ro": "joyonghi", "cat": "info", "ko": "여기 사진 찍어도 돼요?", "box": [0.32, 0.412, 0.36, 0.1763], "en": ["Quiet, please", "People live in these hanok. Keep your voice down.", "Can I take photos here?"], "zh": ["请安静", "这里的韩屋有人居住，请小声。", "这里可以拍照吗？"]},
+  {"id": "churipgeumji", "stop": "bukchon", "kw": "출입금지", "ro": "churip geumji", "cat": "info", "ko": "여기 들어가면 안 돼요?", "box": [0.2625, 0.412, 0.475, 0.1763], "en": ["No entry", "Private homes and closed areas. Do not go in.", "Am I not allowed in here?"], "zh": ["禁止入内", "私人住宅或封闭区域，不要进去。", "这里不能进吗？"], "pr": "추립끔지"},
+  {"id": "hanokstay", "stop": "bukchon", "kw": "한옥 체험", "ro": "hanok cheheom", "cat": "services", "ko": "한옥에서 하룻밤 잘 수 있어요?", "box": [0.2175, 0.231, 0.615, 0.184], "en": ["Hanok stay", "Some hanok take guests for a night.", "Can I stay a night in a hanok?"], "zh": ["韩屋体验", "有些韩屋可以住一晚。", "可以在韩屋住一晚吗？"]},
+  {"id": "chatjip", "stop": "insadong", "kw": "전통찻집", "ro": "jeontong chatjip", "cat": "food", "ko": "대추차 한 잔 주세요.", "box": [0.1925, 0.22, 0.615, 0.23], "en": ["Traditional tea house", "Tea houses serving jujube, ginger and other Korean teas.", "One jujube tea, please."], "zh": ["传统茶馆", "供应大枣茶、生姜茶等韩国传统茶的茶馆。", "请给我一杯大枣茶。"], "pr": "전통찯찝"},
+  {"id": "gongyepum", "stop": "insadong", "kw": "공예품", "ro": "gongyepum", "cat": "services", "ko": "선물 포장해 주세요.", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Crafts", "Handmade crafts like pottery, paper and fans.", "Please gift-wrap it."], "zh": ["工艺品", "陶瓷、韩纸、扇子等手工艺品。", "请帮我包装成礼物。"]},
+  {"id": "ssamzigil", "stop": "insadong", "kw": "쌈지길", "ro": "ssamjigil", "cat": "info", "ko": "쌈지길이 어디예요?", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Ssamziegil", "A spiral shopping lane of small craft shops.", "Where is Ssamziegil?"], "zh": ["Ssamziegil", "螺旋形的小店购物街。", "Ssamziegil在哪里？"]},
+  {"id": "huwon", "stop": "changdeokgung", "kw": "후원", "ro": "huwon", "cat": "info", "ko": "후원 관람 예약했어요.", "box": [0.3975, 0.231, 0.255, 0.184], "en": ["Secret Garden (Huwon)", "The palace's rear garden, open on guided tours.", "I booked the Secret Garden tour."], "zh": ["后苑（秘苑）", "宫殿后面的园林，需跟随导览参观。", "我预约了后苑参观。"]},
+  {"id": "gwallamsigan", "stop": "changdeokgung", "kw": "관람 시간", "ro": "gwallam sigan", "cat": "info", "ko": "몇 시까지 관람할 수 있어요?", "box": [0.2059, 0.4124, 0.5881, 0.1758], "en": ["Visiting hours", "Opening hours. Ticket sales close earlier.", "Until what time can I visit?"], "zh": ["参观时间", "开放时间，售票会更早结束。", "可以参观到几点？"], "pr": "괄람 시간"},
+  {"id": "haeseol", "stop": "changdeokgung", "kw": "해설", "ro": "haeseol", "cat": "info", "ko": "영어 해설 있어요?", "box": [0.3975, 0.231, 0.255, 0.184], "en": ["Guided tour", "Free guided tours run at set times in several languages.", "Is there an English tour?"], "zh": ["讲解", "定时提供多语种讲解。", "有英语讲解吗？"]},
+  {"id": "bindaetteok", "stop": "gwangjang", "kw": "빈대떡", "ro": "bindaetteok", "cat": "food", "ko": "빈대떡 하나 주세요.", "box": [0.275, 0.3093, 0.45, 0.2223], "en": ["Mung-bean pancake", "Crispy pancakes ground and fried right at the stall.", "One mung-bean pancake, please."], "zh": ["绿豆煎饼", "现磨现煎的酥脆绿豆煎饼。", "请给我一个绿豆煎饼。"]},
+  {"id": "yukhoe", "stop": "gwangjang", "kw": "육회", "ro": "yukhoe", "cat": "food", "ko": "육회 비빔밥 있어요?", "box": [0.3725, 0.231, 0.255, 0.184], "en": ["Beef tartare", "Seasoned raw beef, a market favourite.", "Do you have beef tartare bibimbap?"], "zh": ["生拌牛肉", "调味生牛肉，市场里的人气菜。", "有生拌牛肉拌饭吗？"], "pr": "유쾨"},
+  {"id": "mayakgimbap", "stop": "gwangjang", "kw": "마약김밥", "ro": "mayak gimbap", "cat": "food", "ko": "마약김밥 한 접시 주세요.", "box": [0.2025, 0.3093, 0.595, 0.2223], "en": ["\"Addictive\" gimbap", "Little gimbap rolls with mustard sauce. 'Mayak' means they're addictive.", "One plate of mayak gimbap, please."], "zh": ["麻药紫菜包饭", "配芥末酱的小紫菜包饭，“麻药”是好吃到上瘾的意思。", "请给我一盘麻药紫菜包饭。"], "pr": "마약낌밥"},
+  {"id": "ddpchulgu", "stop": "ddp", "kw": "DDP", "ro": "di-di-pi", "cat": "transit", "ko": "DDP는 몇 번 출구예요?", "box": [0.3887, 0.3287, 0.36, 0.1763], "en": ["DDP", "Dongdaemun Design Plaza, reached from Dongdaemun History & Culture Park Station.", "Which exit is DDP?"], "zh": ["东大门设计广场", "从东大门历史文化公园站出来就到。", "DDP是几号出口？"]},
+  {"id": "yasijang", "stop": "ddp", "kw": "야시장", "ro": "yasijang", "cat": "food", "ko": "야시장은 언제 열어요?", "box": [0.275, 0.3093, 0.45, 0.2223], "en": ["Night market", "Food and craft stalls that open after dark.", "When does the night market open?"], "zh": ["夜市", "天黑后才开的小吃和手工艺摊位。", "夜市什么时候开？"]},
+  {"id": "pittingrum", "stop": "ddp", "kw": "피팅룸", "ro": "pitingnum", "cat": "services", "ko": "입어 봐도 돼요?", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Fitting room", "Where you try on clothes in fashion malls.", "Can I try it on?"], "zh": ["试衣间", "服装商场里试衣服的地方。", "可以试穿吗？"], "pr": "피팅눔"},
+  {"id": "hanokkape", "stop": "ikseon", "kw": "한옥 카페", "ro": "hanok kape", "cat": "food", "ko": "자리 있어요?", "box": [0.1175, 0.22, 0.765, 0.23], "en": ["Hanok café", "Cafés set inside 1920s hanok.", "Are there any seats?"], "zh": ["韩屋咖啡馆", "开在1920年代韩屋里的咖啡馆。", "有位子吗？"]},
+  {"id": "weiting", "stop": "ikseon", "kw": "웨이팅", "ro": "weiting", "cat": "info", "ko": "얼마나 기다려야 해요?", "box": [0.32, 0.412, 0.36, 0.1763], "en": ["Waiting list", "Write your name and wait. Popular spots have long lines.", "How long do I have to wait?"], "zh": ["排队等位", "登记名字等位，热门店要排很久。", "要等多久？"]},
+  {"id": "pojang", "stop": "ikseon", "kw": "포장", "ro": "pojang", "cat": "food", "ko": "포장돼요?", "box": [0.3775, 0.412, 0.245, 0.1763], "en": ["Takeout", "Ask this if you want to take food or drinks away.", "Can I get it to go?"], "zh": ["打包", "想打包带走时用。", "可以打包吗？"]},
+  {"id": "keibeulka", "stop": "namsan", "kw": "케이블카", "ro": "keibeulka", "cat": "transit", "ko": "왕복 두 장 주세요.", "box": [0.2775, 0.231, 0.495, 0.184], "en": ["Cable car", "The Namsan cable car up to N Seoul Tower.", "Two round-trip tickets, please."], "zh": ["缆车", "上N首尔塔的南山缆车。", "请给我两张往返票。"]},
+  {"id": "jamulsoe", "stop": "namsan", "kw": "자물쇠", "ro": "jamulsoe", "cat": "services", "ko": "자물쇠 어디서 사요?", "box": [0.32, 0.412, 0.36, 0.1763], "en": ["Love locks", "Couples hang padlocks on the fences at the top.", "Where can I buy a lock?"], "zh": ["爱情锁", "情侣们把锁挂在塔下的栏杆上。", "锁在哪里买？"], "pr": "자물쐬"},
+  {"id": "sunhwanbeoseu", "stop": "namsan", "kw": "순환버스", "ro": "sunhwan beoseu", "cat": "transit", "ko": "이 버스 남산타워 가요?", "box": [0.3312, 0.3287, 0.475, 0.1763], "en": ["Circular bus", "Small buses that loop up Namsan to the tower.", "Does this bus go to N Seoul Tower?"], "zh": ["循环巴士", "绕南山上塔的小巴。", "这辆车去南山塔吗？"]},
+  {"id": "hallal", "stop": "itaewon", "kw": "할랄", "ro": "hallal", "cat": "food", "ko": "할랄 음식점 있어요?", "box": [0.3425, 0.22, 0.315, 0.23], "en": ["Halal", "Halal restaurants cluster near the Seoul Central Mosque.", "Is there a halal restaurant?"], "zh": ["清真", "首尔中央清真寺附近有很多清真餐厅。", "有清真餐厅吗？"]},
+  {"id": "rupeutap", "stop": "itaewon", "kw": "루프탑", "ro": "rupeutap", "cat": "food", "ko": "루프탑 자리 있어요?", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Rooftop", "Rooftop bars and cafés with city views.", "Is there a rooftop seat?"], "zh": ["屋顶", "能看城市风景的屋顶酒吧和咖啡馆。", "有屋顶的位子吗？"]},
+  {"id": "beureonchi", "stop": "itaewon", "kw": "브런치", "ro": "beureonchi", "cat": "food", "ko": "브런치 메뉴 몇 시까지예요?", "box": [0.3125, 0.231, 0.375, 0.184], "en": ["Brunch", "Brunch cafés are everywhere here.", "Until what time is the brunch menu?"], "zh": ["早午餐", "这里到处都是早午餐店。", "早午餐供应到几点？"]},
+  {"id": "beoseuking", "stop": "hongdae", "kw": "버스킹", "ro": "beoseuking", "cat": "info", "ko": "공연 몇 시에 해요?", "box": [0.32, 0.412, 0.36, 0.1763], "en": ["Busking", "Street performance spots, busiest on weekend evenings.", "What time is the show?"], "zh": ["街头表演", "街头表演区，周末晚上最热闹。", "表演几点开始？"]},
+  {"id": "noraebang", "stop": "hongdae", "kw": "노래방", "ro": "noraebang", "cat": "services", "ko": "한 시간에 얼마예요?", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Karaoke room", "Private karaoke rooms, paid by the hour.", "How much per hour?"], "zh": ["练歌房", "按小时收费的包间卡拉OK。", "一小时多少钱？"]},
+  {"id": "hongdaeyeok", "stop": "hongdae", "kw": "홍대입구", "ro": "hongdae ipgu", "cat": "transit", "ko": "공항철도 갈아타는 곳이 어디예요?", "box": [0.2737, 0.3287, 0.59, 0.1763], "en": ["Hongik Univ. Station", "The station name on the platform sign. Line 2 and the airport railroad meet here.", "Where do I transfer to the airport train?"], "zh": ["弘大入口站", "站台上写的站名。2号线和机场铁路在这里换乘。", "机场铁路在哪里换乘？"], "pr": "홍대입꾸"},
+  {"id": "supgil", "stop": "yeonnam", "kw": "경의선숲길", "ro": "gyeonguiseon supgil", "cat": "info", "ko": "숲길 따라 걸어가면 돼요?", "box": [0.2425, 0.243, 0.565, 0.1687], "en": ["Gyeongui Line Forest Park", "A park built on an old railway line.", "Can I just walk along the park?"], "zh": ["京义线林荫公园", "在旧铁路上建成的公园。", "沿着林荫路走就可以吗？"], "pr": "경이선숩낄"},
+  {"id": "sopumsyap", "stop": "yeonnam", "kw": "소품샵", "ro": "sopum syap", "cat": "services", "ko": "구경만 해도 돼요?", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Gift & goods shop", "Small shops selling stationery and accessories.", "Can I just look around?"], "zh": ["杂货小店", "卖文具和小饰品的小店。", "可以只看看吗？"]},
+  {"id": "ballyeogyeon", "stop": "yeonnam", "kw": "반려견 동반", "ro": "ballyeogyeon dongban", "cat": "info", "ko": "강아지 데리고 들어가도 돼요?", "box": [0.2102, 0.4371, 0.5795, 0.1443], "en": ["Dogs welcome", "This place allows pets.", "Can I bring my dog in?"], "zh": ["可带宠物", "这家店允许带宠物进入。", "可以带狗进去吗？"], "pr": "발려견 동반"},
+  {"id": "chikin", "stop": "yeouido", "kw": "치킨", "ro": "chikin", "cat": "food", "ko": "치킨 배달 돼요?", "box": [0.3425, 0.22, 0.315, 0.23], "en": ["Fried chicken", "Korean fried chicken. Delivery reaches the riverside parks.", "Can you deliver chicken?"], "zh": ["炸鸡", "韩式炸鸡，可以外送到江边公园。", "炸鸡能外送吗？"]},
+  {"id": "ttareungi", "stop": "yeouido", "kw": "따릉이", "ro": "ttareungi", "cat": "transit", "ko": "따릉이 어떻게 빌려요?", "box": [0.3887, 0.3287, 0.36, 0.1763], "en": ["Ttareungi bikes", "Seoul's public rental bikes, rented with an app.", "How do I rent a Ttareungi bike?"], "zh": ["首尔公共自行车", "首尔的公共租赁自行车，用应用程序租借。", "首尔公共自行车怎么借？"]},
+  {"id": "pyeonuijeom", "stop": "yeouido", "kw": "편의점", "ro": "pyeonuijeom", "cat": "food", "ko": "라면 끓이는 기계 어디 있어요?", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Convenience store", "Riverside stores have instant-ramyeon cooking machines.", "Where is the ramyeon machine?"], "zh": ["便利店", "江边便利店有煮拉面的机器。", "煮拉面的机器在哪里？"], "pr": "펴니점"},
+  {"id": "papeop", "stop": "seongsu", "kw": "팝업스토어", "ro": "pabeop seutoeo", "cat": "services", "ko": "예약해야 들어갈 수 있어요?", "box": [0.1175, 0.22, 0.765, 0.23], "en": ["Pop-up store", "Short-run brand shops, some needing a booking.", "Do I need a booking to get in?"], "zh": ["快闪店", "短期开的品牌店，有的要预约。", "要预约才能进吗？"]},
+  {"id": "sujehwa", "stop": "seongsu", "kw": "수제화", "ro": "sujehwa", "cat": "services", "ko": "이 신발 다른 사이즈 있어요?", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Handmade shoes", "Seongsu has been Seoul's shoemaking district for decades.", "Do you have these shoes in another size?"], "zh": ["手工鞋", "圣水几十年来都是首尔的手工制鞋区。", "这双鞋有别的尺码吗？"]},
+  {"id": "kapegeori", "stop": "seongsu", "kw": "카페거리", "ro": "kape geori", "cat": "food", "ko": "여기 시그니처 메뉴가 뭐예요?", "box": [0.2775, 0.231, 0.495, 0.184], "en": ["Café street", "Streets of cafés in old warehouses.", "What's the signature drink here?"], "zh": ["咖啡街", "旧仓库改成的咖啡街。", "这里的招牌饮品是什么？"]},
+  {"id": "doseogwan", "stop": "starfield", "kw": "도서관", "ro": "doseogwan", "cat": "info", "ko": "책 읽어도 돼요?", "box": [0.32, 0.412, 0.36, 0.1763], "en": ["Library", "Starfield Library's books are free to read.", "Can I read the books?"], "zh": ["图书馆", "星空图书馆的书可以免费看。", "可以看书吗？"]},
+  {"id": "koekseu", "stop": "starfield", "kw": "코엑스", "ro": "koekseu", "cat": "transit", "ko": "코엑스 가는 출구가 어디예요?", "box": [0.3887, 0.3287, 0.36, 0.1763], "en": ["COEX", "The big mall and convention centre in Gangnam.", "Which exit goes to COEX?"], "zh": ["COEX", "江南的大型商场和会展中心。", "去COEX走哪个出口？"]},
+  {"id": "akuarium", "stop": "starfield", "kw": "아쿠아리움", "ro": "akuarium", "cat": "info", "ko": "아쿠아리움 입구가 어디예요?", "box": [0.2425, 0.243, 0.565, 0.1687], "en": ["Aquarium", "COEX Aquarium is inside the mall.", "Where is the aquarium entrance?"], "zh": ["水族馆", "COEX水族馆就在商场里。", "水族馆入口在哪里？"]},
+  {"id": "iyonggwon", "stop": "lotteworld", "kw": "이용권", "ro": "iyonggwon", "cat": "info", "ko": "1일 이용권 두 장 주세요.", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Ride pass", "Theme-park tickets. A one-day pass covers the rides.", "Two one-day passes, please."], "zh": ["通票", "游乐园门票，一日票可以玩所有设施。", "请给我两张一日票。"], "pr": "이용꿘"},
+  {"id": "daegisigan", "stop": "lotteworld", "kw": "대기시간", "ro": "daegi sigan", "cat": "info", "ko": "대기시간이 얼마나 돼요?", "box": [0.2625, 0.412, 0.475, 0.1763], "en": ["Wait time", "How long the line is for each ride.", "How long is the wait?"], "zh": ["等待时间", "每个设施要排多久。", "要等多长时间？"]},
+  {"id": "kijehan", "stop": "lotteworld", "kw": "키 제한", "ro": "ki jehan", "cat": "info", "ko": "아이도 탈 수 있어요?", "box": [0.2625, 0.412, 0.475, 0.1763], "en": ["Height limit", "Minimum height to ride.", "Can kids ride too?"], "zh": ["身高限制", "乘坐设施的最低身高。", "小孩也能坐吗？"]},
+  {"id": "jeonmangdae", "stop": "jamsil", "kw": "전망대", "ro": "jeonmangdae", "cat": "info", "ko": "전망대 표는 어디서 사요?", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Observatory", "Seoul Sky sits near the top of the tower.", "Where do I buy observatory tickets?"], "zh": ["观景台", "首尔天空观景台在塔的顶部。", "观景台的票在哪里买？"]},
+  {"id": "seokchonhosu", "stop": "jamsil", "kw": "석촌호수", "ro": "seokchon hosu", "cat": "info", "ko": "호수 한 바퀴 걷는 데 얼마나 걸려요?", "box": [0.2775, 0.231, 0.495, 0.184], "en": ["Seokchon Lake", "A lake path famous for cherry blossoms in spring.", "How long does it take to walk around the lake?"], "zh": ["石村湖", "春天樱花很有名的湖边步道。", "绕湖走一圈要多久？"]},
+  {"id": "jamsilyeok", "stop": "jamsil", "kw": "잠실", "ro": "jamsil", "cat": "transit", "ko": "잠실역 몇 번 출구로 나가요?", "box": [0.3887, 0.3287, 0.36, 0.1763], "en": ["Jamsil Station", "The station name on the platform sign. Lines 2 and 8 meet under the tower.", "Which exit at Jamsil Station?"], "zh": ["蚕室站", "站台上写的站名。2号线和8号线在塔下换乘。", "在蚕室站几号出口出去？"]},
+  {"id": "haenggung", "stop": "suwon", "kw": "화성행궁", "ro": "hwaseong haenggung", "cat": "info", "ko": "행궁 입장료가 얼마예요?", "box": [0.2775, 0.231, 0.495, 0.184], "en": ["Hwaseong Haenggung", "The king's travel palace inside the fortress.", "How much is entry to the palace?"], "zh": ["华城行宫", "城墙里的国王行宫。", "行宫门票多少钱？"]},
+  {"id": "seonggwakgil", "stop": "suwon", "kw": "성곽길", "ro": "seonggwak gil", "cat": "info", "ko": "성곽길 한 바퀴 몇 시간 걸려요?", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Fortress wall trail", "A walking path along the 5.7 km wall.", "How many hours to walk the whole wall?"], "zh": ["城墙步道", "沿5.7公里城墙的步道。", "城墙走一圈要几个小时？"], "pr": "성곽낄"},
+  {"id": "wanggalbi", "stop": "suwon", "kw": "수원 왕갈비", "ro": "suwon wanggalbi", "cat": "food", "ko": "왕갈비 2인분 주세요.", "box": [0.0893, 0.2387, 0.8215, 0.2061], "en": ["Suwon king ribs", "Big marinated beef ribs, Suwon's famous dish.", "King ribs for two, please."], "zh": ["水原大排骨", "水原有名的大块腌牛排骨。", "请给我两人份大排骨。"]},
+  {"id": "pandawoldeu", "stop": "everland", "kw": "판다월드", "ro": "panda woldeu", "cat": "info", "ko": "판다 보려면 어디로 가요?", "box": [0.2775, 0.231, 0.495, 0.184], "en": ["Panda World", "Where Everland's giant pandas live.", "Where do I go to see the pandas?"], "zh": ["熊猫世界", "爱宝乐园大熊猫住的地方。", "看熊猫往哪里走？"]},
+  {"id": "syeoteul", "stop": "everland", "kw": "셔틀버스", "ro": "syeoteul beoseu", "cat": "transit", "ko": "에버랜드 가는 셔틀버스 어디서 타요?", "box": [0.3312, 0.3287, 0.475, 0.1763], "en": ["Shuttle bus", "Free buses between stations, car parks and the park.", "Where do I catch the shuttle to Everland?"], "zh": ["班车", "往返车站、停车场和乐园的免费班车。", "去爱宝乐园的班车在哪里坐？"]},
+  {"id": "pereideu", "stop": "everland", "kw": "퍼레이드", "ro": "pereideu", "cat": "info", "ko": "퍼레이드 몇 시에 시작해요?", "box": [0.2625, 0.412, 0.475, 0.1763], "en": ["Parade", "Daily parades through the park.", "What time does the parade start?"], "zh": ["游行", "园内每天都有游行。", "游行几点开始？"]},
+  {"id": "churiptongje", "stop": "dmz", "kw": "출입통제", "ro": "churip tongje", "cat": "info", "ko": "여기서부터 못 들어가요?", "box": [0.2625, 0.412, 0.475, 0.1763], "en": ["Restricted area", "Military area. Entry is controlled.", "Can't I go in from here?"], "zh": ["禁止出入", "军事区域，出入受管制。", "从这里开始不能进吗？"], "pr": "추립통제"},
+  {"id": "dorajeonmangdae", "stop": "dmz", "kw": "도라전망대", "ro": "dora jeonmangdae", "cat": "info", "ko": "도라전망대 가는 투어 있어요?", "box": [0.2425, 0.243, 0.565, 0.1687], "en": ["Dora Observatory", "Look into North Korea from here, on a tour.", "Is there a tour to Dora Observatory?"], "zh": ["都罗瞭望台", "跟团在这里可以远眺朝鲜。", "有去都罗瞭望台的团吗？"]},
+  {"id": "imjingak", "stop": "dmz", "kw": "임진각", "ro": "imjingak", "cat": "transit", "ko": "임진각 가는 버스 어디서 타요?", "box": [0.3887, 0.3287, 0.36, 0.1763], "en": ["Imjingak", "A park by the Imjin River, start point of DMZ tours.", "Where do I catch the bus to Imjingak?"], "zh": ["临津阁", "临津江边的公园，DMZ旅游的出发点。", "去临津阁的巴士在哪里坐？"]},
+  {"id": "seonchakjang", "stop": "nami", "kw": "선착장", "ro": "seonchakjang", "cat": "transit", "ko": "배는 몇 분마다 있어요?", "box": [0.3887, 0.3287, 0.36, 0.1763], "en": ["Ferry dock", "Boats to Nami Island leave from here.", "How often do the boats run?"], "zh": ["码头", "去南怡岛的船从这里出发。", "船几分钟一班？"], "pr": "선착짱"},
+  {"id": "jipwaieo", "stop": "nami", "kw": "짚와이어", "ro": "jip waieo", "cat": "info", "ko": "짚와이어 예약할 수 있어요?", "box": [0.2775, 0.231, 0.495, 0.184], "en": ["Zipline", "A zipline flies over the water to the island.", "Can I book the zipline?"], "zh": ["滑索", "可以坐滑索飞越水面上岛。", "可以预约滑索吗？"]},
+  {"id": "dakgalbi", "stop": "nami", "kw": "닭갈비", "ro": "dakgalbi", "cat": "food", "ko": "닭갈비 2인분이랑 볶음밥 주세요.", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Dakgalbi", "Spicy stir-fried chicken, a Chuncheon specialty.", "Dakgalbi for two and fried rice, please."], "zh": ["辣炒鸡排", "春川特色的辣炒鸡肉。", "请给我两人份辣炒鸡排和炒饭。"], "pr": "닥깔비"},
+  {"id": "deungsanno", "stop": "seorak", "kw": "등산로", "ro": "deungsanno", "cat": "info", "ko": "이 등산로 얼마나 걸려요?", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Hiking trail", "Trail signs show distance and time.", "How long does this trail take?"], "zh": ["登山路", "路标上写着距离和时间。", "这条登山路要走多久？"], "pr": "등산노"},
+  {"id": "tambangannaeso", "stop": "seorak", "kw": "탐방안내소", "ro": "tambang annaeso", "cat": "info", "ko": "지도 있어요?", "box": [0.2425, 0.243, 0.565, 0.1687], "en": ["Visitor centre", "National park information and maps.", "Do you have a map?"], "zh": ["游客中心", "国家公园的咨询和地图。", "有地图吗？"]},
+  {"id": "dakgangjeong", "stop": "seorak", "kw": "닭강정", "ro": "dakgangjeong", "cat": "food", "ko": "닭강정 하나 주세요.", "box": [0.275, 0.3093, 0.45, 0.2223], "en": ["Sweet crispy chicken", "Sticky fried chicken, the hit of Sokcho's central market.", "One box of dakgangjeong, please."], "zh": ["甜辣炸鸡块", "裹着甜辣酱的炸鸡块，束草中央市场的人气美食。", "请给我一盒甜辣炸鸡块。"], "pr": "닥깡정"},
+  {"id": "keopigeori", "stop": "gangneung", "kw": "커피거리", "ro": "keopi geori", "cat": "food", "ko": "아이스 아메리카노 한 잔 주세요.", "box": [0.2775, 0.231, 0.495, 0.184], "en": ["Coffee street", "Cafés lined up facing the sea.", "One iced americano, please."], "zh": ["咖啡街", "面朝大海的一排咖啡馆。", "请给我一杯冰美式。"]},
+  {"id": "haesuyokjang", "stop": "gangneung", "kw": "해수욕장", "ro": "haesuyokjang", "cat": "info", "ko": "여기서 수영해도 돼요?", "box": [0.2775, 0.231, 0.495, 0.184], "en": ["Swimming beach", "Beaches with lifeguards in summer.", "Can I swim here?"], "zh": ["海水浴场", "夏天有救生员的海滩。", "这里可以游泳吗？"], "pr": "해수욕짱"},
+  {"id": "sundubu", "stop": "gangneung", "kw": "초당순두부", "ro": "chodang sundubu", "cat": "food", "ko": "순두부 하나 주세요.", "box": [0.1175, 0.22, 0.765, 0.23], "en": ["Chodang soft tofu", "Silky tofu made with seawater, a Gangneung specialty.", "One soft tofu, please."], "zh": ["草堂嫩豆腐", "用海水点的嫩豆腐，江陵特产。", "请给我一份嫩豆腐。"]},
+  {"id": "hahoetal", "stop": "andong", "kw": "하회탈", "ro": "hahoetal", "cat": "info", "ko": "탈춤 공연은 언제 해요?", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Hahoe mask", "Wooden masks used in the village's mask dance.", "When is the mask dance show?"], "zh": ["河回假面", "村里假面舞用的木制面具。", "假面舞表演什么时候开始？"]},
+  {"id": "jjimdak", "stop": "andong", "kw": "안동찜닭", "ro": "andong jjimdak", "cat": "food", "ko": "찜닭 반 마리 주세요.", "box": [0.1925, 0.22, 0.615, 0.23], "en": ["Andong braised chicken", "Chicken braised in soy sauce with glass noodles.", "Half a braised chicken, please."], "zh": ["安东焖鸡", "酱油焖鸡配粉条。", "请给我半只焖鸡。"], "pr": "안동찜닥"},
+  {"id": "minbak", "stop": "andong", "kw": "민박", "ro": "minbak", "cat": "services", "ko": "오늘 방 있어요?", "box": [0.3775, 0.412, 0.245, 0.1763], "en": ["Guesthouse", "Homestay rooms in village houses.", "Do you have a room tonight?"], "zh": ["民宿", "村里人家的民宿房间。", "今晚有房间吗？"]},
+  {"id": "bibimbap", "stop": "jeonju", "kw": "비빔밥", "ro": "bibimbap", "cat": "food", "ko": "비빔밥 하나 주세요.", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Bibimbap", "Rice with vegetables and chili paste, Jeonju's signature dish.", "One bibimbap, please."], "zh": ["拌饭", "米饭拌蔬菜和辣椒酱，全州的招牌菜。", "请给我一份拌饭。"], "pr": "비빔빱"},
+  {"id": "gyeonggijeon", "stop": "jeonju", "kw": "경기전", "ro": "gyeonggijeon", "cat": "info", "ko": "경기전 입장료가 얼마예요?", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Gyeonggijeon", "A shrine holding the portrait of Joseon's first king.", "How much is entry to Gyeonggijeon?"], "zh": ["庆基殿", "供奉朝鲜太祖画像的地方。", "庆基殿门票多少钱？"]},
+  {"id": "kongnamulgukbap", "stop": "jeonju", "kw": "콩나물국밥", "ro": "kongnamul gukbap", "cat": "food", "ko": "콩나물국밥 하나 주세요.", "box": [0.1925, 0.231, 0.615, 0.184], "en": ["Bean-sprout soup", "Rice soup with bean sprouts, a Jeonju breakfast.", "One bean-sprout rice soup, please."], "zh": ["豆芽汤饭", "全州人常吃的豆芽汤饭早餐。", "请给我一份豆芽汤饭。"], "pr": "콩나물국빱"},
+  {"id": "iljumun", "stop": "bulguksa", "kw": "일주문", "ro": "iljumun", "cat": "info", "ko": "불국사 입구가 어디예요?", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Temple gate", "The first gate on the way into a temple.", "Where is the entrance to Bulguksa?"], "zh": ["一柱门", "进寺庙的第一道门。", "佛国寺入口在哪里？"]},
+  {"id": "dabotap", "stop": "bulguksa", "kw": "다보탑", "ro": "dabotap", "cat": "info", "ko": "다보탑 앞에서 사진 찍어 주세요.", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Dabotap Pagoda", "An ornate stone pagoda from the Silla era.", "Please take a photo of me in front of Dabotap."], "zh": ["多宝塔", "新罗时代的精美石塔。", "请帮我在多宝塔前拍张照。"]},
+  {"id": "tempeulseutei", "stop": "bulguksa", "kw": "템플스테이", "ro": "tempeul seutei", "cat": "services", "ko": "템플스테이 하루 해 볼 수 있어요?", "box": [0.2425, 0.243, 0.565, 0.1687], "en": ["Temple stay", "Spend a night living like a monk.", "Can I try a one-day temple stay?"], "zh": ["寺院寄宿", "在寺庙里像僧人一样住一晚。", "可以体验一天寺院寄宿吗？"]},
+  {"id": "hwangnidangil", "stop": "gyeongju", "kw": "황리단길", "ro": "hwangnidan-gil", "cat": "info", "ko": "황리단길까지 걸어갈 수 있어요?", "box": [0.2775, 0.231, 0.495, 0.184], "en": ["Hwangnidan-gil", "A trendy street of hanok cafés near the royal tombs.", "Can I walk to Hwangnidan-gil?"], "zh": ["皇理团路", "古坟附近满是韩屋咖啡馆的潮流街。", "可以走到皇理团路吗？"]},
+  {"id": "gyeongjuppang", "stop": "gyeongju", "kw": "경주빵", "ro": "gyeongjuppang", "cat": "food", "ko": "경주빵 한 상자 주세요.", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Gyeongju bread", "Small buns filled with red-bean paste, a classic gift.", "One box of Gyeongju bread, please."], "zh": ["庆州面包", "红豆馅小面包，经典伴手礼。", "请给我一盒庆州面包。"]},
+  {"id": "daereungwon", "stop": "gyeongju", "kw": "대릉원", "ro": "daereungwon", "cat": "info", "ko": "대릉원 입구가 어디예요?", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Daereungwon", "A park of grassy Silla royal tombs.", "Where is the entrance to Daereungwon?"], "zh": ["大陵苑", "新罗王陵的草坡公园。", "大陵苑入口在哪里？"]},
+  {"id": "parasol", "stop": "haeundae", "kw": "파라솔 대여", "ro": "parasol daeyeo", "cat": "services", "ko": "파라솔 하루에 얼마예요?", "box": [0.1162, 0.3328, 0.7677, 0.1924], "en": ["Parasol rental", "Rent beach umbrellas and chairs by the day.", "How much is a parasol for the day?"], "zh": ["遮阳伞出租", "按天出租海滩遮阳伞和椅子。", "遮阳伞一天多少钱？"]},
+  {"id": "haeundaeyeok", "stop": "haeundae", "kw": "해운대역", "ro": "haeundae-yeok", "cat": "transit", "ko": "해운대역에서 바다까지 걸어가요?", "box": [0.3312, 0.3287, 0.475, 0.1763], "en": ["Haeundae Station", "Busan Line 2, a short walk to the beach.", "Can I walk from Haeundae Station to the sea?"], "zh": ["海云台站", "釜山地铁2号线，走几分钟就到海边。", "从海云台站可以走到海边吗？"]},
+  {"id": "seukaikaepsul", "stop": "haeundae", "kw": "스카이캡슐", "ro": "seukai kaepsul", "cat": "transit", "ko": "스카이캡슐 예약했어요.", "box": [0.2425, 0.243, 0.565, 0.1687], "en": ["Sky Capsule", "Little rail pods along the coast at Haeundae Blue Line Park.", "I booked the Sky Capsule."], "zh": ["天空胶囊列车", "海云台蓝线公园沿海的小轨道车。", "我预约了天空胶囊列车。"]},
+  {"id": "gwangandaegyo", "stop": "gwangalli", "kw": "광안대교", "ro": "gwangandaegyo", "cat": "info", "ko": "다리 불은 몇 시에 켜져요?", "box": [0.2775, 0.231, 0.495, 0.184], "en": ["Gwangan Bridge", "The bridge lights up over the sea at night.", "What time do the bridge lights come on?"], "zh": ["广安大桥", "夜里在海上亮灯的大桥。", "大桥几点亮灯？"]},
+  {"id": "deuronsyo", "stop": "gwangalli", "kw": "드론쇼", "ro": "deuron syo", "cat": "info", "ko": "드론쇼 오늘 해요?", "box": [0.32, 0.412, 0.36, 0.1763], "en": ["Drone show", "Weekend drone light shows over the beach.", "Is there a drone show today?"], "zh": ["无人机表演", "周末在海滩上空的无人机灯光秀。", "今天有无人机表演吗？"]},
+  {"id": "hoetjip", "stop": "gwangalli", "kw": "횟집", "ro": "hoetjip", "cat": "food", "ko": "광어회 작은 거 주세요.", "box": [0.3425, 0.22, 0.315, 0.23], "en": ["Raw-fish restaurant", "Restaurants serving sliced raw fish.", "A small plate of flatfish sashimi, please."], "zh": ["生鱼片店", "卖生鱼片的餐厅。", "请给我小份比目鱼生鱼片。"], "pr": "회찝"},
+  {"id": "dwaejigukbap", "stop": "seomyeon", "kw": "돼지국밥", "ro": "dwaeji gukbap", "cat": "food", "ko": "돼지국밥 하나 주세요.", "box": [0.1925, 0.22, 0.615, 0.23], "en": ["Pork rice soup", "Busan's comfort food, with a whole alley of it in Seomyeon.", "One pork rice soup, please."], "zh": ["猪肉汤饭", "釜山的家常美食，西面有一整条汤饭街。", "请给我一份猪肉汤饭。"], "pr": "돼지국빱"},
+  {"id": "jihasangga", "stop": "seomyeon", "kw": "지하상가", "ro": "jiha sangga", "cat": "services", "ko": "지하상가로 가면 돼요?", "box": [0.3312, 0.3287, 0.475, 0.1763], "en": ["Underground arcade", "Shops in the tunnels under the streets.", "Can I go through the underground arcade?"], "zh": ["地下商街", "街道下面的地下商店街。", "走地下商街可以吗？"]},
+  {"id": "seomyeonyeok", "stop": "seomyeon", "kw": "서면", "ro": "seomyeon", "cat": "transit", "ko": "1호선 갈아타는 곳이 어디예요?", "box": [0.3887, 0.3287, 0.36, 0.1763], "en": ["Seomyeon Station", "The station name on the platform sign. Busan Lines 1 and 2 cross here.", "Where do I transfer to Line 1?"], "zh": ["西面站", "站台上写的站名。釜山地铁1号线和2号线在这里换乘。", "1号线在哪里换乘？"]},
+  {"id": "eorinwangja", "stop": "gamcheon", "kw": "어린왕자", "ro": "eorin wangja", "cat": "info", "ko": "어린왕자 동상 어디 있어요?", "box": [0.2775, 0.231, 0.495, 0.184], "en": ["The Little Prince", "A Little Prince statue looks out over the village.", "Where is the Little Prince statue?"], "zh": ["小王子", "小王子雕像俯瞰着整个村子。", "小王子雕像在哪里？"]},
+  {"id": "seutaempeu", "stop": "gamcheon", "kw": "스탬프 투어", "ro": "seutaempeu tueo", "cat": "info", "ko": "스탬프 지도 어디서 사요?", "box": [0.2218, 0.2567, 0.6064, 0.1511], "en": ["Stamp tour", "Collect stamps around the village with a map.", "Where can I buy the stamp map?"], "zh": ["集章游", "拿着地图在村里集印章。", "集章地图在哪里买？"]},
+  {"id": "maeulbeoseu", "stop": "gamcheon", "kw": "마을버스", "ro": "maeul beoseu", "cat": "transit", "ko": "감천문화마을 가는 마을버스 맞아요?", "box": [0.3312, 0.3287, 0.475, 0.1763], "en": ["Village bus", "Small local buses that climb the steep hills.", "Is this the village bus to Gamcheon?"], "zh": ["社区巴士", "爬陡坡的小型社区巴士。", "这是去甘川文化村的社区巴士吗？"]},
+  {"id": "hwareo", "stop": "jagalchi", "kw": "활어", "ro": "hwareo", "cat": "food", "ko": "이 생선 1킬로에 얼마예요?", "box": [0.3475, 0.3093, 0.305, 0.2223], "en": ["Live fish", "Fish sold live from tanks.", "How much per kilo is this fish?"], "zh": ["活鱼", "从水箱里现捞现卖的活鱼。", "这条鱼一公斤多少钱？"], "pr": "화러"},
+  {"id": "chojangjip", "stop": "jagalchi", "kw": "초장집", "ro": "chojangjip", "cat": "food", "ko": "초장집 자릿세 얼마예요?", "box": [0.2675, 0.22, 0.465, 0.23], "en": ["Fish-cooking spot", "Buy seafood downstairs, then a chojangjip prepares it for a table charge.", "How much is the table charge?"], "zh": ["加工店", "在楼下买海鲜，再去加工店付桌费帮你做。", "桌费多少钱？"]},
+  {"id": "nampodong", "stop": "jagalchi", "kw": "남포동", "ro": "nampo-dong", "cat": "transit", "ko": "남포동까지 걸어가면 돼요?", "box": [0.3887, 0.3287, 0.36, 0.1763], "en": ["Nampo-dong", "Shopping area next to the market, home of BIFF Square.", "Can I walk to Nampo-dong?"], "zh": ["南浦洞", "市场旁边的购物区，BIFF广场就在这里。", "可以走到南浦洞吗？"]},
+  {"id": "baekpalgyedan", "stop": "yonggungsa", "kw": "108계단", "ro": "baekpal gyedan", "cat": "info", "ko": "계단 내려가면 바로 절이에요?", "box": [0.2175, 0.231, 0.615, 0.184], "en": ["108 steps", "The stairs down to the temple by the sea.", "Is the temple right at the bottom of the stairs?"], "zh": ["108级台阶", "通往海边寺庙的台阶。", "下台阶就是寺庙吗？"]},
+  {"id": "sowon", "stop": "yonggungsa", "kw": "소원", "ro": "sowon", "cat": "info", "ko": "소원 빌어도 돼요?", "box": [0.3775, 0.412, 0.245, 0.1763], "en": ["Wishes", "Visitors toss coins and make wishes here.", "Can I make a wish?"], "zh": ["许愿", "游客在这里投硬币许愿。", "可以许愿吗？"]},
+  {"id": "jeongnyujang", "stop": "yonggungsa", "kw": "버스 정류장", "ro": "beoseu jeongnyujang", "cat": "transit", "ko": "버스 정류장이 어디예요?", "box": [0.2454, 0.3403, 0.6467, 0.1614], "en": ["Bus stop", "Where to catch the bus back to the city.", "Where is the bus stop?"], "zh": ["公交车站", "回市区的公交车在这里坐。", "公交车站在哪里？"], "pr": "버스 정뉴장"},
+  {"id": "nangmanpocha", "stop": "yeosu", "kw": "낭만포차", "ro": "nangman pocha", "cat": "food", "ko": "해물삼합 하나 주세요.", "box": [0.2025, 0.3093, 0.595, 0.2223], "en": ["Romantic street tents", "Seafood tents along the harbour at night.", "One haemul samhap, please."], "zh": ["浪漫布帐马车", "夜里港口边的海鲜大排档。", "请给我一份海鲜三合。"]},
+  {"id": "haesangkeibeulka", "stop": "yeosu", "kw": "해상케이블카", "ro": "haesang keibeulka", "cat": "transit", "ko": "크리스탈 캐빈 두 장 주세요.", "box": [0.2425, 0.265, 0.565, 0.1406], "en": ["Sea cable car", "A cable car over the sea. Crystal cabins have glass floors.", "Two crystal-cabin tickets, please."], "zh": ["海上缆车", "跨海缆车，水晶车厢是玻璃地板。", "请给我两张水晶车厢票。"]},
+  {"id": "gatkimchi", "stop": "yeosu", "kw": "돌산 갓김치", "ro": "dolsan gatkimchi", "cat": "food", "ko": "택배로 보내 주실 수 있어요?", "box": [0.0893, 0.2387, 0.8215, 0.2061], "en": ["Dolsan mustard-leaf kimchi", "Yeosu's famous spicy kimchi.", "Can you ship it for me?"], "zh": ["突山芥菜泡菜", "丽水有名的辣芥菜泡菜。", "可以帮我寄快递吗？"], "pr": "돌산 갇낌치"},
+  {"id": "ilchul", "stop": "seongsan", "kw": "일출", "ro": "ilchul", "cat": "info", "ko": "일출은 몇 시예요?", "box": [0.3975, 0.231, 0.255, 0.184], "en": ["Sunrise", "Times for the sunrise view from the peak.", "What time is sunrise?"], "zh": ["日出", "山顶看日出的时间。", "日出是几点？"]},
+  {"id": "haenyeo", "stop": "seongsan", "kw": "해녀", "ro": "haenyeo", "cat": "info", "ko": "해녀 공연 언제 해요?", "box": [0.3975, 0.231, 0.255, 0.184], "en": ["Haenyeo divers", "Jeju's women divers, who dive without air tanks.", "When is the haenyeo show?"], "zh": ["海女", "济州不背氧气瓶潜水的海女。", "海女表演什么时候？"]},
+  {"id": "tambangno", "stop": "seongsan", "kw": "탐방로", "ro": "tambangno", "cat": "info", "ko": "정상까지 얼마나 걸려요?", "box": [0.3375, 0.231, 0.375, 0.184], "en": ["Trail", "The path up to the crater rim.", "How long to the top?"], "zh": ["步道", "通往火山口顶的步道。", "到山顶要多久？"], "pr": "탐방노"},
+  {"id": "ttangkong", "stop": "udo", "kw": "땅콩아이스크림", "ro": "ttangkong aiseukeurim", "cat": "food", "ko": "땅콩아이스크림 하나 주세요.", "box": [0.1175, 0.2714, 0.765, 0.1643], "en": ["Peanut ice cream", "Udo's famous treat, topped with local peanuts.", "One peanut ice cream, please."], "zh": ["花生冰淇淋", "牛岛特色甜品，撒上本地花生。", "请给我一个花生冰淇淋。"]},
+  {"id": "jeongijajeongeo", "stop": "udo", "kw": "전기자전거", "ro": "jeongi jajeongeo", "cat": "transit", "ko": "전기자전거 두 대 빌려 주세요.", "box": [0.1425, 0.3153, 0.715, 0.2147], "en": ["E-bike rental", "Rent e-bikes or scooters to ride around the island.", "Two e-bikes, please."], "zh": ["电动自行车", "租电动自行车或小车环岛。", "请租给我两辆电动自行车。"]},
+  {"id": "dohangseon", "stop": "udo", "kw": "도항선", "ro": "dohangseon", "cat": "transit", "ko": "마지막 배가 몇 시예요?", "box": [0.3887, 0.3287, 0.36, 0.1763], "en": ["Ferry to Udo", "The ferry from Seongsan Port to Udo.", "What time is the last boat?"], "zh": ["渡轮", "从城山港开往牛岛的渡轮。", "最后一班船是几点？"]},
+  {"id": "seongpanak", "stop": "hallasan", "kw": "성판악", "ro": "seongpanak", "cat": "transit", "ko": "성판악 가는 버스 어디서 타요?", "box": [0.3887, 0.3287, 0.36, 0.1763], "en": ["Seongpanak trailhead", "A main starting point for the Hallasan summit trail.", "Where do I catch the bus to Seongpanak?"], "zh": ["城板岳", "登汉拿山顶的主要起点。", "去城板岳的巴士在哪里坐？"]},
+  {"id": "tambangyeyak", "stop": "hallasan", "kw": "탐방 예약", "ro": "tambang yeyak", "cat": "info", "ko": "탐방 예약 확인해 주세요.", "box": [0.2059, 0.4124, 0.5881, 0.1758], "en": ["Hiking reservation", "Summit trails need an online booking.", "Please check my hiking reservation."], "zh": ["登山预约", "上山顶的步道需要网上预约。", "请帮我确认登山预约。"]},
+  {"id": "gamgyul", "stop": "hallasan", "kw": "감귤", "ro": "gamgyul", "cat": "food", "ko": "감귤 한 박스 택배 돼요?", "box": [0.3475, 0.3093, 0.305, 0.2223], "en": ["Jeju tangerines", "Jeju's sweet tangerines, sold everywhere in winter.", "Can you ship a box of tangerines?"], "zh": ["济州柑橘", "冬天到处都在卖的济州甜柑橘。", "可以寄一箱柑橘吗？"]}
+];
+// real photos (Wikimedia Commons) for local cards that have one; the rest use drawn stand-ins
+Object.assign(IMG,{
+  st_incheon3:{src:'images/st_incheon3.jpg',w:900,h:675,author:"이강철",license:'CC BY-SA 4.0',url:"https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%EC%97%AD_Incheon_Station_20191123.jpg"},
+  st_hongik:{src:'images/st_hongik.jpg',w:900,h:506,author:"LERK",license:'CC BY-SA 4.0',url:"https://commons.wikimedia.org/wiki/File:Seoul-metro-239-Hongik-university-station-sign-20181121-082818.jpg"},
+  st_seomyeon:{src:'images/st_seomyeon.jpg',w:900,h:675,author:"Dongchan0417",license:'CC BY-SA 3.0',url:"https://commons.wikimedia.org/wiki/File:Seomyeon_station_sign_20180304_163120.jpg"},
+  st_jamsil:{src:'images/st_jamsil.jpg',w:900,h:506,author:"LERK",license:'CC BY-SA 4.0',url:"https://commons.wikimedia.org/wiki/File:Seoul-metro-216-Jamsil-station-sign-20180914-141438.jpg"}
+});
+const LOCAL_PHOTO = {incheonyeok:['st_incheon3',[0.275, 0.12, 0.3, 0.17]], hongdaeyeok:['st_hongik',[0.335, 0.47, 0.2, 0.1]], seomyeonyeok:['st_seomyeon',[0.39, 0.35, 0.31, 0.18]], jamsilyeok:['st_jamsil',[0.29, 0.34, 0.3, 0.17]]};
+LOCAL.forEach(({box,...e})=>{
+  if(LOCAL_PHOTO[e.id]){ const [img,b]=LOCAL_PHOTO[e.id]; ENTRIES.push({...e,photos:[{img,box:b}]}); return; }
+  const key='s_'+e.id;
+  if(!IMG[key]) IMG[key]={src:`images/signs/${e.id}.svg`,w:800,h:600,author:'Ganpan',license:'Illustration',drawn:true};
+  ENTRIES.push({...e,photos:[{img:key,box}]});
+});
 const E = Object.fromEntries(ENTRIES.map(e=>[e.id,e]));
 const CATS = {transit:['Transit & airport','交通·机场','--c-transit'],info:['Useful signs','实用标志','--c-info'],food:['Food','餐饮','--c-food'],medical:['Medical','医疗','--c-medical'],services:['Services','生活服务','--c-services'],chain:['Chains','连锁店','--c-chain']};
 const PLACE_CATS = new Set(['food','medical','services','chain']);
-// camera scenes: raw = what OCR reads, id = matched entry (null = not in dictionary)
+// camera scenes: one entry per OCR line (DESIGN 3.5). box = unrotated rect (0~1), a = tilt in degrees,
+// id/m = dictionary match (exact | partial), mt = machine translation [en, zh] (hand-written stand-in for ML Kit),
+// bg/fg = plate colours from the most uniform of three rings just outside the line in the photo (PlateStyle)
 const SCENES = [
-  {img:'ipgukjang',name:['Incheon Airport T2','仁川机场T2'],blocks:[{raw:'입국장 Arrivals Hall',id:'ipgukjang',box:[.255,.232,.11,.04]}]},
-  {img:'naganeungot',name:['Bucheon Station','富川站'],blocks:[{raw:'나가는 곳 Way out',id:'naganeungot',box:[.455,.355,.135,.06]}]},
-  {img:'chulbal',name:['Incheon Airport T1','仁川机场T1'],blocks:[{raw:'출발',id:'chulbal',box:[.425,.24,.075,.065]},{raw:'도착',id:'dochak',box:[.495,.24,.065,.065]}]},
-  {img:'garatanun',name:['Pangyo Station','板桥站'],blocks:[{raw:'갈아타는 곳 Transfer',id:'garatanun',box:[.355,.215,.225,.07]}]},
-  {img:'yakguk',name:['Neighborhood street','街区'],blocks:[{raw:'더건강한 약국',id:'yakguk',box:[.015,.27,.29,.11]},{raw:'의원',id:'uiwon',box:[.385,.395,.06,.06]}]},
-  {img:'hotteok',name:['Snack stall','小吃摊'],blocks:[{raw:'나도먹고너도먹고',id:null,box:[.27,.1,.41,.09]},{raw:'빨간오뎅 오뎅',id:'odeng',box:[.43,.74,.27,.06]},{raw:'와플 호떡',id:'hotteok',box:[.5,.795,.18,.065]}]},
-  {img:'jjimjilbang',name:['Late at night','深夜街头'],blocks:[{raw:'사우나 찜질방',id:'jjimjilbang',box:[.45,.33,.15,.36]},{raw:'24시',id:'24si',box:[.42,.695,.19,.07]}]},
+  {img:'ipgukjang',name:['Incheon Airport T2','仁川机场T2'],lines:[
+    {"raw":"입국장","box":[0.2637,0.2433,0.0919,0.03],"id":"ipgukjang","m":"exact","bg":"#0044E9","fg":"#FFFFFF"},
+    {"raw":"택시","box":[0.3704,0.3244,0.0815,0.0333],"mt":["Taxi","出租车"],"bg":"#004BED","fg":"#FFFFFF"},
+    {"raw":"서울택시","box":[0.2593,0.4044,0.1156,0.0289],"mt":["Seoul Taxi","首尔出租车"],"bg":"#0056F7","fg":"#FFFFFF"},
+    {"raw":"경기택시","box":[0.2593,0.4556,0.1156,0.0289],"mt":["Gyeonggi Taxi","京畿出租车"],"bg":"#0045E5","fg":"#FFFFFF"},
+    {"raw":"인천택시","box":[0.2593,0.5067,0.1156,0.0289],"mt":["Incheon Taxi","仁川出租车"],"bg":"#004BE7","fg":"#FFFFFF"},
+    {"raw":"영종도택시","box":[0.2593,0.5578,0.1452,0.0289],"mt":["Yeongjongdo Taxi","永宗岛出租车"],"bg":"#0051F2","fg":"#FFFFFF"},
+    {"raw":"모범/대형","box":[0.2593,0.61,0.1348,0.03],"mt":["Deluxe/Large","模范/大型"],"bg":"#0052F1","fg":"#FFFFFF"},
+    {"raw":"인터내셔널 택시","box":[0.2593,0.7178,0.1807,0.02],"mt":["International Taxi","国际出租车"],"bg":"#004AF3","fg":"#FFFFFF"},
+    {"raw":"콜밴","box":[0.2593,0.7656,0.0622,0.03],"mt":["Call van","约车面包车"],"bg":"#0049F1","fg":"#FFFFFF"}]},
+  {img:'naganeungot',name:['Bucheon Station','富川站'],lines:[
+    {"raw":"나가는 곳","box":[0.4644,0.3704,0.0644,0.0311],"id":"naganeungot","m":"exact","bg":"#CDAC21","fg":"#111111"}]},
+  {img:'chulbal',name:['Incheon Airport T1','仁川机场T1'],lines:[
+    {"raw":"출발,","box":[0.4322,0.2252,0.0644,0.0622],"a":10,"id":"chulbal","m":"exact","bg":"#023A7E","fg":"#FFFFFF"},
+    {"raw":"도착","box":[0.5011,0.2459,0.0533,0.0622],"a":10,"id":"dochak","m":"exact","bg":"#03397A","fg":"#FFFFFF"}]},
+  {img:'garatanun',name:['Pangyo Station','板桥站'],lines:[
+    {"raw":"갈아타는 곳","box":[0.3722,0.24,0.12,0.0433],"a":-1,"id":"garatanun","m":"exact","bg":"#00005E","fg":"#FFFFFF"},
+    {"raw":"여주 이매","box":[0.6144,0.2183,0.1144,0.0417],"a":-2,"mt":["Yeoju Imae","骊州 二梅"],"bg":"#000069","fg":"#FFFFFF"},
+    {"raw":"이매 여주","box":[0.1733,0.26,0.0933,0.0417],"a":-2,"mt":["Imae Yeoju","二梅 骊州"],"bg":"#000040","fg":"#FFFFFF"}]},
+  {img:'yakguk',name:['Neighborhood street','街区'],lines:[
+    {"raw":"더건강한","box":[0.0175,0.2667,0.185,0.0933],"a":1,"mt":["Healthier","更健康的"],"bg":"#7C7C78","fg":"#111111"},
+    {"raw":"약국","box":[0.2375,0.3467,0.065,0.0633],"id":"yakguk","m":"exact","bg":"#90877F","fg":"#111111"}]},
+  {img:'hotteok',name:['Snack stall','小吃摊'],lines:[
+    {"raw":"나도먹고너도먹고","box":[0.2662,0.11,0.4163,0.08],"mt":["I eat, you eat","我也吃你也吃"],"bg":"#B2872A","fg":"#111111"},
+    {"raw":"플레이팩토리","box":[0.4225,0.0,0.1375,0.03],"mt":["Play Factory","游戏工厂"],"bg":"#7097C5","fg":"#111111"},
+    {"raw":"투게더","box":[0.0,0.4083,0.115,0.0467],"mt":["Together","一起"],"bg":"#85807D","fg":"#111111"},
+    {"raw":"빨간오뎅","box":[0.4338,0.7467,0.1325,0.0517],"id":"odeng","m":"partial","mt":["Red fish cake","红鱼糕"],"bg":"#D7B400","fg":"#111111"},
+    {"raw":"오뎅","box":[0.6275,0.7467,0.0675,0.0517],"id":"odeng","m":"exact","bg":"#CEAF00","fg":"#111111"},
+    {"raw":"와플","box":[0.4612,0.8067,0.07,0.0567],"mt":["Waffle","华夫饼"],"bg":"#CBAC05","fg":"#111111"},
+    {"raw":"호떡","box":[0.6075,0.8067,0.0675,0.0567],"id":"hotteok","m":"exact","bg":"#C6AD0E","fg":"#111111"},
+    {"raw":"호떡","box":[0.93,0.7733,0.0575,0.0483],"id":"hotteok","m":"exact","bg":"#C6A900","fg":"#111111"},
+    {"raw":"휴게음식점","box":[0.2375,0.2383,0.0475,0.0167],"mt":["Snack restaurant","休息餐饮店"],"bg":"#9A6736","fg":"#FFFFFF"}]},
+  {img:'jjimjilbang',name:['Late at night','深夜街头'],lines:[
+    {"raw":"사우나","box":[0.3881,0.2522,0.2489,0.0689],"mt":["Sauna","桑拿"],"bg":"#9EE1EF","fg":"#111111"},
+    {"raw":"찜질방","box":[0.4563,0.3611,0.1304,0.3222],"id":"jjimjilbang","m":"exact","bg":"#C9F0F9","fg":"#111111"},
+    {"raw":"24시","box":[0.4385,0.7067,0.1926,0.0622],"id":"24si","m":"exact","bg":"#072581","fg":"#FFFFFF"}]},
 ];
 
 const T = {
-  en:{learn:'Learn',camera:'Camera',deck:'Deck',settings:'Settings',qPlace:'What kind of place is this?',qSign:'What does this sign mean?',tapFlip:'Tap to flip',
+  en:{learn:'Learn',camera:'Camera',deck:'Deck',settings:'Settings',qPlace:'What kind of place is this?',qSign:'What does this sign mean?',tapFlip:'Tap the card to flip',spotted:'Spotted on your trip —',howSay:'How to say it',said:'Written {kw}, said [{pr}]',againBtn:'Again',gotBtn:'Got it',kCamera:'Passport control',kDeck:'Collected stamps',kSettings:'Traveler details',passport:'Sign passport',arrived:'Arrived',note:'Note',round:'Round',drawnNote:'Drawn sign · real photo coming soon',myRoute:'My route',tripKick:'Korea trip · {n} stops',cleared:'Cleared',nextTag:'Next flight',flyTo:'Fly to {x}',continueTo:'Back to {x}',roundSigns:'Round {n} · {k} signs',toDest:'To {x}',arrivedTag:'Arrived',stopNo:'Stop {n}',nextStop:'Next stop · {n}',retry3:'Retry for ★★★',flyAgain:'Fly again',nextFlight:'Next flight',allCaught:'All caught up for now',routeMap:'Route map',
       say:'Say it here',photo:'Photo',got:'GOT IT',again:'AGAIN',next:'NEXT',deviceVoice:'Device voice for now (studio voice coming soon)',
       doneTitle:'Nice work',firstTry:'right first try',relearned:'needed a second look',reviewTomorrow:'to review tomorrow',studyMore:'Learn 10 more',openCam:'Find signs with the camera',allDone:'You\'ve seen every card for now.',
-      filter:'Cards',all:'All cards',favs:'Favorites',street:'My Street',travel:'Transit & airport',newPerDay:'New cards per round',apply:'Apply',
-      hold:'Hold steady on a sign',moving:'Hold still…',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
+      filter:'Cards',all:'All cards',favs:'Favorites',street:'My Street',travel:'Transit & airport',apply:'Apply',
+      hold:'Point at Korean text',moving:'Hold still to translate…',original:'Original',inDeckOnly:'In your deck',quizHint:'Tap a ? to guess what the sign means',mtLabel:'Machine translation',dlTitle:'Download translation (≈30 MB)',dlD:'Until then, only signs in our dictionary are translated.',dlBtn:'Download',dlBusy:'Downloading…',dlDone:'Translation ready',similar:'Similar signs',back:'Back',stable:'Stable time',stableD:'How long text must stay still before it is translated',model:'Translation model',modelReady:'Korean → English · Downloaded (≈30 MB)',modelMissing:'Not downloaded. Get it from the camera.',del:'Delete',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
       add:'Add to deck',inDeck:'In deck · add this photo',added:'Added to My Street',photoAdded:'Photo added',studyFirst:'Add and study it first',
       quizQ:'What does this sign mean?',correct:'Correct!',wrong:'Not quite.',saveLater:'Save for later',saved:'Saved for later',unknownDesc:'We can\'t explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.',
       readAs:'Read as',decks:'Decks',unknown:'Unknown',noFav:'No favorites yet. Tap the star on a card.',noStreet:'Nothing here yet. Add signs from the camera.',noUnknown:'Signs we couldn\'t explain will show up here.',
       removeDeck:'Remove from deck',restore:'Put back in deck',removed:'Removed from deck',restored:'Back in deck',newC:'New',dueC:'Due',inD:'in {n}d',
       lang:'Language',dwell:'Hold time',dwellD:'How long to hold the camera still',autoSpeak:'Play sound on flip',autoSpeakD:'Hear the word when a card turns over',
       credits:'Photo credits',creditsD:'Wikimedia Commons, resized for the app.',voice:'Voice',voiceD:'Korean voice by Typecast AI (voice 시연). Words without a studio clip use this device\'s Korean voice for now.',
-      about:'About this prototype',aboutD:'Everything runs on sample data. The camera is simulated with street photos.',reset:'Reset progress',resetDone:'Progress reset',speakNA:'No Korean voice on this device',undoDone:'Undone'},
-  zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',qPlace:'这是什么地方？',qSign:'这个标志是什么意思？',tapFlip:'点击翻面',
+      about:'About this prototype',aboutD:'Everything runs on sample data. The camera is simulated with street photos, and its translations are hand-written stand-ins for on-device machine translation.',reset:'Reset progress',resetDone:'Progress reset',speakNA:'No Korean voice on this device',undoDone:'Undone'},
+  zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',qPlace:'这是什么地方？',qSign:'这个标志是什么意思？',tapFlip:'点击卡片翻面',spotted:'旅途中看到的 —',howSay:'怎么读',said:'写作{kw}，读作[{pr}]',againBtn:'再来',gotBtn:'记住了',kCamera:'边检',kDeck:'收集的印章',kSettings:'旅客信息',passport:'招牌护照',arrived:'已抵达',note:'备注',round:'轮次',drawnNote:'示意图 · 实拍照片即将更新',myRoute:'我的路线',tripKick:'韩国之旅 · {n}站',cleared:'已到达',nextTag:'下一班',flyTo:'飞往{x}',continueTo:'返回{x}',roundSigns:'第{n}轮 · {k}个招牌',toDest:'飞往 {x}',arrivedTag:'已抵达',stopNo:'第{n}站',nextStop:'下一站 · {n}',retry3:'再飞一次拿★★★',flyAgain:'再飞一次',nextFlight:'下一班航班',allCaught:'暂时没有新卡片',routeMap:'路线图',
       say:'在这里这样说',photo:'照片',got:'记住了',again:'再来',next:'下一张',deviceVoice:'暂用设备语音（专业配音即将上线）',
       doneTitle:'做得好',firstTry:'一次答对',relearned:'需要再看一遍',reviewTomorrow:'明天复习',studyMore:'再学10张',openCam:'用相机找招牌',allDone:'目前所有卡片都学过了。',
-      filter:'卡片',all:'全部',favs:'收藏',street:'街头卡片',travel:'交通·机场',newPerDay:'每轮新卡数',apply:'应用',
-      hold:'对准招牌保持不动',moving:'请保持不动…',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
+      filter:'卡片',all:'全部',favs:'收藏',street:'街头卡片',travel:'交通·机场',apply:'应用',
+      hold:'对准韩文',moving:'保持不动即可翻译…',original:'原文',inDeckOnly:'已在卡组中',quizHint:'点“?”猜猜招牌的意思',mtLabel:'机器翻译',dlTitle:'下载翻译模型（约30 MB）',dlD:'下载前只翻译词典里的招牌。',dlBtn:'下载',dlBusy:'下载中…',dlDone:'翻译已就绪',similar:'相似招牌',back:'返回',stable:'稳定时间',stableD:'文字保持多久不动后开始翻译',model:'翻译模型',modelReady:'韩语 → 中文 · 已下载（约30 MB）',modelMissing:'未下载。可在相机里下载。',del:'删除',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
       add:'加入卡组',inDeck:'已在卡组 · 添加这张照片',added:'已加入街头卡片',photoAdded:'照片已添加',studyFirst:'加入并优先学习',
       quizQ:'这个标志是什么意思？',correct:'答对了！',wrong:'不太对。',saveLater:'稍后再看',saved:'已保存',unknownDesc:'暂时无法解释这个招牌。保存后，词典更新收录它时会自动匹配。',
       readAs:'识别为',decks:'卡组',unknown:'未收录',noFav:'还没有收藏。点卡片上的星标。',noStreet:'这里还是空的。用相机添加招牌吧。',noUnknown:'无法解释的招牌会显示在这里。',
       removeDeck:'移出卡组',restore:'放回卡组',removed:'已移出卡组',restored:'已放回卡组',newC:'新',dueC:'待复习',inD:'{n}天后',
       lang:'语言',dwell:'对准时间',dwellD:'相机需要保持不动的时间',autoSpeak:'翻面时发音',autoSpeakD:'卡片翻过来时朗读韩语',
       credits:'照片来源',creditsD:'来自维基共享资源，已为应用缩小尺寸。',voice:'语音',voiceD:'韩语语音由 Typecast AI 生成（声音 시연）。没有录音的词暂用本设备的韩语语音。',
-      about:'关于这个原型',aboutD:'这里使用的都是示例数据，相机用街景照片模拟。',reset:'重置进度',resetDone:'进度已重置',speakNA:'此设备没有韩语语音',undoDone:'已撤销'},
+      about:'关于这个原型',aboutD:'这里使用的都是示例数据，相机用街景照片模拟，相机里的翻译是手写的示例，代替手机上的机器翻译。',reset:'重置进度',resetDone:'进度已重置',speakNA:'此设备没有韩语语音',undoDone:'已撤销'},
 };
 
+/* ---------- travel route: each round flies to the next stop ---------- */
+// stop drawings, 64x64 line art; facts in blurbs are short and checkable
+const STOPS = [
+  {"id": "incheon", "region": "incheon", "en": "Incheon Airport", "ko": "인천공항", "zh": "仁川机场", "tag": ["Korea's front door", "韩国的大门"], "blurb": ["Korea's main gateway. The airport train reaches Seoul Station in under an hour.", "韩国的主要门户。坐机场快线不到一小时就到首尔站。"], "city": ["Incheon", "仁川"]},
+  {"id": "chinatown", "region": "incheon", "en": "Incheon Chinatown", "ko": "인천 차이나타운", "zh": "仁川中华街", "tag": ["Birthplace of jjajangmyeon", "炸酱面的发源地"], "blurb": ["The birthplace of jjajangmyeon (black-bean noodles). There is even a museum for it.", "韩式炸酱面的发源地，这里还有一座炸酱面博物馆。"], "city": ["Incheon", "仁川"]},
+  {"id": "myeongdong", "region": "seoul", "en": "Myeong-dong", "ko": "명동", "zh": "明洞", "tag": ["Shopping & street food", "购物与街头小吃"], "blurb": ["Myeongdong Cathedral (1898) watches over the shopping lanes. Food stalls light up every evening.", "明洞圣堂（1898年）守望着购物街，每到晚上小吃摊就亮起来。"], "city": ["Seoul", "首尔"]},
+  {"id": "namdaemun", "region": "seoul", "en": "Namdaemun Market", "ko": "남대문시장", "zh": "南大门市场", "tag": ["Old market by the great gate", "古城门旁的老市场"], "blurb": ["One of Korea's oldest markets, right next to Sungnyemun Gate.", "韩国历史最悠久的市场之一，紧挨着崇礼门。"], "city": ["Seoul", "首尔"]},
+  {"id": "gyeongbokgung", "region": "seoul", "en": "Gyeongbokgung", "ko": "경복궁", "zh": "景福宫", "tag": ["Joseon's main royal palace", "朝鲜王朝正宫"], "blurb": ["Built in 1395. Wear a hanbok and you get in free!", "建于1395年。穿韩服可以免费入场！"], "city": ["Seoul", "首尔"]},
+  {"id": "bukchon", "region": "seoul", "en": "Bukchon Hanok Village", "ko": "북촌 한옥마을", "zh": "北村韩屋村", "tag": ["Hanok houses on the hill", "山坡上的韩屋"], "blurb": ["Hundreds of hanok homes on a hillside. People live here, so keep it quiet.", "山坡上有几百座韩屋。这里有人居住，请小声参观。"], "city": ["Seoul", "首尔"]},
+  {"id": "insadong", "region": "seoul", "en": "Insa-dong", "ko": "인사동", "zh": "仁寺洞", "tag": ["Tea houses & crafts", "茶馆与传统工艺"], "blurb": ["Galleries, tea houses and traditional crafts. Walk up the spiral Ssamziegil.", "画廊、茶馆和传统工艺品，别错过螺旋形的Ssamziegil。"], "city": ["Seoul", "首尔"]},
+  {"id": "changdeokgung", "region": "seoul", "en": "Changdeokgung", "ko": "창덕궁", "zh": "昌德宫", "tag": ["Palace with a secret garden", "有秘苑的宫殿"], "blurb": ["A UNESCO palace with the Huwon Secret Garden, seen on guided tours.", "世界文化遗产宫殿，后苑（秘苑）需跟随导览参观。"], "city": ["Seoul", "首尔"]},
+  {"id": "gwangjang", "region": "seoul", "en": "Gwangjang Market", "ko": "광장시장", "zh": "广藏市场", "tag": ["Street-food market since 1905", "1905年开业的小吃市场"], "blurb": ["Open since 1905. Try bindaetteok (mung-bean pancakes) and mayak gimbap.", "1905年开业。尝尝绿豆煎饼和\"麻药\"紫菜包饭。"], "city": ["Seoul", "首尔"]},
+  {"id": "ddp", "region": "seoul", "en": "Dongdaemun (DDP)", "ko": "동대문 DDP", "zh": "东大门设计广场", "tag": ["Silver curves, late-night shopping", "银色曲线与夜间购物"], "blurb": ["Zaha Hadid's silver curves. Dongdaemun shopping runs late into the night.", "扎哈·哈迪德设计的银色曲线建筑，东大门商圈营业到深夜。"], "city": ["Seoul", "首尔"]},
+  {"id": "ikseon", "region": "seoul", "en": "Ikseon-dong", "ko": "익선동", "zh": "益善洞", "tag": ["1920s hanok alleys", "1920年代韩屋胡同"], "blurb": ["Hanok alleys from the 1920s, now packed with cafés and restaurants.", "1920年代的韩屋胡同，如今满是咖啡馆和餐厅。"], "city": ["Seoul", "首尔"]},
+  {"id": "namsan", "region": "seoul", "en": "N Seoul Tower", "ko": "남산타워", "zh": "N首尔塔", "tag": ["Seoul's night-view tower", "首尔夜景塔"], "blurb": ["Ride the Namsan cable car up for the best night view of Seoul.", "坐南山缆车上去，看首尔最美的夜景。"], "city": ["Seoul", "首尔"]},
+  {"id": "itaewon", "region": "seoul", "en": "Itaewon", "ko": "이태원", "zh": "梨泰院", "tag": ["Seoul's most international street", "首尔最国际化的街区"], "blurb": ["Seoul's most international neighborhood, with food from all over the world.", "首尔最国际化的街区，可以吃到世界各地的美食。"], "city": ["Seoul", "首尔"]},
+  {"id": "hongdae", "region": "seoul", "en": "Hongdae", "ko": "홍대", "zh": "弘大", "tag": ["Indie music & buskers", "独立音乐与街头表演"], "blurb": ["Buskers play on the streets almost every night.", "几乎每天晚上都有街头艺人表演。"], "city": ["Seoul", "首尔"]},
+  {"id": "yeonnam", "region": "seoul", "en": "Yeonnam-dong", "ko": "연남동", "zh": "延南洞", "tag": ["A railway turned into a park", "铁路改建的公园"], "blurb": ["The Gyeongui Line Forest Park follows an old railway, lined with cafés.", "京义线林荫公园沿着旧铁路而建，两边都是咖啡馆。"], "city": ["Seoul", "首尔"]},
+  {"id": "yeouido", "region": "seoul", "en": "Yeouido Hangang Park", "ko": "여의도 한강공원", "zh": "汝矣岛汉江公园", "tag": ["Picnics by the Han River", "汉江边野餐"], "blurb": ["Picnic by the Han River with chimaek (chicken & beer) and convenience-store ramyeon.", "在汉江边野餐，来份炸鸡啤酒和便利店拉面。"], "city": ["Seoul", "首尔"]},
+  {"id": "seongsu", "region": "seoul", "en": "Seongsu", "ko": "성수", "zh": "圣水", "tag": ["Factories turned cafés", "旧工厂变咖啡馆"], "blurb": ["Old factories turned into cafés and pop-up stores.", "老工厂改成的咖啡馆和快闪店。"], "city": ["Seoul", "首尔"]},
+  {"id": "starfield", "region": "seoul", "en": "Starfield Library", "ko": "별마당도서관", "zh": "星空图书馆", "tag": ["A 13 m wall of books", "13米高的书墙"], "blurb": ["A 13-metre-tall wall of books in the middle of the COEX mall.", "COEX商场中央有一面13米高的书墙。"], "city": ["Seoul", "首尔"]},
+  {"id": "lotteworld", "region": "seoul", "en": "Lotte World", "ko": "롯데월드", "zh": "乐天世界", "tag": ["The world's largest indoor theme park", "世界最大的室内主题乐园"], "blurb": ["Guinness once named it the largest indoor theme park in the world.", "曾被吉尼斯认证为世界最大的室内主题乐园。"], "city": ["Seoul", "首尔"]},
+  {"id": "jamsil", "region": "seoul", "en": "Lotte World Tower", "ko": "롯데월드타워", "zh": "乐天世界塔", "tag": ["Korea's tallest building", "韩国最高建筑"], "blurb": ["555 m tall, Korea's tallest building, with a glass-floor deck.", "高555米，韩国最高建筑，还有玻璃地板观景台。"], "city": ["Seoul", "首尔"]},
+  {"id": "suwon", "region": "gyeonggi", "en": "Suwon Hwaseong", "ko": "수원 화성", "zh": "水原华城", "tag": ["Fortress walls from 1796", "1796年建成的城墙"], "blurb": ["UNESCO fortress walls finished in 1796. Walk the 5.7 km loop.", "1796年建成的世界遗产城墙，可以沿着5.7公里环线漫步。"], "city": ["Suwon", "水原"]},
+  {"id": "everland", "region": "gyeonggi", "en": "Everland", "ko": "에버랜드", "zh": "爱宝乐园", "tag": ["Korea's biggest theme park", "韩国最大的主题乐园"], "blurb": ["Korea's biggest theme park, and home to its giant pandas.", "韩国最大的主题乐园，还能看到大熊猫。"], "city": ["Yongin", "龙仁"]},
+  {"id": "dmz", "region": "gyeonggi", "en": "DMZ", "ko": "DMZ 비무장지대", "zh": "非军事区", "tag": ["Look across to the North", "远眺北方"], "blurb": ["Join a tour to an observatory near Paju and look across into North Korea.", "跟团到坡州附近的瞭望台，可以远眺朝鲜。"], "city": ["Paju", "坡州"]},
+  {"id": "nami", "region": "gangwon", "en": "Nami Island", "ko": "남이섬", "zh": "南怡岛", "tag": ["Tree-lined island paths", "林荫小岛"], "blurb": ["Its tree-lined paths became famous through the drama Winter Sonata.", "因电视剧《冬季恋歌》而出名的林荫小路。"], "city": ["Chuncheon", "春川"]},
+  {"id": "seorak", "region": "gangwon", "en": "Seoraksan", "ko": "설악산", "zh": "雪岳山", "tag": ["Mountains & cable car", "雪山与缆车"], "blurb": ["A cable car climbs to Gwongeumseong. Famous for its autumn colours.", "缆车直达权金城，秋天的红叶特别有名。"], "city": ["Sokcho", "束草"]},
+  {"id": "gangneung", "region": "gangwon", "en": "Gangneung Anmok Beach", "ko": "강릉 안목해변", "zh": "江陵安木海边", "tag": ["Coffee street by the sea", "海边咖啡街"], "blurb": ["A whole street of cafés facing the East Sea.", "面朝东海的一整条咖啡街。"], "city": ["Gangneung", "江陵"]},
+  {"id": "andong", "region": "inland", "en": "Andong Hahoe Village", "ko": "안동 하회마을", "zh": "安东河回村", "tag": ["Joseon village & mask dance", "朝鲜村落与假面舞"], "blurb": ["A UNESCO village of Joseon-era clan houses, home of the Hahoe mask dance.", "保存朝鲜时代宗族村落的世界遗产，也是河回假面舞的故乡。"], "city": ["Andong", "安东"]},
+  {"id": "jeonju", "region": "inland", "en": "Jeonju Hanok Village", "ko": "전주 한옥마을", "zh": "全州韩屋村", "tag": ["Bibimbap & hanok village", "拌饭与韩屋村"], "blurb": ["Jeonju is famous for bibimbap and its hanok village.", "全州以拌饭和韩屋村闻名。"], "city": ["Jeonju", "全州"]},
+  {"id": "bulguksa", "region": "inland", "en": "Bulguksa", "ko": "불국사", "zh": "佛国寺", "tag": ["Silla temple & stone pagodas", "新罗寺庙与石塔"], "blurb": ["A UNESCO temple from the Silla kingdom, with the stone pagodas Dabotap and Seokgatap.", "新罗时代的世界遗产寺庙，有多宝塔和释迦塔两座石塔。"], "city": ["Gyeongju", "庆州"]},
+  {"id": "gyeongju", "region": "inland", "en": "Cheomseongdae", "ko": "첨성대", "zh": "瞻星台", "tag": ["One of Asia's oldest observatories", "亚洲最古老的天文台之一"], "blurb": ["Built in the 7th century, it is one of Asia's oldest observatories.", "建于7世纪，是亚洲最古老的天文台之一。"], "city": ["Gyeongju", "庆州"]},
+  {"id": "haeundae", "region": "busan", "en": "Haeundae Beach", "ko": "해운대", "zh": "海云台", "tag": ["Busan's most famous beach", "釜山最有名的海滩"], "blurb": ["Busan's most famous beach, packed with parasols in summer.", "釜山最有名的海滩，夏天撑满了遮阳伞。"], "city": ["Busan", "釜山"]},
+  {"id": "gwangalli", "region": "busan", "en": "Gwangalli Beach", "ko": "광안리", "zh": "广安里", "tag": ["Beach under the lit-up bridge", "灯光大桥下的海滩"], "blurb": ["Gwangan Bridge lights up over the sea every night.", "广安大桥每晚在海上亮起灯光。"], "city": ["Busan", "釜山"]},
+  {"id": "seomyeon", "region": "busan", "en": "Seomyeon", "ko": "서면", "zh": "西面", "tag": ["Busan's downtown", "釜山市中心"], "blurb": ["Busan's downtown, with a whole alley of dwaeji-gukbap (pork rice soup).", "釜山市中心，有一整条猪肉汤饭街。"], "city": ["Busan", "釜山"]},
+  {"id": "gamcheon", "region": "busan", "en": "Gamcheon Culture Village", "ko": "감천문화마을", "zh": "甘川文化村", "tag": ["Busan's pastel hillside", "釜山的彩色山坡"], "blurb": ["A hillside of pastel houses, nicknamed Busan's Machu Picchu.", "满山坡的彩色房子，被称为\"釜山的马丘比丘\"。"], "city": ["Busan", "釜山"]},
+  {"id": "jagalchi", "region": "busan", "en": "Jagalchi Market", "ko": "자갈치시장", "zh": "札嘎其市场", "tag": ["Korea's biggest fish market", "韩国最大的鱼市"], "blurb": ["Pick your seafood downstairs and have it cooked upstairs.", "在楼下挑海鲜，到楼上请人现做。"], "city": ["Busan", "釜山"]},
+  {"id": "yonggungsa", "region": "busan", "en": "Haedong Yonggungsa", "ko": "해동용궁사", "zh": "海东龙宫寺", "tag": ["Temple on the seaside rocks", "海边岩石上的寺庙"], "blurb": ["A rare temple built right on the rocks by the sea.", "少见的建在海边岩石上的寺庙。"], "city": ["Busan", "釜山"]},
+  {"id": "yeosu", "region": "south", "en": "Yeosu Night Sea", "ko": "여수 밤바다", "zh": "丽水夜海", "tag": ["Harbor lights at night", "港口夜景"], "blurb": ["A hit song, \"Yeosu Night Sea\", made its harbor lights famous.", "一首《丽水夜海》让这里的港口夜景出了名。"], "city": ["Yeosu", "丽水"]},
+  {"id": "seongsan", "region": "jeju", "en": "Seongsan Ilchulbong", "ko": "성산일출봉", "zh": "城山日出峰", "tag": ["Sunrise peak", "日出峰"], "blurb": ["Climb this volcanic crater for the sunrise. A UNESCO site.", "爬上这座火山口看日出，是世界自然遗产。"], "city": ["Jeju", "济州"]},
+  {"id": "udo", "region": "jeju", "en": "Udo Island", "ko": "우도", "zh": "牛岛", "tag": ["Peanut ice cream island", "花生冰淇淋小岛"], "blurb": ["A small island famous for peanut ice cream and emerald water.", "以花生冰淇淋和翡翠色海水闻名的小岛。"], "city": ["Jeju", "济州"]},
+  {"id": "hallasan", "region": "jeju", "en": "Hallasan", "ko": "한라산", "zh": "汉拿山", "tag": ["Korea's highest mountain", "韩国最高的山"], "blurb": ["Hallasan (1,947 m) is Korea's highest mountain. Try a Jeju tangerine!", "汉拿山（1947米）是韩国最高的山。一定要尝尝济州橘子！"], "city": ["Jeju", "济州"]}
+];
+const REGIONS = {"incheon": ["Incheon", "仁川"], "seoul": ["Seoul", "首尔"], "gyeonggi": ["Gyeonggi", "京畿"], "gangwon": ["Gangwon", "江原"], "inland": ["Andong · Jeonju · Gyeongju", "安东 · 全州 · 庆州"], "busan": ["Busan", "釜山"], "south": ["South coast", "南海岸"], "jeju": ["Jeju", "济州"]};
+const ILL = {
+"incheon": "<path d=\"M27 58V30h10v28M21 30h22l-3-9H24zM25 21h14M32 13v8M8 58h48\"/><path d=\"M38 12l9-3 6 1-4 3-10 2z\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M44 10l-4-4\"/>",
+"chinatown": "<path d=\"M6 20q26-9 52 0M10 26h44M14 26v32M50 26v32M24 34h16v24M6 58h52\"/><path d=\"M24 34h16v6H24z\" fill=\"var(--accent)\" stroke=\"none\"/><circle cx=\"19\" cy=\"34\" r=\"3\" fill=\"var(--accent)\" stroke=\"none\"/><circle cx=\"45\" cy=\"34\" r=\"3\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"myeongdong": "<path d=\"M32 4v12M28 8h8M24 58V27l8-11 8 11v31M12 58V38l12-7M52 58V38l-12-7M6 58h52\"/><path d=\"M28.5 58v-9a3.5 3.5 0 0 1 7 0v9\"/><circle cx=\"32\" cy=\"34\" r=\"3.5\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"namdaemun": "<path d=\"M8 58V40h48v18M26 58V49a6 6 0 0 1 12 0v9M6 40q26-7 52 0M14 40v-8M50 40v-8M10 32q22-6 44 0M18 26q14-5 28 0M18 26v6M46 26v6\"/><path d=\"M27 58v-8a5 5 0 0 1 10 0v8z\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"gyeongbokgung": "<path d=\"M12 22q20-7 40 0M8 31q24-8 48 0M14 31v6h36v-6M18 37v6M46 37v6M6 45q26-8 52 0M12 45v13M52 45v13M25 58V49h14v9M4 58h56\"/><path d=\"M28 49h8v9h-8z\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"bukchon": "<path d=\"M2 36q13-6 26 0M6 36v13h18V36M32 26q14-6 28 0M36 26v16h20V26M2 58h60\"/><path d=\"M6 40h18M36 30h20\" stroke-dasharray=\"2 3\"/><path d=\"M12 49v-6h6v6M43 42v-7h6v7\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"insadong": "<path d=\"M12 30h26v14a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10zM38 34h5a4 4 0 0 1 0 8h-5M20 30v-4h10v4M25 22v4M6 58h52\"/><path d=\"M44 46h12v4a6 6 0 0 1-12 0z\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M47 42q1-3 0-5M52 42q1-3 0-5\"/>",
+"changdeokgung": "<path d=\"M14 24q18-8 36 0M18 24v14M46 24v14M14 38h36M32 16v-4\"/><path d=\"M4 50q7-4 14 0t14 0 14 0 14 0M4 57q7-4 14 0t14 0 14 0 14 0\"/><path d=\"M24 38h16v6H24z\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"gwangjang": "<ellipse cx=\"28\" cy=\"44\" rx=\"22\" ry=\"8\"/><ellipse cx=\"28\" cy=\"40\" rx=\"15\" ry=\"5\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M40 8l-6 26M48 10l-9 25M6 58h52\"/>",
+"ddp": "<path d=\"M4 50q2-22 26-24t30 12v12z\"/><path d=\"M12 50q4-14 18-15t22 9\" stroke-dasharray=\"2 4\"/><path d=\"M2 58h60\"/><circle cx=\"50\" cy=\"20\" r=\"5\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"ikseon": "<path d=\"M2 30q12-6 24 0M5 30v28M23 30v28M38 30q12-6 24 0M41 30v28M59 30v28M2 58h60\"/><path d=\"M26 20q6 6 12 0\" /><circle cx=\"29\" cy=\"23\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/><circle cx=\"35\" cy=\"23\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M28 58V44h8v14\" />",
+"namsan": "<path d=\"M2 58q30-30 60 0\"/><path d=\"M32 4v9M28.5 13h7l-1 7h-5zM26 20h12v5H26zM30.5 25v20M33.5 25v20\"/><circle cx=\"32\" cy=\"22.5\" r=\"2\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"itaewon": "<circle cx=\"28\" cy=\"30\" r=\"20\"/><path d=\"M8 30h40M28 10q-10 20 0 40M28 10q10 20 0 40M12 20h32M12 40h32\"/><path d=\"M50 40l8 18M54 38v10\" /><circle cx=\"54\" cy=\"36\" r=\"4\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"hongdae": "<path d=\"M44 8l10 10M47 11L31 27\"/><circle cx=\"25\" cy=\"37\" r=\"9\"/><circle cx=\"19\" cy=\"46\" r=\"8\"/><circle cx=\"23\" cy=\"40\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M50 34v12M50 34l6-2v12\"/><circle cx=\"48\" cy=\"47\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/><circle cx=\"54\" cy=\"45\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"yeonnam": "<path d=\"M24 58L30 6M40 58L34 6M26 48h12M27 38h10M28 28h8M29 18h6\"/><circle cx=\"12\" cy=\"30\" r=\"8\"/><path d=\"M12 38v20\"/><circle cx=\"52\" cy=\"26\" r=\"8\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M52 34v24M4 58h56\"/>",
+"yeouido": "<path d=\"M4 34h56M10 34V24M54 34V24M10 24q22 12 44 0\"/><path d=\"M4 44q7-4 14 0t14 0 14 0 14 0M4 52q7-4 14 0t14 0 14 0 14 0\"/><path d=\"M40 12a6 6 0 1 1 8 6l-6 4\" /><circle cx=\"42\" cy=\"14\" r=\"4\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"seongsu": "<path d=\"M6 58V30l12-8v8l12-8v8l12-8v36zM4 58h56\"/><path d=\"M12 40h6v6h-6zM24 40h6v6h-6z\"/><path d=\"M45 42h11v7a5.5 5.5 0 0 1-11 0z\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M56 44h3v3h-3M48 37q1-3 0-5M53 37q1-3 0-5\"/>",
+"starfield": "<path d=\"M8 58V18q24-16 48 0v40M8 30h48M8 42h48M20 12v46M32 8v50M44 12v46M4 58h56\"/><path d=\"M11 34h3v6h-3zM24 22h3v6h-3zM37 46h3v6h-3zM48 34h3v6h-3z\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"lotteworld": "<path d=\"M20 58V30h24v28M14 58V36h6M44 36h6v22M26 58v-8a6 6 0 0 1 12 0v8M4 58h56\"/><path d=\"M20 30l12-20 12 20M14 36l3-10 3 10M44 36l3-10 3 10\"/><path d=\"M32 10V4l6 2-6 2\" fill=\"var(--accent)\"/>",
+"jamsil": "<path d=\"M29 4l-5 54h16L35 4zM32 4V1M27 22h10M26 36h12\"/><path d=\"M4 58h56M8 58V44h10v14M46 58V48h10v10\"/><path d=\"M30 6h4l1 10h-6z\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"suwon": "<path d=\"M2 58V40h8v-4h6v4h8v-4h6v4h8v-4h6v4h8v-4h6v4h4v18M24 58V50a8 8 0 0 1 16 0v8M18 28q14-6 28 0M22 28v6M42 28v6\"/><path d=\"M26 58v-7a6 6 0 0 1 12 0v7z\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"everland": "<circle cx=\"32\" cy=\"36\" r=\"20\"/><circle cx=\"16\" cy=\"18\" r=\"7\" fill=\"currentColor\"/><circle cx=\"48\" cy=\"18\" r=\"7\" fill=\"currentColor\"/><ellipse cx=\"24\" cy=\"34\" rx=\"5\" ry=\"7\" fill=\"currentColor\" transform=\"rotate(-20 24 34)\"/><ellipse cx=\"40\" cy=\"34\" rx=\"5\" ry=\"7\" fill=\"currentColor\" transform=\"rotate(20 40 34)\"/><circle cx=\"32\" cy=\"44\" r=\"3\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"dmz": "<path d=\"M2 50h60M8 50V34M20 50V34M32 50V34M44 50V34M56 50V34M2 38l6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4\"/><circle cx=\"24\" cy=\"18\" r=\"6\"/><circle cx=\"40\" cy=\"18\" r=\"6\"/><path d=\"M30 18h4\"/><circle cx=\"24\" cy=\"18\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/><circle cx=\"40\" cy=\"18\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"nami": "<path d=\"M12 58V24M12 24l-6 12h12zM24 58V30M24 30l-5 10h10zM52 58V24M52 24l-6 12h12zM40 58V30M40 30l-5 10h10z\"/><path d=\"M28 58l2-20h4l2 20\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M4 58h56\"/>",
+"seorak": "<path d=\"M2 58l16-28 10 14 12-22 22 36z\"/><path d=\"M4 12l56 20\"/><path d=\"M28 20h10v8H28z\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M33 16v4\"/>",
+"gangneung": "<path d=\"M16 22h22v14a11 11 0 0 1-22 0zM38 26h5a4 4 0 0 1 0 8h-5M22 16q1-3 0-6M30 16q1-3 0-6\"/><path d=\"M2 52q7-4 14 0t14 0 14 0 14 0 8 0\" stroke=\"var(--accent)\"/><path d=\"M2 60q7-4 14 0t14 0 14 0 14 0 8 0\"/>",
+"andong": "<path d=\"M14 18q18-12 36 0v18q0 20-18 22T14 36z\"/><path d=\"M20 30q4-4 8 0M36 30q4-4 8 0M22 44q10 8 20 0\"/><path d=\"M27 34l2 6h6l2-6\" /><circle cx=\"22\" cy=\"38\" r=\"3\" fill=\"var(--accent)\" stroke=\"none\"/><circle cx=\"42\" cy=\"38\" r=\"3\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"jeonju": "<path d=\"M8 34h48a24 18 0 0 1-48 0zM22 56h20\"/><circle cx=\"32\" cy=\"30\" r=\"5\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M20 31q4-5 8 0M36 31q4-5 8 0M40 4l-6 22M48 6l-9 21\"/>",
+"bulguksa": "<path d=\"M20 58V50h24v8M18 50h28M22 50V42h20v8M20 42h24M24 42V35h16v7M22 35h20M26 35v-6h12v6M24 29h16M32 29V18M29 22h6M32 18v-4\"/><path d=\"M12 58h40\"/><circle cx=\"32\" cy=\"12\" r=\"3\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"gyeongju": "<path d=\"M25 8h14v4H25zM27 12q-1 18-8 36h26q-7-18-8-36M17 48h30v4H17zM12 58h40\"/><path d=\"M27 18h10M25 28h14M23 38h18\" stroke-dasharray=\"3 2\"/><path d=\"M29.5 26h5v6h-5z\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"haeundae": "<path d=\"M10 28q16-18 32 0zM26 28v24\"/><path d=\"M10 28q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M2 52h60M2 60q7-4 14 0t14 0 14 0 14 0 8 0\"/><circle cx=\"52\" cy=\"14\" r=\"6\"/>",
+"gwangalli": "<path d=\"M2 44h60M16 44V16M48 44V16M2 28q10 8 14-12M16 16q16 26 32 0M48 16q4 20 14 12M16 22v22M24 30v14M32 33v11M40 30v14\"/><path d=\"M2 53q5-4 10 0t10 0 10 0 10 0 10 0 10 0\" stroke=\"var(--accent)\"/>",
+"seomyeon": "<path d=\"M8 32h48v4a24 20 0 0 1-48 0zM20 58h24\"/><path d=\"M14 32q18-6 36 0\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M22 24q2-5 0-10M32 24q2-5 0-10M42 24q2-5 0-10\"/><path d=\"M50 18l10-12M56 22l6-2\"/>",
+"gamcheon": "<path d=\"M2 58q20-40 60-44\"/><path d=\"M8 50h10v8H8zM20 42h10v10H20zM32 34h10v10H32zM44 26h10v10H44zM18 58v-6M30 58v-6\"/><path d=\"M20 42h10v4H20zM44 26h10v4H44z\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"jagalchi": "<path d=\"M8 32q16-16 34 0q-18 16-34 0zM42 32l12-10v20z\"/><circle cx=\"16\" cy=\"30\" r=\"2\" fill=\"currentColor\"/><path d=\"M26 26v12M32 25v14\" /><path d=\"M4 50q7-4 14 0t14 0 14 0 14 0 4 0\" stroke=\"var(--accent)\"/><path d=\"M4 58q7-4 14 0t14 0 14 0 14 0 4 0\"/>",
+"yonggungsa": "<path d=\"M14 24q18-8 36 0M18 24v10h28V24M22 34v6M42 34v6M12 40h40\"/><path d=\"M4 58l8-14 10 6 10-8 10 8 10-6 8 14z\"/><path d=\"M26 28h12v6H26z\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"yeosu": "<path d=\"M44 8a12 12 0 1 0 12 16a10 10 0 0 1-12-16z\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M12 40h28l-4 8H16zM26 40V24l10 14\"/><path d=\"M2 54q7-4 14 0t14 0 14 0 14 0 4 0M2 61q7-4 14 0t14 0 14 0 14 0 4 0\"/>",
+"seongsan": "<path d=\"M2 58l10-22q4-8 12-8h16q8 0 12 8l10 22z\"/><path d=\"M18 30q14 6 28 0\"/><path d=\"M22 16a10 10 0 0 1 20 0z\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M32 2v4M18 8l3 3M46 8l-3 3\"/>",
+"udo": "<path d=\"M24 30l8 26 8-26\"/><path d=\"M22 30a10 10 0 0 1 20 0z\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M26 22a6 6 0 0 1 12 0\"/><path d=\"M2 54q7-4 14 0M48 54q7-4 14 0\"/>",
+"hallasan": "<path d=\"M2 56L24 24q8-7 16 0l22 32z\"/><path d=\"M26 25q6 5 12 0M14 44l6-4 5 3 6-5 6 5 5-3 7 6\"/><circle cx=\"50\" cy=\"16\" r=\"7\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M50 9q2-4 5-4\"/>"
+};
 /* ---------- state ---------- */
 const DAY = 86400000;
-const S = { locale:'en', tab:'learn', newLimit:10, dwellMs:800, autoSpeak:false, scope:'all',
+const ROUND = 10; // cards per round; "Learn 10 more" starts the next round
+const S = { locale:'en', tab:'learn', round:0, stop:0, trip:{}, view:'session', lastIds:[], stableMs:400, autoSpeak:false, scope:'all',
   cards:{}, priority:[], unknowns:[], session:null, lastSummary:null, deviceNoticeShown:false,
-  cam:{scene:0, panX:null, quiz:false, flash:false, paused:false} };
+  cam:{scene:0, panX:null, quiz:false, flash:false, paused:false, orig:false, model:'missing'} };
 try{ const l=localStorage.getItem('ganpan.locale'); if(l==='zh'||l==='en') S.locale=l; }catch(e){}
-function freshCards(){ S.cards={}; ENTRIES.forEach(e=>S.cards[e.id]={fav:false,inDeck:e.deck!==false,street:[],phase:'new',due:0,ivl:0,reps:0,lapses:0}); S.priority=[]; S.unknowns=[]; S.session=null; S.lastSummary=null; }
+function freshCards(){ S.cards={}; ENTRIES.forEach(e=>S.cards[e.id]={fav:false,inDeck:e.deck!==false,street:[],phase:'new',due:0,ivl:0,reps:0,lapses:0}); S.priority=[]; S.unknowns=[]; S.session=null; S.lastSummary=null; S.round=0; S.stop=0; S.trip={}; S.view='session'; S.lastIds=[]; }
 freshCards();
 
 const t = k => (T[S.locale][k] ?? T.en[k]);
@@ -463,6 +1037,8 @@ const I = {
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 10l5 5"/><path d="M4 10h10a5.5 5.5 0 0 1 0 11h-2"/></svg>',
+  speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  plane:'<svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>',
   playI:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l11.5-7z"/></svg>',
   flip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>',
   flash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>',
@@ -470,6 +1046,7 @@ const I = {
   left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg>',
   q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01" stroke-linecap="round"/></svg>',
 };
 
@@ -541,16 +1118,27 @@ function inScope(id){
 }
 function buildQueue(){
   const ids=ENTRIES.map(e=>e.id).filter(inScope), now=Date.now();
+  const here=STOPS[S.stop].id, reached=new Set(STOPS.slice(0,S.stop+1).map(st=>st.id));
   const pri=S.priority.filter(id=>ids.includes(id));
   const due=ids.filter(id=>!pri.includes(id)&&S.cards[id].phase!=='new'&&S.cards[id].due<=now).sort((a,b)=>S.cards[a].due-S.cards[b].due);
-  const fresh=ids.filter(id=>!pri.includes(id)&&S.cards[id].phase==='new').slice(0,S.newLimit);
-  return {pri,queue:[...pri,...due,...fresh]};
+  const isNew=id=>!pri.includes(id)&&S.cards[id].phase==='new';
+  // this stop's signs first, then reviews, then signs from stops already passed, then the general deck
+  const local=ids.filter(id=>isNew(id)&&E[id].stop===here);
+  const missed=ids.filter(id=>isNew(id)&&E[id].stop&&E[id].stop!==here&&reached.has(E[id].stop));
+  const general=ids.filter(id=>isNew(id)&&!E[id].stop);
+  let queue=[...pri,...local,...due,...missed,...general].slice(0,ROUND);
+  // a short round is topped up with cards already seen, soonest-due first, as an early review
+  if(queue.length&&queue.length<ROUND) queue=[...queue,...ids.filter(id=>!queue.includes(id)&&S.cards[id].phase!=='new').sort((a,b)=>S.cards[a].due-S.cards[b].due)].slice(0,ROUND);
+  return {pri,queue};
 }
-function startSession(){
-  const {pri,queue}=buildQueue();
+function startSession(ids){
+  let {pri,queue}=buildQueue();
+  if(ids){ const ok=new Set(ENTRIES.map(e=>e.id).filter(inScope)); queue=ids.filter(id=>ok.has(id)); pri=[]; } // retry the same cards
+  // a round that was restarted before any card was finished keeps its number
+  if(queue.length && !(S.session && S.session.done===0)) S.round++;
   S.priority=S.priority.filter(id=>!pri.includes(id));
-  S.session = queue.length ? {queue,total:queue.length,done:0,first:{},face:'front',pre:null,history:[]} : null;
-  S.lastSummary = null;
+  S.session = queue.length ? {queue,ids:[...queue],total:queue.length,done:0,first:{},face:'front',pre:null,history:[]} : null;
+  S.lastSummary = null; S.view = S.session ? 'session' : 'route';
 }
 function snapshot(){ const s=S.session, id=s.queue[0]; return {queue:[...s.queue],done:s.done,first:{...s.first},face:s.face,pre:s.pre,id,card:{...S.cards[id]}}; }
 // reducer from DESIGN 3.4 — returns effects for the widget to animate
@@ -571,52 +1159,79 @@ function renderTabs(){
 function render(){
   stopCamera(); stopSpeaking(); renderTabs();
   $('#statusbar').classList.toggle('dark',S.tab==='camera');
-  const top=$('#topbar'); top.hidden=S.tab==='camera';
+  const top=$('#topbar'); top.hidden=S.tab==='camera'||(S.tab==='learn'&&S.view!=='route');
   if(S.tab==='learn'){
-    const s=S.session;
-    top.innerHTML=`<span class="brand" lang="ko">간판</span><h2></h2>${s?`<span class="count">${s.done} / ${s.total}</span>`:''}<button class="pill-btn" id="filterBtn">${I.settings}${t('filter')}</button>`;
-    $('#filterBtn').onclick=openFilter;
-    s?renderSession():renderDone();
+    if(S.view==='arrive'&&!S.lastSummary) S.view='route';
+    if(S.view==='session'&&!S.session) S.view='route';
+    top.innerHTML=S.view!=='route'?'':`<div class="titles"><span class="mono">${t('tripKick').replace('{n}',STOPS.length)}</span><h2>${t('myRoute')}</h2></div><button class="pill-btn" id="filterBtn">${I.settings}${t('filter')}</button>`;
+    if(S.view==='route'){ $('#filterBtn').onclick=openFilter; renderRoute(); }
+    else if(S.view==='arrive') renderArrive();
+    else renderSession();
   } else {
-    top.innerHTML=`<h2>${t(S.tab)}</h2>`;
+    top.innerHTML=`<div class="titles"><span class="mono">${t('k'+S.tab[0].toUpperCase()+S.tab.slice(1))}</span><h2>${t(S.tab)}</h2></div>`;
     if(S.tab==='camera') renderCamera(); else if(S.tab==='deck') renderDeck(); else renderSettings();
   }
 }
-$('#tabbar').addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(!b) return; S.tab=b.dataset.tab; closeSheet(); if(S.tab==='learn'&&!S.session&&!S.lastSummary) startSession(); render(); });
+$('#tabbar').addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(!b) return; S.tab=b.dataset.tab; closeSheet(); render(); });
 
 function openFilter(){
   openSheet(`<div class="lbl">${t('filter')}</div>
     <div class="chips">${['all','travel','favs','street'].map(k=>`<button class="chip" aria-pressed="${S.scope===k}" data-scope="${k}">${k==='travel'?'<span class="dot" style="--cc:var(--c-transit)"></span>':''}${t(k)}</button>`).join('')}</div>
-    <div class="row" style="border:0"><span class="t">${t('newPerDay')}</span><div class="stepper"><button id="nMinus" aria-label="Fewer">−</button><span id="nVal">${S.newLimit}</span><button id="nPlus" aria-label="More">+</button></div></div>
     <button class="btn primary wide" id="applyF">${t('apply')}</button>`);
-  let scope=S.scope, n=S.newLimit;
+  let scope=S.scope;
   $('#sheet').querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{ scope=b.dataset.scope; $('#sheet').querySelectorAll('[data-scope]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
-  $('#nMinus').onclick=()=>{ n=Math.max(5,n-5); $('#nVal').textContent=n; };
-  $('#nPlus').onclick=()=>{ n=Math.min(30,n+5); $('#nVal').textContent=n; };
-  $('#applyF').onclick=()=>{ S.scope=scope; S.newLimit=n; closeSheet(); startSession(); render(); };
+  $('#applyF').onclick=()=>{ S.scope=scope; closeSheet(); startSession(); render(); };
 }
 
-/* ---------- Learn: swipe stack ---------- */
+/* ---------- Learn: swipe stack (design E: sign passport) ---------- */
+// little pictures for the postage stamp, one per category (white on the accent color)
+const CAT_ICON = {
+  transit:'<path d="M27 21v-2l-8-5V8.5a1.5 1.5 0 0 0-3 0V14l-8 5v2l8-2.5V24l-2 1.5V27l3.5-1 3.5 1v-1.5L19 24v-5.5z" fill="#fff" transform="rotate(90 17.5 17)"/>',
+  info:'<circle cx="18" cy="15" r="11" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M18 13v8M18 9v.01" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  food:'<path d="M6 15h24a12 9 0 0 1-24 0z" fill="#fff"/><path d="M14 3l4 10M22 3l-2 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  medical:'<g transform="rotate(-25 18 15)"><rect x="3" y="9" width="30" height="12" rx="6" fill="#fff"/><rect x="3" y="9" width="15" height="12" rx="6" fill="#FFE1D8"/><path d="M18 9v12" stroke="currentColor" stroke-width="2"/></g>',
+  services:'<path d="M18 4l12 10v13H6V14z" fill="#fff"/><rect x="15" y="18" width="6" height="9" fill="currentColor"/>',
+  chain:'<path d="M5 12l3-7h20l3 7z" fill="#fff"/><path d="M7 13h22v14H7z" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="15" y="18" width="6" height="9" fill="#fff"/>',
+};
+const SKYLINE = '<svg class="skyline" viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 150V118h22V96h16v22h14V82h26v36h12V70l14-10 14 10v48h10V100h20v18h12V40h4V12h4v28h4v78h10V88h30v30h8V64h22v54h12V94h18v24h14V78l20-14 20 14v40h12V104h52v46z"/></svg>';
+const ringSVG = (center, sub, id, text='FOUND IN KOREA · GANPAN ·') => `<svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="${id}" d="M66 66m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
+  <g fill="none" stroke="currentColor"><circle cx="66" cy="66" r="62" stroke-width="3"/><circle cx="66" cy="66" r="56" stroke-width="1.2"/><circle cx="66" cy="66" r="36" stroke-width="1.2"/></g>
+  <text fill="currentColor" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2"><textPath href="#${id}">${text}</textPath></text>
+  <text fill="currentColor" x="66" y="62" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="700">${sub}</text>
+  <text fill="currentColor" x="66" y="84" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-size="${String(center).length>3?13:22}" font-weight="700">${center}</text></svg>`;
+// answer · how to say it · say it here — the same blocks on the card back and in sheets
+function answerHTML(id, ring){
+  const e=E[id], [label,,sent]=tr(e);
+  return `<div class="ans"><div><div class="kw" lang="ko" style="--kws:${kwSize(e.kw)}px">${esc(e.kw)}</div><div class="lbl">${esc(label)}</div></div>${ring}</div>
+    <div class="sec"><div class="sec-txt"><span class="mono">${t('howSay')}</span><span class="ro">${esc(e.ro)}</span>
+        ${e.pr?`<span class="pr">${esc(t('said')).replace('{kw}',`<span lang="ko">${esc(e.kw)}</span>`).replace('{pr}',`<b lang="ko">${esc(e.pr)}</b>`)}</span>`:''}</div>
+      <button class="play" data-speak="${id}_kw" aria-label="Play pronunciation">${I.speaker}</button></div>
+    <div class="sec"><div class="sec-txt"><span class="mono accent">${t('say')}</span><span class="s-ko" lang="ko">${esc(e.ko)}</span><span class="s-tr">${esc(sent)}</span></div>
+      <button class="play accent" data-speak="${id}_ko" aria-label="Play sentence">${I.playI}</button></div>`;
+}
+const today = () => { const d=new Date(); return `${String(d.getMonth()+1).padStart(2,'0')}·${String(d.getDate()).padStart(2,'0')}`; };
+const kwSize = kw => { const n=kw.replace(/\s/g,'').length; return n<=2?60:n===3?52:n===4?42:34; };
+function postFront(id, p, withText){
+  const e=E[id];
+  return `<div class="face front post"><div class="post-photo">${photoHTML(p)}${withText?`<span class="tag mono">${esc(catName(e.cat))}</span>`:''}</div>
+    ${withText?`<div class="post-text"><span class="cap mono">Postcard · <span lang="ko">엽서</span></span><span class="hand">${t('spotted')}</span>
+      <span class="q" lang="${S.locale}">${question(e)}</span><span class="hint">${I.flip}${t('tapFlip')}</span></div>
+    <div class="pstamp" aria-hidden="true"><div><span>KOREA</span><svg viewBox="0 0 36 30" style="color:var(--accent)">${CAT_ICON[e.cat]}</svg><span>₩500</span></div></div>
+    <svg class="pmark" viewBox="0 0 130 70" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="96" cy="34" r="26" stroke-width="2"/><circle cx="96" cy="34" r="20"/><path stroke-width="2" d="M0 22q8-6 16 0t16 0 16 0 16 0M0 34q8-6 16 0t16 0 16 0 16 0M0 46q8-6 16 0t16 0 16 0 16 0"/></g><g fill="currentColor" font-family="IBM Plex Mono,monospace" font-weight="700" text-anchor="middle"><text x="96" y="31" font-size="8">KOREA</text><text x="96" y="42" font-size="8">${today()}</text></g></svg>`:''}
+  </div>`;
+}
+const peek = depth => depth ? `translateY(${depth*10}px) scale(${1-depth*.045})` : 'none';
 function cardHTML(id, depth){
-  const e=E[id], c=S.cards[id], [label,meaning,sent]=tr(e), p=photoFor(id), im=IMG[p.img];
-  const chip=`<span class="cat"><span class="dot" style="--cc:${catVar(e.cat)}"></span>${esc(catName(e.cat))}</span>`;
-  if(depth>0) return `<div class="card behind" data-id="${id}" aria-hidden="true" style="transform:translateY(${depth*14}px) scale(${1-depth*.05})"><div class="card-inner"><div class="face front">${photoHTML(p)}<div class="shade"></div></div></div></div>`;
+  const e=E[id], c=S.cards[id], p=photoFor(id), im=IMG[p.img], n=S.session?S.session.done+1:1;
+  if(depth>0) return `<div class="card behind" data-id="${id}" aria-hidden="true" style="transform:${peek(depth)}"><div class="card-inner">${postFront(id,p,true)}</div><span class="star ${c.fav?'on':''}">${c.fav?I.starF:I.star}</span></div>`;
   return `<div class="card" data-id="${id}">
     <div class="card-inner">
-      <div class="face front">${photoHTML(p)}<div class="shade"></div>${chip}
-        <div class="front-text"><div class="q">${question(e)}</div><div class="hint">${I.flip}${t('tapFlip')}</div></div>
-      </div>
+      ${postFront(id,p,true)}
       <div class="face back">
-        <div class="strip">${photoHTML(p)}${chip}</div>
-        <div class="back-body">
-          <div class="kw-row"><div class="kw-col"><div class="kw" lang="ko">${esc(e.kw)}</div><div class="roman">${esc(e.ro)}</div></div>
-            <button class="play" data-speak="${id}_kw" aria-label="Play pronunciation">${I.playI}</button></div>
-          <div class="lbl">${esc(label)}</div>
-          <p class="meaning">${esc(meaning)}</p>
-          <div class="say"><span class="cap">${t('say')}</span><span class="s-ko" lang="ko">${esc(e.ko)}</span><span class="s-tr">${esc(sent)}</span>
-            <button class="play sm" data-speak="${id}_ko" aria-label="Play sentence">${I.playI}</button></div>
-          ${CLIPS.has(id)?'':`<div class="voice-note">${t('deviceVoice')}</div>`}
-          <div class="credit">${t('photo')}: ${esc(im.author)} · ${esc(im.license)}</div>
+        <div class="visa-band mono"><span>Visa · <span lang="ko">사증</span></span><span class="no">No. ${String(n).padStart(4,'0')}</span></div>
+        <div class="visa-body">
+          ${answerHTML(id, ringSVG(n,'No.','visaRing'))}
+          <div class="visa-foot">${CLIPS.has(id)?'':`<span class="voice-note">${t('deviceVoice')}</span>`}<span class="credit">${im.drawn?t('drawnNote'):`${t('photo')}: ${esc(im.author)} · ${esc(im.license)}`}</span></div>
         </div>
       </div>
     </div>
@@ -624,22 +1239,54 @@ function cardHTML(id, depth){
     <div class="stamp good">${t('got')} ✓</div><div class="stamp again">${t('again')} ✕</div><div class="stamp next">${t('next')} →</div>
   </div>`;
 }
-const layoutStack = st => st.querySelectorAll('.photo').forEach(ph=>layoutPhoto(ph, ph.closest('.strip')?1.6:1));
+const stopName = st => S.locale==='zh'?st.zh:st.en;
+const illSVG = (id,cls='ill') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ILL[id]}</svg>`;
+const starsFor = (good,total) => good>=total?3:good>=Math.ceil(total*.8)?2:1;
+const STAR_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+const starsHTML = n => `<span class="stars" role="img" aria-label="${n} / 3">${[0,1,2].map(k=>`<i class="${k<n?'on':''}">${STAR_I}</i>`).join('')}</span>`;
+const stopAt = (N,k) => N>1?`calc(9px + (100% - 18px) * ${k/(N-1)})`:'50%';
+const flownW = (N,k) => N>1?`calc((100% - 18px) * ${k/(N-1)})`:'0px';
+// drawn at the previous stop (s.planeI); renderSession then glides it to the current one
+// drawn at the previous stop (s.planeI); renderSession then glides it to the current one
+function passHTML(s){
+  const N=s.total, i=s.planeI ?? Math.min(s.done,N-1), st=STOPS[S.stop];
+  return `<div class="pass" role="group" aria-label="${t('round')} ${S.round}, card ${s.done+1} of ${N}">
+      <div class="stub"><span class="mono">${t('round')}</span><b>${String(S.round).padStart(2,'0')}</b></div>
+      <div class="main"><div class="route"><span class="track" aria-hidden="true"></span><span class="flown" aria-hidden="true" style="width:${flownW(N,i)}"></span>
+          ${Array.from({length:N-1},(_,k)=>`<i class="stop ${k<i?'passed':k===i?'here':''}" aria-hidden="true" style="left:${stopAt(N,k)}"></i>`).join('')}
+          <svg class="plane" aria-hidden="true" style="left:${stopAt(N,i)}" viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>
+          <button class="dest" id="routeBtn" aria-label="${t('routeMap')}: ${esc(stopName(st))}">${illSVG(st.id)}</button>
+          <span class="dest-name" aria-hidden="true">${esc(t('toDest').replace('{x}',stopName(st)))} · <span lang="ko">${esc(st.ko)}</span></span></div>
+        <button class="icon-filter" id="filterBtn" aria-label="${t('filter')}">${I.settings}</button></div>
+    </div>`;
+}
+function glidePlane(s){
+  const N=s.total, to=Math.min(s.done,N-1), from=s.planeI; s.planeI=to;
+  if(from===undefined||from===to) return;
+  const r=view.querySelector('.route'); if(!r) return;
+  void r.offsetWidth; // commit the old stop so the change below transitions
+  r.querySelector('.plane').style.left=stopAt(N,to); r.querySelector('.flown').style.width=flownW(N,to);
+  r.querySelectorAll('.stop').forEach((el,k)=>el.className=`stop ${k<to?'passed':k===to?'here':''}`);
+}
+const layoutStack = st => st.querySelectorAll('.photo').forEach(ph=>layoutPhoto(ph));
 function renderSession(){
   const s=S.session;
   if(!s.queue.length){ finishSession(); return; }
   const behindIds=s.queue.slice(1,3);
   view.innerHTML=`<div class="learn">
-    <div class="bar"><i style="width:${s.done/s.total*100}%"></i></div>
+    ${passHTML(s)}
     <div class="stack" id="stack">${behindIds.map((id,i)=>cardHTML(id,i+1)).reverse().join('')}${cardHTML(s.queue[0],0)}</div>
+    <div class="horizon">${SKYLINE}</div>
     <div class="controls">
-      <button class="cbtn again" id="bAgain" aria-label="${t('again')}">${I.x}</button>
+      <button class="cbtn again" id="bAgain">${t('againBtn')}</button>
       <button class="cbtn undo" id="bUndo" aria-label="Undo" ${s.history.length?'':'disabled'}>${I.undo}</button>
-      <button class="cbtn good" id="bGood" aria-label="${t('got')}">${I.check}</button>
+      <button class="cbtn good" id="bGood">${t('gotBtn')}${I.plane}</button>
     </div></div>`;
+  $('#filterBtn').onclick=openFilter; $('#routeBtn').onclick=()=>{ S.view='route'; render(); }; glidePlane(s);
   const stack=$('#stack'); layoutStack(stack);
   const card=stack.querySelector('.card:not(.behind)');
   const nearest=[...stack.querySelectorAll('.card.behind')].pop()||null;
+  if(s.slid){ s.slid=false; const w=stack.querySelectorAll('.card.behind'); if(w.length===2) w[0].classList.add('arrive'); }
   if(s.face==='back') card.classList.add('flipped');
   if(s.enterFrom){ s.enterFrom=null; card.style.transition='none'; card.style.transform='translateX(-150%) rotate(-20deg)'; setTimeout(()=>{card.style.transition='transform .25s ease-out';card.style.transform='';},20); }
   bindCard(card,nearest);
@@ -670,7 +1317,7 @@ function bindCard(card,behind){
     card.style.transform=`translate(${p.dx}px,${p.dy*.3}px) rotate(${ang}deg)`;
     const pre=S.session.pre==='again';
     stamps.next.style.opacity=pre?prog:0; stamps.good.style.opacity=!pre&&p.dx>0?prog:0; stamps.again.style.opacity=!pre&&p.dx<0?prog:0;
-    if(behind){ behind.style.transition='none'; behind.style.transform=`translateY(${14-14*prog}px) scale(${.95+.05*prog})`; }
+    if(behind){ behind.style.transition='none'; behind.style.transform=`translateY(${10-10*prog}px) scale(${.955+.045*prog})`; }
   });
   const up=()=>{
     if(!p) return; const q=p; p=null;
@@ -684,7 +1331,7 @@ function bindCard(card,behind){
 function springBack(card,behind,stamps,rest){
   card.style.transition='transform .34s cubic-bezier(.34,1.56,.64,1)'; card.style.transform='';
   Object.values(stamps).forEach(s=>{s.style.transition='opacity .2s';s.style.opacity=0;});
-  if(behind){ behind.style.transition='transform .3s'; behind.style.transform=rest||'translateY(14px) scale(.95)'; }
+  if(behind){ behind.style.transition='transform .3s'; behind.style.transform=rest||peek(1); }
 }
 function act(ev,card,behind){
   if(busy) return; const s=S.session; const id=s.queue[0]; const fx=reduce(ev);
@@ -700,11 +1347,11 @@ function act(ev,card,behind){
       (s.pre==='again'?stamps.next:(sign>0?stamps.good:stamps.again)).style.opacity=1;
       const dy=parseFloat((card.style.transform.match(/,\s*(-?[\d.]+)px/)||[])[1])||0;
       card.style.transition='transform .26s ease-out'; card.style.transform=`translate(${sign*1.5*w}px,${dy}px) rotate(${sign*24}deg)`;
-      if(behind){ behind.style.transition='transform .26s'; behind.style.transform='none'; }
+      [...card.parentNode.querySelectorAll('.card.behind')].reverse().forEach((b,k)=>{ b.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)'; b.style.transform=peek(k); });
       setTimeout(()=>{
         busy=false; s.queue.shift();
         if(f.requeue){ const n=s.queue.length; s.queue.splice(n===0?0:Math.min(n,3+Math.floor(Math.random()*3)),0,id); } else s.done++;
-        s.face='front'; s.pre=null; render();
+        s.face='front'; s.pre=null; s.slid=true; render();
       },260);
     }
   }
@@ -719,24 +1366,63 @@ function undo(){
 }
 function finishSession(){
   const s=S.session, v=Object.values(s.first);
-  S.lastSummary={firstGood:v.filter(r=>r==='good').length,relearn:v.filter(r=>r==='again').length,
-    tomorrow:Object.values(S.cards).filter(c=>c.inDeck&&c.phase!=='new'&&c.due>Date.now()&&c.due<=Date.now()+DAY*1.5).length};
-  S.session=null; render();
+  const good=v.filter(r=>r==='good').length, stars=starsFor(good,s.total);
+  S.trip[S.stop]=Math.max(S.trip[S.stop]||0,stars);
+  S.lastSummary={firstGood:good,total:s.total,stars,stop:S.stop};
+  S.lastIds=s.ids; S.session=null; S.view='arrive'; render();
 }
-function renderDone(){
-  const m=S.lastSummary, more=buildQueue().queue.length>0;
-  view.innerHTML=`<div class="done">
-    ${m?`<div class="plate">${t('doneTitle')}</div>
-    <div class="stats"><div class="stat"><b>${m.firstGood}</b><span>${t('firstTry')}</span></div><div class="stat"><b>${m.relearn}</b><span>${t('relearned')}</span></div><div class="stat"><b>${m.tomorrow}</b><span>${t('reviewTomorrow')}</span></div></div>`
-    :`<div class="lbl">${t('allDone')}</div>`}
-    ${more?`<button class="btn primary wide" id="more">${t('studyMore')}</button>`:''}
-    <button class="btn signal wide" id="toCam">${I.camera}${t('openCam')}</button>
+// route map: stops zigzag down the screen; cleared stops carry their best stars
+function renderRoute(){
+  const cur=S.stop, pos=[], heads=[]; let y=4;
+  STOPS.forEach((st,i)=>{
+    if(!i||st.region!==STOPS[i-1].region){ heads.push([y,st.region]); y+=34; }
+    pos.push([i%2?164:18,y]); y+=i===cur?150:132; });
+  const H=y+40, pts=pos.map(([x,yy],i)=>[x+88,yy+35+(i===cur?11:0)]);
+  const curve=list=>'M'+list.map(([a,b],k)=>k?`C${list[k-1][0]},${list[k-1][1]+70} ${a},${b-70} ${a},${b}`:`${a},${b}`).join(' ');
+  const cleared=Object.keys(S.trip).length, starSum=Object.values(S.trip).reduce((a,b)=>a+b,0);
+  const stn=STOPS.map((st,i)=>{
+    const now=i===cur, done=!now&&S.trip[i];
+    const cls=now?'now':done?'cleared':'locked', [x,yy]=pos[i];
+    const extra=now?`<span class="plane-badge"><svg viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></span>`:done?`<span class="chk">${I.check}</span>`:'';
+    const under=now?`<span class="tag2">${t('nextTag')}</span>`:done?starsHTML(S.trip[i]):'';
+    return `<div class="stn ${cls}" style="left:${now?x-10:x}px;top:${yy}px"><span class="disc">${illSVG(st.id)}${extra}</span><span class="no">${t('stopNo').replace('{n}',String(i+1).padStart(2,'0'))}</span><span class="en">${esc(stopName(st))}</span><span class="ko" lang="ko">${esc(st.ko)}</span>${under}</div>`;
+  }).join('');
+  const s=S.session, more=!s&&buildQueue().queue.length>0, st=STOPS[cur];
+  const sub=s?`${t('round')} ${String(S.round).padStart(2,'0')}`:more?t('roundSigns').replace('{n}',String(S.round+1).padStart(2,'0')).replace('{k}',ROUND):'';
+  const label=s?t('continueTo').replace('{x}',stopName(st)):more?t('flyTo').replace('{x}',stopName(st)):t('allCaught');
+  view.innerHTML=`<div class="rt-wrap"><div class="rt-body" id="rtBody">
+      <div class="rt-sum"><span class="mono">${t('cleared')}</span><span>${cleared} / ${STOPS.length}</span><span class="bar"><i style="width:${cleared/STOPS.length*100}%"></i></span><span class="mono">★ ${starSum}</span></div>
+      <div class="rt-map" style="height:${H}px"><svg class="path" width="358" height="${H}" viewBox="0 0 358 ${H}" aria-hidden="true">
+        <path class="todo" d="${curve(pts)}" fill="none" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+        ${cur>0?`<path d="${curve(pts.slice(0,cur+1))}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>`:''}</svg>${heads.map(([hy,r])=>`<div class="rt-region" style="top:${hy}px"><span>${esc(REGIONS[r][S.locale==='zh'?1:0])}</span></div>`).join('')}${stn}</div>
+    </div><div class="rt-fade"></div>
+    <button class="rt-cta" id="rtGo" ${s||more?'':'disabled'}><span class="sub">${sub?`<span class="mono">${sub}</span>`:''}${esc(label)}</span><span class="go"><svg viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></span></button></div>`;
+  const body=$('#rtBody'), now=body.querySelector('.stn.now'); if(now) body.scrollTop=Math.max(0,now.offsetTop-150);
+  $('#rtGo').onclick=()=>{ if(!S.session) startSession(); S.view='session'; render(); };
+}
+// arrival: the round's stop, a one-line intro, stars for first-try answers, then the next stop
+function renderArrive(){
+  const m=S.lastSummary, st=STOPS[m.stop], nx=STOPS[(m.stop+1)%STOPS.length], N=10, at=k=>stopAt(N,k), z=n=>String(n).padStart(2,'0');
+  const L=S.locale==='zh'?1:0;
+  view.innerHTML=`<div class="arr">
+    <div class="pass" role="group" aria-label="${t('round')} ${S.round} · ${t('arrivedTag')}"><div class="stub"><span class="mono">${t('round')}</span><b>${z(S.round)}</b></div>
+      <div class="main"><div class="route" aria-hidden="true"><span class="track"></span><span class="flown" style="width:calc(100% - 18px)"></span>${Array.from({length:N-1},(_,k)=>`<i class="stop passed" style="left:${at(k)}"></i>`).join('')}
+        <span class="dest" style="border-color:var(--accent)">${illSVG(st.id)}</span><span class="dest-name">${t('arrivedTag')} · <span lang="ko">${esc(st.ko)}</span></span></div></div></div>
+    <div class="pc"><div class="pc-in">
+      <div class="scene">${illSVG(st.id)}<span class="ground"></span></div>
+      <div class="kick"><span class="mono">${t('stopNo').replace('{n}',z(m.stop+1))} · ${esc(st.city[L])}</span></div>
+      <h3>${esc(stopName(st))}<small><span lang="ko">${esc(st.ko)}</span> · ${esc(st.tag[L])}</small></h3>
+      <p class="blurb">${esc(st.blurb[L])}</p>
+      <div class="res"><div style="display:flex;flex-direction:column;gap:2px"><span class="mono">${t('firstTry')}</span><b>${m.firstGood} / ${m.total}</b></div>${starsHTML(m.stars)}</div>
+    </div>${ringSVG(z(m.stop+1),'STOP','arrRing',`ARRIVED · ${stopName(st).toUpperCase()} ·`)}</div>
+    <div class="next"><span class="disc">${illSVG(nx.id)}</span><span class="t"><span class="mono">${t('nextStop').replace('{n}',z((m.stop+1)%STOPS.length+1))}</span><b>${esc(stopName(nx))}</b><span lang="ko" style="font-size:12px;color:var(--muted)">${esc(nx.ko)}</span></span></div>
+    <div class="btns"><button class="btn ghost" id="retry">${m.stars<3?t('retry3'):t('flyAgain')}</button><button class="btn primary" id="nextFlight">${t('nextFlight')}</button></div>
   </div>`;
-  $('#more')?.addEventListener('click',()=>{ startSession(); render(); });
-  $('#toCam').onclick=()=>{ S.tab='camera'; render(); };
+  $('#retry').onclick=()=>{ startSession(S.lastIds); render(); };
+  $('#nextFlight').onclick=()=>{ S.stop=(m.stop+1)%STOPS.length; S.lastSummary=null; S.view='route'; render(); };
 }
 document.addEventListener('keydown',e=>{
-  if(S.tab!=='learn'||!S.session||$('#sheet').classList.contains('on')) return;
+  if(S.tab!=='learn'||S.view!=='session'||!S.session||$('#sheet').classList.contains('on')) return;
   const card=$('#stack .card:not(.behind)'); if(!card) return;
   const b=[...document.querySelectorAll('#stack .card.behind')].pop()||null;
   if(e.key==='ArrowRight'){e.preventDefault();act('right',card,b);}
@@ -745,101 +1431,167 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='z'||e.key==='Z'){undo();}
 });
 
-/* ---------- Camera (simulated) ---------- */
+/* ---------- Camera (simulated): translation written over the Korean, like the iPhone Translate camera ---------- */
 let camTimers=[], camResize=null;
 function stopCamera(){ camTimers.forEach(clearTimeout); camTimers=[]; if(camResize){ window.removeEventListener('resize',camResize); camResize=null; } }
+const HANGUL=/[가-힣]/;
+// OverlayPlanner (DESIGN 3.5): what to write on a line's plate. null = leave the Korean as it is
+function plateText(l){
+  const e=l.id?E[l.id]:null, ready=S.cam.model==='ready', z=S.locale==='zh'?1:0;
+  if(e&&l.m==='exact') return {text:tr(e)[0]};
+  if(l.mt&&ready) return {text:l.mt[z],mt:true};
+  if(e) return {text:`${l.raw.replace(e.kw,'').trim()} · ${tr(e)[0]}`};
+  return null;
+}
+// TextFit (DESIGN 3.5): keep the text close to the original size. Widen the plate around its centre
+// (1.6x, or 2.2x for vertical signs) before shrinking; only then go down to 11px and grow the plate
+const measureCtx=document.createElement('canvas').getContext('2d');
+function textW(s,px){ measureCtx.font=`700 ${px}px "IBM Plex Sans KR", system-ui, sans-serif`; return measureCtx.measureText(s).width; }
+function wrapWords(text,px,maxW){ const out=[]; let cur=''; text.split(' ').forEach(w=>{ const n=cur?cur+' '+w:w; if(cur&&textW(n,px)>maxW){ out.push(cur); cur=w; } else cur=n; }); if(cur) out.push(cur); return out; }
+function fitText(text,w,h){
+  const tall=h>w*1.5, maxW=w*(tall?2.2:1.6), pad=Math.max(2,Math.min(w,h)*.06);
+  const start=Math.min(64,Math.floor(tall?w*.6:h*.8)), floor=Math.max(11,Math.floor((tall?w:h)*.5));
+  const tryFit=(px,W,maxLines)=>{ const lines=wrapWords(text,px,W-pad*2); if(lines.length>maxLines||lines.some(x=>textW(x,px)>W-pad*2)) return null;
+    return {need:lines.length*px*1.12+pad, w:Math.max(...lines.map(x=>textW(x,px)))+pad*2}; };
+  for(let px=start; px>=floor; px--){ const r=tryFit(px,w,tall?9:1); if(r&&r.need<=h) return {px,w,h}; }
+  for(let px=start; px>=floor; px--){ const r=tryFit(px,maxW,tall?9:1); if(r&&r.need<=h) return {px,w:Math.max(w,r.w),h}; }
+  for(let px=floor; px>=11; px--){ const r=tryFit(px,maxW,tall?9:2); if(r&&r.need<=h*1.5) return {px,w:Math.max(w,r.w),h:Math.max(h,r.need),grow:true}; }
+  return {px:11,w:maxW,h,grow:true};
+}
 function renderCamera(){
   stopCamera();
   const sc=SCENES[S.cam.scene], im=IMG[sc.img];
-  view.innerHTML=`<div class="cam ${S.cam.flash?'flash':''} ${S.cam.paused?'paused':''}" id="cam">
-    <div class="jitter"><div class="stage" id="stage"><img src="${im.src}" alt="Street with signs">
-      ${sc.blocks.map((b,i)=>`<div class="blk" data-i="${i}" style="left:${b.box[0]*100}%;top:${b.box[1]*100}%;width:${b.box[2]*100}%;height:${b.box[3]*100}%"></div>`).join('')}
-    </div><div class="bubbles" id="bubbles"></div></div>
-    <svg class="reticle" viewBox="0 0 54 54" aria-hidden="true"><circle class="track" cx="27" cy="27" r="24"/><circle class="fill" id="ring" cx="27" cy="27" r="24"/></svg>
+  const model=S.cam.model;
+  view.innerHTML=`<div class="cam ${S.cam.flash?'flash':''} ${S.cam.paused?'paused':''} ${S.cam.orig?'orig':''} ${S.cam.quiz?'quizmode':''}" id="cam">
+    <div class="jitter"><div class="stage" id="stage"><img src="${im.src}" alt="Street with signs"></div><div class="plates" id="plates"></div></div>
     <div class="camtop">
       <button class="toggle" id="quizT" aria-pressed="${S.cam.quiz}">${t('quiz')}<span class="sw"></span></button>
       <div class="group"><button class="ibtn" id="flashT" aria-pressed="${S.cam.flash}" aria-label="Flash">${I.flash}</button>
       <button class="ibtn" id="pauseT" aria-pressed="${S.cam.paused}" aria-label="Pause">${S.cam.paused?I.playI:I.pause}</button></div>
     </div>
+    ${model!=='ready'&&!S.cam.quiz?`<div class="mbanner" id="mbanner"><div><b>${t('dlTitle')}</b><span>${model==='downloading'?t('dlBusy'):t('dlD')}</span>${model==='downloading'?'<i class="prog"><i></i></i>':''}</div>${model==='missing'?`<button class="btn signal" id="dlBtn">${t('dlBtn')}</button>`:''}</div>`:''}
     <div class="cambottom">
-      <div class="hint-pill" id="hint">${t('hold')}</div>
+      <div class="hint-pill" id="hint">${S.cam.quiz?t('quizHint'):t('hold')}</div>
       <div class="scenes"><button class="ibtn" id="prevS" aria-label="Previous scene">${I.left}</button>
         <div><div class="scene-name">${esc(sc.name[S.locale==='zh'?1:0])}</div><div class="dots">${SCENES.map((_,i)=>`<i class="${i===S.cam.scene?'on':''}"></i>`).join('')}</div></div>
         <button class="ibtn" id="nextS" aria-label="Next scene">${I.right}</button></div>
-      <div style="font-size:11px;opacity:.75">${t('aim')}</div>
+      <div class="camrow"><span class="attrib" id="attrib" hidden>powered by Google Translate</span>
+        ${S.cam.quiz?'':`<button class="origbtn" id="origB" aria-pressed="${!!S.cam.orig}">${t('original')}</button>`}<span class="aim">${t('aim')}</span></div>
     </div>
   </div>`;
-  const cam=$('#cam'), stage=$('#stage');
-  const geo=()=>{ const r=cam.getBoundingClientRect(); let s=r.height/im.h; if(im.w*s<r.width) s=r.width/im.w; return {W:r.width,H:r.height,dw:im.w*s,dh:im.h*s}; };
+  const cam=$('#cam'), stage=$('#stage'), layer=$('#plates');
+  const geo=()=>{ const r={width:cam.offsetWidth,height:cam.offsetHeight}; let s=r.height/im.h; if(im.w*s<r.width) s=r.width/im.w; return {W:r.width,H:r.height,dw:im.w*s,dh:im.h*s}; };
   let g=geo();
-  if(S.cam.panX===null){ const b=sc.blocks.find(b=>b.id)||sc.blocks[0]; S.cam.panX=(b.box[0]+b.box[2]/2)*g.dw-g.W/2; }
+  if(S.cam.panX===null){ const b=sc.lines.find(b=>b.id)||sc.lines[0]; S.cam.panX=(b.box[0]+b.box[2]/2)*g.dw-g.W/2; }
   const clampPan=()=>{ S.cam.panX=Math.max(0,Math.min(g.dw-g.W,S.cam.panX)); };
-  const place=()=>{ if(!g.W||!cam.isConnected) return; clampPan(); Object.assign(stage.style,{width:g.dw+'px',height:g.dh+'px',transform:`translate(${-S.cam.panX}px,${(g.H-g.dh)/2}px)`}); };
+  // plates sit on their own layer that moves with the photo, so they track the text while you pan
+  const place=()=>{ if(!g.W||!cam.isConnected) return; clampPan(); const st={width:g.dw+'px',height:g.dh+'px',transform:`translate(${-S.cam.panX}px,${(g.H-g.dh)/2}px)`}; Object.assign(stage.style,st); Object.assign(layer.style,st); };
   place();
   $('#quizT').onclick=()=>{S.cam.quiz=!S.cam.quiz; renderCamera();};
   $('#flashT').onclick=()=>{S.cam.flash=!S.cam.flash; cam.classList.toggle('flash',S.cam.flash); $('#flashT').setAttribute('aria-pressed',S.cam.flash);};
   $('#pauseT').onclick=()=>{S.cam.paused=!S.cam.paused; renderCamera();};
   const go=d=>{S.cam.scene=(S.cam.scene+d+SCENES.length)%SCENES.length; S.cam.panX=null; renderCamera();};
   $('#prevS').onclick=()=>go(-1); $('#nextS').onclick=()=>go(1);
-  cam.querySelectorAll('.camtop button,.cambottom button').forEach(b=>b.addEventListener('pointerdown',e=>e.stopPropagation()));
+  if($('#dlBtn')) $('#dlBtn').onclick=()=>{ S.cam.model='downloading'; renderCamera();
+    camTimers.push(setTimeout(()=>{ S.cam.model='ready'; toast(t('dlDone')); if(S.tab==='camera') renderCamera(); },1800)); };
+  if(model==='downloading') camTimers.push(setTimeout(()=>{ if(S.cam.model==='downloading'){ S.cam.model='ready'; toast(t('dlDone')); if(S.tab==='camera') renderCamera(); } },1800));
+  // "Original": hold to peek at the Korean, tap to toggle
+  const ob=$('#origB');
+  if(ob){ let t0=0;
+    ob.addEventListener('pointerdown',e=>{ e.stopPropagation(); t0=Date.now(); cam.classList.add('orig'); });
+    const up=()=>{ if(!t0) return; const tap=Date.now()-t0<250; t0=0; if(tap){ S.cam.orig=!S.cam.orig; ob.setAttribute('aria-pressed',S.cam.orig); } cam.classList.toggle('orig',!!S.cam.orig); };
+    ob.addEventListener('pointerup',up); ob.addEventListener('pointerleave',up); ob.addEventListener('pointercancel',up); }
+  cam.querySelectorAll('.camtop button,.cambottom button,.mbanner button').forEach(b=>b.addEventListener('pointerdown',e=>e.stopPropagation()));
   let drag=null;
-  cam.addEventListener('pointerdown',e=>{ if(e.target.closest('.bubble')||S.cam.paused) return; drag={x:e.clientX,p:S.cam.panX}; cam.setPointerCapture(e.pointerId); cam.classList.add('dragging'); clearDetect(); $('#hint').textContent=t('moving'); });
+  cam.addEventListener('pointerdown',e=>{ if(e.target.closest('.plate,.qbadge')||S.cam.paused) return; drag={x:e.clientX,p:S.cam.panX}; cam.setPointerCapture(e.pointerId); cam.classList.add('dragging'); clearTimeout(addTimer); $('#hint').textContent=t('moving'); });
   cam.addEventListener('pointermove',e=>{ if(!drag) return; S.cam.panX=drag.p-(e.clientX-drag.x); place(); });
   const end=()=>{ if(!drag) return; drag=null; cam.classList.remove('dragging'); detect(); };
   cam.addEventListener('pointerup',end); cam.addEventListener('pointercancel',end);
-  function clearDetect(){ camTimers.forEach(clearTimeout); camTimers=[]; $('#bubbles').innerHTML=''; cam.querySelectorAll('.blk').forEach(b=>b.classList.remove('scan','hit')); const ring=$('#ring'); ring.style.transition='none'; ring.style.strokeDashoffset=151; }
-  function visibleBlocks(){
-    const out=[]; sc.blocks.forEach((b,i)=>{ const cx=(b.box[0]+b.box[2]/2)*g.dw-S.cam.panX, cy=(b.box[1]+b.box[3]/2)*g.dh+(g.H-g.dh)/2;
-      if(cx<8||cx>g.W-8||cy<60||cy>g.H-40) return;
-      const dist=Math.hypot((cx-g.W/2)/g.W,(cy-g.H/2)/g.H), area=b.box[2]*g.dw*b.box[3]*g.dh;
-      out.push({i,b,score:area*(1-Math.min(.9,dist)),rect:{x:b.box[0]*g.dw-S.cam.panX,y:b.box[1]*g.dh+(g.H-g.dh)/2,w:b.box[2]*g.dw,h:b.box[3]*g.dh}}); });
-    return out.sort((a,b)=>b.score-a.score).slice(0,3);
+  // LinePicker (DESIGN 3.5): Korean lines only, skip tiny text, dictionary lines first, then big & central, max 10
+  function pickLines(){
+    const out=[]; sc.lines.forEach((l,i)=>{
+      const hpx=l.box[3]*g.dh, cx=(l.box[0]+l.box[2]/2)*g.dw-S.cam.panX, cy=(l.box[1]+l.box[3]/2)*g.dh+(g.H-g.dh)/2;
+      if(cx<0||cx>g.W||cy<0||cy>g.H) return;
+      if(!HANGUL.test(l.raw)||hpx<g.H*.025) return;
+      const dist=Math.hypot((cx-g.W/2)/g.W,(cy-g.H/2)/g.H);
+      out.push({i,l,dict:!!l.id,score:l.box[2]*g.dw*hpx*(1-Math.min(.9,dist))}); });
+    out.sort((a,b)=>(b.dict-a.dict)||(b.score-a.score));
+    return S.cam.paused?out:out.slice(0,10);
   }
+  function plateEl(v){
+    const l=v.l, e=l.id?E[l.id]:null, wpx=l.box[2]*g.dw, hpx=l.box[3]*g.dh;
+    const el=document.createElement('button');
+    el.dataset.i=v.i; el.style.cssText=`left:${l.box[0]*100}%;top:${l.box[1]*100}%;transform:rotate(${l.a||0}deg)`;
+    if(S.cam.quiz){ if(!e) return null; el.className='qbadge'; el.style.width=wpx+'px'; el.style.height=hpx+'px'; el.innerHTML='<span>?</span>'; el.setAttribute('aria-label','Quiz'); return el; }
+    const pt=plateText(l); if(!pt) return null; const text=pt.text;
+    const f=fitText(text,wpx,hpx);
+    el.className='plate'+(e?' dict':'')+(pt.mt?' mt':'')+(f.grow?' grow':'');
+    el.style.width=f.w+'px'; el.style.minHeight=f.h+'px'; el.style.marginLeft=(wpx-f.w)/2+'px'; el.style.marginTop=(hpx-f.h)/2+'px'; el.style.background=l.bg; el.style.color=l.fg; el.style.setProperty('--pbg',l.bg); el.style.fontSize=f.px+'px';
+    el.style.borderRadius=Math.max(2,hpx*.08)+'px'; if(e) el.style.setProperty('--cc',catVar(e.cat));
+    el.innerHTML=`<span>${esc(text)}</span>${e?`<i class="book" aria-hidden="true">${I.book}</i>`:''}`;
+    el.setAttribute('aria-label',`${l.raw}: ${text}`);
+    return el;
+  }
+  let addTimer=null;
   function detect(){
-    clearDetect(); if(S.cam.paused){ showBubbles(visibleBlocks()); return; }
-    const vis=visibleBlocks(); $('#hint').textContent=t('hold');
-    camTimers.push(setTimeout(()=>vis.forEach(v=>cam.querySelector(`.blk[data-i="${v.i}"]`).classList.add('scan')),180));
-    const ring=$('#ring'); void ring.getBoundingClientRect(); ring.style.transition=`stroke-dashoffset ${S.dwellMs}ms linear`; ring.style.strokeDashoffset=0;
-    camTimers.push(setTimeout(()=>{ vis.forEach(v=>cam.querySelector(`.blk[data-i="${v.i}"]`).classList.add('hit')); showBubbles(vis); ring.style.transition='opacity .3s'; },S.dwellMs+180));
+    clearTimeout(addTimer);
+    const vis=pickLines(), keep=new Set(vis.map(v=>String(v.i)));
+    layer.querySelectorAll('[data-i]').forEach(p=>{ if(!keep.has(p.dataset.i)){ p.classList.add('gone'); setTimeout(()=>p.remove(),300); } });
+    $('#hint').textContent=S.cam.quiz?t('quizHint'):t('hold');
+    const add=()=>{
+      vis.forEach(v=>{ if(layer.querySelector(`[data-i="${v.i}"]:not(.gone)`)) return;
+        const el=plateEl(v); if(!el) return; layer.appendChild(el);
+        el.addEventListener('pointerdown',ev=>ev.stopPropagation());
+        el.addEventListener('click',()=>{ const l=v.l, from={img:sc.img,box:l.box,raw:l.raw,mt:l.mt};
+          if(S.cam.quiz) openQuiz(l,sc); else if(l.id) openDetail(l.id,from); else openMT(l,sc); }); });
+      $('#attrib').hidden=!layer.querySelector('.plate.mt:not(.gone)'); };
+    if(S.cam.paused) add(); else { addTimer=setTimeout(add,S.stableMs); camTimers.push(addTimer); }
   }
-  function showBubbles(vis){
-    const layer=$('#bubbles'); layer.innerHTML=''; const placed=[];
-    vis.forEach(v=>{
-      const b=v.b, e=b.id?E[b.id]:null, el=document.createElement('button');
-      el.className='bubble'+(S.cam.quiz&&e?' quiz':'')+(e?'':' unknown');
-      if(!e) el.innerHTML=`<span class="b1">${t('notIn')}</span><span class="b2">${t('tapSave')}</span>`;
-      else if(S.cam.quiz) el.innerHTML=`<span class="b1">?</span>`;
-      else el.innerHTML=`<span class="b1"><span class="kk" lang="ko">${esc(e.kw)}</span>${esc(tr(e)[0])}</span><span class="b2" lang="ko">${esc(e.ko)}</span>`;
-      layer.appendChild(el);
-      const bw=el.offsetWidth, bh=el.offsetHeight, r=v.rect;
-      const x=Math.max(10,Math.min(g.W-bw-10,r.x+r.w/2-bw/2));
-      const hits=yy=>placed.find(p=>x<p.x+p.w+6&&x+bw+6>p.x&&yy<p.y+p.h+6&&yy+bh+6>p.y);
-      const cands=[{above:true,y:r.y-bh-10},{above:false,y:r.y+r.h+10}].filter(c=>c.y>56&&c.y+bh<g.H-110);
-      let pick=cands.find(c=>!hits(c.y));
-      if(!pick){ const base=cands[0]||{above:true,y:r.y-bh-10}; const o=hits(base.y); pick={above:true,y:o?o.y-bh-8:base.y}; }
-      placed.push({x,y:pick.y,w:bw,h:bh});
-      el.classList.add(pick.above?'above':'below'); el.style.left=x+'px'; el.style.top=pick.y+'px';
-      el.style.setProperty('--tail',Math.max(14,Math.min(bw-14,r.x+r.w/2-x))+'px');
-      el.addEventListener('pointerdown',ev=>ev.stopPropagation());
-      el.addEventListener('click',()=>{ if(!e) openUnknown(b,sc); else if(S.cam.quiz) openQuiz(b,sc); else openDetail(b.id,{img:sc.img,box:b.box,raw:b.raw}); });
-    });
-  }
-  camResize=()=>{ g=geo(); place(); detect(); };
+  camResize=()=>{ g=geo(); place(); layer.innerHTML=''; detect(); };
   window.addEventListener('resize',camResize);
   camTimers.push(setTimeout(()=>{ g=geo(); place(); detect(); },30));
 }
 
+/* ---------- Similar signs, by text (DESIGN 3.9) ---------- */
+const RELATED={ipgukjang:['ipguksimsa','suhamul','arex','naganeungot'],naganeungot:['chulgu','garatanun','ipgukjang'],chulbal:['dochak','ipguksimsa','arex'],dochak:['chulbal','ipgukjang','suhamul'],
+  garatanun:['naganeungot','chulgu','hongdaeyeok'],yakguk:['uiwon','chigwa'],odeng:['hotteok','gilgeori','bindaetteok'],hotteok:['odeng','gilgeori','yasijang'],jjimjilbang:['24si','noraebang'],'24si':['pyeonuijeom','gs25','jjimjilbang']};
+const STOP=new Set('the and for with you your are this that from where place places sign signs korean korea seoul busan incheon jeju also often usually most some many more one two its into out off about here there have has can get they them their then than what when which while who will just like near open opens'.split(' '));
+const words=s=>new Set((s||'').toLowerCase().split(/[^a-z]+/).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.length>4&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w));
+const bigrams=s=>{ const h=[...(s||'')].filter(c=>HANGUL.test(c)).join(''), out=new Set(); for(let i=0;i<h.length-1;i++) out.add(h.slice(i,i+2)); return out; };
+function similarFor({id, raw, mtEn, excludeImg, skipOwn}){
+  const items=[], best={}, put=(eid,score,photo)=>{ if(!E[eid]) return; if(photo){ items.push({id:eid,score,photo}); return; } if(eid===id) return; if(!best[eid]||best[eid]<score) best[eid]=score; };
+  if(id&&!skipOwn){ const e=E[id]; [...S.cards[id].street.slice().reverse(),...e.photos].filter(p=>p.img!==excludeImg).forEach((p,i)=>put(id,1000-i,p)); }
+  if(id) (RELATED[id]||[]).forEach((r,i)=>put(r,800-i));
+  const rb=bigrams(raw), mw=words(mtEn);
+  ENTRIES.forEach(e=>{
+    if(rb.size){ const kb=bigrams(e.kw); let inter=0; rb.forEach(x=>{ if(kb.has(x)) inter++; }); const j=inter/(rb.size+kb.size-inter||1); if(j>=.25) put(e.id,600+100*j); }
+    if(mw.size){ const lw=words(e.en[0]), dw=words(e.en[1]); let n=0; mw.forEach(w=>{ if(lw.has(w)) n+=2; else if(dw.has(w)&&w.length>3) n+=1; }); if(n) put(e.id,400+25*n); }
+    if(id&&e.cat===E[id].cat) put(e.id,200);
+  });
+  Object.entries(best).forEach(([eid,score])=>items.push({id:eid,score,photo:photoFor(eid)}));
+  return items.sort((a,b)=>(b.score-a.score)||(a.id<b.id?-1:a.id>b.id?1:0)).slice(0,6);
+}
+function similarHTML(list){
+  if(!list.length) return '';
+  return `<div class="simblock"><div class="simhead">${t('similar')}</div><div class="simlist">${list.map(it=>{ const e=E[it.id];
+    return `<button class="sim" data-sim="${it.id}"><div class="thumb" style="${cropStyle(it.photo)}"></div><span class="k" lang="ko">${esc(e.kw)}</span><span class="l">${esc(tr(e)[0])}</span></button>`; }).join('')}</div></div>`;
+}
+// tapping a similar sign opens it in the same sheet; Back returns to the sheet you came from
+let sheetStack=[], curSheet=null;
+function backHTML(){ return sheetStack.length?`<button class="simback" id="simBack">${I.left}${t('back')}</button>`:''; }
+function wireSimilar(){
+  $('#sheet').querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>{ sheetStack.push(curSheet); openDetail(b.dataset.sim,null); });
+  const bk=$('#simBack'); if(bk) bk.onclick=()=>{ const f=sheetStack.pop(); if(f) f(); };
+}
+
 /* ---------- sheets ---------- */
 function openSheet(html){ const sh=$('#sheet'); sh.innerHTML=`<div class="grab"></div>${html}`; $('#scrim').classList.add('on'); sh.classList.add('on'); sh.scrollTop=0; }
-function closeSheet(){ $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); }
+function closeSheet(){ $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); sheetStack=[]; curSheet=null; }
 $('#scrim').addEventListener('click',closeSheet);
 function entryBlock(id){
-  const e=E[id], [label,meaning,sent]=tr(e);
-  return `<div class="kw-row"><div class="kw-col"><div class="kw" lang="ko">${esc(e.kw)}</div><div class="roman">${esc(e.ro)}</div></div>
-      <button class="play" data-speak="${id}_kw" aria-label="Play pronunciation">${I.playI}</button></div>
-    <div class="lbl">${esc(label)}</div><p class="meaning">${esc(meaning)}</p>
-    <div class="say"><span class="cap">${t('say')}</span><span class="s-ko" lang="ko">${esc(e.ko)}</span><span class="s-tr">${esc(sent)}</span>
-      <button class="play sm" data-speak="${id}_ko" aria-label="Play sentence">${I.playI}</button></div>`;
+  const e=E[id], meaning=tr(e)[1];
+  return `<div class="entry">${answerHTML(id, ringSVG(catName(e.cat).split(/[ ·&]/)[0].slice(0,8),'',`ring-${id}`))}
+    <p class="note-hand">${esc(meaning)}</p></div>`;
 }
 function wireSheet(){ $('#sheet').querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(b.dataset.speak,b)); }
 function addToDeck(id,photo,fromQuizWrong){
@@ -849,16 +1601,32 @@ function addToDeck(id,photo,fromQuizWrong){
   toast(had?t('photoAdded'):t('added'));
 }
 function openDetail(id,from){
-  const c=S.cards[id];
-  openSheet(`${from?.raw?`<div class="src">${t('readAs')}: <b lang="ko">${esc(from.raw)}</b> → <b lang="ko">${esc(E[id].kw)}</b></div>`:''}
+  const c=S.cards[id], e=E[id];
+  curSheet=()=>openDetail(id,from);
+  const sim=similarFor({id, raw:from?.raw||e.kw, mtEn:from?.mt?.[0]||e.en[0], excludeImg:from?.img});
+  openSheet(`${backHTML()}${from?.raw&&from.raw.replace(/[\s,.!]/g,'')!==e.kw.replace(/\s/g,'')?`<div class="src">${t('readAs')}: <b lang="ko">${esc(from.raw)}</b> → <b lang="ko">${esc(e.kw)}</b></div>`:''}
     ${entryBlock(id)}
     <div class="sheet-actions">
       <button class="btn ghost" id="fav" aria-pressed="${c.fav}" style="flex:0 0 56px;color:var(--fav)">${c.fav?I.starF:I.star}</button>
-      ${from?`<button class="btn primary" id="add">${c.street.length?I.check+t('inDeck'):I.plus+t('add')}</button>`:''}
-    </div>`);
-  wireSheet();
+      ${from?`<button class="btn primary" id="add">${c.street.length?I.check+t('inDeck'):I.plus+t('add')}</button>`:c.inDeck?`<span class="btn ghost" style="flex:1;pointer-events:none">${I.check}${t('inDeckOnly')}</span>`:`<button class="btn primary" id="add">${I.plus}${t('add')}</button>`}
+    </div>${similarHTML(sim)}`);
+  wireSheet(); wireSimilar();
   $('#fav').onclick=()=>{ c.fav=!c.fav; $('#fav').innerHTML=c.fav?I.starF:I.star; };
-  if(from) $('#add').onclick=()=>{ addToDeck(id,from,false); closeSheet(); };
+  if($('#add')) $('#add').onclick=()=>{ if(from) addToDeck(id,from,false); else { c.inDeck=true; toast(t('added')); } closeSheet(); };
+}
+// machine-translated line: not in the dictionary (PRD S4, FR-OVERLAY-06)
+function openMT(l,sc){
+  curSheet=()=>openMT(l,sc);
+  const z=S.locale==='zh'?1:0, ready=S.cam.model==='ready';
+  const sim=similarFor({raw:l.raw, mtEn:ready?l.mt?.[0]:''});
+  openSheet(`${backHTML()}<div class="mtline"><b lang="ko">${esc(l.raw)}</b><button class="spk" id="mtSpk" aria-label="Listen">${I.speaker}</button></div>
+    ${ready&&l.mt?`<div class="mttext">${esc(l.mt[z])}</div><div class="mtnote">${t('mtLabel')} · powered by Google Translate</div>`:''}
+    <div class="thumb" style="aspect-ratio:20/9;${cropStyle({img:sc.img,box:l.box},.45)}"></div>
+    <p class="meaning"><b>${t('notIn')}.</b> ${t('unknownDesc')}</p>
+    <button class="btn primary wide" id="saveU">${t('saveLater')}</button>${similarHTML(sim)}`);
+  wireSimilar();
+  $('#mtSpk').onclick=()=>deviceSpeak(l.raw);
+  $('#saveU').onclick=()=>{ if(!S.unknowns.some(u=>u.raw===l.raw)) S.unknowns.unshift({raw:l.raw,img:sc.img,box:l.box,mt:ready?l.mt:null}); toast(t('saved')); closeSheet(); };
 }
 function openQuiz(b,sc){
   const e=E[b.id];
@@ -877,13 +1645,6 @@ function openQuiz(b,sc){
     wireSheet(); $('#add').onclick=()=>{ addToDeck(e.id,{img:sc.img,box:b.box},!ok); if(!ok) startSession(); closeSheet(); };
   });
 }
-function openUnknown(b,sc){
-  openSheet(`<div class="lbl">${t('notIn')}</div><div class="src" lang="ko">${t('readAs')}: <b>${esc(b.raw)}</b></div>
-    <div class="thumb" style="aspect-ratio:20/9;${cropStyle({img:sc.img,box:b.box},.45)}"></div>
-    <p class="meaning">${t('unknownDesc')}</p><button class="btn primary wide" id="saveU">${t('saveLater')}</button>`);
-  $('#saveU').onclick=()=>{ if(!S.unknowns.some(u=>u.raw===b.raw)) S.unknowns.unshift({raw:b.raw,img:sc.img,box:b.box}); toast(t('saved')); closeSheet(); };
-}
-
 /* ---------- Deck ---------- */
 let deckTab='decks', deckCat='all';
 function renderDeck(){
@@ -901,7 +1662,7 @@ function renderDeck(){
     const ids=ENTRIES.map(e=>e.id).filter(id=>S.cards[id].street.length);
     body=ids.length?`<div class="grid">${ids.map(cell).join('')}</div>`:`<div class="empty">${I.camera}<span>${t('noStreet')}</span></div>`;
   } else {
-    body=S.unknowns.length?S.unknowns.map(u=>`<div class="panel unk"><div class="thumb" style="${cropStyle(u)}"></div><div><b lang="ko">${esc(u.raw)}</b><div class="muted" style="font-size:13px">${t('notIn')}</div></div></div>`).join(''):`<div class="empty">${I.q}<span>${t('noUnknown')}</span></div>`;
+    body=S.unknowns.length?S.unknowns.map(u=>`<div class="panel unk"><div class="thumb" style="${cropStyle(u)}"></div><div><b lang="ko">${esc(u.raw)}</b>${u.mt?`<div style="font-size:14px">${esc(u.mt[S.locale==='zh'?1:0])}</div>`:''}<div class="muted" style="font-size:12px">${u.mt?t('mtLabel')+' · ':''}${t('notIn')}</div></div></div>`).join(''):`<div class="empty">${I.q}<span>${t('noUnknown')}</span></div>`;
   }
   view.innerHTML=`<div class="scroll"><div class="seg" role="tablist">${['decks','favs','street','unknown'].map(k=>`<button role="tab" aria-selected="${deckTab===k}" data-dt="${k}">${t(k)}</button>`).join('')}</div>${body}</div>`;
   view.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{deckTab=b.dataset.dt;renderDeck();});
@@ -910,10 +1671,11 @@ function renderDeck(){
 }
 function openCardSheet(id){
   const c=S.cards[id], e=E[id];
-  openSheet(`<div class="photos">${[...e.photos,...c.street].map(p=>`<div class="thumb" style="${cropStyle(p)}"></div>`).join('')}</div>${entryBlock(id)}
+  curSheet=()=>openCardSheet(id);
+  openSheet(`${backHTML()}<div class="photos">${[...e.photos,...c.street].map(p=>`<div class="thumb" style="${cropStyle(p)}"></div>`).join('')}</div>${entryBlock(id)}
     <div class="sheet-actions"><button class="btn ghost" id="fav" style="flex:0 0 56px;color:var(--fav)">${c.fav?I.starF:I.star}</button>
-    <button class="btn ${c.inDeck?'ghost':'primary'}" id="inout">${c.inDeck?t('removeDeck'):t('restore')}</button></div>`);
-  wireSheet();
+    <button class="btn ${c.inDeck?'ghost':'primary'}" id="inout">${c.inDeck?t('removeDeck'):t('restore')}</button></div>${similarHTML(similarFor({id,raw:e.kw,mtEn:e.en[0],skipOwn:true}))}`);
+  wireSheet(); wireSimilar();
   $('#fav').onclick=()=>{ c.fav=!c.fav; $('#fav').innerHTML=c.fav?I.starF:I.star; renderDeck(); };
   $('#inout').onclick=()=>{ c.inDeck=!c.inDeck; toast(c.inDeck?t('restored'):t('removed')); closeSheet(); renderDeck(); };
 }
@@ -921,24 +1683,28 @@ function openCardSheet(id){
 /* ---------- Settings ---------- */
 function renderSettings(){
   view.innerHTML=`<div class="scroll">
-    <section class="panel rows">
+    <section class="panel rows"><div class="band"><span>${t('settings')}</span><span class="no">No. 01</span></div>
       <div class="row"><div class="t">${t('lang')}</div><div class="chips"><button class="chip" aria-pressed="${S.locale==='en'}" data-lang="en">English</button><button class="chip" aria-pressed="${S.locale==='zh'}" data-lang="zh">简体中文</button></div></div>
-      <div class="row"><div><div class="t">${t('dwell')}</div><div class="d">${t('dwellD')}</div></div><div class="chips">${[500,800,1200].map(ms=>`<button class="chip" aria-pressed="${S.dwellMs===ms}" data-dwell="${ms}">${ms/1000}s</button>`).join('')}</div></div>
+      <div class="row"><div><div class="t">${t('stable')}</div><div class="d">${t('stableD')}</div></div><div class="chips">${[200,400,800].map(ms=>`<button class="chip" aria-pressed="${S.stableMs===ms}" data-dwell="${ms}">${ms/1000}s</button>`).join('')}</div></div>
+      <div class="row"><div><div class="t">${t('model')}</div><div class="d">${S.cam.model==='ready'?t('modelReady'):t('modelMissing')}</div></div>${S.cam.model==='ready'?`<button class="chip" id="delModel">${t('del')}</button>`:''}</div>
       <div class="row"><div><div class="t">${t('autoSpeak')}</div><div class="d">${t('autoSpeakD')}</div></div><button class="ptoggle" id="autoS" aria-pressed="${S.autoSpeak}" aria-label="${t('autoSpeak')}"></button></div>
     </section>
-    <section class="panel"><div class="t" style="font-weight:600">${t('voice')}</div><div class="d muted" style="font-size:13px">${t('voiceD')}</div></section>
-    <section class="panel" style="display:flex;flex-direction:column;gap:12px"><div><div class="t" style="font-weight:600">${t('credits')}</div><div class="d muted" style="font-size:13px">${t('creditsD')}</div></div>
-      <div class="credits">${Object.values(IMG).map(im=>`<div class="c"><div class="thumb" style="background-image:url('${im.src}');background-size:cover;background-position:center"></div><div>${esc(im.author)} · ${esc(im.license)}<br><a href="${im.url}" target="_blank" rel="noopener">Wikimedia Commons</a></div></div>`).join('')}</div>
+    <section class="panel"><div class="band"><span>${t('voice')}</span><span class="no">No. 02</span></div><div class="d muted" style="font-size:13px">${t('voiceD')}</div></section>
+    <section class="panel" style="display:flex;flex-direction:column;gap:12px"><div class="band"><span>${t('credits')}</span><span class="no">No. 03</span></div><div><div class="d muted" style="font-size:13px">${t('creditsD')}</div></div>
+      <div class="credits">${Object.values(IMG).filter(im=>!im.drawn).map(im=>`<div class="c"><div class="thumb" style="background-image:url('${im.src}');background-size:cover;background-position:center"></div><div>${esc(im.author)} · ${esc(im.license)}<br><a href="${im.url}" target="_blank" rel="noopener">Wikimedia Commons</a></div></div>`).join('')}</div>
     </section>
-    <section class="panel" style="display:flex;flex-direction:column;gap:10px"><div class="t" style="font-weight:600">${t('about')}</div><p class="meaning">${t('aboutD')}</p>
+    <section class="panel" style="display:flex;flex-direction:column;gap:10px"><div class="band"><span>${t('about')}</span><span class="no">No. 04</span></div><p class="meaning">${t('aboutD')}</p>
       <button class="btn ghost" id="reset">${t('reset')}</button></section>
   </div>`;
   view.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{S.locale=b.dataset.lang; try{localStorage.setItem('ganpan.locale',S.locale);}catch(e){} document.documentElement.lang=S.locale==='zh'?'zh-Hans':'en'; render();});
-  view.querySelectorAll('[data-dwell]').forEach(b=>b.onclick=()=>{S.dwellMs=+b.dataset.dwell;renderSettings();});
+  view.querySelectorAll('[data-dwell]').forEach(b=>b.onclick=()=>{S.stableMs=+b.dataset.dwell;renderSettings();});
+  if($('#delModel')) $('#delModel').onclick=()=>{S.cam.model='missing';renderSettings();};
   $('#autoS').onclick=()=>{S.autoSpeak=!S.autoSpeak;renderSettings();};
   $('#reset').onclick=()=>{freshCards();startSession();toast(t('resetDone'));};
 }
 
+const fitDevice=()=>{ const d=$('.device'); d.style.zoom=innerWidth<=520?1:Math.min(1,(innerHeight-24)/866).toFixed(3); };
+fitDevice(); window.addEventListener('resize',fitDevice);
 window.addEventListener('resize',()=>{ if(S.tab==='learn'&&S.session&&!busy){ const st=$('#stack'); if(st) layoutStack(st); } });
 document.documentElement.lang=S.locale==='zh'?'zh-Hans':'en';
 startSession();

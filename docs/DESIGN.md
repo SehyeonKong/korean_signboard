@@ -2,10 +2,11 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.1 |
-| 작성일 | 2026-10-07 |
-| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.4 |
+| 문서 버전 | v1.2 |
+| 작성일 | 2026-10-07 (v1.2: 2026-10-20) |
+| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.6 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
+| 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -21,7 +22,7 @@
 | 의존성 주입 | 유스케이스는 생성자로 포트를 받는다. 조립은 `app/lib/bootstrap.dart` 한 곳에서 한다. 전역 싱글턴에 직접 접근하지 않는다 |
 | TDD | core의 모든 클래스는 테스트를 먼저 쓴다. 어댑터는 포트 계약 테스트를 통과해야 한다 |
 | 테스트 가능한 구조 | 시간, ID, 난수, OCR, 네트워크, 파일을 포트로 뺀다. 포트마다 인메모리 가짜와 픽스처 빌더를 둔다 |
-| UI 로직도 순수하게 | 스와이프 카드의 상태 전이, 응시 판정, 좌표 변환처럼 UI에 가까운 규칙도 core의 순수 함수나 리듀서로 만들어 위젯 없이 테스트한다 |
+| UI 로직도 순수하게 | 스와이프 카드의 상태 전이, 줄 안정 판정, 좌표 변환, 판 색·글자 맞춤처럼 UI에 가까운 규칙도 core의 순수 함수나 리듀서로 만들어 위젯 없이 테스트한다 |
 | 변경 주기로 나누기 | 사전과 이미지(콘텐츠 팩)는 앱 릴리스와 분리해 배포한다 |
 | 안전한 기본값 | 네트워크 전송, 동기화, 집계는 기본 꺼짐. 실패하면 마지막 정상 상태를 유지한다 |
 
@@ -40,7 +41,8 @@ korean_signboard/
 │  │     │  ├─ matching/                 # Normalizer, Jamo, AhoCorasick, SignMatcher
 │  │     │  ├─ study/                    # Card, ReviewState, ReviewLog, Rating, StudySession
 │  │     │  ├─ interaction/              # CardInteraction(스와이프 상태 리듀서), UndoStack
-│  │     │  ├─ camera/                   # RecognizedBlock, DwellTracker, ViewMapping, OverlayPicker
+│  │     │  ├─ camera/                   # RecognizedLine, StableLineTracker, ViewMapping, LinePicker, PlateStyle, TextFit, OverlayPlanner
+│  │     │  ├─ similar/                  # SimilarSigns(글자 기준 후보 점수와 정렬)
 │  │     │  ├─ quiz/                     # QuizBuilder
 │  │     │  ├─ content/                  # PackManifest, PackValidator
 │  │     │  └─ backup/                   # BackupBudgetPolicy
@@ -56,7 +58,8 @@ korean_signboard/
 │  │  ├─ main.dart                       # runApp(ProviderScope(overrides: bootstrap()))
 │  │  ├─ bootstrap.dart                  # 조립 지점
 │  │  ├─ adapters/
-│  │  │  ├─ ocr/                         # MlKitSignTextRecognizer, FrameConverter
+│  │  │  ├─ ocr/                         # MlKitSignTextRecognizer, FrameConverter, RingSampler(판 색 추출)
+│  │  │  ├─ translate/                   # MlKitTextTranslator(모델 관리 포함)
 │  │  │  ├─ db/                          # Drift 스키마, DriftStudyRepository, DriftSettingsRepository
 │  │  │  ├─ content/                     # BundledPackSource, HttpContentPackSource, FilePackStore
 │  │  │  ├─ images/                      # FileImageStore, Cropper(isolate)
@@ -101,7 +104,7 @@ enum EntrySource { curated, llm, user }
 enum ReviewStatus { reviewed, unreviewed }
 
 final class Translation {
-  final String label;     // 짧은 이름(3단어 이내). 오버레이 1줄, 퀴즈 보기에 씀. 예: "Snack bar"
+  final String label;     // 짧은 이름(3단어 이내). 정확 일치 판, 비슷한 간판 목록, 퀴즈 보기에 씀. 예: "Snack bar"
   final String meaning;   // 설명 1~2문장
   final String sentence;  // 한국어 한 문장의 번역
 }
@@ -116,6 +119,7 @@ final class SignEntry {
   final String sentenceKo;
   final Map<String, Translation> translations; // BCP-47 태그
   final List<String> imageIds;
+  final List<String> related;       // 비슷한 간판으로 먼저 보여줄 entryId(선택, 큐레이션)
   final EntrySource source;
   final ReviewStatus reviewStatus;
 
@@ -216,35 +220,71 @@ final class ReviewState { String entryId; SrsPhase phase; double stability, diff
 - 세로 드래그는 이벤트를 만들지 않는다(FR-SWIPE-12).
 - 되돌리기: `UndoStack` 항목 = (session 스냅샷, 그 카드의 face와 preGraded, 무효화할 ReviewLog id). 아직 dismiss하지 않은 `back, again` 상태에서 ↺를 누르면 그 카드의 Again 기록을 무효화하고 `front, none`으로 돌아간다.
 
-### 3.5 카메라
+### 3.5 카메라 (번역 덮어쓰기, PRD v0.6)
+
+아이폰 번역 앱처럼 **한글 줄을 판으로 덮고 그 위에 번역문을 쓴다.** 규칙은 모두 core의 순수 함수로 두고, 앱은 그리기만 한다.
 
 ```dart
-final class RecognizedBlock { String text; NormRect box; double? confidence; } // box는 똑바로 세운 이미지 기준 0~1
-final class FrameResult { Duration timestamp; List<RecognizedBlock> blocks; Size imageSize; }
+final class Quad { Point tl, tr, br, bl; }                 // 0~1 정규화, 똑바로 세운 이미지 기준
+final class RecognizedLine { String text; Quad quad; NormRect box; double? confidence; }
+final class FrameResult { Duration timestamp; List<RecognizedLine> lines; Size imageSize; }
 ```
 
-**DwellTracker**(순수, 시간은 `FrameResult.timestamp`로만 받음)
+- 인식 단위는 ML Kit의 **줄(TextLine)**이다. 블록은 여러 줄을 묶어 판이 너무 커지므로 쓰지 않는다. `quad`는 ML Kit `cornerPoints`이고 `box`는 그 외접 사각형이다.
+- 각도 `angle = atan2(tr.y − tl.y, tr.x − tl.x)`. 판은 같은 각도로 돌려 그린다.
+
+**StableLineTracker**(순수, 시간은 `FrameResult.timestamp`로만 받음. v1.1의 DwellTracker를 대체)
 
 | 파라미터 | 기본값 |
 |---|---|
-| `dwell` | 800ms (설정 500 / 800 / 1200) |
+| `stableFor` | 400ms (설정 200 / 400 / 800) |
 | `iouThreshold` | 0.5 |
 | `lostAfter` | 1000ms |
+| `voteWindow` | 최근 5프레임 |
 
-- `update(FrameResult)` → `List<TrackEvent>`. 이벤트 종류: `TrackStarted`, `TrackMoved(box)`, `DwellReached(trackId, text)`, `TrackLost(trackId)`.
+- `update(FrameResult)` → `List<TrackEvent>`. 이벤트: `TrackStarted`, `TrackMoved(quad)`, `StableReached(trackId, text)`, `TextChanged(trackId, text)`, `TrackLost(trackId)`.
 - 같은 트랙 판정: IoU ≥ 0.5 **그리고** (정규화 텍스트가 같음 **또는** 자모 편집거리 ≤ 1).
-- 트랙의 텍스트는 최근 5프레임 중 가장 많이 나온 값으로 정한다(OCR 흔들림 완화).
-- `DwellReached`는 트랙마다 한 번만 낸다.
+- 트랙의 텍스트는 최근 5프레임 다수결이다. 다수결 결과가 바뀔 때만 `TextChanged`를 낸다(판 깜빡임 방지, FR-OVERLAY-07).
+- `StableReached`는 트랙마다 한 번만 낸다.
 
-**ViewMapping**: `mapToView(NormRect r, Size image, Size view, BoxFit.cover) → Rect`
+**ViewMapping**: `mapToView(Point p, Size image, Size view, BoxFit.cover) → Offset`(꼭짓점마다 적용)
 - `scale = max(view.w / image.w, view.h / image.h)`
 - `offset = ((view.w − image.w × scale) / 2, (view.h − image.h × scale) / 2)`
-- `rect = (r.x × image.w × scale + offset.x, …)`
+- `p′ = (p.x × image.w × scale + offset.x, p.y × image.h × scale + offset.y)`
 - 후면 카메라만 쓰므로 좌우 반전은 없다. 회전은 OCR 단계에서 이미 똑바로 세운 좌표다(6.1).
 
-**OverlayPicker**: 활성 트랙 중 `점수 = 박스 넓이 × (1 − 화면 중앙까지 정규화 거리)`가 큰 상위 3개를 고른다.
+**LinePicker**(FR-CAM-06)
+1. 버린다: 한글이 한 글자도 없는 줄, 판 높이(화면 기준) < 화면 높이 × 2.5%.
+2. 점수 = 박스 넓이 × (1 − 화면 중앙까지 정규화 거리).
+3. 사전에 매칭된 줄을 먼저, 그다음 점수 순으로 최대 `maxLines`(10)개. 일시정지 프레임에서는 `maxLines = ∞`.
 
-**말풍선 배치**: 박스 위쪽에 공간이 있으면 위, 없으면 아래에 둔다. 화면 밖으로 나가지 않게 x를 자른다. 위치는 지수 이동 평균(α = 0.35)으로 보간한다.
+**PlateStyle**(FR-OVERLAY-02, 순수)
+- 입력: 줄 quad 바깥의 고리 3개(줄의 짧은 변 대비 12% / 25% / 40% 떨어진 곳)에서 각각 뽑은 RGB 표본 최대 64개(6.10).
+- 고리마다 채널별 중앙값과 중앙 절대 편차를 구하고, **색이 가장 고른 고리**의 중앙값을 판 색으로 쓴다. 글자 테두리·그림자가 바로 옆 고리에 섞이는 간판(프로토타입의 '나도먹고너도먹고')에서 필요했다. 표본이 8개 미만이면 반투명 검정(#000000, 알파 0.72).
+- 표본은 화면에 보이는 색과 같은 sRGB로 변환한 값이어야 한다(Display P3 사진에서 값이 달라짐).
+- 글자 색 후보 `#111111`, `#FFFFFF` 중 판 색과 WCAG 대비가 큰 것. 둘 다 4.5 미만이면 판 색을 명도 방향으로 20%씩 옮겨 4.5 이상이 될 때까지 반복(최대 3회).
+
+**TextFit**(FR-OVERLAY-03, 순수, 글자 폭 측정은 함수로 주입)
+- `fit(text, Size plate, double Function(String, double size) widthOf) → FitResult{size, lines, plate′, ellipsis}`
+- 가로 줄: 시작 크기 = 판 높이 × 0.8. ① 원래 폭 안에서 줄여 보되 판 높이 × 0.5(최소 11sp)까지만 줄인다. ② 그래도 넘치면 **판을 가운데 기준으로 최대 1.6배 넓혀** 같은 크기 범위에서 다시 맞춘다(번역문이 원문보다 긴 경우가 많아 글자를 지나치게 줄이지 않기 위해). ③ 그래도 넘치면 11sp까지 줄이고 두 줄로 나눠(단어 경계) 판 높이를 늘린다. 끝에 말줄임.
+- 세로 간판(높이 > 폭 × 1.5): 시작 크기 = 판 폭 × 0.6, 여러 줄 허용, 넓힐 때는 최대 2.2배.
+- 앱은 `TextPainter`로 `widthOf`를 만든다. core 테스트는 고정 폭(글자당 0.55em) 가짜를 쓴다.
+
+**OverlayPlanner**(FR-OVERLAY-04·05, 순수): 트랙마다 판에 쓸 내용을 정한다.
+
+| 사전 매칭 | 기계 번역 | 판 글 | 표시 | 탭하면 |
+|---|---|---|---|---|
+| 정확·별칭 일치 | 무관 | 사전 label | 📖 + 카테고리 밑줄 | 상세 시트 |
+| 부분 포함(상호 + 키워드) | 있음 | 줄 전체 기계 번역 | 📖 + 카테고리 밑줄 | 상세 시트 |
+| 부분 포함 | 없음(모델 없음) | 원문 나머지 + " · " + label (예: "행복 · Snack bar") | 📖 | 상세 시트 |
+| 없음 | 있음 | 기계 번역 | 없음 | 간단 시트 |
+| 없음 | 없음 | (덮지 않음) | — | — |
+| 퀴즈 모드 | — | (덮지 않음) | 학습 간판만 "?" 배지 | 퀴즈 시트 |
+
+- 원문 보기(FR-OVERLAY-08) 중에는 planner 결과를 그대로 두고 레이어만 숨긴다.
+- 번역문이 원문과 같으면(예: 고유명사를 그대로 둔 경우) 덮지 않는다.
+
+**보간**: 꼭짓점 위치는 지수 이동 평균(α = 0.35). `TrackLost` 후 1초 페이드아웃.
 
 ### 3.6 퀴즈 (`QuizBuilder`)
 
@@ -257,7 +297,7 @@ final class FrameResult { Duration timestamp; List<RecognizedBlock> blocks; Size
 
 - `PackManifest.parse(json)`: 필수 필드, 버전 > 0, 경로 형식(`v{n}/…`, `..` 금지), sha256 형식을 검증한다.
 - `PackValidator`(빌드 도구와 앱이 공유):
-  - entry 필수 필드, 지원 로케일 번역 완비, id 중복, 키워드·별칭 충돌(서로 다른 entry가 같은 문자열을 가짐)
+  - entry 필수 필드, 지원 로케일 번역 완비, id 중복, 키워드·별칭 충돌(서로 다른 entry가 같은 문자열을 가짐), `related`가 없는 id를 가리킴
   - 이미지 참조 무결성
   - 라이선스 화이트리스트: `CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-2.0/3.0`, `CC-BY-SA-2.0/3.0`, `own`
 
@@ -268,6 +308,25 @@ Android Auto Backup은 앱 데이터가 **25MB를 넘으면 백업 자체를 건
 - 정책: backup 폴더 합계가 **15MB를 넘으면** 오래된 사진부터 local로 옮긴다. 나머지 10MB는 DB와 설정 몫이다.
 - 입력은 (파일 목록, 크기, 추가 시각), 출력은 옮길 파일 목록이다. 순수 함수로 테스트한다.
 - PRD FR-BACKUP-02 문구를 이 방식으로 바꾼다(PRD v0.3).
+
+### 3.9 비슷한 간판 (`SimilarSigns`, PRD FR-SIMILAR, 순수)
+
+```
+SimilarSigns.build(List<SignEntry> entries, String enLocale = "en") → SimilarSigns   // 색인을 한 번 만든다
+SimilarSigns.find({MatchResult? match, String raw, String? mtEn, List<ImageRef> extraImages}) → List<SimilarItem> // 최대 6개
+```
+
+| 단계 | 후보 | 점수(높을수록 앞) |
+|---|---|---|
+| ① | 매칭된 항목의 **다른 사진**(팩 이미지 + 사용자 사진, 사용자 사진 먼저). 지금 카메라에 비친 사진은 빼기 위해 크롭이 아닌 저장된 것만 | 1000 − 순번 |
+| ② | 매칭된 항목의 `related` | 800 − 순번 |
+| ③ | 원문 한글 bigram과 항목 키워드·별칭 bigram의 Jaccard ≥ 0.25 | 600 + 100 × Jaccard |
+| ④ | `mtEn`(기계 번역 영어) 단어와 항목의 en label·meaning 단어의 겹침. label에서 겹치면 단어당 2점, meaning에서만 겹치면 1점(4글자 이상만). 불용어·지명(seoul, busan, korea 등)·2글자 이하 제외, 단수형으로 맞춤 | 400 + 25 × 점수 |
+| ⑤ | 매칭된 항목과 같은 카테고리 | 200 |
+
+- 같은 entry는 가장 높은 점수 하나만 남긴다. 동점은 entryId 사전순(FR-SIMILAR-03).
+- ④는 앱 언어와 상관없이 **영어 번역**으로 대조한다. zh 사용자이면 `TextTranslator`로 ko → en을 한 번 더 부른다(캐시됨). 모델이 없으면 ④를 건너뛴다.
+- 항목마다 대표 사진 1장(사용자 사진 우선 → 팩 첫 사진)을 붙인다.
 
 ---
 
@@ -319,6 +378,15 @@ abstract interface class SettingsRepository { Future<Settings> load(); Future<vo
 
 // 카메라와 이미지
 abstract interface class SignTextRecognizer<F> { Future<FrameResult> recognize(F frame); Future<void> close(); }
+abstract interface class FrameColorSampler<F> {          // 판 색용 고리 표본(6.10)
+  List<Rgb> ring(F frame, Quad quad, {int maxSamples = 64});
+}
+abstract interface class TextTranslator {
+  Future<ModelState> modelState(String targetLang);    // ready | missing | downloading(progress)
+  Future<ModelState> download(String targetLang, {bool wifiOnly});
+  Future<String?> translate(String ko, String targetLang); // 모델 없으면 null. 예외 대신 null
+  Future<void> deleteModel(String targetLang);
+}
 abstract interface class ImageStore {
   Future<ImageAsset> saveUserCrop(Uint8List jpegBytes);
   Future<List<StoredFile>> userFiles();
@@ -354,11 +422,15 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | `StartStudySession` | (scope) → StudySession | Study, Settings, Clock, IdGen | 열린 세션이 있으면 그것을 반환(이어하기). 없으면 plan으로 만들고 저장 | SRS-02~04·07 |
 | `GradeCard` | (session, entryId, rating) → session′ | Study, Scheduler, Clock, IdGen, Random | 하나의 트랜잭션에서 로그 추가, 상태 갱신, 세션 저장. 상태가 없으면 initial부터 | SWIPE-07~09, SRS-01·06 |
 | `UndoLastGrade` | (session) → session′ | Study, Scheduler | 마지막 로그 undone=true → replay로 상태 재계산 → 세션 복원 | SWIPE-11 |
-| `ToggleFavorite` | (entryId) → bool | Study, Clock | 카드 행이 없으면 만든다(지연 생성). 학습 화면과 카메라 상세 시트에서 같은 유스케이스를 쓴다 | SWIPE-13, OVERLAY-04 |
-| `ResolveSignText` | (raw) → Resolution? | MeaningResolver | 세션 캐시(LRU 100)를 먼저 확인 | CAM-04·05, DICT |
+| `ToggleFavorite` | (entryId) → bool | Study, Clock | 카드 행이 없으면 만든다(지연 생성). 학습 화면과 카메라 상세 시트에서 같은 유스케이스를 쓴다 | SWIPE-13, OVERLAY-06 |
+| `ResolveSignText` | (raw) → Resolution? | MeaningResolver | 세션 캐시(LRU 200)를 먼저 확인 | CAM-04·05, DICT |
 | `AddSignToDeck` | (entryId, jpegBytes?, fromQuizWrong) → AddResult{added / photoAdded} | Study, ImageStore, Clock | `streetAddedAt`이 이미 있으면 사진만 추가(SRS 상태 유지). 없으면 설정하고 `inDeck=true`. fromQuizWrong이면 priority 큐에 등록 | DECK-03·04, QUIZ-04 |
 | `BuildQuiz` / `AnswerQuiz` | entry → Quiz / (quiz, index) → 정오 | Dictionary, Random, Study | 퀴즈 로그만 남긴다 | QUIZ-02~04 |
-| `SaveUnknownSign` / `RematchUnknowns` | (raw, jpeg) / () → 새로 매칭된 수 | Study, ImageStore, MeaningResolver | 팩 교체 이벤트에서 Rematch 실행 | OVERLAY-05, DECK-07 |
+| `SaveUnknownSign` / `RematchUnknowns` | (raw, mt, jpeg) / () → 새로 매칭된 수 | Study, ImageStore, MeaningResolver | 팩 교체 이벤트에서 Rematch 실행 | OVERLAY-06, DECK-07 |
+| `TranslateLine` | (raw, lang) → String? | TextTranslator | LRU 500(정규화 텍스트 + 언어). 한 프레임 새 번역 10개 한도. 모델 없으면 null | MT-01·04 |
+| `BuildTranslationOverlay` | (트랙 목록, 풀이, 번역, 모드) → List<PlateSpec> | (순수 규칙 조합) | LinePicker → OverlayPlanner → PlateStyle → TextFit 순서 | CAM-06, OVERLAY-01~05 |
+| `EnsureTranslationModel` | (lang) → ModelState | TextTranslator, Settings, Connectivity | 데이터 절약이면 Wi-Fi만. 실패해도 카메라는 계속(배너만) | MT-02·03·06 |
+| `FindSimilarSigns` | (match?, raw, mt?) → List<SimilarItem> | Dictionary, ImageStore, TextTranslator(en) | 3.9 규칙. 색인은 팩 교체 때 다시 만든다 | SIMILAR-01~04 |
 | `SyncContentPack` | () → PackSyncResult | ContentPackSource, PackStore, Settings, Clock | 하루 1회, minAppVersion 확인, 데이터 절약 중 이미지 보류, 해시 불일치 시 설치 안 함. 설치 뒤 RematchUnknowns, 사라진 entry의 카드는 archived | CONTENT-02~05 |
 | `EnforceBackupBudget` | () → 옮긴 수 | ImageStore | 앱 시작과 사진 추가 뒤에 실행 | BACKUP-02 |
 | `ExportStats` | () → JSON | Study | 학습 세션 완료율 등 KPI 계산 | 1.5 KPI |
@@ -376,10 +448,11 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 |---|---|
 | 엔진 | `google_mlkit_text_recognition`, `TextRecognizer(script: TextRecognitionScript.korean)` |
 | 카메라 | `camera` 패키지, 후면 카메라, `ResolutionPreset.high`(약 1280×720), `imageFormatGroup: ImageFormatGroup.nv21` |
+| 출력 | `RecognizedText.blocks[].lines[]`를 펼쳐 `RecognizedLine`으로 만든다. `cornerPoints` 4개를 회전 후 크기로 나눠 `Quad`로 정규화 |
 | 회전 | `InputImageRotation`은 센서 방향(`sensorOrientation`)과 기기 방향으로 계산한다. ML Kit가 돌려주는 박스는 똑바로 세운 이미지 기준이다. 정규화할 때 회전 후 크기(90°/270°면 가로와 세로를 바꿈)로 나눈다 |
 | 백프레셔 | `_busy` 플래그로 처리 중 들어온 프레임은 버리고, 처리 간격은 최소 150ms로 둔다(최대 약 6.6회/초) |
 | 마지막 프레임 보관 | 덱 추가 크롭용으로 마지막 처리 프레임의 NV21 바이트와 메타를 1장만 보관한다 |
-| 계측 | 디버그 빌드에서 프레임별 OCR 시간과 응시→표시 시간을 기록한다(NFR-PERF-01·04 측정용) |
+| 계측 | 디버그 빌드에서 프레임별 OCR 시간, 번역 시간, 안정→판 표시 시간을 기록한다(NFR-PERF-01·04 측정용) |
 | 모델 배포 | 번들(앱 크기 증가, 즉시 사용)과 Play 서비스(설치 후 다운로드) 방식을 M2에서 측정해 정한다. 기본 후보는 번들(오프라인 첫 실행 보장, AC-25) |
 
 ### 6.2 이미지 크롭: `Cropper`
@@ -457,6 +530,24 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 
 `SystemClock`(DateTime.now), `UuidGenerator`(uuid v4), `DartRandomSource`(Random.secure 불필요, `Random()`).
 
+### 6.9 번역: `MlKitTextTranslator`
+
+| 항목 | 설계 |
+|---|---|
+| 패키지 | `google_mlkit_translation`. `OnDeviceTranslator(sourceLanguage: korean, targetLanguage: english/chinese)` |
+| 모델 | `OnDeviceTranslatorModelManager`로 `isModelDownloaded`, `downloadModel(isWifiRequired)`, `deleteModel`. ko와 대상 언어 모델이 둘 다 있어야 ready. 크기는 언어당 약 30MB(공식 문서 기준, M2에서 실측) |
+| 번역기 수명 | 언어별 번역기 1개를 Camera 화면에 있는 동안만 유지하고 떠나면 `close()`(메모리 30~150MB를 차지할 수 있음) |
+| 동시성 | 번역 요청은 직렬 큐 하나로 처리한다. 새 프레임이 오면 아직 시작 안 한 오래된 요청은 버린다(백프레셔) |
+| 경유 | ML Kit는 영어를 거쳐 번역한다. ko → zh는 품질이 떨어질 수 있다(PRD O-11) |
+| 출처 표기 | 번역 판이 있을 때 화면 하단 왼쪽에 "powered by Google Translate"(PRD FR-MT-07, O-12) |
+| 계약 테스트 | 인메모리 `TableTranslator`(고정 표)와 같은 계약: 모델 없음 → null, download 후 ready, 빈 문자열 → 빈 문자열 |
+
+### 6.10 판 색 추출: `RingSampler` (`FrameColorSampler<CameraImage>`)
+
+- NV21 프레임에서 quad 바깥 고리의 픽셀 좌표를 뽑아(둘레를 따라 고르게 최대 64점) 그 점들만 YUV → RGB로 바꾼다. 프레임 전체를 변환하지 않으므로 줄당 0.1ms 수준이다.
+- 줄이 안정될 때와 이후 1초마다만 다시 뽑는다(매 프레임 아님).
+- 일시정지 프레임은 같은 함수로 처리한다.
+
 ---
 
 ## 7. 화면 설계
@@ -500,22 +591,26 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 
 ### 7.4 Camera
 
-- **레이어**: `CameraPreview(cover)` → `OverlayLayer`(말풍선 최대 3개) → 상단 바(Quiz 토글, 플래시, 일시정지) → 하단 힌트("Point at a sign and hold steady").
-- **상태**: `permissionNeeded | initializing | running | paused(frozen frame) | idle(2분 무조작) | error`.
-- **말풍선**: 둥근 사각형에 꼬리를 붙이고 최대 폭은 화면의 70%이다. 1줄: **키워드** · label, 2줄: 한국어 한 문장(말줄임)이다. 퀴즈 모드에서는 "?"만 표시한다.
-- **상세 시트**(`DraggableScrollableSheet`): 뒷면 정보, 🔊, ☆, "+ Add to deck"(또는 "In deck ✓ · Add photo"), 원문 → 키워드 표시(FR-OVERLAY-06)가 있다.
+- **레이어**: `CameraPreview(cover)` → `PlateLayer`(판 최대 10개, `CustomPaint`) → 상단 바(Quiz 토글, 플래시, 일시정지) → 하단 바(**원문** 버튼, 안내 문구) → 하단 왼쪽 출처 표기 → (모델 없음) 상단 다운로드 배너.
+- **상태**: `permissionNeeded | initializing | running | paused(frozen frame) | idle(2분 무조작) | error`. 번역 모델 상태(`ready | missing | downloading`)는 따로 둔다.
+- **판**: 회전한 사각형(모서리 반경 = 판 높이의 8%)을 판 색으로 칠하고, 그 위에 `TextFit` 결과대로 번역문을 쓴다. 학습 간판은 판 아래 가장자리에 3dp 카테고리 색 밑줄과 오른쪽 위 작은 📖 원(16dp). 탭 영역은 판보다 상하 8dp 넓게.
+- **원문 버튼**: 누르고 있는 동안 `PlateLayer`의 불투명도를 0으로(120ms). 짧게 탭하면 토글로 동작하고 버튼이 강조된다.
+- **상세 시트**(학습 간판, `DraggableScrollableSheet`): 원문 → 키워드("행복**분식** → 분식"), 뒷면 정보, 🔊, ☆, "+ Add to deck"(또는 "In deck ✓ · Add photo"), **Similar signs** 가로 목록(썸네일 72dp, 키워드, label).
+- **간단 시트**(기계 번역): 원문, 기계 번역, "Machine translation · powered by Google Translate", 🔊(기기 음성), "Not in our dictionary yet", Similar signs(있으면), "Save for later".
+- **비슷한 간판 탭**: 같은 시트 안에서 그 항목의 상세로 바뀐다(뒤로 버튼으로 돌아옴).
 - **퀴즈 시트**: 보기 4개 버튼 → 고르면 정답(✓ 초록)과 오답(✕ 빨강) 표시 → 뜻과 한 문장 공개 → "+ Add to deck"(틀렸으면 "Study first"라는 문구로).
-- **생명주기**: 탭을 떠나거나 앱이 백그라운드로 가면 카메라 컨트롤러를 dispose하고, 돌아오면 다시 초기화한다.
+- **생명주기**: 탭을 떠나거나 앱이 백그라운드로 가면 카메라 컨트롤러와 번역기를 dispose하고, 돌아오면 다시 초기화한다.
 
 ### 7.5 Deck
 
 - 탭: **Decks**(카테고리 7개 + My Street) | **★ Favorites** | **Unknown**.
 - 덱 상세: 카드 그리드(썸네일, 키워드, label, 다음 복습일)와 "Study this deck" 버튼이 있다.
-- 카드 상세: 뒷면 정보, 연결된 사진 목록(사용자 사진은 삭제 가능), "Remove from deck" / "Restore"가 있다.
+- 카드 상세: 뒷면 정보, 연결된 사진 목록(사용자 사진은 삭제 가능), Similar signs(FR-SIMILAR-05), "Remove from deck" / "Restore"가 있다.
+- Unknown 탭: 원문, 저장 당시 기계 번역, 사진. 팩 갱신으로 매칭되면 배지.
 
 ### 7.6 Settings와 온보딩
 
-- Settings: PRD FR-SET-01 항목. 언어를 바꾸면 `MaterialApp.locale`을 즉시 바꾼다.
+- Settings: PRD FR-SET-01 항목. 언어를 바꾸면 `MaterialApp.locale`을 즉시 바꾸고, 그 언어 번역 모델이 없으면 다음 Camera 진입 때 받는다. "Translation models" 화면에서 언어별 상태·크기·삭제.
 - 백업 상태 화면: Auto Backup 안내, 백업 포함 사진 수와 제외 사진 수.
 - 온보딩 3장: ① 거리에서 배우고 앱에서 복습 ② 언어 확인 ③ 카메라 권한은 Camera 탭에서 요청한다는 안내.
 
@@ -538,6 +633,8 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 |---|---|
 | 카메라 초기화 실패 | error 상태 화면과 "Retry" 버튼. 학습 기능은 계속 쓸 수 있음 |
 | OCR 예외(프레임 단위) | 그 프레임만 버리고 계속 진행. 연속 10회 실패하면 error 상태 |
+| 번역 모델 다운로드 실패 | 배너에 "Couldn't download. Retry" 버튼. 사전 매칭 판은 계속 표시 |
+| 번역 예외(줄 단위) | 그 줄은 덮지 않고 다음 안정 때 한 번 더 시도. 연속 실패해도 카메라는 계속 |
 | 팩 갱신 실패 | 조용히 `failed`를 기록하고 다음 날 다시 시도. 사용자에게는 설정의 팩 버전 옆에만 표시 |
 | DB 오류 | 트랜잭션 롤백, 스낵바 "Couldn't save. Try again". 세션 상태는 메모리에 유지 |
 | 음성 재생 실패 | 다음 단계로 조용히 넘어간다(15.4). 3단계까지 실패하면 🔊 비활성화와 안내(FR-VOICE-08) |
@@ -579,6 +676,8 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | `InMemoryStudyRepository`, `InMemoryDictionary`, `InMemoryImageStore`, `InMemoryPackStore` | 유스케이스 테스트 |
 | `FakeContentPackSource` | manifest와 파일 응답, 해시 불일치, 네트워크 오류 주입 |
 | `ScriptedRecognizer` | `F = FrameResult` 그대로 반환. 카메라 흐름 위젯 테스트 |
+| `TableTranslator` | 고정 번역 표, 모델 상태 토글(missing/downloading/ready), 지연·실패 주입 |
+| `FixedColorSampler` | quad마다 정해 둔 RGB 표본 반환(판 색·대비 테스트) |
 | `FixedIntervalScheduler` | SRS를 단순화한 가짜(세션 로직 테스트용) |
 | `FakeSpeechSource` | 단계별 응답(클립, 없음, 지연, 429, 503) 주입 |
 | `RecordingAudioPlayer` / `RecordingDeviceTts` | 재생·정지 호출 기록, 한국어 음성 유무 토글 |
@@ -596,20 +695,24 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | StudySession | plan 순서(priority → due → fresh), newLimit, again 재삽입 3~5(남은 0/1/2/8장), undo 20회 한도, summary, 빈 세션 | 20 |
 | CardInteraction | 3.4 표의 모든 행, 세로 드래그 무시, 도장 종류 | 15 |
 | ReviewScheduler 계약 | good 연속 증가, again 감소·lapses, replay 동등성, undone 무시 | 8 × 어댑터 2 |
-| DwellTracker | 0.79s 미발생 / 0.8s 발생, 1회만 발생, IoU 0.49/0.5, 텍스트 흔들림 다수결, 1s lost, 다중 트랙 | 15 |
-| ViewMapping | cover 가로·세로, 정사각형, 경계값 | 8 |
-| OverlayPicker / 말풍선 배치 | 상위 3개, 위쪽 공간 없음 → 아래, 화면 밖 자르기 | 8 |
+| StableLineTracker | 0.39s 미발생 / 0.4s 발생, 1회만 발생, IoU 0.49/0.5, 다수결이 바뀔 때만 TextChanged, 1s lost, 다중 트랙 | 15 |
+| ViewMapping | cover 가로·세로, 정사각형, 경계값, 기울어진 quad 꼭짓점 | 10 |
+| LinePicker | 한글 없는 줄 제외, 2.5% 미만 제외, 사전 매칭 먼저, 상위 10개, 일시정지 무제한 | 8 |
+| PlateStyle | 흰 바탕/빨강 바탕/어두운 네온, 표본 8개 미만 대체, 대비 4.5 보정 반복 | 8 |
+| TextFit | 한 줄 맞춤, 축소, 11sp 두 줄, 판 확장, 말줄임 | 8 |
+| OverlayPlanner | 3.5 표의 모든 행, 번역 = 원문이면 덮지 않음 | 10 |
+| SimilarSigns | ①~⑤ 단계 순서, 중복 제거, 6개 한도, 동점 entryId 순, bigram Jaccard 경계(0.25), 영어 단어 겹침(불용어·복수형), 결과 없음 | 15 |
 | QuizBuilder | 정답 1개, 다른 카테고리 우선, label 중복 없음, 카테고리 부족 대체, 순서 고정 | 8 |
 | PackManifest / PackValidator | 필수 필드, 경로 순회 차단, 해시 형식, 번역 누락, 별칭 충돌, NC 라이선스 거부, 음성 파일 누락 | 16 |
 | SpeechPlan / SpeakText / FileSpeechCache | 15.9의 사례 | 25 |
 | Worker `/v1/tts` | 15.9의 사례 | 12 |
 | BackupBudgetPolicy | 15MB 이하 이동 없음, 초과 시 오래된 순, 경계값 | 6 |
-| 유스케이스 | GradeCard 트랜잭션, Undo 재계산, ToggleFavorite 지연 생성, AddSignToDeck 중복, SyncContentPack(최신/설치/해시 실패/minAppVersion/데이터 절약/하루 1회), Rematch | 30 |
+| 유스케이스 | GradeCard 트랜잭션, Undo 재계산, ToggleFavorite 지연 생성, AddSignToDeck 중복, SyncContentPack(최신/설치/해시 실패/minAppVersion/데이터 절약/하루 1회), Rematch, TranslateLine(캐시·10개 한도·모델 없음), EnsureTranslationModel(Wi-Fi만), FindSimilarSigns | 38 |
 | Drift 어댑터 | StudyRepository 계약 + 마이그레이션 | 계약 수 + 3 |
 | FilePackStore | 원자적 교체, staging 정리, active 손상 시 내장 팩으로 | 6 |
-| 위젯 | SwipeCardStack(7.3 테스트 항목), Learn 홈 빈 상태, Camera 권한 거부, 말풍선 탭 → 상세 시트, 퀴즈 시트, 설정 언어 즉시 전환 | 25 |
-| 골든 | 카드 앞뒤 × en/zh-Hans, 말풍선 | 6 |
-| 통합(기기) | 첫 실행 오프라인(AC-25), 세션 완주, 카메라(샘플 이미지 → 실제 ML Kit 인식), 덱 추가 후 세션 등장, 백업 복원(수동) | 6 |
+| 위젯 | SwipeCardStack(7.3 테스트 항목), Learn 홈 빈 상태, Camera 권한 거부, 판 탭 → 상세/간단 시트, 원문 버튼, 모델 없음 배너, 비슷한 간판 탭, 퀴즈 시트, 설정 언어 즉시 전환 | 30 |
+| 골든 | 카드 앞뒤 × en/zh-Hans, 판(밝은·어두운 바탕, 두 줄) | 7 |
+| 통합(기기) | 첫 실행 오프라인(AC-25, AC-39), 세션 완주, 카메라(샘플 이미지 → 실제 ML Kit 인식 → 실제 번역 판), 덱 추가 후 세션 등장, 백업 복원(수동) | 7 |
 
 ### 10.4 TDD 작업 단위
 
@@ -697,6 +800,7 @@ content/eval/signs.csv ─┘          │
     en: { label: Snack bar, meaning: "Snack bar serving tteokbokki, gimbap and other quick Korean food", sentence: "One serving of tteokbokki to go, please." }
     zh-Hans: { label: 小吃店, meaning: "小吃店：卖炒年糕、紫菜包饭等简餐", sentence: "请给我打包一份炒年糕。" }
   images: [img_bunsik_01]
+  related: [gimbap, tteokbokki]   # 선택. 비슷한 간판 ②단계
   # speechText: 지에스 이십오   # 라틴 문자·숫자가 섞인 키워드만
   reviewStatus: reviewed
 ```
