@@ -8,7 +8,8 @@
 /* Layout: the app opens straight into a swipeable card stack.
    Identity: design E "sign passport" everywhere — passport-page guilloche, navy ink, coral stamp accent,
    airmail stripes, boarding-pass progress, postcard fronts, visa-page backs, mono labels, handwritten notes.
-   Light only: the passport look is a paper look. */
+   Ground (behind the paper): light = G6 "bright sky", dark = G2 "sunset horizon", following the device setting.
+   Paper pieces (postcard, ticket, sheets, panels) stay white in both. */
 :root{
   --page:#D9E4F1; --app:#E9F0F8; --surface:#FFFFFF; --surface-2:#EEF3F9; --ink:#14213D; --muted:#5D6B85; --line:#D5DEEA;
   --navy:#14213D; --navy-ink:#FFFFFF; --signal:#E8553A; --signal-ink:#FFFFFF;
@@ -23,7 +24,7 @@
   --f-mono:"IBM Plex Mono",ui-monospace,monospace; --f-hand:"Nanum Pen Script","IBM Plex Sans KR",cursive;
   --f-display:"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;
   --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  color-scheme:light;
+  color-scheme:light dark;
 }
 
 *{box-sizing:border-box}
@@ -169,7 +170,7 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .sec .pr b{color:var(--ink)}
 .s-ko{font-size:20px;font-weight:700}
 .s-tr{font-size:14.5px;color:var(--muted)}
-.play{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--app);display:grid;place-items:center;flex-shrink:0}
+.play{width:54px;height:54px;border-radius:50%;background:var(--ink);color:#FFFFFF;display:grid;place-items:center;flex-shrink:0}
 .play svg{width:22px;height:22px}
 .play.accent{background:var(--accent);color:#fff}
 .play.accent svg{width:18px;height:18px;margin-left:2px}
@@ -427,6 +428,40 @@ kbd{background:#fff;border-color:var(--line)}
 .hint-pill{background:var(--navy);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;border-radius:4px}
 .scene-name{font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
 .dots i.on{background:var(--accent)}
+
+/* ===== ground: G6 bright sky (light) / G2 sunset horizon (dark) ===== */
+:root{
+  --gr-top:#A9CFF2; --gr:linear-gradient(180deg,#A9CFF2 0%,#DCEBF8 55%,#FCE6D4 100%); --gr-lines:rgba(255,255,255,.3);
+  --g-ink:#13284B; --g-muted:#46607F; --g-line:#8FAACB;
+  --sky-ink:#13284B; --sky-op:.16;
+  --bar:#FFFFFF; --bar-ink:#5D6B85; --bar-line:var(--line); --sel:#13284B; --sel-ink:#FFFFFF; --sel-label:#13284B;
+  --cta:#13284B; --cta-ink:#FFFFFF; --again-bg:#FFFFFF; --undo-bg:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){:root{
+  --gr-top:#141B3A; --gr:linear-gradient(180deg,#141B3A 0%,#2E2550 40%,#6B3A6E 62%,#C8576B 82%,#F39A6B 100%); --gr-lines:rgba(255,255,255,.035);
+  --g-ink:#F6F0FA; --g-muted:#B9A9CF; --g-line:#5A4A7A;
+  --sky-ink:#120F2A; --sky-op:.62;
+  --bar:#141B3A; --bar-ink:#9E95BB; --bar-line:rgba(255,255,255,.12); --sel:var(--accent); --sel-ink:#FFFFFF; --sel-label:#F6F0FA;
+  --cta:#141B3A; --cta-ink:#FFFFFF; --again-bg:rgba(20,16,40,.55); --undo-bg:rgba(20,16,40,.55);
+}
+  body{background-color:#0D1226;background-image:none}
+  .intro{color:#EDE9F6}
+  .intro p,.keys,.note{color:#A9A3C4} .note{border-top-color:#3A3F66}
+  kbd{background:#1E2442;border-color:#3A3F66;color:#EDE9F6}
+  .device{border-color:#05070F}
+  .btn.primary{background:#FFFFFF;color:#141B3A}
+}
+.app,.learn{background-color:var(--gr-top);background-image:repeating-radial-gradient(circle at 50% 115%,transparent 0 13px,var(--gr-lines) 13px 14px),var(--gr)}
+.app{--app:var(--gr-top)}
+.topbar .titles h2,.topbar h2{color:var(--g-ink)} .topbar .titles .mono{color:var(--g-muted)}
+.empty{color:var(--g-muted)}
+.horizon .skyline{color:var(--sky-ink);opacity:var(--sky-op)}
+.cbtn.again{background:var(--again-bg);border-color:var(--g-ink);color:var(--g-ink)}
+.cbtn.undo{background:var(--undo-bg);color:var(--g-ink)}
+.cbtn.good{background:var(--cta);color:var(--cta-ink)}
+.tabbar{background:var(--bar);border-top-color:var(--bar-line)}
+.tab{color:var(--bar-ink)} .tab[aria-selected="true"]{color:var(--sel-label)}
+.tab[aria-selected="true"] .ico{background:var(--sel);color:var(--sel-ink)}
 @media (prefers-reduced-motion:reduce){.jitter{animation:none}.card-inner,.sheet,.toast,.route .plane,.route .flown{transition:none}.bubble{animation:none}}
 </style>
 
