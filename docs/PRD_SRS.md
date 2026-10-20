@@ -7,7 +7,7 @@
 | 항목 | 내용 |
 |---|---|
 | 문서 버전 | v0.7.2 |
-| 작성일 | 2026-10-07 (v0.7: 2026-10-21) |
+| 작성일 | 2026-10-07 (v0.7.2: 2026-10-21) |
 | 대상 플랫폼 | Android (1차 출시). iOS는 확장 대상 |
 | 기술 스택 | Flutter, Google ML Kit Text Recognition(한국어, 온디바이스), ML Kit Translation(온디바이스), Cloudflare Workers(무료 플랜) |
 | 원본 | 이 md 파일이 원본이다 |
