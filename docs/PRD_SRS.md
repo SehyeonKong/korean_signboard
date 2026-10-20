@@ -622,7 +622,7 @@ korean_signboard/
 | `cards` | entry_id(PK), favorite, in_deck, archived, street_added_at, updated_at | 카드 = SignEntry 1개. 처음 채점·즐겨찾기·덱 변경 시에 행을 만든다(지연 생성) |
 | `card_images` | entry_id, image_id, added_at | 카드 1 : 이미지 N |
 | `review_states` | entry_id(PK), state(new / learning / review / relearning), stability, difficulty, due, reps, lapses, last_review | 복습 기록에서 다시 계산할 수 있는 캐시 |
-| `review_logs` | id(UUID, PK), entry_id, rating(again / good), reviewed_at, session_id, undone | 추가 전용. 되돌리기는 undone=true 후 상태 재계산 |
+| `review_logs` | id(UUID, PK), entry_id, rating(again / good), reviewed_at, round_id, undone | 추가 전용. 되돌리기는 undone=true 후 상태 재계산 |
 | `sessions` | id, round_no, stop_id, started_at, queue(JSON), cursor, first_pass(JSON), finished_at | 회차 이어하기 |
 | `trip` | id(=1), current_stop, round_no, lap | 노선 진행(FR-ROUTE-09) |
 | `stop_stars` | stop_id(PK), best_stars, cleared_at | 정거장별 최고 별 |
