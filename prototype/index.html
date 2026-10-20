@@ -14,7 +14,7 @@
   --page:#D9E4F1; --app:#E9F0F8; --surface:#FFFFFF; --surface-2:#EEF3F9; --ink:#14213D; --muted:#5D6B85; --line:#D5DEEA;
   --navy:#14213D; --navy-ink:#FFFFFF; --signal:#E8553A; --signal-ink:#FFFFFF;
   --good:#0E9F6E; --again:#E8553A; --fav:#E9A100; --danger:#D2483C;
-  --frame:#14213D; --cam-bg:#0B1220; --bubble:#FFFFFF; --bubble-ink:#14213D;
+  --frame:#14213D; --cam-bg:#0B1220;
   --shadow:0 14px 30px -16px rgba(20,33,61,.55); --shadow-sm:0 6px 16px -10px rgba(20,33,61,.45);
   --c-food:#EF7C1C; --c-medical:#00A5DE; --c-services:#996CAC; --c-chain:#CD7C2F; --c-transit:#00A84D; --c-info:#0052A4;
   --accent:#E8553A; --air:#2A62C9; --pass:#FFFFFF; --gold:#F2C14E; --tag:#FFF4D6; --tag-ink:#5A4300;
@@ -223,28 +223,31 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .stage{position:absolute;left:0;top:0}
 .stage img{width:100%;height:100%;display:block;pointer-events:none;transition:filter .3s}
 .cam.flash .stage img{filter:brightness(1.18) contrast(1.05)}
-.blk{position:absolute;pointer-events:none;opacity:0;transition:opacity .2s}
-.blk.scan{opacity:1}
-.blk::before,.blk::after{content:"";position:absolute;inset:-4px;border:2px solid rgba(255,255,255,.9);border-radius:4px;clip-path:polygon(0 0,14px 0,14px 2px,2px 2px,2px 14px,0 14px,0 100%,14px 100%,14px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 14px),0 calc(100% - 14px))}
-.blk::after{transform:scale(-1,1)}
-.blk.hit::before,.blk.hit::after{border-color:var(--signal)}
-.reticle{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;pointer-events:none;opacity:.85}
-.reticle circle{fill:none;stroke-width:3}
-.reticle .track{stroke:rgba(255,255,255,.35)}
-.reticle .fill{stroke:var(--signal);stroke-dasharray:151;stroke-dashoffset:151;transform:rotate(-90deg);transform-origin:50% 50%}
-.bubbles{position:absolute;inset:0;pointer-events:none}
-.bubble{position:absolute;pointer-events:auto;max-width:72%;background:var(--bubble);color:var(--bubble-ink);border-radius:14px;padding:8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left;animation:bub .22s ease-out both;display:flex;flex-direction:column;gap:1px}
-.bubble::after{content:"";position:absolute;left:var(--tail,50%);margin-left:-7px;border:7px solid transparent}
-.bubble.above::after{top:100%;border-top-color:var(--bubble)}
-.bubble.below::after{bottom:100%;border-bottom-color:var(--bubble)}
-.bubble .b1{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bubble .b1 .kk{font-family:var(--f-display);font-weight:400;font-size:18px;margin-right:5px}
-.bubble .b2{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bubble.quiz{min-width:52px;align-items:center;background:var(--signal);color:var(--signal-ink)}
-.bubble.quiz.above::after{border-top-color:var(--signal)} .bubble.quiz.below::after{border-bottom-color:var(--signal)}
-.bubble.quiz .b1{font-size:22px}
-.bubble.unknown .b1{font-weight:600;font-size:13px}
-@keyframes bub{from{opacity:0;transform:translateY(6px) scale(.92)}}
+.plates{position:absolute;left:0;top:0}
+/* a plate covers one Korean line with the colour around it and writes the translation on top (FR-OVERLAY) */
+.plate{position:absolute;display:flex;align-items:center;justify-content:center;padding:0 .12em;font-weight:700;line-height:1.08;text-align:center;letter-spacing:-.01em;transform-origin:50% 50%;box-shadow:0 0 4px 2px var(--pbg,transparent);animation:plateIn .22s ease-out both;transition:opacity .12s;cursor:pointer;overflow:visible}
+.plate span{display:block;overflow:hidden;text-overflow:ellipsis;max-height:2.3em;word-break:keep-all}
+.plate.dict{box-shadow:0 0 4px 2px var(--pbg,transparent),inset 0 -3px 0 var(--cc)}
+.plate .book{position:absolute;top:-8px;right:-8px;width:17px;height:17px;border-radius:50%;background:#fff;color:#14213D;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.45);border:1.5px solid var(--cc)}
+.plate .book svg{width:11px;height:11px}
+.plate.gone,.qbadge.gone{opacity:0}
+.cam.orig .plate{opacity:0;pointer-events:none}
+@keyframes plateIn{from{opacity:0}}
+.qbadge{position:absolute;display:grid;place-items:center;border-radius:6px;outline:2px dashed rgba(255,255,255,.85);outline-offset:3px;animation:plateIn .22s ease-out both}
+.qbadge span{width:30px;height:30px;border-radius:50%;background:var(--signal);color:var(--signal-ink);font-weight:800;font-size:18px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.mbanner{position:absolute;left:12px;right:12px;top:68px;z-index:3;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(11,18,32,.82);color:#fff;font-size:12.5px;line-height:1.3}
+.mbanner>div{flex:1;display:flex;flex-direction:column;gap:2px}
+.mbanner b{font-size:13.5px}
+.mbanner .btn{height:36px;padding-inline:14px;font-size:13px;flex-shrink:0}
+.mbanner .prog{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin-top:6px;overflow:hidden}
+.mbanner .prog i{display:block;height:100%;width:100%;background:var(--signal);transform-origin:0 50%;animation:prog 1.8s linear both}
+@keyframes prog{from{transform:scaleX(0)}}
+.camrow{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;min-height:34px}
+.camrow .aim{font-size:11px;opacity:.75;flex:1;text-align:right}
+.attrib{font-size:10.5px;opacity:.85;flex:1;white-space:nowrap}
+.camrow .attrib[hidden]{display:block;visibility:hidden}
+.origbtn{height:34px;padding:0 14px;border-radius:17px;background:rgba(0,0,0,.5);color:#fff;font-size:13px;font-weight:700;border:1.5px solid rgba(255,255,255,.6)}
+.origbtn[aria-pressed="true"]{background:#fff;color:#0B1220}
 .camtop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(rgba(0,0,0,.55),transparent);z-index:3}
 .camtop .group{display:flex;gap:8px;align-items:center}
 .ibtn{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;color:#fff}
@@ -310,6 +313,20 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .opt.wrong{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
 .opt svg{width:20px;height:20px}
 .photos{display:flex;gap:8px;overflow-x:auto}
+.mtline{display:flex;align-items:center;gap:10px;font-size:26px}
+.mtline .spk{width:40px;height:40px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;color:var(--ink)}
+.mtline .spk svg{width:20px;height:20px}
+.mttext{font-size:20px;font-weight:700;margin-top:-6px}
+.mtnote{font-size:12px;color:var(--muted);margin-top:-8px}
+.simblock{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:12px}
+.simhead{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.simlist{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.sim{flex:0 0 104px;display:flex;flex-direction:column;gap:3px;text-align:left;scroll-snap-align:start;color:var(--ink)}
+.sim .thumb{aspect-ratio:1;border-radius:10px}
+.sim .k{font-size:16px;font-weight:700;line-height:1.15}
+.sim .l{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simback{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:-4px}
+.simback svg{width:16px;height:16px}
 .photos .thumb{flex:0 0 120px}
 .sheet-actions{display:flex;gap:10px}
 .sheet-actions .btn{flex:1}
@@ -417,13 +434,6 @@ kbd{background:#fff;border-color:var(--line)}
 .toggle[aria-pressed="true"] .sw{background:var(--accent)}
 .blk.hit::before,.blk.hit::after{border-color:var(--accent)}
 .reticle .fill{stroke:var(--accent)}
-.bubble{border-radius:6px 14px 14px 6px;padding:8px 12px 8px 16px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.bubble::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;border:1.5px solid var(--muted)}
-.bubble .b1 .kk{font-family:var(--f-body);font-weight:700}
-.bubble .b2{font-family:var(--f-body)}
-.bubble.quiz{background:var(--accent);color:#fff}
-.bubble.quiz.above::after{border-top-color:var(--accent)} .bubble.quiz.below::after{border-bottom-color:var(--accent)}
-.bubble.quiz::before{border-color:#fff}
 .cambottom{background:linear-gradient(transparent,rgba(11,18,32,.75))}
 .hint-pill{background:var(--navy);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;border-radius:4px}
 .scene-name{font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
@@ -568,7 +578,7 @@ kbd{background:#fff;border-color:var(--line)}
 .arr .blurb{color:#F7E7B8}
 .pass .route .dest,.arr .next .disc{background:#29325A;border-color:#3D4874;color:var(--ink)}
 }
-@media (prefers-reduced-motion:reduce){.jitter{animation:none}.card-inner,.sheet,.toast,.route .plane,.route .flown{transition:none}.bubble{animation:none}}
+@media (prefers-reduced-motion:reduce){.jitter{animation:none}.card-inner,.sheet,.toast,.route .plane,.route .flown{transition:none}.plate,.qbadge{animation:none}}
 </style>
 
 <div class="page">
@@ -579,7 +589,7 @@ kbd{background:#fff;border-color:var(--line)}
       <li><span class="n">1</span><span>Tap the card to flip it. Drag <b>right</b> if you knew it, <b>left</b> if you didn't.</span></li>
       <li><span class="n">2</span><span>Drag left on the <b>front</b>: the card flips to show the answer and comes back 3–5 cards later.</span></li>
       <li><span class="n">3</span><span>Tap ▶ to hear the word and the sentence. Tap ☆ to save a favorite.</span></li>
-      <li><span class="n">4</span><span><b>Camera</b>: drag to aim, hold still, tap a bubble. Try <b>Quiz</b> and the airport and subway scenes.</span></li>
+      <li><span class="n">4</span><span><b>Camera</b>: drag to aim. Korean text is replaced with a translation, like a phone translate camera. Tap a 📖 sign to learn it, hold <b>Original</b> to see the Korean, and try <b>Quiz</b>.</span></li>
     </ul>
     <p class="keys"><kbd>←</kbd> again · <kbd>→</kbd> got it · <kbd>Space</kbd> flip · <kbd>Z</kbd> undo</p>
     <p class="note">The camera is simulated with street photos from Wikimedia Commons (CC0 / CC BY / CC BY-SA, resized). Korean voice: Typecast AI, voice 시연. A few new words use your browser's Korean voice for now.</p>
@@ -841,15 +851,46 @@ LOCAL.forEach(({box,...e})=>{
 const E = Object.fromEntries(ENTRIES.map(e=>[e.id,e]));
 const CATS = {transit:['Transit & airport','交通·机场','--c-transit'],info:['Useful signs','实用标志','--c-info'],food:['Food','餐饮','--c-food'],medical:['Medical','医疗','--c-medical'],services:['Services','生活服务','--c-services'],chain:['Chains','连锁店','--c-chain']};
 const PLACE_CATS = new Set(['food','medical','services','chain']);
-// camera scenes: raw = what OCR reads, id = matched entry (null = not in dictionary)
+// camera scenes: one entry per OCR line (DESIGN 3.5). box = unrotated rect (0~1), a = tilt in degrees,
+// id/m = dictionary match (exact | partial), mt = machine translation [en, zh] (hand-written stand-in for ML Kit),
+// bg/fg = plate colours from the most uniform of three rings just outside the line in the photo (PlateStyle)
 const SCENES = [
-  {img:'ipgukjang',name:['Incheon Airport T2','仁川机场T2'],blocks:[{raw:'입국장 Arrivals Hall',id:'ipgukjang',box:[.255,.232,.11,.04]}]},
-  {img:'naganeungot',name:['Bucheon Station','富川站'],blocks:[{raw:'나가는 곳 Way out',id:'naganeungot',box:[.455,.355,.135,.06]}]},
-  {img:'chulbal',name:['Incheon Airport T1','仁川机场T1'],blocks:[{raw:'출발',id:'chulbal',box:[.425,.24,.075,.065]},{raw:'도착',id:'dochak',box:[.495,.24,.065,.065]}]},
-  {img:'garatanun',name:['Pangyo Station','板桥站'],blocks:[{raw:'갈아타는 곳 Transfer',id:'garatanun',box:[.355,.215,.225,.07]}]},
-  {img:'yakguk',name:['Neighborhood street','街区'],blocks:[{raw:'더건강한 약국',id:'yakguk',box:[.015,.27,.29,.11]},{raw:'의원',id:'uiwon',box:[.385,.395,.06,.06]}]},
-  {img:'hotteok',name:['Snack stall','小吃摊'],blocks:[{raw:'나도먹고너도먹고',id:null,box:[.27,.1,.41,.09]},{raw:'빨간오뎅 오뎅',id:'odeng',box:[.43,.74,.27,.06]},{raw:'와플 호떡',id:'hotteok',box:[.5,.795,.18,.065]}]},
-  {img:'jjimjilbang',name:['Late at night','深夜街头'],blocks:[{raw:'사우나 찜질방',id:'jjimjilbang',box:[.45,.33,.15,.36]},{raw:'24시',id:'24si',box:[.42,.695,.19,.07]}]},
+  {img:'ipgukjang',name:['Incheon Airport T2','仁川机场T2'],lines:[
+    {"raw":"입국장","box":[0.2637,0.2433,0.0919,0.03],"id":"ipgukjang","m":"exact","bg":"#0044E9","fg":"#FFFFFF"},
+    {"raw":"택시","box":[0.3704,0.3244,0.0815,0.0333],"mt":["Taxi","出租车"],"bg":"#004BED","fg":"#FFFFFF"},
+    {"raw":"서울택시","box":[0.2593,0.4044,0.1156,0.0289],"mt":["Seoul Taxi","首尔出租车"],"bg":"#0056F7","fg":"#FFFFFF"},
+    {"raw":"경기택시","box":[0.2593,0.4556,0.1156,0.0289],"mt":["Gyeonggi Taxi","京畿出租车"],"bg":"#0045E5","fg":"#FFFFFF"},
+    {"raw":"인천택시","box":[0.2593,0.5067,0.1156,0.0289],"mt":["Incheon Taxi","仁川出租车"],"bg":"#004BE7","fg":"#FFFFFF"},
+    {"raw":"영종도택시","box":[0.2593,0.5578,0.1452,0.0289],"mt":["Yeongjongdo Taxi","永宗岛出租车"],"bg":"#0051F2","fg":"#FFFFFF"},
+    {"raw":"모범/대형","box":[0.2593,0.61,0.1348,0.03],"mt":["Deluxe/Large","模范/大型"],"bg":"#0052F1","fg":"#FFFFFF"},
+    {"raw":"인터내셔널 택시","box":[0.2593,0.7178,0.1807,0.02],"mt":["International Taxi","国际出租车"],"bg":"#004AF3","fg":"#FFFFFF"},
+    {"raw":"콜밴","box":[0.2593,0.7656,0.0622,0.03],"mt":["Call van","约车面包车"],"bg":"#0049F1","fg":"#FFFFFF"}]},
+  {img:'naganeungot',name:['Bucheon Station','富川站'],lines:[
+    {"raw":"나가는 곳","box":[0.4644,0.3704,0.0644,0.0311],"id":"naganeungot","m":"exact","bg":"#CDAC21","fg":"#111111"}]},
+  {img:'chulbal',name:['Incheon Airport T1','仁川机场T1'],lines:[
+    {"raw":"출발,","box":[0.4322,0.2252,0.0644,0.0622],"a":10,"id":"chulbal","m":"exact","bg":"#023A7E","fg":"#FFFFFF"},
+    {"raw":"도착","box":[0.5011,0.2459,0.0533,0.0622],"a":10,"id":"dochak","m":"exact","bg":"#03397A","fg":"#FFFFFF"}]},
+  {img:'garatanun',name:['Pangyo Station','板桥站'],lines:[
+    {"raw":"갈아타는 곳","box":[0.3722,0.24,0.12,0.0433],"a":-1,"id":"garatanun","m":"exact","bg":"#00005E","fg":"#FFFFFF"},
+    {"raw":"여주 이매","box":[0.6144,0.2183,0.1144,0.0417],"a":-2,"mt":["Yeoju Imae","骊州 二梅"],"bg":"#000069","fg":"#FFFFFF"},
+    {"raw":"이매 여주","box":[0.1733,0.26,0.0933,0.0417],"a":-2,"mt":["Imae Yeoju","二梅 骊州"],"bg":"#000040","fg":"#FFFFFF"}]},
+  {img:'yakguk',name:['Neighborhood street','街区'],lines:[
+    {"raw":"더건강한","box":[0.0175,0.2667,0.185,0.0933],"a":1,"mt":["Healthier","更健康的"],"bg":"#7C7C78","fg":"#111111"},
+    {"raw":"약국","box":[0.2375,0.3467,0.065,0.0633],"id":"yakguk","m":"exact","bg":"#90877F","fg":"#111111"}]},
+  {img:'hotteok',name:['Snack stall','小吃摊'],lines:[
+    {"raw":"나도먹고너도먹고","box":[0.2662,0.11,0.4163,0.08],"mt":["I eat, you eat","我也吃你也吃"],"bg":"#B2872A","fg":"#111111"},
+    {"raw":"플레이팩토리","box":[0.4225,0.0,0.1375,0.03],"mt":["Play Factory","游戏工厂"],"bg":"#7097C5","fg":"#111111"},
+    {"raw":"투게더","box":[0.0,0.4083,0.115,0.0467],"mt":["Together","一起"],"bg":"#85807D","fg":"#111111"},
+    {"raw":"빨간오뎅","box":[0.4338,0.7467,0.1325,0.0517],"id":"odeng","m":"partial","mt":["Red fish cake","红鱼糕"],"bg":"#D7B400","fg":"#111111"},
+    {"raw":"오뎅","box":[0.6275,0.7467,0.0675,0.0517],"id":"odeng","m":"exact","bg":"#CEAF00","fg":"#111111"},
+    {"raw":"와플","box":[0.4612,0.8067,0.07,0.0567],"mt":["Waffle","华夫饼"],"bg":"#CBAC05","fg":"#111111"},
+    {"raw":"호떡","box":[0.6075,0.8067,0.0675,0.0567],"id":"hotteok","m":"exact","bg":"#C6AD0E","fg":"#111111"},
+    {"raw":"호떡","box":[0.93,0.7733,0.0575,0.0483],"id":"hotteok","m":"exact","bg":"#C6A900","fg":"#111111"},
+    {"raw":"휴게음식점","box":[0.2375,0.2383,0.0475,0.0167],"mt":["Snack restaurant","休息餐饮店"],"bg":"#9A6736","fg":"#FFFFFF"}]},
+  {img:'jjimjilbang',name:['Late at night','深夜街头'],lines:[
+    {"raw":"사우나","box":[0.3881,0.2522,0.2489,0.0689],"mt":["Sauna","桑拿"],"bg":"#9EE1EF","fg":"#111111"},
+    {"raw":"찜질방","box":[0.4563,0.3611,0.1304,0.3222],"id":"jjimjilbang","m":"exact","bg":"#C9F0F9","fg":"#111111"},
+    {"raw":"24시","box":[0.4385,0.7067,0.1926,0.0622],"id":"24si","m":"exact","bg":"#072581","fg":"#FFFFFF"}]},
 ];
 
 const T = {
@@ -857,26 +898,26 @@ const T = {
       say:'Say it here',photo:'Photo',got:'GOT IT',again:'AGAIN',next:'NEXT',deviceVoice:'Device voice for now (studio voice coming soon)',
       doneTitle:'Nice work',firstTry:'right first try',relearned:'needed a second look',reviewTomorrow:'to review tomorrow',studyMore:'Learn 10 more',openCam:'Find signs with the camera',allDone:'You\'ve seen every card for now.',
       filter:'Cards',all:'All cards',favs:'Favorites',street:'My Street',travel:'Transit & airport',apply:'Apply',
-      hold:'Hold steady on a sign',moving:'Hold still…',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
+      hold:'Point at Korean text',moving:'Hold still to translate…',original:'Original',inDeckOnly:'In your deck',quizHint:'Tap a ? to guess what the sign means',mtLabel:'Machine translation',dlTitle:'Download translation (≈30 MB)',dlD:'Until then, only signs in our dictionary are translated.',dlBtn:'Download',dlBusy:'Downloading…',dlDone:'Translation ready',similar:'Similar signs',back:'Back',stable:'Stable time',stableD:'How long text must stay still before it is translated',model:'Translation model',modelReady:'Korean → English · Downloaded (≈30 MB)',modelMissing:'Not downloaded. Get it from the camera.',del:'Delete',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
       add:'Add to deck',inDeck:'In deck · add this photo',added:'Added to My Street',photoAdded:'Photo added',studyFirst:'Add and study it first',
       quizQ:'What does this sign mean?',correct:'Correct!',wrong:'Not quite.',saveLater:'Save for later',saved:'Saved for later',unknownDesc:'We can\'t explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.',
       readAs:'Read as',decks:'Decks',unknown:'Unknown',noFav:'No favorites yet. Tap the star on a card.',noStreet:'Nothing here yet. Add signs from the camera.',noUnknown:'Signs we couldn\'t explain will show up here.',
       removeDeck:'Remove from deck',restore:'Put back in deck',removed:'Removed from deck',restored:'Back in deck',newC:'New',dueC:'Due',inD:'in {n}d',
       lang:'Language',dwell:'Hold time',dwellD:'How long to hold the camera still',autoSpeak:'Play sound on flip',autoSpeakD:'Hear the word when a card turns over',
       credits:'Photo credits',creditsD:'Wikimedia Commons, resized for the app.',voice:'Voice',voiceD:'Korean voice by Typecast AI (voice 시연). Words without a studio clip use this device\'s Korean voice for now.',
-      about:'About this prototype',aboutD:'Everything runs on sample data. The camera is simulated with street photos.',reset:'Reset progress',resetDone:'Progress reset',speakNA:'No Korean voice on this device',undoDone:'Undone'},
+      about:'About this prototype',aboutD:'Everything runs on sample data. The camera is simulated with street photos, and its translations are hand-written stand-ins for on-device machine translation.',reset:'Reset progress',resetDone:'Progress reset',speakNA:'No Korean voice on this device',undoDone:'Undone'},
   zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',qPlace:'这是什么地方？',qSign:'这个标志是什么意思？',tapFlip:'点击卡片翻面',spotted:'旅途中看到的 —',howSay:'怎么读',said:'写作{kw}，读作[{pr}]',againBtn:'再来',gotBtn:'记住了',kCamera:'边检',kDeck:'收集的印章',kSettings:'旅客信息',passport:'招牌护照',arrived:'已抵达',note:'备注',round:'轮次',drawnNote:'示意图 · 实拍照片即将更新',myRoute:'我的路线',tripKick:'韩国之旅 · {n}站',cleared:'已到达',nextTag:'下一班',flyTo:'飞往{x}',continueTo:'返回{x}',roundSigns:'第{n}轮 · {k}个招牌',toDest:'飞往 {x}',arrivedTag:'已抵达',stopNo:'第{n}站',nextStop:'下一站 · {n}',retry3:'再飞一次拿★★★',flyAgain:'再飞一次',nextFlight:'下一班航班',allCaught:'暂时没有新卡片',routeMap:'路线图',
       say:'在这里这样说',photo:'照片',got:'记住了',again:'再来',next:'下一张',deviceVoice:'暂用设备语音（专业配音即将上线）',
       doneTitle:'做得好',firstTry:'一次答对',relearned:'需要再看一遍',reviewTomorrow:'明天复习',studyMore:'再学10张',openCam:'用相机找招牌',allDone:'目前所有卡片都学过了。',
       filter:'卡片',all:'全部',favs:'收藏',street:'街头卡片',travel:'交通·机场',apply:'应用',
-      hold:'对准招牌保持不动',moving:'请保持不动…',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
+      hold:'对准韩文',moving:'保持不动即可翻译…',original:'原文',inDeckOnly:'已在卡组中',quizHint:'点“?”猜猜招牌的意思',mtLabel:'机器翻译',dlTitle:'下载翻译模型（约30 MB）',dlD:'下载前只翻译词典里的招牌。',dlBtn:'下载',dlBusy:'下载中…',dlDone:'翻译已就绪',similar:'相似招牌',back:'返回',stable:'稳定时间',stableD:'文字保持多久不动后开始翻译',model:'翻译模型',modelReady:'韩语 → 中文 · 已下载（约30 MB）',modelMissing:'未下载。可在相机里下载。',del:'删除',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
       add:'加入卡组',inDeck:'已在卡组 · 添加这张照片',added:'已加入街头卡片',photoAdded:'照片已添加',studyFirst:'加入并优先学习',
       quizQ:'这个标志是什么意思？',correct:'答对了！',wrong:'不太对。',saveLater:'稍后再看',saved:'已保存',unknownDesc:'暂时无法解释这个招牌。保存后，词典更新收录它时会自动匹配。',
       readAs:'识别为',decks:'卡组',unknown:'未收录',noFav:'还没有收藏。点卡片上的星标。',noStreet:'这里还是空的。用相机添加招牌吧。',noUnknown:'无法解释的招牌会显示在这里。',
       removeDeck:'移出卡组',restore:'放回卡组',removed:'已移出卡组',restored:'已放回卡组',newC:'新',dueC:'待复习',inD:'{n}天后',
       lang:'语言',dwell:'对准时间',dwellD:'相机需要保持不动的时间',autoSpeak:'翻面时发音',autoSpeakD:'卡片翻过来时朗读韩语',
       credits:'照片来源',creditsD:'来自维基共享资源，已为应用缩小尺寸。',voice:'语音',voiceD:'韩语语音由 Typecast AI 生成（声音 시연）。没有录音的词暂用本设备的韩语语音。',
-      about:'关于这个原型',aboutD:'这里使用的都是示例数据，相机用街景照片模拟。',reset:'重置进度',resetDone:'进度已重置',speakNA:'此设备没有韩语语音',undoDone:'已撤销'},
+      about:'关于这个原型',aboutD:'这里使用的都是示例数据，相机用街景照片模拟，相机里的翻译是手写的示例，代替手机上的机器翻译。',reset:'重置进度',resetDone:'进度已重置',speakNA:'此设备没有韩语语音',undoDone:'已撤销'},
 };
 
 /* ---------- travel route: each round flies to the next stop ---------- */
@@ -969,9 +1010,9 @@ const ILL = {
 /* ---------- state ---------- */
 const DAY = 86400000;
 const ROUND = 10; // cards per round; "Learn 10 more" starts the next round
-const S = { locale:'en', tab:'learn', round:0, stop:0, trip:{}, view:'session', lastIds:[], dwellMs:800, autoSpeak:false, scope:'all',
+const S = { locale:'en', tab:'learn', round:0, stop:0, trip:{}, view:'session', lastIds:[], stableMs:400, autoSpeak:false, scope:'all',
   cards:{}, priority:[], unknowns:[], session:null, lastSummary:null, deviceNoticeShown:false,
-  cam:{scene:0, panX:null, quiz:false, flash:false, paused:false} };
+  cam:{scene:0, panX:null, quiz:false, flash:false, paused:false, orig:false, model:'missing'} };
 try{ const l=localStorage.getItem('ganpan.locale'); if(l==='zh'||l==='en') S.locale=l; }catch(e){}
 function freshCards(){ S.cards={}; ENTRIES.forEach(e=>S.cards[e.id]={fav:false,inDeck:e.deck!==false,street:[],phase:'new',due:0,ivl:0,reps:0,lapses:0}); S.priority=[]; S.unknowns=[]; S.session=null; S.lastSummary=null; S.round=0; S.stop=0; S.trip={}; S.view='session'; S.lastIds=[]; }
 freshCards();
@@ -1005,6 +1046,7 @@ const I = {
   left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg>',
   q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01" stroke-linecap="round"/></svg>',
 };
 
@@ -1389,93 +1431,162 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='z'||e.key==='Z'){undo();}
 });
 
-/* ---------- Camera (simulated) ---------- */
+/* ---------- Camera (simulated): translation written over the Korean, like the iPhone Translate camera ---------- */
 let camTimers=[], camResize=null;
 function stopCamera(){ camTimers.forEach(clearTimeout); camTimers=[]; if(camResize){ window.removeEventListener('resize',camResize); camResize=null; } }
+const HANGUL=/[가-힣]/;
+// OverlayPlanner (DESIGN 3.5): what to write on a line's plate. null = leave the Korean as it is
+function plateText(l){
+  const e=l.id?E[l.id]:null, ready=S.cam.model==='ready', z=S.locale==='zh'?1:0;
+  if(e&&l.m==='exact') return {text:tr(e)[0]};
+  if(l.mt&&ready) return {text:l.mt[z],mt:true};
+  if(e) return {text:`${l.raw.replace(e.kw,'').trim()} · ${tr(e)[0]}`};
+  return null;
+}
+// TextFit (DESIGN 3.5): keep the text close to the original size. Widen the plate around its centre
+// (1.6x, or 2.2x for vertical signs) before shrinking; only then go down to 11px and grow the plate
+const measureCtx=document.createElement('canvas').getContext('2d');
+function textW(s,px){ measureCtx.font=`700 ${px}px "IBM Plex Sans KR", system-ui, sans-serif`; return measureCtx.measureText(s).width; }
+function wrapWords(text,px,maxW){ const out=[]; let cur=''; text.split(' ').forEach(w=>{ const n=cur?cur+' '+w:w; if(cur&&textW(n,px)>maxW){ out.push(cur); cur=w; } else cur=n; }); if(cur) out.push(cur); return out; }
+function fitText(text,w,h){
+  const tall=h>w*1.5, maxW=w*(tall?2.2:1.6), pad=Math.max(2,Math.min(w,h)*.06);
+  const start=Math.min(64,Math.floor(tall?w*.6:h*.8)), floor=Math.max(11,Math.floor((tall?w:h)*.5));
+  const tryFit=(px,W,maxLines)=>{ const lines=wrapWords(text,px,W-pad*2); if(lines.length>maxLines||lines.some(x=>textW(x,px)>W-pad*2)) return null;
+    return {need:lines.length*px*1.12+pad, w:Math.max(...lines.map(x=>textW(x,px)))+pad*2}; };
+  for(let px=start; px>=floor; px--){ const r=tryFit(px,w,tall?9:1); if(r&&r.need<=h) return {px,w,h}; }
+  for(let px=start; px>=floor; px--){ const r=tryFit(px,maxW,tall?9:1); if(r&&r.need<=h) return {px,w:Math.max(w,r.w),h}; }
+  for(let px=floor; px>=11; px--){ const r=tryFit(px,maxW,tall?9:2); if(r&&r.need<=h*1.5) return {px,w:Math.max(w,r.w),h:Math.max(h,r.need),grow:true}; }
+  return {px:11,w:maxW,h,grow:true};
+}
 function renderCamera(){
   stopCamera();
   const sc=SCENES[S.cam.scene], im=IMG[sc.img];
-  view.innerHTML=`<div class="cam ${S.cam.flash?'flash':''} ${S.cam.paused?'paused':''}" id="cam">
-    <div class="jitter"><div class="stage" id="stage"><img src="${im.src}" alt="Street with signs">
-      ${sc.blocks.map((b,i)=>`<div class="blk" data-i="${i}" style="left:${b.box[0]*100}%;top:${b.box[1]*100}%;width:${b.box[2]*100}%;height:${b.box[3]*100}%"></div>`).join('')}
-    </div><div class="bubbles" id="bubbles"></div></div>
-    <svg class="reticle" viewBox="0 0 54 54" aria-hidden="true"><circle class="track" cx="27" cy="27" r="24"/><circle class="fill" id="ring" cx="27" cy="27" r="24"/></svg>
+  const model=S.cam.model;
+  view.innerHTML=`<div class="cam ${S.cam.flash?'flash':''} ${S.cam.paused?'paused':''} ${S.cam.orig?'orig':''} ${S.cam.quiz?'quizmode':''}" id="cam">
+    <div class="jitter"><div class="stage" id="stage"><img src="${im.src}" alt="Street with signs"></div><div class="plates" id="plates"></div></div>
     <div class="camtop">
       <button class="toggle" id="quizT" aria-pressed="${S.cam.quiz}">${t('quiz')}<span class="sw"></span></button>
       <div class="group"><button class="ibtn" id="flashT" aria-pressed="${S.cam.flash}" aria-label="Flash">${I.flash}</button>
       <button class="ibtn" id="pauseT" aria-pressed="${S.cam.paused}" aria-label="Pause">${S.cam.paused?I.playI:I.pause}</button></div>
     </div>
+    ${model!=='ready'&&!S.cam.quiz?`<div class="mbanner" id="mbanner"><div><b>${t('dlTitle')}</b><span>${model==='downloading'?t('dlBusy'):t('dlD')}</span>${model==='downloading'?'<i class="prog"><i></i></i>':''}</div>${model==='missing'?`<button class="btn signal" id="dlBtn">${t('dlBtn')}</button>`:''}</div>`:''}
     <div class="cambottom">
-      <div class="hint-pill" id="hint">${t('hold')}</div>
+      <div class="hint-pill" id="hint">${S.cam.quiz?t('quizHint'):t('hold')}</div>
       <div class="scenes"><button class="ibtn" id="prevS" aria-label="Previous scene">${I.left}</button>
         <div><div class="scene-name">${esc(sc.name[S.locale==='zh'?1:0])}</div><div class="dots">${SCENES.map((_,i)=>`<i class="${i===S.cam.scene?'on':''}"></i>`).join('')}</div></div>
         <button class="ibtn" id="nextS" aria-label="Next scene">${I.right}</button></div>
-      <div style="font-size:11px;opacity:.75">${t('aim')}</div>
+      <div class="camrow"><span class="attrib" id="attrib" hidden>powered by Google Translate</span>
+        ${S.cam.quiz?'':`<button class="origbtn" id="origB" aria-pressed="${!!S.cam.orig}">${t('original')}</button>`}<span class="aim">${t('aim')}</span></div>
     </div>
   </div>`;
-  const cam=$('#cam'), stage=$('#stage');
+  const cam=$('#cam'), stage=$('#stage'), layer=$('#plates');
   const geo=()=>{ const r={width:cam.offsetWidth,height:cam.offsetHeight}; let s=r.height/im.h; if(im.w*s<r.width) s=r.width/im.w; return {W:r.width,H:r.height,dw:im.w*s,dh:im.h*s}; };
   let g=geo();
-  if(S.cam.panX===null){ const b=sc.blocks.find(b=>b.id)||sc.blocks[0]; S.cam.panX=(b.box[0]+b.box[2]/2)*g.dw-g.W/2; }
+  if(S.cam.panX===null){ const b=sc.lines.find(b=>b.id)||sc.lines[0]; S.cam.panX=(b.box[0]+b.box[2]/2)*g.dw-g.W/2; }
   const clampPan=()=>{ S.cam.panX=Math.max(0,Math.min(g.dw-g.W,S.cam.panX)); };
-  const place=()=>{ if(!g.W||!cam.isConnected) return; clampPan(); Object.assign(stage.style,{width:g.dw+'px',height:g.dh+'px',transform:`translate(${-S.cam.panX}px,${(g.H-g.dh)/2}px)`}); };
+  // plates sit on their own layer that moves with the photo, so they track the text while you pan
+  const place=()=>{ if(!g.W||!cam.isConnected) return; clampPan(); const st={width:g.dw+'px',height:g.dh+'px',transform:`translate(${-S.cam.panX}px,${(g.H-g.dh)/2}px)`}; Object.assign(stage.style,st); Object.assign(layer.style,st); };
   place();
   $('#quizT').onclick=()=>{S.cam.quiz=!S.cam.quiz; renderCamera();};
   $('#flashT').onclick=()=>{S.cam.flash=!S.cam.flash; cam.classList.toggle('flash',S.cam.flash); $('#flashT').setAttribute('aria-pressed',S.cam.flash);};
   $('#pauseT').onclick=()=>{S.cam.paused=!S.cam.paused; renderCamera();};
   const go=d=>{S.cam.scene=(S.cam.scene+d+SCENES.length)%SCENES.length; S.cam.panX=null; renderCamera();};
   $('#prevS').onclick=()=>go(-1); $('#nextS').onclick=()=>go(1);
-  cam.querySelectorAll('.camtop button,.cambottom button').forEach(b=>b.addEventListener('pointerdown',e=>e.stopPropagation()));
+  if($('#dlBtn')) $('#dlBtn').onclick=()=>{ S.cam.model='downloading'; renderCamera();
+    camTimers.push(setTimeout(()=>{ S.cam.model='ready'; toast(t('dlDone')); if(S.tab==='camera') renderCamera(); },1800)); };
+  if(model==='downloading') camTimers.push(setTimeout(()=>{ if(S.cam.model==='downloading'){ S.cam.model='ready'; toast(t('dlDone')); if(S.tab==='camera') renderCamera(); } },1800));
+  // "Original": hold to peek at the Korean, tap to toggle
+  const ob=$('#origB');
+  if(ob){ let t0=0;
+    ob.addEventListener('pointerdown',e=>{ e.stopPropagation(); t0=Date.now(); cam.classList.add('orig'); });
+    const up=()=>{ if(!t0) return; const tap=Date.now()-t0<250; t0=0; if(tap){ S.cam.orig=!S.cam.orig; ob.setAttribute('aria-pressed',S.cam.orig); } cam.classList.toggle('orig',!!S.cam.orig); };
+    ob.addEventListener('pointerup',up); ob.addEventListener('pointerleave',up); ob.addEventListener('pointercancel',up); }
+  cam.querySelectorAll('.camtop button,.cambottom button,.mbanner button').forEach(b=>b.addEventListener('pointerdown',e=>e.stopPropagation()));
   let drag=null;
-  cam.addEventListener('pointerdown',e=>{ if(e.target.closest('.bubble')||S.cam.paused) return; drag={x:e.clientX,p:S.cam.panX}; cam.setPointerCapture(e.pointerId); cam.classList.add('dragging'); clearDetect(); $('#hint').textContent=t('moving'); });
+  cam.addEventListener('pointerdown',e=>{ if(e.target.closest('.plate,.qbadge')||S.cam.paused) return; drag={x:e.clientX,p:S.cam.panX}; cam.setPointerCapture(e.pointerId); cam.classList.add('dragging'); clearTimeout(addTimer); $('#hint').textContent=t('moving'); });
   cam.addEventListener('pointermove',e=>{ if(!drag) return; S.cam.panX=drag.p-(e.clientX-drag.x); place(); });
   const end=()=>{ if(!drag) return; drag=null; cam.classList.remove('dragging'); detect(); };
   cam.addEventListener('pointerup',end); cam.addEventListener('pointercancel',end);
-  function clearDetect(){ camTimers.forEach(clearTimeout); camTimers=[]; $('#bubbles').innerHTML=''; cam.querySelectorAll('.blk').forEach(b=>b.classList.remove('scan','hit')); const ring=$('#ring'); ring.style.transition='none'; ring.style.strokeDashoffset=151; }
-  function visibleBlocks(){
-    const out=[]; sc.blocks.forEach((b,i)=>{ const cx=(b.box[0]+b.box[2]/2)*g.dw-S.cam.panX, cy=(b.box[1]+b.box[3]/2)*g.dh+(g.H-g.dh)/2;
-      if(cx<8||cx>g.W-8||cy<60||cy>g.H-40) return;
-      const dist=Math.hypot((cx-g.W/2)/g.W,(cy-g.H/2)/g.H), area=b.box[2]*g.dw*b.box[3]*g.dh;
-      out.push({i,b,score:area*(1-Math.min(.9,dist)),rect:{x:b.box[0]*g.dw-S.cam.panX,y:b.box[1]*g.dh+(g.H-g.dh)/2,w:b.box[2]*g.dw,h:b.box[3]*g.dh}}); });
-    return out.sort((a,b)=>b.score-a.score).slice(0,3);
+  // LinePicker (DESIGN 3.5): Korean lines only, skip tiny text, dictionary lines first, then big & central, max 10
+  function pickLines(){
+    const out=[]; sc.lines.forEach((l,i)=>{
+      const hpx=l.box[3]*g.dh, cx=(l.box[0]+l.box[2]/2)*g.dw-S.cam.panX, cy=(l.box[1]+l.box[3]/2)*g.dh+(g.H-g.dh)/2;
+      if(cx<0||cx>g.W||cy<0||cy>g.H) return;
+      if(!HANGUL.test(l.raw)||hpx<g.H*.025) return;
+      const dist=Math.hypot((cx-g.W/2)/g.W,(cy-g.H/2)/g.H);
+      out.push({i,l,dict:!!l.id,score:l.box[2]*g.dw*hpx*(1-Math.min(.9,dist))}); });
+    out.sort((a,b)=>(b.dict-a.dict)||(b.score-a.score));
+    return S.cam.paused?out:out.slice(0,10);
   }
+  function plateEl(v){
+    const l=v.l, e=l.id?E[l.id]:null, wpx=l.box[2]*g.dw, hpx=l.box[3]*g.dh;
+    const el=document.createElement('button');
+    el.dataset.i=v.i; el.style.cssText=`left:${l.box[0]*100}%;top:${l.box[1]*100}%;transform:rotate(${l.a||0}deg)`;
+    if(S.cam.quiz){ if(!e) return null; el.className='qbadge'; el.style.width=wpx+'px'; el.style.height=hpx+'px'; el.innerHTML='<span>?</span>'; el.setAttribute('aria-label','Quiz'); return el; }
+    const pt=plateText(l); if(!pt) return null; const text=pt.text;
+    const f=fitText(text,wpx,hpx);
+    el.className='plate'+(e?' dict':'')+(pt.mt?' mt':'')+(f.grow?' grow':'');
+    el.style.width=f.w+'px'; el.style.minHeight=f.h+'px'; el.style.marginLeft=(wpx-f.w)/2+'px'; el.style.marginTop=(hpx-f.h)/2+'px'; el.style.background=l.bg; el.style.color=l.fg; el.style.setProperty('--pbg',l.bg); el.style.fontSize=f.px+'px';
+    el.style.borderRadius=Math.max(2,hpx*.08)+'px'; if(e) el.style.setProperty('--cc',catVar(e.cat));
+    el.innerHTML=`<span>${esc(text)}</span>${e?`<i class="book" aria-hidden="true">${I.book}</i>`:''}`;
+    el.setAttribute('aria-label',`${l.raw}: ${text}`);
+    return el;
+  }
+  let addTimer=null;
   function detect(){
-    clearDetect(); if(S.cam.paused){ showBubbles(visibleBlocks()); return; }
-    const vis=visibleBlocks(); $('#hint').textContent=t('hold');
-    camTimers.push(setTimeout(()=>vis.forEach(v=>cam.querySelector(`.blk[data-i="${v.i}"]`).classList.add('scan')),180));
-    const ring=$('#ring'); void ring.getBoundingClientRect(); ring.style.transition=`stroke-dashoffset ${S.dwellMs}ms linear`; ring.style.strokeDashoffset=0;
-    camTimers.push(setTimeout(()=>{ vis.forEach(v=>cam.querySelector(`.blk[data-i="${v.i}"]`).classList.add('hit')); showBubbles(vis); ring.style.transition='opacity .3s'; },S.dwellMs+180));
+    clearTimeout(addTimer);
+    const vis=pickLines(), keep=new Set(vis.map(v=>String(v.i)));
+    layer.querySelectorAll('[data-i]').forEach(p=>{ if(!keep.has(p.dataset.i)){ p.classList.add('gone'); setTimeout(()=>p.remove(),300); } });
+    $('#hint').textContent=S.cam.quiz?t('quizHint'):t('hold');
+    const add=()=>{
+      vis.forEach(v=>{ if(layer.querySelector(`[data-i="${v.i}"]:not(.gone)`)) return;
+        const el=plateEl(v); if(!el) return; layer.appendChild(el);
+        el.addEventListener('pointerdown',ev=>ev.stopPropagation());
+        el.addEventListener('click',()=>{ const l=v.l, from={img:sc.img,box:l.box,raw:l.raw,mt:l.mt};
+          if(S.cam.quiz) openQuiz(l,sc); else if(l.id) openDetail(l.id,from); else openMT(l,sc); }); });
+      $('#attrib').hidden=!layer.querySelector('.plate.mt:not(.gone)'); };
+    if(S.cam.paused) add(); else { addTimer=setTimeout(add,S.stableMs); camTimers.push(addTimer); }
   }
-  function showBubbles(vis){
-    const layer=$('#bubbles'); layer.innerHTML=''; const placed=[];
-    vis.forEach(v=>{
-      const b=v.b, e=b.id?E[b.id]:null, el=document.createElement('button');
-      el.className='bubble'+(S.cam.quiz&&e?' quiz':'')+(e?'':' unknown');
-      if(!e) el.innerHTML=`<span class="b1">${t('notIn')}</span><span class="b2">${t('tapSave')}</span>`;
-      else if(S.cam.quiz) el.innerHTML=`<span class="b1">?</span>`;
-      else el.innerHTML=`<span class="b1"><span class="kk" lang="ko">${esc(e.kw)}</span>${esc(tr(e)[0])}</span><span class="b2" lang="ko">${esc(e.ko)}</span>`;
-      layer.appendChild(el);
-      const bw=el.offsetWidth, bh=el.offsetHeight, r=v.rect;
-      const x=Math.max(10,Math.min(g.W-bw-10,r.x+r.w/2-bw/2));
-      const hits=yy=>placed.find(p=>x<p.x+p.w+6&&x+bw+6>p.x&&yy<p.y+p.h+6&&yy+bh+6>p.y);
-      const cands=[{above:true,y:r.y-bh-10},{above:false,y:r.y+r.h+10}].filter(c=>c.y>56&&c.y+bh<g.H-110);
-      let pick=cands.find(c=>!hits(c.y));
-      if(!pick){ const base=cands[0]||{above:true,y:r.y-bh-10}; const o=hits(base.y); pick={above:true,y:o?o.y-bh-8:base.y}; }
-      placed.push({x,y:pick.y,w:bw,h:bh});
-      el.classList.add(pick.above?'above':'below'); el.style.left=x+'px'; el.style.top=pick.y+'px';
-      el.style.setProperty('--tail',Math.max(14,Math.min(bw-14,r.x+r.w/2-x))+'px');
-      el.addEventListener('pointerdown',ev=>ev.stopPropagation());
-      el.addEventListener('click',()=>{ if(!e) openUnknown(b,sc); else if(S.cam.quiz) openQuiz(b,sc); else openDetail(b.id,{img:sc.img,box:b.box,raw:b.raw}); });
-    });
-  }
-  camResize=()=>{ g=geo(); place(); detect(); };
+  camResize=()=>{ g=geo(); place(); layer.innerHTML=''; detect(); };
   window.addEventListener('resize',camResize);
   camTimers.push(setTimeout(()=>{ g=geo(); place(); detect(); },30));
 }
 
+/* ---------- Similar signs, by text (DESIGN 3.9) ---------- */
+const RELATED={ipgukjang:['ipguksimsa','suhamul','arex','naganeungot'],naganeungot:['chulgu','garatanun','ipgukjang'],chulbal:['dochak','ipguksimsa','arex'],dochak:['chulbal','ipgukjang','suhamul'],
+  garatanun:['naganeungot','chulgu','hongdaeyeok'],yakguk:['uiwon','chigwa'],odeng:['hotteok','gilgeori','bindaetteok'],hotteok:['odeng','gilgeori','yasijang'],jjimjilbang:['24si','noraebang'],'24si':['pyeonuijeom','gs25','jjimjilbang']};
+const STOP=new Set('the and for with you your are this that from where place places sign signs korean korea seoul busan incheon jeju also often usually most some many more one two its into out off about here there have has can get they them their then than what when which while who will just like near open opens'.split(' '));
+const words=s=>new Set((s||'').toLowerCase().split(/[^a-z]+/).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.length>4&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w));
+const bigrams=s=>{ const h=[...(s||'')].filter(c=>HANGUL.test(c)).join(''), out=new Set(); for(let i=0;i<h.length-1;i++) out.add(h.slice(i,i+2)); return out; };
+function similarFor({id, raw, mtEn, excludeImg, skipOwn}){
+  const items=[], best={}, put=(eid,score,photo)=>{ if(!E[eid]) return; if(photo){ items.push({id:eid,score,photo}); return; } if(eid===id) return; if(!best[eid]||best[eid]<score) best[eid]=score; };
+  if(id&&!skipOwn){ const e=E[id]; [...S.cards[id].street.slice().reverse(),...e.photos].filter(p=>p.img!==excludeImg).forEach((p,i)=>put(id,1000-i,p)); }
+  if(id) (RELATED[id]||[]).forEach((r,i)=>put(r,800-i));
+  const rb=bigrams(raw), mw=words(mtEn);
+  ENTRIES.forEach(e=>{
+    if(rb.size){ const kb=bigrams(e.kw); let inter=0; rb.forEach(x=>{ if(kb.has(x)) inter++; }); const j=inter/(rb.size+kb.size-inter||1); if(j>=.25) put(e.id,600+100*j); }
+    if(mw.size){ const lw=words(e.en[0]), dw=words(e.en[1]); let n=0; mw.forEach(w=>{ if(lw.has(w)) n+=2; else if(dw.has(w)&&w.length>3) n+=1; }); if(n) put(e.id,400+25*n); }
+    if(id&&e.cat===E[id].cat) put(e.id,200);
+  });
+  Object.entries(best).forEach(([eid,score])=>items.push({id:eid,score,photo:photoFor(eid)}));
+  return items.sort((a,b)=>(b.score-a.score)||(a.id<b.id?-1:a.id>b.id?1:0)).slice(0,6);
+}
+function similarHTML(list){
+  if(!list.length) return '';
+  return `<div class="simblock"><div class="simhead">${t('similar')}</div><div class="simlist">${list.map(it=>{ const e=E[it.id];
+    return `<button class="sim" data-sim="${it.id}"><div class="thumb" style="${cropStyle(it.photo)}"></div><span class="k" lang="ko">${esc(e.kw)}</span><span class="l">${esc(tr(e)[0])}</span></button>`; }).join('')}</div></div>`;
+}
+// tapping a similar sign opens it in the same sheet; Back returns to the sheet you came from
+let sheetStack=[], curSheet=null;
+function backHTML(){ return sheetStack.length?`<button class="simback" id="simBack">${I.left}${t('back')}</button>`:''; }
+function wireSimilar(){
+  $('#sheet').querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>{ sheetStack.push(curSheet); openDetail(b.dataset.sim,null); });
+  const bk=$('#simBack'); if(bk) bk.onclick=()=>{ const f=sheetStack.pop(); if(f) f(); };
+}
+
 /* ---------- sheets ---------- */
 function openSheet(html){ const sh=$('#sheet'); sh.innerHTML=`<div class="grab"></div>${html}`; $('#scrim').classList.add('on'); sh.classList.add('on'); sh.scrollTop=0; }
-function closeSheet(){ $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); }
+function closeSheet(){ $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); sheetStack=[]; curSheet=null; }
 $('#scrim').addEventListener('click',closeSheet);
 function entryBlock(id){
   const e=E[id], meaning=tr(e)[1];
@@ -1490,16 +1601,32 @@ function addToDeck(id,photo,fromQuizWrong){
   toast(had?t('photoAdded'):t('added'));
 }
 function openDetail(id,from){
-  const c=S.cards[id];
-  openSheet(`${from?.raw?`<div class="src">${t('readAs')}: <b lang="ko">${esc(from.raw)}</b> → <b lang="ko">${esc(E[id].kw)}</b></div>`:''}
+  const c=S.cards[id], e=E[id];
+  curSheet=()=>openDetail(id,from);
+  const sim=similarFor({id, raw:from?.raw||e.kw, mtEn:from?.mt?.[0]||e.en[0], excludeImg:from?.img});
+  openSheet(`${backHTML()}${from?.raw&&from.raw.replace(/[\s,.!]/g,'')!==e.kw.replace(/\s/g,'')?`<div class="src">${t('readAs')}: <b lang="ko">${esc(from.raw)}</b> → <b lang="ko">${esc(e.kw)}</b></div>`:''}
     ${entryBlock(id)}
     <div class="sheet-actions">
       <button class="btn ghost" id="fav" aria-pressed="${c.fav}" style="flex:0 0 56px;color:var(--fav)">${c.fav?I.starF:I.star}</button>
-      ${from?`<button class="btn primary" id="add">${c.street.length?I.check+t('inDeck'):I.plus+t('add')}</button>`:''}
-    </div>`);
-  wireSheet();
+      ${from?`<button class="btn primary" id="add">${c.street.length?I.check+t('inDeck'):I.plus+t('add')}</button>`:c.inDeck?`<span class="btn ghost" style="flex:1;pointer-events:none">${I.check}${t('inDeckOnly')}</span>`:`<button class="btn primary" id="add">${I.plus}${t('add')}</button>`}
+    </div>${similarHTML(sim)}`);
+  wireSheet(); wireSimilar();
   $('#fav').onclick=()=>{ c.fav=!c.fav; $('#fav').innerHTML=c.fav?I.starF:I.star; };
-  if(from) $('#add').onclick=()=>{ addToDeck(id,from,false); closeSheet(); };
+  if($('#add')) $('#add').onclick=()=>{ if(from) addToDeck(id,from,false); else { c.inDeck=true; toast(t('added')); } closeSheet(); };
+}
+// machine-translated line: not in the dictionary (PRD S4, FR-OVERLAY-06)
+function openMT(l,sc){
+  curSheet=()=>openMT(l,sc);
+  const z=S.locale==='zh'?1:0, ready=S.cam.model==='ready';
+  const sim=similarFor({raw:l.raw, mtEn:ready?l.mt?.[0]:''});
+  openSheet(`${backHTML()}<div class="mtline"><b lang="ko">${esc(l.raw)}</b><button class="spk" id="mtSpk" aria-label="Listen">${I.speaker}</button></div>
+    ${ready&&l.mt?`<div class="mttext">${esc(l.mt[z])}</div><div class="mtnote">${t('mtLabel')} · powered by Google Translate</div>`:''}
+    <div class="thumb" style="aspect-ratio:20/9;${cropStyle({img:sc.img,box:l.box},.45)}"></div>
+    <p class="meaning"><b>${t('notIn')}.</b> ${t('unknownDesc')}</p>
+    <button class="btn primary wide" id="saveU">${t('saveLater')}</button>${similarHTML(sim)}`);
+  wireSimilar();
+  $('#mtSpk').onclick=()=>deviceSpeak(l.raw);
+  $('#saveU').onclick=()=>{ if(!S.unknowns.some(u=>u.raw===l.raw)) S.unknowns.unshift({raw:l.raw,img:sc.img,box:l.box,mt:ready?l.mt:null}); toast(t('saved')); closeSheet(); };
 }
 function openQuiz(b,sc){
   const e=E[b.id];
@@ -1518,13 +1645,6 @@ function openQuiz(b,sc){
     wireSheet(); $('#add').onclick=()=>{ addToDeck(e.id,{img:sc.img,box:b.box},!ok); if(!ok) startSession(); closeSheet(); };
   });
 }
-function openUnknown(b,sc){
-  openSheet(`<div class="lbl">${t('notIn')}</div><div class="src" lang="ko">${t('readAs')}: <b>${esc(b.raw)}</b></div>
-    <div class="thumb" style="aspect-ratio:20/9;${cropStyle({img:sc.img,box:b.box},.45)}"></div>
-    <p class="meaning">${t('unknownDesc')}</p><button class="btn primary wide" id="saveU">${t('saveLater')}</button>`);
-  $('#saveU').onclick=()=>{ if(!S.unknowns.some(u=>u.raw===b.raw)) S.unknowns.unshift({raw:b.raw,img:sc.img,box:b.box}); toast(t('saved')); closeSheet(); };
-}
-
 /* ---------- Deck ---------- */
 let deckTab='decks', deckCat='all';
 function renderDeck(){
@@ -1542,7 +1662,7 @@ function renderDeck(){
     const ids=ENTRIES.map(e=>e.id).filter(id=>S.cards[id].street.length);
     body=ids.length?`<div class="grid">${ids.map(cell).join('')}</div>`:`<div class="empty">${I.camera}<span>${t('noStreet')}</span></div>`;
   } else {
-    body=S.unknowns.length?S.unknowns.map(u=>`<div class="panel unk"><div class="thumb" style="${cropStyle(u)}"></div><div><b lang="ko">${esc(u.raw)}</b><div class="muted" style="font-size:13px">${t('notIn')}</div></div></div>`).join(''):`<div class="empty">${I.q}<span>${t('noUnknown')}</span></div>`;
+    body=S.unknowns.length?S.unknowns.map(u=>`<div class="panel unk"><div class="thumb" style="${cropStyle(u)}"></div><div><b lang="ko">${esc(u.raw)}</b>${u.mt?`<div style="font-size:14px">${esc(u.mt[S.locale==='zh'?1:0])}</div>`:''}<div class="muted" style="font-size:12px">${u.mt?t('mtLabel')+' · ':''}${t('notIn')}</div></div></div>`).join(''):`<div class="empty">${I.q}<span>${t('noUnknown')}</span></div>`;
   }
   view.innerHTML=`<div class="scroll"><div class="seg" role="tablist">${['decks','favs','street','unknown'].map(k=>`<button role="tab" aria-selected="${deckTab===k}" data-dt="${k}">${t(k)}</button>`).join('')}</div>${body}</div>`;
   view.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{deckTab=b.dataset.dt;renderDeck();});
@@ -1551,10 +1671,11 @@ function renderDeck(){
 }
 function openCardSheet(id){
   const c=S.cards[id], e=E[id];
-  openSheet(`<div class="photos">${[...e.photos,...c.street].map(p=>`<div class="thumb" style="${cropStyle(p)}"></div>`).join('')}</div>${entryBlock(id)}
+  curSheet=()=>openCardSheet(id);
+  openSheet(`${backHTML()}<div class="photos">${[...e.photos,...c.street].map(p=>`<div class="thumb" style="${cropStyle(p)}"></div>`).join('')}</div>${entryBlock(id)}
     <div class="sheet-actions"><button class="btn ghost" id="fav" style="flex:0 0 56px;color:var(--fav)">${c.fav?I.starF:I.star}</button>
-    <button class="btn ${c.inDeck?'ghost':'primary'}" id="inout">${c.inDeck?t('removeDeck'):t('restore')}</button></div>`);
-  wireSheet();
+    <button class="btn ${c.inDeck?'ghost':'primary'}" id="inout">${c.inDeck?t('removeDeck'):t('restore')}</button></div>${similarHTML(similarFor({id,raw:e.kw,mtEn:e.en[0],skipOwn:true}))}`);
+  wireSheet(); wireSimilar();
   $('#fav').onclick=()=>{ c.fav=!c.fav; $('#fav').innerHTML=c.fav?I.starF:I.star; renderDeck(); };
   $('#inout').onclick=()=>{ c.inDeck=!c.inDeck; toast(c.inDeck?t('restored'):t('removed')); closeSheet(); renderDeck(); };
 }
@@ -1564,7 +1685,8 @@ function renderSettings(){
   view.innerHTML=`<div class="scroll">
     <section class="panel rows"><div class="band"><span>${t('settings')}</span><span class="no">No. 01</span></div>
       <div class="row"><div class="t">${t('lang')}</div><div class="chips"><button class="chip" aria-pressed="${S.locale==='en'}" data-lang="en">English</button><button class="chip" aria-pressed="${S.locale==='zh'}" data-lang="zh">简体中文</button></div></div>
-      <div class="row"><div><div class="t">${t('dwell')}</div><div class="d">${t('dwellD')}</div></div><div class="chips">${[500,800,1200].map(ms=>`<button class="chip" aria-pressed="${S.dwellMs===ms}" data-dwell="${ms}">${ms/1000}s</button>`).join('')}</div></div>
+      <div class="row"><div><div class="t">${t('stable')}</div><div class="d">${t('stableD')}</div></div><div class="chips">${[200,400,800].map(ms=>`<button class="chip" aria-pressed="${S.stableMs===ms}" data-dwell="${ms}">${ms/1000}s</button>`).join('')}</div></div>
+      <div class="row"><div><div class="t">${t('model')}</div><div class="d">${S.cam.model==='ready'?t('modelReady'):t('modelMissing')}</div></div>${S.cam.model==='ready'?`<button class="chip" id="delModel">${t('del')}</button>`:''}</div>
       <div class="row"><div><div class="t">${t('autoSpeak')}</div><div class="d">${t('autoSpeakD')}</div></div><button class="ptoggle" id="autoS" aria-pressed="${S.autoSpeak}" aria-label="${t('autoSpeak')}"></button></div>
     </section>
     <section class="panel"><div class="band"><span>${t('voice')}</span><span class="no">No. 02</span></div><div class="d muted" style="font-size:13px">${t('voiceD')}</div></section>
@@ -1575,7 +1697,8 @@ function renderSettings(){
       <button class="btn ghost" id="reset">${t('reset')}</button></section>
   </div>`;
   view.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{S.locale=b.dataset.lang; try{localStorage.setItem('ganpan.locale',S.locale);}catch(e){} document.documentElement.lang=S.locale==='zh'?'zh-Hans':'en'; render();});
-  view.querySelectorAll('[data-dwell]').forEach(b=>b.onclick=()=>{S.dwellMs=+b.dataset.dwell;renderSettings();});
+  view.querySelectorAll('[data-dwell]').forEach(b=>b.onclick=()=>{S.stableMs=+b.dataset.dwell;renderSettings();});
+  if($('#delModel')) $('#delModel').onclick=()=>{S.cam.model='missing';renderSettings();};
   $('#autoS').onclick=()=>{S.autoSpeak=!S.autoSpeak;renderSettings();};
   $('#reset').onclick=()=>{freshCards();startSession();toast(t('resetDone'));};
 }
