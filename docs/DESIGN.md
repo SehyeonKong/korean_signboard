@@ -2,14 +2,15 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.3.2 |
-| 작성일 | 2026-10-07 (v1.3.2: 2026-10-21) |
-| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.7.2 |
+| 문서 버전 | v1.4 |
+| 작성일 | 2026-10-07 (v1.4: 2026-10-21) |
+| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.8 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
 | 변경 | v1.3 (2026-10-21): 회차(`Round`, `RoundPlanner`)와 여행 노선(`Trip`, 3.10), 카테고리 6개, 실제 발음·정거장 필드, Learn 화면(회차 티켓·도착·노선도, 7.2), 디자인 E 토큰과 라이트/다크(7.7), 콘텐츠 파이프라인의 정거장 데이터 |
 | 변경 | v1.3.1 (2026-10-21): 화면 테마 설정 `Settings.themeMode`(라이트 / 다크 / 기기 설정에 맞춤) → `MaterialApp.themeMode`(7.6·7.7) |
 | 변경 | v1.3.2 (2026-10-21): 외부 검토 반영 — 카드 뒷면에서 손글씨 메모 제거(7.2), 팩 음성 640클립·약 6.4MB(15.7·15.8), 정거장별 지역 카드 수 규칙 보류(3.7) |
+| 변경 | v1.4 (2026-10-21): 첫 실행 안내와 방문 경험 — `VisitExperience`, RoundPlanner의 기본 표지 규칙(3.3), `ApplyVisitExperience`·`CompleteOnboarding`(5장), 안내 화면(7.6), `basic` 필드 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -122,6 +123,7 @@ final class SignEntry {
   final String romanization;
   final String? pronunciation;      // 실제 발음(표기와 다를 때만). 예: "약꾹"
   final String? stopId;             // 지역 카드면 정거장 id(3.10)
+  final bool basic;                 // 기본 표지(PRD FR-ONBOARD-04). 기본 false
   final String sentenceKo;
   final Map<String, Translation> translations; // BCP-47 태그
   final List<String> imageIds;
@@ -200,11 +202,15 @@ final class ReviewState { String entryId; SrsPhase phase; double stability, diff
 | `isFinished` | queue가 비면 true |
 | `firstGood` | 처음 채점이 good인 수(별 계산, 도착 화면) |
 
-**RoundPlanner**(순수, PRD FR-SRS-02): `plan({scope, stops, currentStop, now, priority}) → List<entryId>(10장)`
+**RoundPlanner**(순수, PRD FR-SRS-02): `plan({scope, stops, currentStop, now, priority, visit}) → List<entryId>(10장)`
 1. 후보 = 학습 범위(전체 / 교통·안내 / ★ / My Street) 안에서 `inDeck && !archived`인 entry.
 2. 순서: ① priority(퀴즈 오답 후 추가) ② 현재 정거장의 새 지역 카드 ③ 만기 복습(due ≤ now, 오래된 순) ④ 지나온 정거장의 새 지역 카드 ⑤ `stopId`가 없는 새 카드(추가 순).
 3. 앞에서부터 10장. 모자라면 이미 본 카드 중 due가 가까운 순으로 채운다(조기 복습). 그래도 0장이면 빈 목록(노선도에 "All caught up").
 4. `ROUND_SIZE = 10`은 상수다(설정 없음).
+5. **방문 경험**(`enum VisitExperience { first, once, repeat }`, 답 없음 = `once`)으로 새 카드 순서를 조정한다(PRD FR-ONBOARD-04).
+   - `first`: 2의 ④⑤에서 `basic` 카드를 먼저 모아 ③ 바로 뒤에 둔다 → ① → ② → ③ → 기본 표지(④⑤에서) → ④ 나머지 → ⑤ 나머지.
+   - `once`, `repeat`: ⑤ 안에서 `basic`이 아닌 카드를 먼저, `basic`을 뒤로(안정 정렬, 원래 추가 순 유지).
+   - 현재 정거장 카드(②)와 복습(③)의 순서는 방문 경험과 상관없이 그대로다.
 
 ### 3.4 스와이프 상호작용 리듀서 (`CardInteraction`)
 
@@ -452,6 +458,8 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | 유스케이스 | 입력 → 출력 | 쓰는 포트 | 규칙과 실패 처리 | FR |
 |---|---|---|---|---|
 | `StartRound` | (scope) → Round? | Study, Dictionary, Settings, Clock, IdGen | 열린 회차가 있으면 그것을 반환(이어하기). 없으면 RoundPlanner로 10장을 뽑고 `roundNo += 1` 후 저장. 0장이면 null | SRS-02~04·07·08, ROUTE-02 |
+| `CompleteOnboarding` | (visit?) → () | Study(profile), Clock | `onboarded_at` 기록, 방문 경험 저장 후 `ApplyVisitExperience`. 건너뛰면 visit = null | ONBOARD-01·02 |
+| `ApplyVisitExperience` | (visit) → 바꾼 카드 수 | Study, Dictionary, Scheduler, Clock | `repeat`일 때만: ReviewState가 없는 `basic` 카드에 '이미 앎' 상태를 만든다(phase review, due = now + 7일, 복습 기록은 남기지 않음). 다른 값은 저장만 한다. 이미 있는 상태는 건드리지 않는다 | ONBOARD-04·05 |
 | `FinishRound` | (round) → {stars, firstGood, stop, nextStop} | Study | StarRule로 별 계산, 최고 별 저장, 회차 닫기 | SRS-05, ROUTE-03·04 |
 | `RetryRound` / `NextFlight` | (round) → Round / () → TripProgress | Study, Clock, IdGen | Retry는 같은 entryIds로 새 회차. NextFlight는 정거장 +1(40 다음은 0) | ROUTE-05·08 |
 | `GetRouteMap` | () → {stops, current, bestStars, cleared, starSum, nextRound?} | Study, Dictionary | 노선도 화면용 | ROUTE-06 |
@@ -649,7 +657,14 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 
 - Settings: PRD FR-SET-01 항목. 화면 테마는 세 칸 선택(Light / Dark / Match device). 언어를 바꾸면 `MaterialApp.locale`을 즉시 바꾸고, 그 언어 번역 모델이 없으면 다음 Camera 진입 때 받는다. "Translation models" 화면에서 언어별 상태·크기·삭제.
 - 백업 상태 화면: Auto Backup 안내, 백업 포함 사진 수와 제외 사진 수.
-- 온보딩 3장: ① 거리에서 배우고 앱에서 복습 ② 언어 확인 ③ 카메라 권한은 Camera 탭에서 요청한다는 안내.
+- 첫 실행 안내(`/onboarding`, `profile.onboarded_at`이 없을 때만): 가로로 넘기는 4장(`PageView`) + 질문 1장. 디자인 E 엽서 카드 안에 그림과 두 줄 문구.
+  1. 앱 소개: 앱 아이콘, "Learn Korean from street signs", "For travelers who can read Hangul", 언어 칩(English / 简体中文).
+  2. 뒤집고 밀기: 미니 카드가 뒤집히는 그림, 오른쪽 ✓ Got it / 왼쪽 ✕ Again.
+  3. 여행 노선: 10칸 진행선과 비행기, "10 cards = one flight to the next stop".
+  4. 카메라: 간판 위에 번역 판이 덮인 그림, "Point your camera at a sign". 카메라 권한은 카메라 탭을 처음 열 때 묻는다.
+  5. 질문: "How many times have you been to Korea?" 라디오 3개(First time / Once before / Twice or more) + Start, 아래 Skip.
+- 아래쪽에 점 표시(현재 장), Next / Skip. 마지막 장은 Start만 활성(답을 고르면). 시스템 뒤로 가기는 이전 장.
+- 설정: "Trips to Korea" 세 칸 선택, "Show intro again"(안내 4장만 다시, 질문 없음).
 
 ### 7.7 디자인 토큰 (디자인 E '간판 여권', PRD K10)
 
@@ -737,6 +752,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | Jamo | 종성 없는 글자, 쌍자음, 비한글 통과, 편집거리 0/1/2 | 10 |
 | SignMatcher | 정확, 별칭, 브랜드 선행(GS25), 최장 일치, 뒤쪽 우선(행복분식), 복수 업종, 퍼지(새탁소), 2음절 퍼지 금지(붐식), exact 유형 부분 매칭 금지, 매칭 없음 | 30 |
 | Round / RoundPlanner | 5단계 순서(AC-44), 10장 채우기(AC-45), 학습 범위 4종, 빈 회차, again 재삽입 3~5(남은 0/1/2/8장), undo 20회 한도, firstGood | 24 |
+| 방문 경험 | first면 기본 표지가 ④⑤보다 앞(AC-51), once는 ⑤에서 기본 표지가 뒤, repeat 적용 시 안 본 기본 표지만 '이미 앎'(만기 7일, AC-52), 이미 본 카드 불변, 답 없음 = once | 10 |
 | Trip / StarRule | 별 경계(10/9/8/7, AC-46), 최고 별 유지, Retry는 정거장 유지, NextFlight 40 → 0과 lap(AC-48), cleared·starSum | 12 |
 | CardInteraction | 3.4 표의 모든 행, 세로 드래그 무시, 도장 종류 | 15 |
 | ReviewScheduler 계약 | good 연속 증가, again 감소·lapses, replay 동등성, undone 무시 | 8 × 어댑터 2 |
@@ -755,7 +771,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | 유스케이스 | GradeCard 트랜잭션, Undo 재계산, ToggleFavorite 지연 생성, AddSignToDeck 중복, SyncContentPack(최신/설치/해시 실패/minAppVersion/데이터 절약/하루 1회), Rematch, TranslateLine(캐시·10개 한도·모델 없음), EnsureTranslationModel(Wi-Fi만), FindSimilarSigns | 38 |
 | Drift 어댑터 | StudyRepository 계약 + 마이그레이션 | 계약 수 + 3 |
 | FilePackStore | 원자적 교체, staging 정리, active 손상 시 내장 팩으로 | 6 |
-| 위젯 | SwipeCardStack(7.3 테스트 항목), Learn 홈 빈 상태, Camera 권한 거부, 판 탭 → 상세/간단 시트, 원문 버튼, 모델 없음 배너, 비슷한 간판 탭, 퀴즈 시트, 설정 언어 즉시 전환 | 30 |
+| 위젯 | SwipeCardStack(7.3 테스트 항목), 첫 실행 안내(4장 넘기기·건너뛰기·질문·Start 비활성), Learn 홈 빈 상태, Camera 권한 거부, 판 탭 → 상세/간단 시트, 원문 버튼, 모델 없음 배너, 비슷한 간판 탭, 퀴즈 시트, 설정 언어 즉시 전환 | 30 |
 | 골든 | 카드 앞뒤 × en/zh-Hans × 라이트/다크, 도착 화면, 노선도, 판(밝은·어두운 바탕, 두 줄) | 14 |
 | 통합(기기) | 첫 실행 오프라인(AC-25, AC-39), 세션 완주, 카메라(샘플 이미지 → 실제 ML Kit 인식 → 실제 번역 판), 덱 추가 후 세션 등장, 백업 복원(수동) | 7 |
 
