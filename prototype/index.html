@@ -898,7 +898,7 @@ const T = {
       say:'Say it here',photo:'Photo',got:'GOT IT',again:'AGAIN',next:'NEXT',deviceVoice:'Device voice for now (studio voice coming soon)',
       doneTitle:'Nice work',firstTry:'right first try',relearned:'needed a second look',reviewTomorrow:'to review tomorrow',studyMore:'Learn 10 more',openCam:'Find signs with the camera',allDone:'You\'ve seen every card for now.',
       filter:'Cards',all:'All cards',favs:'Favorites',street:'My Street',travel:'Transit & airport',apply:'Apply',
-      hold:'Point at Korean text',moving:'Hold still to translate…',original:'Original',inDeckOnly:'In your deck',quizHint:'Tap a ? to guess what the sign means',mtLabel:'Machine translation',dlTitle:'Download translation (≈30 MB)',dlD:'Until then, only signs in our dictionary are translated.',dlBtn:'Download',dlBusy:'Downloading…',dlDone:'Translation ready',similar:'Similar signs',back:'Back',stable:'Stable time',stableD:'How long text must stay still before it is translated',model:'Translation model',modelReady:'Korean → English · Downloaded (≈30 MB)',modelMissing:'Not downloaded. Get it from the camera.',del:'Delete',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
+      hold:'Point at Korean text',moving:'Hold still to translate…',original:'Original',inDeckOnly:'In your deck',theme:'Theme',themeD:'Match device follows your phone\'s light or dark setting',th_light:'Light',th_dark:'Dark',th_system:'Match device',quizHint:'Tap a ? to guess what the sign means',mtLabel:'Machine translation',dlTitle:'Download translation (≈30 MB)',dlD:'Until then, only signs in our dictionary are translated.',dlBtn:'Download',dlBusy:'Downloading…',dlDone:'Translation ready',similar:'Similar signs',back:'Back',stable:'Stable time',stableD:'How long text must stay still before it is translated',model:'Translation model',modelReady:'Korean → English · Downloaded (≈30 MB)',modelMissing:'Not downloaded. Get it from the camera.',del:'Delete',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
       add:'Add to deck',inDeck:'In deck · add this photo',added:'Added to My Street',photoAdded:'Photo added',studyFirst:'Add and study it first',
       quizQ:'What does this sign mean?',correct:'Correct!',wrong:'Not quite.',saveLater:'Save for later',saved:'Saved for later',unknownDesc:'We can\'t explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.',
       readAs:'Read as',decks:'Decks',unknown:'Unknown',noFav:'No favorites yet. Tap the star on a card.',noStreet:'Nothing here yet. Add signs from the camera.',noUnknown:'Signs we couldn\'t explain will show up here.',
@@ -910,7 +910,7 @@ const T = {
       say:'在这里这样说',photo:'照片',got:'记住了',again:'再来',next:'下一张',deviceVoice:'暂用设备语音（专业配音即将上线）',
       doneTitle:'做得好',firstTry:'一次答对',relearned:'需要再看一遍',reviewTomorrow:'明天复习',studyMore:'再学10张',openCam:'用相机找招牌',allDone:'目前所有卡片都学过了。',
       filter:'卡片',all:'全部',favs:'收藏',street:'街头卡片',travel:'交通·机场',apply:'应用',
-      hold:'对准韩文',moving:'保持不动即可翻译…',original:'原文',inDeckOnly:'已在卡组中',quizHint:'点“?”猜猜招牌的意思',mtLabel:'机器翻译',dlTitle:'下载翻译模型（约30 MB）',dlD:'下载前只翻译词典里的招牌。',dlBtn:'下载',dlBusy:'下载中…',dlDone:'翻译已就绪',similar:'相似招牌',back:'返回',stable:'稳定时间',stableD:'文字保持多久不动后开始翻译',model:'翻译模型',modelReady:'韩语 → 中文 · 已下载（约30 MB）',modelMissing:'未下载。可在相机里下载。',del:'删除',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
+      hold:'对准韩文',moving:'保持不动即可翻译…',original:'原文',inDeckOnly:'已在卡组中',theme:'主题',themeD:'“跟随系统”会随手机的浅色/深色设置变化',th_light:'浅色',th_dark:'深色',th_system:'跟随系统',quizHint:'点“?”猜猜招牌的意思',mtLabel:'机器翻译',dlTitle:'下载翻译模型（约30 MB）',dlD:'下载前只翻译词典里的招牌。',dlBtn:'下载',dlBusy:'下载中…',dlDone:'翻译已就绪',similar:'相似招牌',back:'返回',stable:'稳定时间',stableD:'文字保持多久不动后开始翻译',model:'翻译模型',modelReady:'韩语 → 中文 · 已下载（约30 MB）',modelMissing:'未下载。可在相机里下载。',del:'删除',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
       add:'加入卡组',inDeck:'已在卡组 · 添加这张照片',added:'已加入街头卡片',photoAdded:'照片已添加',studyFirst:'加入并优先学习',
       quizQ:'这个标志是什么意思？',correct:'答对了！',wrong:'不太对。',saveLater:'稍后再看',saved:'已保存',unknownDesc:'暂时无法解释这个招牌。保存后，词典更新收录它时会自动匹配。',
       readAs:'识别为',decks:'卡组',unknown:'未收录',noFav:'还没有收藏。点卡片上的星标。',noStreet:'这里还是空的。用相机添加招牌吧。',noUnknown:'无法解释的招牌会显示在这里。',
@@ -1014,6 +1014,19 @@ const S = { locale:'en', tab:'learn', round:0, stop:0, trip:{}, view:'session', 
   cards:{}, priority:[], unknowns:[], session:null, lastSummary:null, deviceNoticeShown:false,
   cam:{scene:0, panX:null, quiz:false, flash:false, paused:false, orig:false, model:'missing'} };
 try{ const l=localStorage.getItem('ganpan.locale'); if(l==='zh'||l==='en') S.locale=l; }catch(e){}
+// Theme setting (FR-SET-01): light | dark | system. The dark styles live in @media (prefers-color-scheme: dark)
+// blocks; forcing a theme just rewrites those blocks' media query (all = always on, not all = off).
+S.theme='system';
+try{ const th=localStorage.getItem('ganpan.theme'); if(th==='light'||th==='dark'||th==='system') S.theme=th; }catch(e){}
+const darkRules=[];
+for(const sh of document.styleSheets){ let rules; try{ rules=sh.cssRules; }catch(e){ continue; }
+  for(const r of rules) if(r.media&&/prefers-color-scheme:\s*dark/.test(r.media.mediaText)) darkRules.push([r,r.media.mediaText]); }
+function applyTheme(){
+  darkRules.forEach(([r,orig])=>{ r.media.mediaText = S.theme==='dark'?'all':S.theme==='light'?'not all':orig; });
+  document.documentElement.style.colorScheme = S.theme==='system'?'':S.theme;
+  document.documentElement.dataset.theme = S.theme;
+}
+applyTheme();
 function freshCards(){ S.cards={}; ENTRIES.forEach(e=>S.cards[e.id]={fav:false,inDeck:e.deck!==false,street:[],phase:'new',due:0,ivl:0,reps:0,lapses:0}); S.priority=[]; S.unknowns=[]; S.session=null; S.lastSummary=null; S.round=0; S.stop=0; S.trip={}; S.view='session'; S.lastIds=[]; }
 freshCards();
 
@@ -1685,6 +1698,7 @@ function renderSettings(){
   view.innerHTML=`<div class="scroll">
     <section class="panel rows"><div class="band"><span>${t('settings')}</span><span class="no">No. 01</span></div>
       <div class="row"><div class="t">${t('lang')}</div><div class="chips"><button class="chip" aria-pressed="${S.locale==='en'}" data-lang="en">English</button><button class="chip" aria-pressed="${S.locale==='zh'}" data-lang="zh">简体中文</button></div></div>
+      <div class="row"><div><div class="t">${t('theme')}</div><div class="d">${t('themeD')}</div></div><div class="chips">${['light','dark','system'].map(k=>`<button class="chip" aria-pressed="${S.theme===k}" data-theme="${k}">${t('th_'+k)}</button>`).join('')}</div></div>
       <div class="row"><div><div class="t">${t('stable')}</div><div class="d">${t('stableD')}</div></div><div class="chips">${[200,400,800].map(ms=>`<button class="chip" aria-pressed="${S.stableMs===ms}" data-dwell="${ms}">${ms/1000}s</button>`).join('')}</div></div>
       <div class="row"><div><div class="t">${t('model')}</div><div class="d">${S.cam.model==='ready'?t('modelReady'):t('modelMissing')}</div></div>${S.cam.model==='ready'?`<button class="chip" id="delModel">${t('del')}</button>`:''}</div>
       <div class="row"><div><div class="t">${t('autoSpeak')}</div><div class="d">${t('autoSpeakD')}</div></div><button class="ptoggle" id="autoS" aria-pressed="${S.autoSpeak}" aria-label="${t('autoSpeak')}"></button></div>
@@ -1697,6 +1711,7 @@ function renderSettings(){
       <button class="btn ghost" id="reset">${t('reset')}</button></section>
   </div>`;
   view.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{S.locale=b.dataset.lang; try{localStorage.setItem('ganpan.locale',S.locale);}catch(e){} document.documentElement.lang=S.locale==='zh'?'zh-Hans':'en'; render();});
+  view.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.theme; try{localStorage.setItem('ganpan.theme',S.theme);}catch(e){} applyTheme(); renderSettings();});
   view.querySelectorAll('[data-dwell]').forEach(b=>b.onclick=()=>{S.stableMs=+b.dataset.dwell;renderSettings();});
   if($('#delModel')) $('#delModel').onclick=()=>{S.cam.model='missing';renderSettings();};
   $('#autoS').onclick=()=>{S.autoSpeak=!S.autoSpeak;renderSettings();};

@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.3 |
+| 문서 버전 | v1.3.1 |
 | 작성일 | 2026-10-07 (v1.3: 2026-10-21) |
 | 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.7 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
@@ -645,7 +645,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 
 ### 7.6 Settings와 온보딩
 
-- Settings: PRD FR-SET-01 항목. 언어를 바꾸면 `MaterialApp.locale`을 즉시 바꾸고, 그 언어 번역 모델이 없으면 다음 Camera 진입 때 받는다. "Translation models" 화면에서 언어별 상태·크기·삭제.
+- Settings: PRD FR-SET-01 항목. 화면 테마는 세 칸 선택(Light / Dark / Match device). 언어를 바꾸면 `MaterialApp.locale`을 즉시 바꾸고, 그 언어 번역 모델이 없으면 다음 Camera 진입 때 받는다. "Translation models" 화면에서 언어별 상태·크기·삭제.
 - 백업 상태 화면: Auto Backup 안내, 백업 포함 사진 수와 제외 사진 수.
 - 온보딩 3장: ① 거리에서 배우고 앱에서 복습 ② 언어 확인 ③ 카메라 권한은 Camera 탭에서 요청한다는 안내.
 
@@ -664,7 +664,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | 글꼴 | 본문·제목 IBM Plex Sans KR, 라벨 IBM Plex Mono(대문자·자간), 메모 Nanum Pen Script. 한국어 학습 텍스트는 `Locale('ko')` 지정(9장) | 같음 |
 | 카드 | 엽서 비율, 높이 430dp, 테두리 6dp 에어메일 | 같음 |
 
-- 테마는 `MediaQuery.platformBrightness`를 따르고(`ThemeMode.system`), 토큰은 `ThemeExtension<GanpanTokens>` 하나에 모은다. 사진과 카메라 화면은 테마와 상관없이 그대로 둔다.
+- 테마는 `Settings.themeMode`(`system` | `light` | `dark`, 기본 `system`)를 `MaterialApp.themeMode`에 그대로 넣는다. `system`일 때만 `MediaQuery.platformBrightness`를 따른다. 설정 화면에서 바꾸면 리빌드로 즉시 적용되고 `SettingsRepository`에 저장한다. 라이트·다크 `ThemeData`를 둘 다 만들어 두고, 토큰은 `ThemeExtension<GanpanTokens>` 하나에 모은다. 사진과 카메라 화면은 테마와 상관없이 그대로 둔다.
 - 골든 테스트는 라이트·다크 두 벌을 둔다(AC-49).
 
 ---
