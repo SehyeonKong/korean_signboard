@@ -323,23 +323,6 @@ Android Auto Backup은 앱 데이터가 **25MB를 넘으면 백업 자체를 건
 - 입력은 (파일 목록, 크기, 추가 시각), 출력은 옮길 파일 목록이다. 순수 함수로 테스트한다.
 - PRD FR-BACKUP-02 문구를 이 방식으로 바꾼다(PRD v0.3).
 
-### 3.10 여행 노선 (`Trip`, PRD FR-ROUTE, 순수)
-
-```dart
-final class Stop { String id; String region; Map<String,String> name; Map<String,String> tag, blurb, city; String illustration; } // 콘텐츠 팩
-final class TripProgress { int currentStop; int roundNo; int lap; Map<String,int> bestStars; }
-```
-
-| 연산 | 규칙 |
-|---|---|
-| `StarRule.of(firstGood, total)` | firstGood == total → 3, firstGood ≥ ceil(total × 0.8) → 2, 그 밖 → 1 |
-| `finishRound(round)` | `bestStars[stopId] = max(기존, 이번 별)`. 정거장은 바꾸지 않는다 |
-| `nextFlight()` | `currentStop = (currentStop + 1) % stops.length`. 0으로 돌아가면 `lap += 1`(2바퀴째 규칙은 O-13 확정 후) |
-| `retry(round)` | 같은 `entryIds`로 새 Round를 만든다(카드 순서는 다시 섞지 않음) |
-| `clearedCount`, `starSum` | 노선도 위쪽 요약 |
-
-- 노선도 좌표(지그재그, 지역 구분선)는 UI 계층에서 계산한다. core는 정거장 순서·상태(지남/현재/잠김)만 준다.
-
 ### 3.9 비슷한 간판 (`SimilarSigns`, PRD FR-SIMILAR, 순수)
 
 ```
@@ -358,6 +341,23 @@ SimilarSigns.find({MatchResult? match, String raw, String? mtEn, List<ImageRef> 
 - 같은 entry는 가장 높은 점수 하나만 남긴다. 동점은 entryId 사전순(FR-SIMILAR-03).
 - ④는 앱 언어와 상관없이 **영어 번역**으로 대조한다. zh 사용자이면 `TextTranslator`로 ko → en을 한 번 더 부른다(캐시됨). 모델이 없으면 ④를 건너뛴다.
 - 항목마다 대표 사진 1장(사용자 사진 우선 → 팩 첫 사진)을 붙인다.
+
+### 3.10 여행 노선 (`Trip`, PRD FR-ROUTE, 순수)
+
+```dart
+final class Stop { String id; String region; Map<String,String> name; Map<String,String> tag, blurb, city; String illustration; } // 콘텐츠 팩
+final class TripProgress { int currentStop; int roundNo; int lap; Map<String,int> bestStars; }
+```
+
+| 연산 | 규칙 |
+|---|---|
+| `StarRule.of(firstGood, total)` | firstGood == total → 3, firstGood ≥ ceil(total × 0.8) → 2, 그 밖 → 1 |
+| `finishRound(round)` | `bestStars[stopId] = max(기존, 이번 별)`. 정거장은 바꾸지 않는다 |
+| `nextFlight()` | `currentStop = (currentStop + 1) % stops.length`. 0으로 돌아가면 `lap += 1`(2바퀴째 규칙은 O-13 확정 후) |
+| `retry(round)` | 같은 `entryIds`로 새 Round를 만든다(카드 순서는 다시 섞지 않음) |
+| `clearedCount`, `starSum` | 노선도 위쪽 요약 |
+
+- 노선도 좌표(지그재그, 지역 구분선)는 UI 계층에서 계산한다. core는 정거장 순서·상태(지남/현재/잠김)만 준다.
 
 ---
 
