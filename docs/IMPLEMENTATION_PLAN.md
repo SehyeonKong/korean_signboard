@@ -7,6 +7,7 @@
 | 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.7, [DESIGN.md](DESIGN.md) v1.3 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 작업 반영(D16, D19, D36~D37, D51, v1.2). 늘어난 작업량은 체크포인트 A·B의 여유일을 사용 |
 | 변경 | v1.2 (2026-10-20): 카메라 번역 덮어쓰기·온디바이스 번역·비슷한 간판으로 M2를 3일 늘림(D21~D38). 이후 일차는 모두 +3. 카드 이미지는 실사진만(D47) |
+| 변경 | v1.3.1 (2026-10-21): 실기기 = 갤럭시 노트8(Android 9), D25 전까지만 있으면 됨. M0~M1은 에뮬레이터 |
 | 변경 | v1.3 (2026-10-21): 여행 노선·회차 10장·디자인 E·라이트/다크로 M1을 4일 늘림(D06~D24), 지역 카드 120장 실사진 수집으로 M3를 1일 늘림. 출시 준비 완료 D58 → **D63** |
 | 단위 | 1인, 1일 = 1 man-day (D01~D63 = v1.0 출시 준비 완료) |
 
@@ -37,7 +38,8 @@
 
 | 시점 | 준비물 | 비고 |
 |---|---|---|
-| D01 | Android 실기기(USB 디버깅 켬) | 카메라와 ML Kit 테스트에 필요하다. 에뮬레이터로는 거리 간판을 테스트할 수 없다 |
+| D01 | (없어도 됨) Android 에뮬레이터 | M0~M1(D01~D24)은 에뮬레이터로 진행한다. 이 맥은 인텔이라 느릴 수 있다 |
+| D25 전 | 실기기: **갤럭시 노트8**(Android 9, USB 디버깅 켬, 사용자 결정 2026-10-21) | 카메라·거리 간판·속도·햅틱 확인용. 기준 기기(2022년 이후 중급)보다 오래돼 속도 측정은 보수적인 값이 된다. 삼성 나이트 모드가 앱 다크 테마로 전달되는지 D23에 확인(안 되면 다크는 에뮬레이터로 확인) |
 | D17 전 | 앱 아이콘 | 화면 디자인은 E안(간판 여권)·라이트/다크로 확정(DESIGN 7.7). 아이콘이 없으면 임시 아이콘으로 진행 |
 | D21 전 | 여행 노선 2바퀴째 규칙(PRD O-13) | 정해지지 않으면 처음으로 돌아가기만 구현 |
 | D38 전 | Typecast 요금제와 생성 음성의 상업적 이용·표기 조건 확인(PRD O-09) | 팩 음성 생성 전에 필요 |
@@ -55,13 +57,13 @@
 
 ## 3. 일별 계획
 
-표기: 🧪 = 테스트 먼저(TDD), 📱 = 실기기 확인, 👤 = 사용자 확인 필요
+표기: 🧪 = 테스트 먼저(TDD), 📱 = 기기에서 확인(D24까지는 에뮬레이터, D25부터 갤럭시 노트8. 체크포인트 A 데모는 노트8이 있으면 노트8로), 👤 = 사용자 확인 필요
 
 ### M0 셋업 (D01~D05)
 
 | 일차 | 작업 | 산출물과 완료 조건 |
 |---|---|---|
-| D01 | 환경 점검: Flutter 3.41, Android SDK, `adb` PATH 등록, 실기기 연결. 모노레포 생성: `packages/ganpan_core`(dart create -t package), `app`(flutter create --org com.sehyeonkong --project-name ganpan --platforms android) | 실기기에서 기본 앱 실행 📱. 패키지명 `com.sehyeonkong.ganpan` 확인 |
+| D01 | 환경 점검: Flutter 3.41, Android SDK, `adb` PATH 등록, 에뮬레이터(API 28 = 노트8과 같은 Android 9, API 36 두 개) 만들기. 모노레포 생성: `packages/ganpan_core`(dart create -t package), `app`(flutter create --org com.sehyeonkong --project-name ganpan --platforms android) | 에뮬레이터에서 기본 앱 실행. 패키지명 `com.sehyeonkong.ganpan` 확인 |
 | D02 | 🧪 core 기반: `Clock`, `IdGenerator`, `RandomSource` 포트와 가짜(Fixed/Seq/Scripted), 빌더 골격, `analysis_options`(strict), `tool/check_imports.sh`(core의 flutter·dart:io import 금지 검사) | `dart test` 통과 |
 | D03 | app 골격: `bootstrap.dart`(조립 지점), Riverpod `ProviderScope(overrides)`, go_router 4탭 셸, gen-l10n(en, zh, zh_Hans) 기본 문자열, 테마 토큰 | 위젯 스모크 테스트 통과, 탭 전환 📱 |
 | D04 | CI(`.github/workflows/ci.yml`: core, app, content 잡). `server/` wrangler 골격(`assets`만, `public/packs/manifest.json` 샘플), `wrangler dev`로 로컬 확인(배포 안 함) | GitHub에서 CI 초록 |
