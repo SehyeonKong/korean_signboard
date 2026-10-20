@@ -429,6 +429,84 @@ kbd{background:#fff;border-color:var(--line)}
 .scene-name{font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
 .dots i.on{background:var(--accent)}
 
+
+/* ===== travel route: one stop per round ===== */
+.rt-wrap{position:absolute;inset:0}
+.rt-body{position:absolute;inset:0;overflow-y:auto;padding:0 16px 104px}
+.rt-sum{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;margin:2px 0 8px;background:#fff;border-radius:20px;box-shadow:var(--shadow-sm);font-size:13px;font-weight:700}
+.rt-sum .bar{flex:1;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.rt-sum .bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.rt-sum .mono{color:var(--muted)}
+.rt-map{position:relative}
+.rt-map .path{position:absolute;left:0;top:0;overflow:visible}
+.stn{position:absolute;width:176px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.stn .disc{position:relative;width:70px;height:70px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow-sm);border:3px solid #fff}
+.stn .ill{width:46px;height:46px}
+.stn .no{font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stn .en{font-size:14px;font-weight:700;line-height:1.2}
+.stn .ko{font-size:12px;color:var(--muted)}
+.stn.cleared .disc{border-color:var(--accent)}
+.stn.cleared .chk{position:absolute;right:-4px;top:-4px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;transform:rotate(-10deg);box-shadow:0 2px 4px rgba(20,33,61,.3)}
+.stn.cleared .chk svg{width:14px;height:14px}
+.stn.now .disc{width:92px;height:92px;border:4px solid var(--navy);box-shadow:0 0 0 6px rgba(232,85,58,.18),var(--shadow)}
+.stn.now .ill{width:62px;height:62px}
+.stn.now .tag2{text-transform:uppercase;height:22px;padding:0 10px;border-radius:11px;background:var(--navy);color:var(--gold);display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:9px;font-weight:700;letter-spacing:.14em}
+.stn.now .plane-badge{position:absolute;left:-14px;top:-10px;width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;transform:rotate(45deg);box-shadow:0 2px 6px rgba(20,33,61,.35)}
+.stn.now .plane-badge svg{width:20px;height:20px;fill:#fff}
+.stn.locked .disc{background:#F2F5F9;color:#9AA7BA;box-shadow:none;border:2px dashed #C3CEDD}
+.stn.locked .en{color:#6B7891}
+.stars{display:inline-flex;gap:1px}
+.stars i{width:13px;height:13px;color:#D5DEEA}
+.stars i svg{width:100%;height:100%;fill:currentColor}
+.stars i.on{color:var(--gold)}
+.rt-cta[disabled]{opacity:.6}
+.rt-cta{position:absolute;left:16px;right:16px;bottom:12px;height:58px;border-radius:29px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:0 8px 0 22px;box-shadow:var(--shadow);font-weight:700;font-size:16px}
+.rt-cta .sub{flex:1;display:flex;flex-direction:column;line-height:1.2;text-align:left}
+.rt-cta .sub .mono{color:var(--gold);font-size:9px}
+.rt-cta .go{width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.rt-cta .go svg{width:20px;height:20px;fill:#fff;transform:rotate(90deg)}
+.rt-fade{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--gr-bot) 75%);pointer-events:none}
+/* ticket heading to a destination */
+.pass .route .dest{position:absolute;right:-6px;top:-4px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.pass .route .dest .ill{width:22px;height:22px}
+.pass .main{flex-direction:row}
+.pass .dest-name{position:absolute;left:9px;bottom:-14px;font-family:var(--f-mono);font-size:8.5px;font-weight:700;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.pass .route{margin-top:-10px}
+/* arrival */
+.arr{position:absolute;inset:0;padding:22px 16px 14px;display:flex;flex-direction:column;gap:14px}
+.arr .pc{position:relative;border:6px solid transparent;border-radius:18px;background:linear-gradient(#fff,#fff) padding-box,var(--airmail) border-box;box-shadow:var(--shadow)}
+.arr .pc-in{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px}
+.arr .scene{position:relative;height:176px;border-radius:10px;background:linear-gradient(#DCE8F6,#F4F8FC);display:grid;place-items:center;color:var(--ink);overflow:hidden}
+.arr .scene .ill{width:150px;height:150px}
+.arr .scene .ground{position:absolute;left:0;right:0;bottom:0;height:26px;background:#E3EBF4}
+.arr .kick{display:flex;align-items:center;justify-content:space-between}
+.arr .kick .mono{color:var(--accent)}
+.arr h3{margin:0;font-size:26px;line-height:1.15}
+.arr h3 small{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:2px}
+.arr .blurb{margin:0;font-family:var(--f-hand);font-size:21px;line-height:1.1;color:#2A3D7A}
+.arr .ring{position:absolute;right:16px;top:128px;width:104px;height:104px;color:var(--accent);transform:rotate(-14deg)}
+.arr .res{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1.5px dashed var(--line)}
+.arr .res .stars i{width:26px;height:26px}
+.arr .res .mono{color:var(--muted)}
+.arr .res b{font-size:20px}
+.arr .next{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:var(--shadow-sm)}
+.arr .next .disc{width:52px;height:52px;border-radius:50%;background:#F2F5F9;display:grid;place-items:center;color:var(--ink);flex-shrink:0}
+.arr .next .disc .ill{width:36px;height:36px}
+.arr .next .t{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.arr .next .t .mono{color:var(--muted);font-size:9px}
+.arr .btns{display:flex;gap:10px;margin-top:auto}
+.arr .btns .btn{flex:1;height:54px}
+
+.pass .route .dest{cursor:pointer;padding:0}
+.arr .pass{position:relative}
+/* ground-level colours for the route (light = G6, dark = G2 via the tokens above) */
+.stn .en{color:var(--g-ink)} .stn .ko,.stn .no{color:var(--g-muted)}
+.stn.locked .en{color:var(--g-muted)} .stn.locked .disc{background:var(--locked-bg);border-color:var(--g-line);color:var(--g-muted)}
+.rt-map .path .todo{stroke:var(--g-line)}
+.stn.now .disc{border-color:var(--now-ring)}
+.rt-cta{background:var(--cta);color:var(--cta-ink)} .rt-cta .sub .mono{color:var(--gold)} .rt-cta .go{background:var(--accent)}
+.arr .btns .btn.ghost{background:var(--again-bg);border-color:var(--g-ink);color:var(--g-ink)}
+
 /* ===== ground: G6 bright sky (light) / G2 sunset horizon (dark) ===== */
 :root{
   --gr-top:#A9CFF2; --gr:linear-gradient(180deg,#A9CFF2 0%,#DCEBF8 55%,#FCE6D4 100%); --gr-lines:rgba(255,255,255,.3);
@@ -436,6 +514,7 @@ kbd{background:#fff;border-color:var(--line)}
   --sky-ink:#13284B; --sky-op:.16;
   --bar:#FFFFFF; --bar-ink:#5D6B85; --bar-line:var(--line); --sel:#13284B; --sel-ink:#FFFFFF; --sel-label:#13284B;
   --cta:#13284B; --cta-ink:#FFFFFF; --again-bg:#FFFFFF; --undo-bg:#FFFFFF;
+  --gr-bot:#FCE6D4; --locked-bg:rgba(255,255,255,.55); --now-ring:var(--navy);
 }
 @media (prefers-color-scheme: dark){:root{
   --gr-top:#141B3A; --gr:linear-gradient(180deg,#141B3A 0%,#2E2550 40%,#6B3A6E 62%,#C8576B 82%,#F39A6B 100%); --gr-lines:rgba(255,255,255,.035);
@@ -443,6 +522,7 @@ kbd{background:#fff;border-color:var(--line)}
   --sky-ink:#120F2A; --sky-op:.62;
   --bar:#141B3A; --bar-ink:#9E95BB; --bar-line:rgba(255,255,255,.12); --sel:var(--accent); --sel-ink:#FFFFFF; --sel-label:#F6F0FA;
   --cta:#141B3A; --cta-ink:#FFFFFF; --again-bg:rgba(20,16,40,.55); --undo-bg:rgba(20,16,40,.55);
+  --gr-bot:#F39A6B; --locked-bg:rgba(255,255,255,.07); --now-ring:var(--accent);
 }
   body{background-color:#0D1226;background-image:none}
   .intro{color:#EDE9F6}
@@ -610,7 +690,7 @@ const SCENES = [
 ];
 
 const T = {
-  en:{learn:'Learn',camera:'Camera',deck:'Deck',settings:'Settings',qPlace:'What kind of place is this?',qSign:'What does this sign mean?',tapFlip:'Tap the card to flip',spotted:'Spotted on your trip —',howSay:'How to say it',said:'Written {kw}, said [{pr}]',againBtn:'Again',gotBtn:'Got it',kCamera:'Passport control',kDeck:'Collected stamps',kSettings:'Traveler details',passport:'Sign passport',arrived:'Arrived',note:'Note',round:'Round',
+  en:{learn:'Learn',camera:'Camera',deck:'Deck',settings:'Settings',qPlace:'What kind of place is this?',qSign:'What does this sign mean?',tapFlip:'Tap the card to flip',spotted:'Spotted on your trip —',howSay:'How to say it',said:'Written {kw}, said [{pr}]',againBtn:'Again',gotBtn:'Got it',kCamera:'Passport control',kDeck:'Collected stamps',kSettings:'Traveler details',passport:'Sign passport',arrived:'Arrived',note:'Note',round:'Round',myRoute:'My route',tripKick:'Korea trip · {n} stops',cleared:'Cleared',nextTag:'Next flight',flyTo:'Fly to {x}',continueTo:'Back to {x}',roundSigns:'Round {n} · {k} signs',toDest:'To {x}',arrivedTag:'Arrived',stopNo:'Stop {n}',nextStop:'Next stop · {n}',retry3:'Retry for ★★★',flyAgain:'Fly again',nextFlight:'Next flight',allCaught:'All caught up for now',routeMap:'Route map',
       say:'Say it here',photo:'Photo',got:'GOT IT',again:'AGAIN',next:'NEXT',deviceVoice:'Device voice for now (studio voice coming soon)',
       doneTitle:'Nice work',firstTry:'right first try',relearned:'needed a second look',reviewTomorrow:'to review tomorrow',studyMore:'Learn 10 more',openCam:'Find signs with the camera',allDone:'You\'ve seen every card for now.',
       filter:'Cards',all:'All cards',favs:'Favorites',street:'My Street',travel:'Transit & airport',apply:'Apply',
@@ -622,7 +702,7 @@ const T = {
       lang:'Language',dwell:'Hold time',dwellD:'How long to hold the camera still',autoSpeak:'Play sound on flip',autoSpeakD:'Hear the word when a card turns over',
       credits:'Photo credits',creditsD:'Wikimedia Commons, resized for the app.',voice:'Voice',voiceD:'Korean voice by Typecast AI (voice 시연). Words without a studio clip use this device\'s Korean voice for now.',
       about:'About this prototype',aboutD:'Everything runs on sample data. The camera is simulated with street photos.',reset:'Reset progress',resetDone:'Progress reset',speakNA:'No Korean voice on this device',undoDone:'Undone'},
-  zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',qPlace:'这是什么地方？',qSign:'这个标志是什么意思？',tapFlip:'点击卡片翻面',spotted:'旅途中看到的 —',howSay:'怎么读',said:'写作{kw}，读作[{pr}]',againBtn:'再来',gotBtn:'记住了',kCamera:'边检',kDeck:'收集的印章',kSettings:'旅客信息',passport:'招牌护照',arrived:'已抵达',note:'备注',round:'轮次',
+  zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',qPlace:'这是什么地方？',qSign:'这个标志是什么意思？',tapFlip:'点击卡片翻面',spotted:'旅途中看到的 —',howSay:'怎么读',said:'写作{kw}，读作[{pr}]',againBtn:'再来',gotBtn:'记住了',kCamera:'边检',kDeck:'收集的印章',kSettings:'旅客信息',passport:'招牌护照',arrived:'已抵达',note:'备注',round:'轮次',myRoute:'我的路线',tripKick:'韩国之旅 · {n}站',cleared:'已到达',nextTag:'下一班',flyTo:'飞往{x}',continueTo:'返回{x}',roundSigns:'第{n}轮 · {k}个招牌',toDest:'飞往 {x}',arrivedTag:'已抵达',stopNo:'第{n}站',nextStop:'下一站 · {n}',retry3:'再飞一次拿★★★',flyAgain:'再飞一次',nextFlight:'下一班航班',allCaught:'暂时没有新卡片',routeMap:'路线图',
       say:'在这里这样说',photo:'照片',got:'记住了',again:'再来',next:'下一张',deviceVoice:'暂用设备语音（专业配音即将上线）',
       doneTitle:'做得好',firstTry:'一次答对',relearned:'需要再看一遍',reviewTomorrow:'明天复习',studyMore:'再学10张',openCam:'用相机找招牌',allDone:'目前所有卡片都学过了。',
       filter:'卡片',all:'全部',favs:'收藏',street:'街头卡片',travel:'交通·机场',apply:'应用',
@@ -636,14 +716,44 @@ const T = {
       about:'关于这个原型',aboutD:'这里使用的都是示例数据，相机用街景照片模拟。',reset:'重置进度',resetDone:'进度已重置',speakNA:'此设备没有韩语语音',undoDone:'已撤销'},
 };
 
+/* ---------- travel route: each round flies to the next stop ---------- */
+// stop drawings, 64x64 line art; facts in blurbs are short and checkable
+const STOPS = [
+  {"id": "incheon", "en": "Incheon Airport", "ko": "인천공항", "zh": "仁川机场", "tag": ["Korea's front door", "韩国的大门"], "blurb": ["Korea's main gateway. The airport train reaches Seoul Station in under an hour.", "韩国的主要门户。坐机场快线不到一小时就到首尔站。"], "city": ["Incheon", "仁川"]},
+  {"id": "myeongdong", "en": "Myeong-dong", "ko": "명동", "zh": "明洞", "tag": ["Shopping & street food", "购物与街头小吃"], "blurb": ["Myeongdong Cathedral (1898) watches over the shopping lanes. Food stalls light up every evening.", "明洞圣堂（1898年）守望着购物街，每到晚上小吃摊就亮起来。"], "city": ["Seoul", "首尔"]},
+  {"id": "gyeongbokgung", "en": "Gyeongbokgung", "ko": "경복궁", "zh": "景福宫", "tag": ["Joseon's main royal palace", "朝鲜王朝正宫"], "blurb": ["Built in 1395. Wear a hanbok and you get in free!", "建于1395年。穿韩服可以免费入场！"], "city": ["Seoul", "首尔"]},
+  {"id": "bukchon", "en": "Bukchon Hanok Village", "ko": "북촌 한옥마을", "zh": "北村韩屋村", "tag": ["Hanok houses on the hill", "山坡上的韩屋"], "blurb": ["Hundreds of hanok homes on a hillside. People live here, so keep it quiet.", "山坡上有几百座韩屋。这里有人居住，请小声参观。"], "city": ["Seoul", "首尔"]},
+  {"id": "namsan", "en": "N Seoul Tower", "ko": "남산타워", "zh": "N首尔塔", "tag": ["Seoul's night-view tower", "首尔夜景塔"], "blurb": ["Ride the Namsan cable car up for the best night view of Seoul.", "坐南山缆车上去，看首尔最美的夜景。"], "city": ["Seoul", "首尔"]},
+  {"id": "hongdae", "en": "Hongdae", "ko": "홍대", "zh": "弘大", "tag": ["Indie music & buskers", "独立音乐与街头表演"], "blurb": ["Buskers play on the streets almost every night.", "几乎每天晚上都有街头艺人表演。"], "city": ["Seoul", "首尔"]},
+  {"id": "seongsu", "en": "Seongsu", "ko": "성수", "zh": "圣水", "tag": ["Factories turned cafés", "旧工厂变咖啡馆"], "blurb": ["Old factories turned into cafés and pop-up stores.", "老工厂改成的咖啡馆和快闪店。"], "city": ["Seoul", "首尔"]},
+  {"id": "jamsil", "en": "Lotte World Tower", "ko": "롯데월드타워", "zh": "乐天世界塔", "tag": ["Korea's tallest building", "韩国最高建筑"], "blurb": ["555 m tall, Korea's tallest building, with a glass-floor deck.", "高555米，韩国最高建筑，还有玻璃地板观景台。"], "city": ["Seoul", "首尔"]},
+  {"id": "gyeongju", "en": "Gyeongju", "ko": "경주", "zh": "庆州", "tag": ["Ancient Silla capital", "新罗古都"], "blurb": ["Cheomseongdae, from the 7th century, is one of Asia's oldest observatories.", "瞻星台建于7世纪，是亚洲最古老的天文台之一。"], "city": ["Gyeongju", "庆州"]},
+  {"id": "jeonju", "en": "Jeonju", "ko": "전주", "zh": "全州", "tag": ["Bibimbap & hanok village", "拌饭与韩屋村"], "blurb": ["Jeonju is famous for bibimbap and its hanok village.", "全州以拌饭和韩屋村闻名。"], "city": ["Jeonju", "全州"]},
+  {"id": "busan", "en": "Busan", "ko": "부산", "zh": "釜山", "tag": ["Seaside city of bridges", "海边大桥之城"], "blurb": ["Gwangan Bridge lights up over the sea every night.", "广安大桥每晚在海上亮起灯光。"], "city": ["Busan", "釜山"]},
+  {"id": "jeju", "en": "Jeju · Hallasan", "ko": "제주 · 한라산", "zh": "济州 · 汉拿山", "tag": ["Volcanic island", "火山岛"], "blurb": ["Hallasan (1,947 m) is Korea's highest mountain. Try a Jeju tangerine!", "汉拿山（1947米）是韩国最高的山。一定要尝尝济州橘子！"], "city": ["Jeju", "济州"]}
+];
+const ILL = {
+"incheon": "<path d=\"M27 58V30h10v28M21 30h22l-3-9H24zM25 21h14M32 13v8M8 58h48\"/><path d=\"M38 12l9-3 6 1-4 3-10 2z\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M44 10l-4-4\"/>",
+"myeongdong": "<path d=\"M32 4v12M28 8h8M24 58V27l8-11 8 11v31M12 58V38l12-7M52 58V38l-12-7M6 58h52\"/><path d=\"M28.5 58v-9a3.5 3.5 0 0 1 7 0v9\"/><circle cx=\"32\" cy=\"34\" r=\"3.5\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"gyeongbokgung": "<path d=\"M12 22q20-7 40 0M8 31q24-8 48 0M14 31v6h36v-6M18 37v6M46 37v6M6 45q26-8 52 0M12 45v13M52 45v13M25 58V49h14v9M4 58h56\"/><path d=\"M28 49h8v9h-8z\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"bukchon": "<path d=\"M2 36q13-6 26 0M6 36v13h18V36M32 26q14-6 28 0M36 26v16h20V26M2 58h60\"/><path d=\"M6 40h18M36 30h20\" stroke-dasharray=\"2 3\"/><path d=\"M12 49v-6h6v6M43 42v-7h6v7\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"namsan": "<path d=\"M2 58q30-30 60 0\"/><path d=\"M32 4v9M28.5 13h7l-1 7h-5zM26 20h12v5H26zM30.5 25v20M33.5 25v20\"/><circle cx=\"32\" cy=\"22.5\" r=\"2\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"hongdae": "<path d=\"M44 8l10 10M47 11L31 27\"/><circle cx=\"25\" cy=\"37\" r=\"9\"/><circle cx=\"19\" cy=\"46\" r=\"8\"/><circle cx=\"23\" cy=\"40\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M50 34v12M50 34l6-2v12\"/><circle cx=\"48\" cy=\"47\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/><circle cx=\"54\" cy=\"45\" r=\"2.5\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"seongsu": "<path d=\"M6 58V30l12-8v8l12-8v8l12-8v36zM4 58h56\"/><path d=\"M12 40h6v6h-6zM24 40h6v6h-6z\"/><path d=\"M45 42h11v7a5.5 5.5 0 0 1-11 0z\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M56 44h3v3h-3M48 37q1-3 0-5M53 37q1-3 0-5\"/>",
+"jamsil": "<path d=\"M29 4l-5 54h16L35 4zM32 4V1M27 22h10M26 36h12\"/><path d=\"M4 58h56M8 58V44h10v14M46 58V48h10v10\"/><path d=\"M30 6h4l1 10h-6z\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"gyeongju": "<path d=\"M25 8h14v4H25zM27 12q-1 18-8 36h26q-7-18-8-36M17 48h30v4H17zM12 58h40\"/><path d=\"M27 18h10M25 28h14M23 38h18\" stroke-dasharray=\"3 2\"/><path d=\"M29.5 26h5v6h-5z\" fill=\"var(--accent)\" stroke=\"none\"/>",
+"jeonju": "<path d=\"M8 34h48a24 18 0 0 1-48 0zM22 56h20\"/><circle cx=\"32\" cy=\"30\" r=\"5\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M20 31q4-5 8 0M36 31q4-5 8 0M40 4l-6 22M48 6l-9 21\"/>",
+"busan": "<path d=\"M2 44h60M16 44V16M48 44V16M2 28q10 8 14-12M16 16q16 26 32 0M48 16q4 20 14 12M16 22v22M24 30v14M32 33v11M40 30v14\"/><path d=\"M2 53q5-4 10 0t10 0 10 0 10 0 10 0 10 0\" stroke=\"var(--accent)\"/>",
+"jeju": "<path d=\"M2 56L24 24q8-7 16 0l22 32z\"/><path d=\"M26 25q6 5 12 0M14 44l6-4 5 3 6-5 6 5 5-3 7 6\"/><circle cx=\"50\" cy=\"16\" r=\"7\" fill=\"var(--accent)\" stroke=\"none\"/><path d=\"M50 9q2-4 5-4\"/>"
+};
 /* ---------- state ---------- */
 const DAY = 86400000;
 const ROUND = 10; // cards per round; "Learn 10 more" starts the next round
-const S = { locale:'en', tab:'learn', round:0, dwellMs:800, autoSpeak:false, scope:'all',
+const S = { locale:'en', tab:'learn', round:0, stop:0, trip:{}, view:'session', lastIds:[], dwellMs:800, autoSpeak:false, scope:'all',
   cards:{}, priority:[], unknowns:[], session:null, lastSummary:null, deviceNoticeShown:false,
   cam:{scene:0, panX:null, quiz:false, flash:false, paused:false} };
 try{ const l=localStorage.getItem('ganpan.locale'); if(l==='zh'||l==='en') S.locale=l; }catch(e){}
-function freshCards(){ S.cards={}; ENTRIES.forEach(e=>S.cards[e.id]={fav:false,inDeck:e.deck!==false,street:[],phase:'new',due:0,ivl:0,reps:0,lapses:0}); S.priority=[]; S.unknowns=[]; S.session=null; S.lastSummary=null; S.round=0; }
+function freshCards(){ S.cards={}; ENTRIES.forEach(e=>S.cards[e.id]={fav:false,inDeck:e.deck!==false,street:[],phase:'new',due:0,ivl:0,reps:0,lapses:0}); S.priority=[]; S.unknowns=[]; S.session=null; S.lastSummary=null; S.round=0; S.stop=0; S.trip={}; S.view='session'; S.lastIds=[]; }
 freshCards();
 
 const t = k => (T[S.locale][k] ?? T.en[k]);
@@ -751,13 +861,14 @@ function buildQueue(){
   const fresh=ids.filter(id=>!pri.includes(id)&&S.cards[id].phase==='new');
   return {pri,queue:[...pri,...due,...fresh].slice(0,ROUND)};
 }
-function startSession(){
-  const {pri,queue}=buildQueue();
+function startSession(ids){
+  let {pri,queue}=buildQueue();
+  if(ids){ const ok=new Set(ENTRIES.map(e=>e.id).filter(inScope)); queue=ids.filter(id=>ok.has(id)); pri=[]; } // retry the same cards
   // a round that was restarted before any card was finished keeps its number
   if(queue.length && !(S.session && S.session.done===0)) S.round++;
   S.priority=S.priority.filter(id=>!pri.includes(id));
-  S.session = queue.length ? {queue,total:queue.length,done:0,first:{},face:'front',pre:null,history:[]} : null;
-  S.lastSummary = null;
+  S.session = queue.length ? {queue,ids:[...queue],total:queue.length,done:0,first:{},face:'front',pre:null,history:[]} : null;
+  S.lastSummary = null; S.view = S.session ? 'session' : 'route';
 }
 function snapshot(){ const s=S.session, id=s.queue[0]; return {queue:[...s.queue],done:s.done,first:{...s.first},face:s.face,pre:s.pre,id,card:{...S.cards[id]}}; }
 // reducer from DESIGN 3.4 — returns effects for the widget to animate
@@ -778,18 +889,20 @@ function renderTabs(){
 function render(){
   stopCamera(); stopSpeaking(); renderTabs();
   $('#statusbar').classList.toggle('dark',S.tab==='camera');
-  const top=$('#topbar'); top.hidden=S.tab==='camera'||(S.tab==='learn'&&!!S.session);
+  const top=$('#topbar'); top.hidden=S.tab==='camera'||(S.tab==='learn'&&S.view!=='route');
   if(S.tab==='learn'){
-    const s=S.session;
-    top.innerHTML=s?'':`<span class="brand"><b lang="ko">간판</b>${t('passport')}</span><h2></h2><button class="pill-btn" id="filterBtn">${I.settings}${t('filter')}</button>`;
-    if(!s) $('#filterBtn').onclick=openFilter;
-    s?renderSession():renderDone();
+    if(S.view==='arrive'&&!S.lastSummary) S.view='route';
+    if(S.view==='session'&&!S.session) S.view='route';
+    top.innerHTML=S.view!=='route'?'':`<div class="titles"><span class="mono">${t('tripKick').replace('{n}',STOPS.length)}</span><h2>${t('myRoute')}</h2></div><button class="pill-btn" id="filterBtn">${I.settings}${t('filter')}</button>`;
+    if(S.view==='route'){ $('#filterBtn').onclick=openFilter; renderRoute(); }
+    else if(S.view==='arrive') renderArrive();
+    else renderSession();
   } else {
     top.innerHTML=`<div class="titles"><span class="mono">${t('k'+S.tab[0].toUpperCase()+S.tab.slice(1))}</span><h2>${t(S.tab)}</h2></div>`;
     if(S.tab==='camera') renderCamera(); else if(S.tab==='deck') renderDeck(); else renderSettings();
   }
 }
-$('#tabbar').addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(!b) return; S.tab=b.dataset.tab; closeSheet(); if(S.tab==='learn'&&!S.session&&!S.lastSummary) startSession(); render(); });
+$('#tabbar').addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(!b) return; S.tab=b.dataset.tab; closeSheet(); render(); });
 
 function openFilter(){
   openSheet(`<div class="lbl">${t('filter')}</div>
@@ -811,9 +924,9 @@ const CAT_ICON = {
   chain:'<path d="M5 12l3-7h20l3 7z" fill="#fff"/><path d="M7 13h22v14H7z" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="15" y="18" width="6" height="9" fill="#fff"/>',
 };
 const SKYLINE = '<svg class="skyline" viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 150V118h22V96h16v22h14V82h26v36h12V70l14-10 14 10v48h10V100h20v18h12V40h4V12h4v28h4v78h10V88h30v30h8V64h22v54h12V94h18v24h14V78l20-14 20 14v40h12V104h52v46z"/></svg>';
-const ringSVG = (center, sub, id) => `<svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="${id}" d="M66 66m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
+const ringSVG = (center, sub, id, text='FOUND IN KOREA · GANPAN ·') => `<svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="${id}" d="M66 66m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
   <g fill="none" stroke="currentColor"><circle cx="66" cy="66" r="62" stroke-width="3"/><circle cx="66" cy="66" r="56" stroke-width="1.2"/><circle cx="66" cy="66" r="36" stroke-width="1.2"/></g>
-  <text fill="currentColor" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2"><textPath href="#${id}">FOUND IN KOREA · GANPAN ·</textPath></text>
+  <text fill="currentColor" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="700" letter-spacing="2.2"><textPath href="#${id}">${text}</textPath></text>
   <text fill="currentColor" x="66" y="62" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="700">${sub}</text>
   <text fill="currentColor" x="66" y="84" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-size="${String(center).length>3?13:22}" font-weight="700">${center}</text></svg>`;
 // answer · how to say it · say it here — the same blocks on the card back and in sheets
@@ -856,16 +969,24 @@ function cardHTML(id, depth){
     <div class="stamp good">${t('got')} ✓</div><div class="stamp again">${t('again')} ✕</div><div class="stamp next">${t('next')} →</div>
   </div>`;
 }
+const stopName = st => S.locale==='zh'?st.zh:st.en;
+const illSVG = (id,cls='ill') => `<svg class="${cls}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ILL[id]}</svg>`;
+const starsFor = (good,total) => good>=total?3:good>=Math.ceil(total*.8)?2:1;
+const STAR_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+const starsHTML = n => `<span class="stars" role="img" aria-label="${n} / 3">${[0,1,2].map(k=>`<i class="${k<n?'on':''}">${STAR_I}</i>`).join('')}</span>`;
 const stopAt = (N,k) => N>1?`calc(9px + (100% - 18px) * ${k/(N-1)})`:'50%';
 const flownW = (N,k) => N>1?`calc((100% - 18px) * ${k/(N-1)})`:'0px';
 // drawn at the previous stop (s.planeI); renderSession then glides it to the current one
+// drawn at the previous stop (s.planeI); renderSession then glides it to the current one
 function passHTML(s){
-  const N=s.total, i=s.planeI ?? Math.min(s.done,N-1);
+  const N=s.total, i=s.planeI ?? Math.min(s.done,N-1), st=STOPS[S.stop];
   return `<div class="pass" role="group" aria-label="${t('round')} ${S.round}, card ${s.done+1} of ${N}">
       <div class="stub"><span class="mono">${t('round')}</span><b>${String(S.round).padStart(2,'0')}</b></div>
-      <div class="main"><div class="route" aria-hidden="true"><span class="track"></span><span class="flown" style="width:${flownW(N,i)}"></span>
-          ${Array.from({length:N},(_,k)=>`<i class="stop ${k<i?'passed':k===i?'here':''}" style="left:${stopAt(N,k)}"></i>`).join('')}
-          <svg class="plane" style="left:${stopAt(N,i)}" viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></div>
+      <div class="main"><div class="route"><span class="track" aria-hidden="true"></span><span class="flown" aria-hidden="true" style="width:${flownW(N,i)}"></span>
+          ${Array.from({length:N-1},(_,k)=>`<i class="stop ${k<i?'passed':k===i?'here':''}" aria-hidden="true" style="left:${stopAt(N,k)}"></i>`).join('')}
+          <svg class="plane" aria-hidden="true" style="left:${stopAt(N,i)}" viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>
+          <button class="dest" id="routeBtn" aria-label="${t('routeMap')}: ${esc(stopName(st))}">${illSVG(st.id)}</button>
+          <span class="dest-name" aria-hidden="true">${esc(t('toDest').replace('{x}',stopName(st)))} · <span lang="ko">${esc(st.ko)}</span></span></div>
         <button class="icon-filter" id="filterBtn" aria-label="${t('filter')}">${I.settings}</button></div>
     </div>`;
 }
@@ -891,7 +1012,7 @@ function renderSession(){
       <button class="cbtn undo" id="bUndo" aria-label="Undo" ${s.history.length?'':'disabled'}>${I.undo}</button>
       <button class="cbtn good" id="bGood">${t('gotBtn')}${I.plane}</button>
     </div></div>`;
-  $('#filterBtn').onclick=openFilter; glidePlane(s);
+  $('#filterBtn').onclick=openFilter; $('#routeBtn').onclick=()=>{ S.view='route'; render(); }; glidePlane(s);
   const stack=$('#stack'); layoutStack(stack);
   const card=stack.querySelector('.card:not(.behind)');
   const nearest=[...stack.querySelectorAll('.card.behind')].pop()||null;
@@ -975,27 +1096,61 @@ function undo(){
 }
 function finishSession(){
   const s=S.session, v=Object.values(s.first);
-  S.lastSummary={firstGood:v.filter(r=>r==='good').length,relearn:v.filter(r=>r==='again').length,
-    tomorrow:Object.values(S.cards).filter(c=>c.inDeck&&c.phase!=='new'&&c.due>Date.now()&&c.due<=Date.now()+DAY*1.5).length};
-  S.session=null; render();
+  const good=v.filter(r=>r==='good').length, stars=starsFor(good,s.total);
+  S.trip[S.stop]=Math.max(S.trip[S.stop]||0,stars);
+  S.lastSummary={firstGood:good,total:s.total,stars,stop:S.stop};
+  S.lastIds=s.ids; S.session=null; S.view='arrive'; render();
 }
-function renderDone(){
-  const m=S.lastSummary, more=buildQueue().queue.length>0;
-  view.innerHTML=`<div class="done">
-    <div class="arrive"><div class="band"><span>${t('arrived')} · ${t('round')} ${String(S.round).padStart(2,'0')}</span><span class="no">${today()}</span></div>
-      <div class="body">
-      ${m?`<div class="plate">${t('doneTitle')}</div>${ringSVG('✓','',"doneRing")}
-      <div class="stats"><div class="stat"><b>${m.firstGood}</b><span>${t('firstTry')}</span></div><div class="stat"><b>${m.relearn}</b><span>${t('relearned')}</span></div><div class="stat"><b>${m.tomorrow}</b><span>${t('reviewTomorrow')}</span></div></div>`
-      :`<div class="plate">${t('allDone')}</div>`}
-      </div></div>
-    ${more?`<button class="btn primary wide" id="more">${t('studyMore')}</button>`:''}
-    <button class="btn signal wide" id="toCam">${I.camera}${t('openCam')}</button>
+// route map: stops zigzag down the screen; cleared stops carry their best stars
+function renderRoute(){
+  const cur=S.stop, pos=[]; let y=10;
+  STOPS.forEach((_,i)=>{ pos.push([i%2?164:18,y]); y+=i===cur?150:132; });
+  const H=y+40, pts=pos.map(([x,yy],i)=>[x+88,yy+35+(i===cur?11:0)]);
+  const curve=list=>'M'+list.map(([a,b],k)=>k?`C${list[k-1][0]},${list[k-1][1]+70} ${a},${b-70} ${a},${b}`:`${a},${b}`).join(' ');
+  const cleared=Object.keys(S.trip).length, starSum=Object.values(S.trip).reduce((a,b)=>a+b,0);
+  const stn=STOPS.map((st,i)=>{
+    const now=i===cur, done=!now&&S.trip[i];
+    const cls=now?'now':done?'cleared':'locked', [x,yy]=pos[i];
+    const extra=now?`<span class="plane-badge"><svg viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></span>`:done?`<span class="chk">${I.check}</span>`:'';
+    const under=now?`<span class="tag2">${t('nextTag')}</span>`:done?starsHTML(S.trip[i]):'';
+    return `<div class="stn ${cls}" style="left:${now?x-10:x}px;top:${yy}px"><span class="disc">${illSVG(st.id)}${extra}</span><span class="no">${t('stopNo').replace('{n}',String(i+1).padStart(2,'0'))}</span><span class="en">${esc(stopName(st))}</span><span class="ko" lang="ko">${esc(st.ko)}</span>${under}</div>`;
+  }).join('');
+  const s=S.session, more=!s&&buildQueue().queue.length>0, st=STOPS[cur];
+  const sub=s?`${t('round')} ${String(S.round).padStart(2,'0')}`:more?t('roundSigns').replace('{n}',String(S.round+1).padStart(2,'0')).replace('{k}',ROUND):'';
+  const label=s?t('continueTo').replace('{x}',stopName(st)):more?t('flyTo').replace('{x}',stopName(st)):t('allCaught');
+  view.innerHTML=`<div class="rt-wrap"><div class="rt-body" id="rtBody">
+      <div class="rt-sum"><span class="mono">${t('cleared')}</span><span>${cleared} / ${STOPS.length}</span><span class="bar"><i style="width:${cleared/STOPS.length*100}%"></i></span><span class="mono">★ ${starSum}</span></div>
+      <div class="rt-map" style="height:${H}px"><svg class="path" width="358" height="${H}" viewBox="0 0 358 ${H}" aria-hidden="true">
+        <path class="todo" d="${curve(pts)}" fill="none" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+        ${cur>0?`<path d="${curve(pts.slice(0,cur+1))}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>`:''}</svg>${stn}</div>
+    </div><div class="rt-fade"></div>
+    <button class="rt-cta" id="rtGo" ${s||more?'':'disabled'}><span class="sub">${sub?`<span class="mono">${sub}</span>`:''}${esc(label)}</span><span class="go"><svg viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></span></button></div>`;
+  const body=$('#rtBody'), now=body.querySelector('.stn.now'); if(now) body.scrollTop=Math.max(0,now.offsetTop-150);
+  $('#rtGo').onclick=()=>{ if(!S.session) startSession(); S.view='session'; render(); };
+}
+// arrival: the round's stop, a one-line intro, stars for first-try answers, then the next stop
+function renderArrive(){
+  const m=S.lastSummary, st=STOPS[m.stop], nx=STOPS[(m.stop+1)%STOPS.length], N=10, at=k=>stopAt(N,k), z=n=>String(n).padStart(2,'0');
+  const L=S.locale==='zh'?1:0;
+  view.innerHTML=`<div class="arr">
+    <div class="pass" role="group" aria-label="${t('round')} ${S.round} · ${t('arrivedTag')}"><div class="stub"><span class="mono">${t('round')}</span><b>${z(S.round)}</b></div>
+      <div class="main"><div class="route" aria-hidden="true"><span class="track"></span><span class="flown" style="width:calc(100% - 18px)"></span>${Array.from({length:N-1},(_,k)=>`<i class="stop passed" style="left:${at(k)}"></i>`).join('')}
+        <span class="dest" style="border-color:var(--accent)">${illSVG(st.id)}</span><span class="dest-name">${t('arrivedTag')} · <span lang="ko">${esc(st.ko)}</span></span></div></div></div>
+    <div class="pc"><div class="pc-in">
+      <div class="scene">${illSVG(st.id)}<span class="ground"></span></div>
+      <div class="kick"><span class="mono">${t('stopNo').replace('{n}',z(m.stop+1))} · ${esc(st.city[L])}</span></div>
+      <h3>${esc(stopName(st))}<small><span lang="ko">${esc(st.ko)}</span> · ${esc(st.tag[L])}</small></h3>
+      <p class="blurb">${esc(st.blurb[L])}</p>
+      <div class="res"><div style="display:flex;flex-direction:column;gap:2px"><span class="mono">${t('firstTry')}</span><b>${m.firstGood} / ${m.total}</b></div>${starsHTML(m.stars)}</div>
+    </div>${ringSVG(z(m.stop+1),'STOP','arrRing',`ARRIVED · ${stopName(st).toUpperCase()} ·`)}</div>
+    <div class="next"><span class="disc">${illSVG(nx.id)}</span><span class="t"><span class="mono">${t('nextStop').replace('{n}',z((m.stop+1)%STOPS.length+1))}</span><b>${esc(stopName(nx))}</b><span lang="ko" style="font-size:12px;color:var(--muted)">${esc(nx.ko)}</span></span></div>
+    <div class="btns"><button class="btn ghost" id="retry">${m.stars<3?t('retry3'):t('flyAgain')}</button><button class="btn primary" id="nextFlight">${t('nextFlight')}</button></div>
   </div>`;
-  $('#more')?.addEventListener('click',()=>{ startSession(); render(); });
-  $('#toCam').onclick=()=>{ S.tab='camera'; render(); };
+  $('#retry').onclick=()=>{ startSession(S.lastIds); render(); };
+  $('#nextFlight').onclick=()=>{ S.stop=(m.stop+1)%STOPS.length; S.lastSummary=null; S.view='route'; render(); };
 }
 document.addEventListener('keydown',e=>{
-  if(S.tab!=='learn'||!S.session||$('#sheet').classList.contains('on')) return;
+  if(S.tab!=='learn'||S.view!=='session'||!S.session||$('#sheet').classList.contains('on')) return;
   const card=$('#stack .card:not(.behind)'); if(!card) return;
   const b=[...document.querySelectorAll('#stack .card.behind')].pop()||null;
   if(e.key==='ArrowRight'){e.preventDefault();act('right',card,b);}
