@@ -2,11 +2,12 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.2 |
-| 작성일 | 2026-10-07 (v1.2: 2026-10-20) |
-| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.6 |
+| 문서 버전 | v1.3 |
+| 작성일 | 2026-10-07 (v1.3: 2026-10-21) |
+| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.7 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
+| 변경 | v1.3 (2026-10-21): 회차(`Round`, `RoundPlanner`)와 여행 노선(`Trip`, 3.10), 카테고리 6개, 실제 발음·정거장 필드, Learn 화면(회차 티켓·도착·노선도, 7.2), 디자인 E 토큰과 라이트/다크(7.7), 콘텐츠 파이프라인의 정거장 데이터 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -39,7 +40,8 @@ korean_signboard/
 │  │     ├─ domain/
 │  │     │  ├─ dictionary/               # SignEntry, Translation, ImageAsset, Category
 │  │     │  ├─ matching/                 # Normalizer, Jamo, AhoCorasick, SignMatcher
-│  │     │  ├─ study/                    # Card, ReviewState, ReviewLog, Rating, StudySession
+│  │     │  ├─ study/                    # Card, ReviewState, ReviewLog, Rating, Round, RoundPlanner
+│  │     │  ├─ trip/                     # Stop, TripProgress, StarRule(여행 노선)
 │  │     │  ├─ interaction/              # CardInteraction(스와이프 상태 리듀서), UndoStack
 │  │     │  ├─ camera/                   # RecognizedLine, StableLineTracker, ViewMapping, LinePicker, PlateStyle, TextFit, OverlayPlanner
 │  │     │  ├─ similar/                  # SimilarSigns(글자 기준 후보 점수와 정렬)
@@ -99,7 +101,7 @@ korean_signboard/
 
 ```dart
 enum MatchType { category, brand, exact }
-enum Category { food, shopping, medical, living, transportStay, financePublic, franchise }
+enum Category { transit, info, food, medical, services, chain }   // PRD v0.7에서 6개로 통일
 enum EntrySource { curated, llm, user }
 enum ReviewStatus { reviewed, unreviewed }
 
@@ -116,6 +118,8 @@ final class SignEntry {
   final MatchType matchType;
   final Category category;
   final String romanization;
+  final String? pronunciation;      // 실제 발음(표기와 다를 때만). 예: "약꾹"
+  final String? stopId;             // 지역 카드면 정거장 id(3.10)
   final String sentenceKo;
   final Map<String, Translation> translations; // BCP-47 태그
   final List<String> imageIds;
@@ -169,29 +173,36 @@ final class Card {
   DateTime? streetAddedAt;  // 카메라에서 덱에 추가한 시각. null이 아니면 My Street에 속함
   DateTime updatedAt;
 }
-final class ReviewLog { String id; String entryId; Rating rating; DateTime reviewedAt; String sessionId; bool undone; }
+final class ReviewLog { String id; String entryId; Rating rating; DateTime reviewedAt; String roundId; bool undone; }
 final class ReviewState { String entryId; SrsPhase phase; double stability, difficulty; DateTime due; int reps, lapses; DateTime? lastReview; }
 ```
 
 **카드 지연 생성**: 내장 entry는 모두 처음부터 카테고리별 기본 덱에 속한다. `Card` 행은 처음으로 채점하거나, ☆를 누르거나, 덱에서 빼거나, 카메라에서 추가할 때 만든다. 행이 없는 entry는 `favorite=false, inDeck=true, archived=false`로 본다. 새 카드 후보는 학습 범위 안에서 ReviewState가 없고 `inDeck && !archived`인 entry이다.
 
-**StudySession**(불변 값 객체, 모든 연산이 새 인스턴스를 반환)
+**Round**(회차, 불변 값 객체, 모든 연산이 새 인스턴스를 반환. v1.2까지의 StudySession을 대체)
 
 | 필드 | 설명 |
 |---|---|
-| `id` | 세션 ID |
+| `id`, `no` | 회차 ID, 회차 번호(01, 02…) |
+| `stopId` | 이 회차의 정거장 |
 | `queue` | 남은 entryId 목록. 맨 앞이 현재 카드 |
+| `entryIds` | 처음에 뽑은 10장(Retry에 씀) |
 | `done` | 처리된 entryId 집합 |
-| `firstPass` | entryId → 첫 채점 결과(요약용) |
+| `firstPass` | entryId → 첫 채점 결과(별 계산용) |
 | `history` | 되돌리기 스택(최대 20) |
 
 | 연산 | 규칙 |
 |---|---|
-| `StudySession.plan(due, fresh, priority, newLimit)` | priority(퀴즈 오답 후 추가) → due(만기 오래된 순) → fresh(추가 순, newLimit개) |
 | `grade(rating, random)` | good: 맨 앞 제거, done에 추가. again: 맨 앞 제거, 남은 개수가 n일 때 `min(n, 3 + random.nextInt(3))` 위치에 다시 넣음(n = 0이면 바로 다시 맨 앞) |
 | `undo()` | history에서 꺼내 queue, done, firstPass를 복원 |
 | `isFinished` | queue가 비면 true |
-| `summary` | 처음에 맞힌 수, 다시 본 카드 수 |
+| `firstGood` | 처음 채점이 good인 수(별 계산, 도착 화면) |
+
+**RoundPlanner**(순수, PRD FR-SRS-02): `plan({scope, stops, currentStop, now, priority}) → List<entryId>(10장)`
+1. 후보 = 학습 범위(전체 / 교통·안내 / ★ / My Street) 안에서 `inDeck && !archived`인 entry.
+2. 순서: ① priority(퀴즈 오답 후 추가) ② 현재 정거장의 새 지역 카드 ③ 만기 복습(due ≤ now, 오래된 순) ④ 지나온 정거장의 새 지역 카드 ⑤ `stopId`가 없는 새 카드(추가 순).
+3. 앞에서부터 10장. 모자라면 이미 본 카드 중 due가 가까운 순으로 채운다(조기 복습). 그래도 0장이면 빈 목록(노선도에 "All caught up").
+4. `ROUND_SIZE = 10`은 상수다(설정 없음).
 
 ### 3.4 스와이프 상호작용 리듀서 (`CardInteraction`)
 
@@ -218,7 +229,7 @@ final class ReviewState { String entryId; SrsPhase phase; double stability, diff
 
 - 드래그 중 도장: `preGraded == again`이면 방향과 상관없이 "NEXT →"를 보여준다. 아니면 오른쪽 "GOT IT ✓", 왼쪽 "AGAIN ✕".
 - 세로 드래그는 이벤트를 만들지 않는다(FR-SWIPE-12).
-- 되돌리기: `UndoStack` 항목 = (session 스냅샷, 그 카드의 face와 preGraded, 무효화할 ReviewLog id). 아직 dismiss하지 않은 `back, again` 상태에서 ↺를 누르면 그 카드의 Again 기록을 무효화하고 `front, none`으로 돌아간다.
+- 되돌리기: `UndoStack` 항목 = (round 스냅샷, 그 카드의 face와 preGraded, 무효화할 ReviewLog id). 아직 dismiss하지 않은 `back, again` 상태에서 ↺를 누르면 그 카드의 Again 기록을 무효화하고 `front, none`으로 돌아간다.
 
 ### 3.5 카메라 (번역 덮어쓰기, PRD v0.6)
 
@@ -297,7 +308,8 @@ final class FrameResult { Duration timestamp; List<RecognizedLine> lines; Size i
 
 - `PackManifest.parse(json)`: 필수 필드, 버전 > 0, 경로 형식(`v{n}/…`, `..` 금지), sha256 형식을 검증한다.
 - `PackValidator`(빌드 도구와 앱이 공유):
-  - entry 필수 필드, 지원 로케일 번역 완비, id 중복, 키워드·별칭 충돌(서로 다른 entry가 같은 문자열을 가짐), `related`가 없는 id를 가리킴
+  - entry 필수 필드, 지원 로케일 번역 완비, id 중복, 키워드·별칭 충돌(서로 다른 entry가 같은 문자열을 가짐), `related`·`stop`이 없는 id를 가리킴
+  - 정거장: 40곳 순서·id 중복, 정거장마다 지역 카드 3장, 그림 파일 존재, 지역 카드 사진이 실사진(own·cc)인지(그린 간판 금지, PRD 9.2)
   - 이미지 참조 무결성
   - 라이선스 화이트리스트: `CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-2.0/3.0`, `CC-BY-SA-2.0/3.0`, `own`
 
@@ -308,6 +320,23 @@ Android Auto Backup은 앱 데이터가 **25MB를 넘으면 백업 자체를 건
 - 정책: backup 폴더 합계가 **15MB를 넘으면** 오래된 사진부터 local로 옮긴다. 나머지 10MB는 DB와 설정 몫이다.
 - 입력은 (파일 목록, 크기, 추가 시각), 출력은 옮길 파일 목록이다. 순수 함수로 테스트한다.
 - PRD FR-BACKUP-02 문구를 이 방식으로 바꾼다(PRD v0.3).
+
+### 3.10 여행 노선 (`Trip`, PRD FR-ROUTE, 순수)
+
+```dart
+final class Stop { String id; String region; Map<String,String> name; Map<String,String> tag, blurb, city; String illustration; } // 콘텐츠 팩
+final class TripProgress { int currentStop; int roundNo; int lap; Map<String,int> bestStars; }
+```
+
+| 연산 | 규칙 |
+|---|---|
+| `StarRule.of(firstGood, total)` | firstGood == total → 3, firstGood ≥ ceil(total × 0.8) → 2, 그 밖 → 1 |
+| `finishRound(round)` | `bestStars[stopId] = max(기존, 이번 별)`. 정거장은 바꾸지 않는다 |
+| `nextFlight()` | `currentStop = (currentStop + 1) % stops.length`. 0으로 돌아가면 `lap += 1`(2바퀴째 규칙은 O-13 확정 후) |
+| `retry(round)` | 같은 `entryIds`로 새 Round를 만든다(카드 순서는 다시 섞지 않음) |
+| `clearedCount`, `starSum` | 노선도 위쪽 요약 |
+
+- 노선도 좌표(지그재그, 지역 구분선)는 UI 계층에서 계산한다. core는 정거장 순서·상태(지남/현재/잠김)만 준다.
 
 ### 3.9 비슷한 간판 (`SimilarSigns`, PRD FR-SIMILAR, 순수)
 
@@ -361,8 +390,10 @@ abstract interface class StudyRepository {
   Future<void> appendLog(ReviewLog log);
   Future<void> markLogUndone(String logId);
   Future<List<ReviewLog>> logs(String entryId);
-  Future<void> saveSession(StudySession s);
-  Future<StudySession?> openSession();
+  Future<void> saveRound(Round r);
+  Future<Round?> openRound();
+  Future<TripProgress> trip();
+  Future<void> saveTrip(TripProgress t);
   Future<void> appendQuizLog(QuizLog log);
   Future<void> addUnknown(UnknownSign u);
   Future<List<UnknownSign>> unknowns();
@@ -418,10 +449,12 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 
 | 유스케이스 | 입력 → 출력 | 쓰는 포트 | 규칙과 실패 처리 | FR |
 |---|---|---|---|---|
-| `GetTodayOverview` | () → {dueCount, newCount} | Study, Settings, Clock | archived 제외, 학습 범위 필터 적용 | SRS-02·08 |
-| `StartStudySession` | (scope) → StudySession | Study, Settings, Clock, IdGen | 열린 세션이 있으면 그것을 반환(이어하기). 없으면 plan으로 만들고 저장 | SRS-02~04·07 |
-| `GradeCard` | (session, entryId, rating) → session′ | Study, Scheduler, Clock, IdGen, Random | 하나의 트랜잭션에서 로그 추가, 상태 갱신, 세션 저장. 상태가 없으면 initial부터 | SWIPE-07~09, SRS-01·06 |
-| `UndoLastGrade` | (session) → session′ | Study, Scheduler | 마지막 로그 undone=true → replay로 상태 재계산 → 세션 복원 | SWIPE-11 |
+| `StartRound` | (scope) → Round? | Study, Dictionary, Settings, Clock, IdGen | 열린 회차가 있으면 그것을 반환(이어하기). 없으면 RoundPlanner로 10장을 뽑고 `roundNo += 1` 후 저장. 0장이면 null | SRS-02~04·07·08, ROUTE-02 |
+| `FinishRound` | (round) → {stars, firstGood, stop, nextStop} | Study | StarRule로 별 계산, 최고 별 저장, 회차 닫기 | SRS-05, ROUTE-03·04 |
+| `RetryRound` / `NextFlight` | (round) → Round / () → TripProgress | Study, Clock, IdGen | Retry는 같은 entryIds로 새 회차. NextFlight는 정거장 +1(40 다음은 0) | ROUTE-05·08 |
+| `GetRouteMap` | () → {stops, current, bestStars, cleared, starSum, nextRound?} | Study, Dictionary | 노선도 화면용 | ROUTE-06 |
+| `GradeCard` | (round, entryId, rating) → round′ | Study, Scheduler, Clock, IdGen, Random | 하나의 트랜잭션에서 로그 추가, 상태 갱신, 회차 저장. 상태가 없으면 initial부터 | SWIPE-07~09, SRS-01·06 |
+| `UndoLastGrade` | (round) → round′ | Study, Scheduler | 마지막 로그 undone=true → replay로 상태 재계산 → 회차 복원 | SWIPE-11 |
 | `ToggleFavorite` | (entryId) → bool | Study, Clock | 카드 행이 없으면 만든다(지연 생성). 학습 화면과 카메라 상세 시트에서 같은 유스케이스를 쓴다 | SWIPE-13, OVERLAY-06 |
 | `ResolveSignText` | (raw) → Resolution? | MeaningResolver | 세션 캐시(LRU 200)를 먼저 확인 | CAM-04·05, DICT |
 | `AddSignToDeck` | (entryId, jpegBytes?, fromQuizWrong) → AddResult{added / photoAdded} | Study, ImageStore, Clock | `streetAddedAt`이 이미 있으면 사진만 추가(SRS 상태 유지). 없으면 설정하고 `inDeck=true`. fromQuizWrong이면 priority 큐에 등록 | DECK-03·04, QUIZ-04 |
@@ -464,7 +497,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 ### 6.3 DB: Drift
 
 - 파일: `<appDocuments>/db/ganpan.sqlite`. 백업 규칙에서 `db/` 디렉터리를 통째로 포함하기 위해 하위 폴더에 둔다.
-- 테이블: PRD 7.3의 `cards`, `review_states`, `review_logs`, `sessions`, `quiz_logs`, `unknown_signs`, `card_images`, `user_image_assets`, `settings`.
+- 테이블: PRD 7.3의 `cards`, `review_states`, `review_logs`, `sessions`(회차), `trip`, `stop_stars`, `quiz_logs`, `unknown_signs`, `card_images`, `user_image_assets`, `settings`.
 - 사전(entries)은 DB에 넣지 않는다. 활성 팩의 `entries.json`을 메모리로 올린다(수천 항목까지 충분). PRD 7.3의 `entries`, `entry_index`를 지운다(PRD v0.3).
 - 마이그레이션: `schemaVersion` + `MigrationStrategy`. 버전마다 마이그레이션 테스트를 둔다(drift_dev의 schema dump).
 - 테스트: `NativeDatabase.memory()`로 core의 `StudyRepository` 계약 테스트를 그대로 돌린다.
@@ -557,7 +590,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 ```
 /onboarding (첫 실행만)
 / (ShellRoute, 하단 탭)
- ├─ /learn            → /learn/session → /learn/summary
+ ├─ /learn            (현재 회차 스와이프) → /learn/arrive(도착) → /learn/route(노선도)
  ├─ /camera           (풀이/퀴즈 토글, 상세 시트·퀴즈 시트는 모달)
  ├─ /deck             → /deck/:deckId → /card/:entryId
  └─ /settings         → /settings/attribution, /settings/licenses, /settings/backup
@@ -565,9 +598,11 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 
 ### 7.2 Learn
 
-- **홈**: "Today" 카드(복습 n · 새 카드 n), Start 버튼, 학습 범위 선택(전체 / 덱 / ★)이 있다. 학습할 카드가 없으면 "All done. Go find signs!" 문구와 Camera 바로가기를 보여준다.
-- **세션**: 상단에 진행 바(남은 수), 가운데 `SwipeCardStack`, 하단에 ✕ ↺ ✓가 있다.
-- **요약**: 처음에 맞힌 수, 다시 본 카드 수, 내일 만기 수, "Continue"(새 카드 추가 학습)가 있다.
+- **회차 화면**(앱 시작 화면, 홈 없음): 상단 회차 티켓 = 왼쪽 주황 칸(회차 번호), 10칸 진행선과 비행기, 끝에 목적지 정거장 그림, ⚙(학습 범위 시트), 노선도 버튼. 가운데 `SwipeCardStack`(카드 높이 430px, 위 여백 30px), 하단 Again / ↺ / Got it ✈. 배경 아래쪽에 스카이라인.
+- **카드**: 앞면 = 엽서(에어메일 테두리, 사진, 카테고리 태그, 우표, "Spotted on your trip —" + 질문, ☆). 뒷면 = 비자 페이지(정답, How to say it, Say it here, 손글씨 메모 한 칸, 원형 도장). 뒷면 원칙은 PRD FR-SWIPE-02.
+- **도착 화면**: 티켓(진행선 끝까지 날아감), 엽서(정거장 그림, Stop 번호·도시, 이름·태그, 소개, 처음에 맞힌 수, 별), 원형 도장 "ARRIVED", 다음 정거장 미리보기, Retry / Next flight.
+- **노선도**: 위쪽 "Cleared n / 40" 막대와 ★ 합계, 지그재그 경로(지난 구간 실선, 앞 구간 점선), 지역 구분 띠, 정거장 원(그림, 번호, 이름, 한글, 지남 = ✓ + 별, 현재 = 비행기 배지 + "Next flight", 잠김 = 흐리게), 하단 고정 버튼 "Fly to …"(회차 n · 10 signs) / "Back to …". 열 때 현재 정거장으로 스크롤.
+- **정거장 그림**: 40곳 선화 SVG(프로토타입 `illSVG`)를 콘텐츠 팩 자산으로 옮긴다.
 
 ### 7.3 `SwipeCardStack` 위젯 (핵심)
 
@@ -614,16 +649,23 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 - 백업 상태 화면: Auto Backup 안내, 백업 포함 사진 수와 제외 사진 수.
 - 온보딩 3장: ① 거리에서 배우고 앱에서 복습 ② 언어 확인 ③ 카메라 권한은 Camera 탭에서 요청한다는 안내.
 
-### 7.7 디자인 토큰 (초안, 디자인 시안 후 확정)
+### 7.7 디자인 토큰 (디자인 E '간판 여권', PRD K10)
 
-| 토큰 | 값 |
-|---|---|
-| primary | 간판 네온 느낌의 진한 청록 `#0E7C86` |
-| good | `#2E9E5B` (+ ✓) |
-| again | `#E8833A` (+ ✕) |
-| favorite | `#F5B400` (★) |
-| 카드 | 모서리 20dp, 그림자 elevation 4, 이미지 비율 4:3 |
-| 한글 글꼴 | 시스템 기본(Noto Sans CJK) |
+| 토큰 | 라이트 | 다크 |
+|---|---|---|
+| 배경(그라운드) | G6 밝은 하늘 `#A9CFF2 → #DCEBF8 → #FCE6D4` 세로 그라데이션 | G2 노을 지평선 `#141B3A → #2E2550 → #6B3A6E → #C8576B → #F39A6B` + 도시 실루엣 |
+| 종이(카드·시트·패널) | `#FFFFFF`, 글자 `#14213D`, 보조 `#5D6B85`, 선 `#D5DEEA` | D1 밤 종이 `#1F2748`, 보조 면 `#29325A`, 글자 `#F1F3FA`, 보조 `#A9B2CE`, 선 `#3D4874` |
+| navy(잉크·주 버튼) | `#14213D` | 주 버튼은 흰 바탕 + `#14213D` 글자 |
+| accent(도장·Again·강조) | `#E8553A` | 같음 |
+| air(에어메일 파랑) | `#2A62C9` | `#8FB0FF` |
+| good / fav / gold(별) | `#0E9F6E` / `#E9A100` / `#F2C14E` | 같음 |
+| 카테고리(서울 지하철 노선색) | transit `#00A84D`, info `#0052A4`, food `#EF7C1C`, medical `#00A5DE`, services `#996CAC`, chain `#CD7C2F` | 같음 |
+| 장식 | 여권 지문 무늬(guilloche), 에어메일 줄무늬 테두리, 우표·원형 도장, 탑승권 진행선 | 같음(종이색만 바뀜) |
+| 글꼴 | 본문·제목 IBM Plex Sans KR, 라벨 IBM Plex Mono(대문자·자간), 메모 Nanum Pen Script. 한국어 학습 텍스트는 `Locale('ko')` 지정(9장) | 같음 |
+| 카드 | 엽서 비율, 높이 430dp, 테두리 6dp 에어메일 | 같음 |
+
+- 테마는 `MediaQuery.platformBrightness`를 따르고(`ThemeMode.system`), 토큰은 `ThemeExtension<GanpanTokens>` 하나에 모은다. 사진과 카메라 화면은 테마와 상관없이 그대로 둔다.
+- 골든 테스트는 라이트·다크 두 벌을 둔다(AC-49).
 
 ---
 
@@ -692,7 +734,8 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | Normalizer | NFC 결합, 공백·기호·라틴·숫자 제거, 빈 문자열 | 10 |
 | Jamo | 종성 없는 글자, 쌍자음, 비한글 통과, 편집거리 0/1/2 | 10 |
 | SignMatcher | 정확, 별칭, 브랜드 선행(GS25), 최장 일치, 뒤쪽 우선(행복분식), 복수 업종, 퍼지(새탁소), 2음절 퍼지 금지(붐식), exact 유형 부분 매칭 금지, 매칭 없음 | 30 |
-| StudySession | plan 순서(priority → due → fresh), newLimit, again 재삽입 3~5(남은 0/1/2/8장), undo 20회 한도, summary, 빈 세션 | 20 |
+| Round / RoundPlanner | 5단계 순서(AC-44), 10장 채우기(AC-45), 학습 범위 4종, 빈 회차, again 재삽입 3~5(남은 0/1/2/8장), undo 20회 한도, firstGood | 24 |
+| Trip / StarRule | 별 경계(10/9/8/7, AC-46), 최고 별 유지, Retry는 정거장 유지, NextFlight 40 → 0과 lap(AC-48), cleared·starSum | 12 |
 | CardInteraction | 3.4 표의 모든 행, 세로 드래그 무시, 도장 종류 | 15 |
 | ReviewScheduler 계약 | good 연속 증가, again 감소·lapses, replay 동등성, undone 무시 | 8 × 어댑터 2 |
 | StableLineTracker | 0.39s 미발생 / 0.4s 발생, 1회만 발생, IoU 0.49/0.5, 다수결이 바뀔 때만 TextChanged, 1s lost, 다중 트랙 | 15 |
@@ -711,13 +754,13 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | Drift 어댑터 | StudyRepository 계약 + 마이그레이션 | 계약 수 + 3 |
 | FilePackStore | 원자적 교체, staging 정리, active 손상 시 내장 팩으로 | 6 |
 | 위젯 | SwipeCardStack(7.3 테스트 항목), Learn 홈 빈 상태, Camera 권한 거부, 판 탭 → 상세/간단 시트, 원문 버튼, 모델 없음 배너, 비슷한 간판 탭, 퀴즈 시트, 설정 언어 즉시 전환 | 30 |
-| 골든 | 카드 앞뒤 × en/zh-Hans, 판(밝은·어두운 바탕, 두 줄) | 7 |
+| 골든 | 카드 앞뒤 × en/zh-Hans × 라이트/다크, 도착 화면, 노선도, 판(밝은·어두운 바탕, 두 줄) | 14 |
 | 통합(기기) | 첫 실행 오프라인(AC-25, AC-39), 세션 완주, 카메라(샘플 이미지 → 실제 ML Kit 인식 → 실제 번역 판), 덱 추가 후 세션 등장, 백업 복원(수동) | 7 |
 
 ### 10.4 TDD 작업 단위
 
 하나의 기능 단위마다 다음 순서를 따른다: 실패하는 테스트 작성 → 최소 구현 → 리팩터 → 커밋.
-- 커밋 메시지 예: `test: StudySession again 재삽입 위치`, `feat: StudySession.grade 재삽입 구현`.
+- 커밋 메시지 예: `test: Round again 재삽입 위치`, `feat: Round.grade 재삽입 구현`.
 
 ---
 
@@ -773,7 +816,8 @@ server/public/
 ## 12. 콘텐츠 파이프라인
 
 ```
-content/entries/*.yaml ─┐
+content/stops.yaml(40곳) + stops/*.svg ─┐
+content/entries/*.yaml ─┤
 content/images/images.yaml + 원본 이미지 ─┼─▶ dart run tools/bin/ganpan_content.dart build --version N
 content/eval/signs.csv ─┘          │
                                    ├─ 1. YAML 파싱 → SignEntry (core 모델)
@@ -801,6 +845,8 @@ content/eval/signs.csv ─┘          │
     zh-Hans: { label: 小吃店, meaning: "小吃店：卖炒年糕、紫菜包饭等简餐", sentence: "请给我打包一份炒年糕。" }
   images: [img_bunsik_01]
   related: [gimbap, tteokbokki]   # 선택. 비슷한 간판 ②단계
+  # pronunciation: 약꾹            # 선택. 표기와 소리가 다를 때만
+  # stop: myeongdong              # 선택. 지역 카드면 정거장 id
   # speechText: 지에스 이십오   # 라틴 문자·숫자가 섞인 키워드만
   reviewStatus: reviewed
 ```
