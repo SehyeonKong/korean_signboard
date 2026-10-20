@@ -2,11 +2,12 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.1 |
-| 작성일 | 2026-10-07 |
-| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.4, [DESIGN.md](DESIGN.md) v1.1 |
-| 변경 | v1.1 (2026-10-07): 음성 3단계 대체 작업 반영(D16, D19, D33~D34, D48, v1.2). 늘어난 작업량은 체크포인트 A·B의 여유일을 사용 |
-| 단위 | 1인, 1일 = 1 man-day (D01~D55 = v1.0 출시 준비 완료) |
+| 문서 버전 | v1.2 |
+| 작성일 | 2026-10-07 (v1.2: 2026-10-20) |
+| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.6, [DESIGN.md](DESIGN.md) v1.2 |
+| 변경 | v1.1 (2026-10-07): 음성 3단계 대체 작업 반영(D16, D19, D36~D37, D51, v1.2). 늘어난 작업량은 체크포인트 A·B의 여유일을 사용 |
+| 변경 | v1.2 (2026-10-20): 카메라 번역 덮어쓰기·온디바이스 번역·비슷한 간판으로 M2를 3일 늘림(D21~D38). 이후 일차는 모두 +3. 카드 이미지는 실사진만(D47) |
+| 단위 | 1인, 1일 = 1 man-day (D01~D58 = v1.0 출시 준비 완료) |
 
 ## 0. 진행 규칙
 
@@ -23,13 +24,13 @@
 |---|---|---|---|---|
 | M0 셋업 | D01~D05 | `dev/m0-setup` | 빈 앱이 실기기에서 실행되고 CI 통과 | |
 | M1 학습 | D06~D20 | `dev/m1-learning` | AC-01~12 | **A (D20)**: 스와이프 학습 실기기 데모 |
-| M2 카메라 | D21~D35 | `dev/m2-camera` | AC-13~18, 매칭 성공률 70% 이상 | **B (D35)**: 거리 간판 실시간 풀이 데모 |
-| M3 연결 | D36~D45 | `dev/m3-connect` | AC-19~24, 테스터 모집 시작 | |
-| M4 출시 준비 | D46~D55 | `dev/m4-release` | AC-25~30, 내부 테스트 트랙 업로드 | **C (D55)**: 비공개 테스트 시작 |
+| M2 카메라 | D21~D38 | `dev/m2-camera` | AC-13~18, AC-37~43, 매칭 성공률 70% 이상 | **B (D38)**: 거리 간판 실시간 번역 덮어쓰기 데모 |
+| M3 연결 | D39~D48 | `dev/m3-connect` | AC-19~24, 테스터 모집 시작 | |
+| M4 출시 준비 | D49~D58 | `dev/m4-release` | AC-25~30, 내부 테스트 트랙 업로드 | **C (D58)**: 비공개 테스트 시작 |
 | 비공개 테스트 | 달력 14일 이상 | `dev/hotfix-*` | 테스터 12명 이상 14일 연속, 크래시 없는 사용자 99% 이상 | |
 | v1.0 출시 | | | 프로덕션 출시 신청 → 심사 | |
-| v1.1 | D56~D70 | | 로그인·동기화 | |
-| v1.2 | D71~D80 | | LLM 하이브리드 | |
+| v1.1 | D59~D73 | | 로그인·동기화 | |
+| v1.2 | D74~D88 | | LLM 하이브리드 | |
 
 ## 2. 사용자 준비물
 
@@ -37,16 +38,16 @@
 |---|---|---|
 | D01 | Android 실기기(USB 디버깅 켬) | 카메라와 ML Kit 테스트에 필요하다. 에뮬레이터로는 거리 간판을 테스트할 수 없다 |
 | D17 전 | 앱 아이콘과 디자인 방향(색, 분위기) | 없으면 DESIGN 7.7의 초안 토큰으로 진행 |
-| D31 전 | Typecast 요금제와 생성 음성의 상업적 이용·표기 조건 확인(PRD O-09) | 팩 음성 생성 전에 필요 |
-| D31~D33 | 사전 200항목 초안 검토 | Claude가 초안 작성 |
-| D34 | 팩 음성 청취 검수(400클립, 잘못 읽은 것 표시) | 맥에서 재생하며 확인 |
-| D34 | zh-Hans 번역 검수자 | 검수 전 항목은 팩에 넣지 않음 |
-| D35 | Play 개발자 계정 등록($25) | 본인 확인에 며칠 걸릴 수 있어 일찍 시작 |
-| D44 | 직접 촬영한 간판 사진(선택) | CC 이미지가 부족한 항목 보충 |
-| D45 | 비공개 테스터 12명 이상 모집 시작 | 학교, 외국인 커뮤니티. Google 계정 이메일 필요 |
-| D49 | Cloudflare 무료 계정, 개인정보처리방침 운영자 이름과 문의 메일 | `wrangler login`은 사용자가 직접 |
+| D34 전 | Typecast 요금제와 생성 음성의 상업적 이용·표기 조건 확인(PRD O-09) | 팩 음성 생성 전에 필요 |
+| D34~D36 | 사전 200항목 초안 검토 | Claude가 초안 작성 |
+| D37 | 팩 음성 청취 검수(400클립, 잘못 읽은 것 표시) | 맥에서 재생하며 확인 |
+| D37 | zh-Hans 번역 검수자 | 검수 전 항목은 팩에 넣지 않음. 같은 검수자에게 zh 기계 번역 품질 평가(간판 문구 50개, PRD O-11)도 부탁 |
+| D38 | Play 개발자 계정 등록($25) | 본인 확인에 며칠 걸릴 수 있어 일찍 시작 |
+| D47 | 직접 촬영한 간판 사진(선택) | Claude가 실사진을 못 찾은 항목만 보충. 그린 간판으로 대체하지 않음 |
+| D48 | 비공개 테스터 12명 이상 모집 시작 | 학교, 외국인 커뮤니티. Google 계정 이메일 필요 |
+| D52 | Cloudflare 무료 계정, 개인정보처리방침 운영자 이름과 문의 메일 | `wrangler login`은 사용자가 직접 |
 | 출시 전 | Typecast API 키 재발급(채팅에 노출된 키 폐기, PRD O-10) | 새 키는 `.env.local`과 `wrangler secret put`에만 직접 입력 |
-| D53 | 업로드 키 비밀번호 | 채팅에 붙여넣지 말고 `key.properties`에 직접 입력 |
+| D56 | 업로드 키 비밀번호 | 채팅에 붙여넣지 말고 `key.properties`에 직접 입력 |
 
 ---
 
@@ -84,55 +85,58 @@
 | D19 | Learn 홈, 세션, 요약 화면 연결. 설정(하루 새 카드 수). 🧪 음성: `VoiceProfile`, `SpeechPlan`, `SpeakText`(1·3단계), `PackAudioSource`, `JustAudioPlayer`, `FlutterDeviceTts`, 🔊 상태와 자동 재생, "device voice" 알림. Semantics 액션 | AC-01·11·12, AC-31~33 📱 |
 | D20 | Claude가 사전 50항목 초안(en) 작성. 실기기 전체 점검, 버그 수정, 골든 테스트(카드 앞뒤 × en/zh) | **체크포인트 A: 스와이프 학습 데모 👤. M1 병합 확인 👤** |
 
-### M2 카메라 (D21~D35)
+### M2 카메라 (D21~D38)
 
 | 일차 | 작업 | 완료 조건 |
 |---|---|---|
 | D21 | `camera`, `google_mlkit_text_recognition`, `permission_handler` 추가(설치 승인 👤). 권한 설명 화면, 거부 처리, 프리뷰 화면, 생명주기(dispose와 재초기화) | AC-13 📱 |
-| D22 | `MlKitSignTextRecognizer`: NV21 → InputImage, 회전 계산, 백프레셔(busy + 150ms), 계측 로그 | 실기기에서 텍스트 블록 로그 확인 📱 |
-| D23 | 🧪 `RecognizedBlock`, `FrameResult`, `ViewMapping`(cover), 정규화(회전 후 크기) | 테스트 8개 |
-| D24 | 🧪 `DwellTracker`: IoU, 텍스트 동일성(자모 1), 다수결, 0.8초, 1회, 1초 lost | AC-14 단위 테스트 |
-| D25 | 🧪 `ResolveSignText`(LRU 캐시), `OverlayPicker`(상위 3개), 말풍선 배치 규칙 | |
-| D26 | 오버레이 레이어: 말풍선 위젯, 지수 이동 평균 보간, 페이드아웃, 가로·세로 대응. `ScriptedRecognizer`로 위젯 테스트 | AC-17 📱 |
-| D27 | 상세 시트(뒷면 정보, 🔊, ☆, 원문 → 키워드), "Not in our dictionary yet" 표시 | |
-| D28 | 플래시, 일시정지(프레임 고정 + 오버레이 유지), 2분 무조작 정지 | |
-| D29 | 성능 측정: 응시→표시 p90, OCR 처리량, 해상도 조정. ML Kit 번들과 Play 서비스 방식의 앱 크기 측정 → 결정 기록(NFR-SIZE-01) | AC-18 측정값 기록 📱 |
-| D30 | 🧪 평가 세트 형식(`signs.csv`), 평가 러너(`content/tools evaluate`), `baseline.json` | CI에서 평가 실행 |
-| D31 | 사전 확장 ①: 음식, 쇼핑, 의료·약국(약 60항목, en) — Claude 초안 | |
-| D32 | 사전 확장 ②: 생활 서비스, 교통·숙박, 금융·공공(약 60항목) | |
-| D33 | 사전 확장 ③: 나머지 업종과 프랜차이즈 50 → **200항목**. 사용자 검토 👤. 🧪 음성 생성 도구: Typecast Dart SDK(설치 승인 👤, attribution `api-page`/`claude-code`), `content/voice.json`, `index.json` 해시 비교, afconvert m4a 변환 | `validate` 통과 |
-| D34 | zh-Hans 번역 초안 → 검수 요청 👤. 200항목 음성 생성 → 청취 검수 요청 👤(잘못 읽은 항목은 `speechText`로 고쳐 재생성). 평가 세트 300건(실제 OCR 결과 수집 포함), 매칭 규칙 튜닝 | 성공률 70% 이상, 음성 400클립 |
-| D35 | 거리 실전 테스트(간판 30개 이상) 📱, 버그 수정 | **체크포인트 B: 실시간 풀이 데모 👤. M2 병합 확인 👤. Play 계정 등록 시작 👤** |
+| D22 | `MlKitSignTextRecognizer`: NV21 → InputImage, 회전 계산, 줄(TextLine) 단위 출력과 cornerPoints, 백프레셔(busy + 150ms), 계측 로그 | 실기기에서 줄 단위 로그 확인 📱 |
+| D23 | 🧪 `Quad`, `RecognizedLine`, `FrameResult`, `ViewMapping`(cover, 꼭짓점), 정규화(회전 후 크기) | 테스트 10개 |
+| D24 | 🧪 `StableLineTracker`: 줄 단위 추적, IoU, 텍스트 동일성(자모 1), 다수결과 TextChanged, 0.4초, 1회, 1초 lost | AC-14 단위 테스트 |
+| D25 | 🧪 `ResolveSignText`(LRU 캐시), `LinePicker`(한글 없음·2.5% 제외, 사전 먼저, 상위 10), `OverlayPlanner`(DESIGN 3.5 표 전체) | AC-37·38 단위 테스트 |
+| D26 | `google_mlkit_translation` 추가(설치 승인 👤). 🧪 `TextTranslator` 포트, `TableTranslator` 가짜, 계약 테스트 → `MlKitTextTranslator`(모델 관리, 직렬 큐), `TranslateLine`(LRU 500), `EnsureTranslationModel`(Wi-Fi만) | 실기기에서 ko→en, ko→zh 번역 로그, 모델 크기 실측 📱 |
+| D27 | 🧪 `PlateStyle`(중앙값, 대비 4.5 보정), `TextFit`(축소, 두 줄, 판 확장), `RingSampler`(NV21 고리 표본) | AC-40 단위 테스트 |
+| D28 | 판 레이어: `CustomPaint`로 회전 판 그리기, 꼭짓점 보간, 페이드아웃, 학습 간판 표시(📖, 밑줄), 원문 버튼, 출처 표기, 모델 없음 배너. `ScriptedRecognizer` 위젯 테스트 | AC-17·39·41·43 📱 |
+| D29 | 상세 시트(원문 → 키워드, 뒷면 정보, 🔊, ☆), 간단 시트(기계 번역, Machine translation 표시, Save for later 자리) | |
+| D30 | 🧪 `SimilarSigns`(DESIGN 3.9 ①~⑤, 6개, 정렬 고정), `FindSimilarSigns`(zh 사용자는 ko→en 한 번 더), 시트의 Similar signs 목록과 탭 이동. 콘텐츠 YAML `related` 필드와 검증 | AC-42 |
+| D31 | 플래시, 일시정지(프레임 고정 + 판 유지 + 줄 수 제한 해제), 2분 무조작 정지 | |
+| D32 | 성능 측정: 안정→판 표시 p90, 프레임당 번역 10줄 시간, OCR 처리량, 배터리 30분(NFR-BATT-01), 해상도 조정. ML Kit 인식 번들과 Play 서비스 방식의 앱 크기 측정 → 결정 기록(NFR-SIZE-01) | AC-18 측정값 기록 📱 |
+| D33 | 🧪 평가 세트 형식(`signs.csv`), 평가 러너(`content/tools evaluate`), `baseline.json` | CI에서 평가 실행 |
+| D34 | 사전 확장 ①: 음식, 쇼핑, 의료·약국(약 60항목, en) — Claude 초안 | |
+| D35 | 사전 확장 ②: 생활 서비스, 교통·숙박, 금융·공공(약 60항목) | |
+| D36 | 사전 확장 ③: 나머지 업종과 프랜차이즈 50 → **200항목**. 사용자 검토 👤. 🧪 음성 생성 도구: Typecast Dart SDK(설치 승인 👤, attribution `api-page`/`claude-code`), `content/voice.json`, `index.json` 해시 비교, afconvert m4a 변환 | `validate` 통과 |
+| D37 | zh-Hans 번역 초안 → 검수 요청 👤. 200항목 음성 생성 → 청취 검수 요청 👤(잘못 읽은 항목은 `speechText`로 고쳐 재생성). 평가 세트 300건(실제 OCR 결과 수집 포함), 매칭 규칙 튜닝 | 성공률 70% 이상, 음성 400클립 |
+| D38 | 거리 실전 테스트(간판 30개 이상, 판 깜빡임·잘못 덮음·기계 번역 오역 기록) 📱, 버그 수정 | **체크포인트 B: 실시간 번역 덮어쓰기 데모 👤. M2 병합 확인 👤. Play 계정 등록 시작 👤** |
 
-### M3 연결 (D36~D45)
-
-| 일차 | 작업 | 완료 조건 |
-|---|---|---|
-| D36 | 🧪 `ImageStore` 포트, 인메모리, `FileImageStore`(backup/local 폴더). `Cropper`(isolate, NV21 → JPEG 1024 q80) | 크롭 결과 크기 120KB 이하 |
-| D37 | 🧪 `AddSignToDeck`(중복이면 사진만 추가, streetAddedAt, 퀴즈 오답 우선). 상세 시트 버튼 연결 | AC-19·20 |
-| D38 | Deck 화면: Decks(카테고리 7 + My Street), ★, Unknown 탭, 덱 상세 그리드, 카드 상세(사진 목록, 덱 제외·복원) | |
-| D39 | 🧪 `QuizBuilder`(다른 카테고리, label 중복 없음), `BuildQuiz`, `AnswerQuiz`, quiz_logs | |
-| D40 | 퀴즈 UI: "?" 말풍선, 4지선다 시트, 정답 공개, 오답 후 추가 시 큐 맨 앞 | AC-21·22 📱 |
-| D41 | 🧪 `SaveUnknownSign`, `RematchUnknowns`. Unknown 탭 UI | AC-23 |
-| D42 | 카드 이미지 순환(사용자 사진 우선), 키워드 강조 박스(keywordBox), 이미지 없는 항목의 플레이스홀더 | |
-| D43 | 저작자 표시 화면, 오픈소스 라이선스, 카드 ⓘ. `PackValidator` 라이선스 화이트리스트(NC 거부) | AC-24 |
-| D44 | CC 이미지 수집과 `images.yaml` 작성(항목당 1장 이상, 저작자와 라이선스 기록). 부족한 항목 표시 → 직접 촬영 요청 👤 | 이미지 커버리지 보고 |
-| D45 | M3 회귀 테스트 📱, 버그 수정. **테스터 모집 공지 👤** | **M3 병합 확인 👤** |
-
-### M4 출시 준비 (D46~D55)
+### M3 연결 (D39~D48)
 
 | 일차 | 작업 | 완료 조건 |
 |---|---|---|
-| D46 | 🧪 `PackManifest.parse`(경로 순회 차단), `PackStore` 계약, `FilePackStore`(staging → rename → active, 손상 시 내장 팩) | 테스트 15개 이상 |
-| D47 | 🧪 `SyncContentPack`(하루 1회, minAppVersion, 데이터 절약, 해시 실패), `HttpContentPackSource`, 팩 교체 후 Rematch와 archived 처리 | AC-26·27 |
-| D48 | 콘텐츠 빌드 완성: cwebp(사전 빌드 바이너리, 설치 승인 👤), EXIF 제거, 음성 단계(5단계) 연결과 `reviewed` 검사, SHA-256, manifest, `server/public/packs`와 `app/assets/pack` 생성 | `build --release --version 1` 성공, 내장 음성 4MB 이하 |
-| D49 | `server/public`: `_headers`, `privacy`(en/zh-Hans/ko), `delete-account`(MVP 안내). `wrangler login`(사용자 👤) → **배포 확인 👤** → `wrangler deploy` | 앱에서 manifest 수신 확인 📱 |
-| D50 | Auto Backup 규칙 XML, 🧪 `BackupBudgetPolicy`와 `EnforceBackupBudget`, 백업 상태 화면. bmgr 복원 테스트 | AC-29 📱 |
-| D51 | 온보딩 3장, 설정 화면 완성(언어 즉시 전환, 응시 시간, 데이터 절약, 통계·진단 내보내기) | AC-28 |
-| D52 | 다국어 점검(zh-Hans 레이아웃, 한글 글꼴 locale 지정), 접근성(TalkBack, 글꼴 200%, 대비) | NFR-A11Y 📱 |
-| D53 | 릴리스 빌드: 업로드 키(`key.properties`, 저장소 밖), Play App Signing, targetSdk 확인, R8 규칙(ML Kit), AAB 크기 확인 | 설치 크기 60MB 이하 |
-| D54 | 스토어 등록정보(en, zh-Hans): "Ganpan: Learn Korean from Street Signs", 스크린샷, 기능 그래픽, Data safety, IARC, 정책 URL | 👤 검토 |
-| D55 | 전체 회귀(AC-01~30), 네트워크 로그 확인(AC-30), 비행기 모드 첫 실행(AC-25) → **내부 테스트 트랙 업로드 확인 👤** → 비공개 테스트 트랙에 테스터 등록 | **체크포인트 C. M4 병합 확인 👤** |
+| D39 | 🧪 `ImageStore` 포트, 인메모리, `FileImageStore`(backup/local 폴더). `Cropper`(isolate, NV21 → JPEG 1024 q80) | 크롭 결과 크기 120KB 이하 |
+| D40 | 🧪 `AddSignToDeck`(중복이면 사진만 추가, streetAddedAt, 퀴즈 오답 우선). 상세 시트 버튼 연결 | AC-19·20 |
+| D41 | Deck 화면: Decks(카테고리 7 + My Street), ★, Unknown 탭, 덱 상세 그리드, 카드 상세(사진 목록, 덱 제외·복원) | |
+| D42 | 🧪 `QuizBuilder`(다른 카테고리, label 중복 없음), `BuildQuiz`, `AnswerQuiz`, quiz_logs | |
+| D43 | 퀴즈 UI: 학습 간판 "?" 배지(판 덮어쓰기 끔), 4지선다 시트, 정답 공개, 오답 후 추가 시 큐 맨 앞 | AC-21·22 📱 |
+| D44 | 🧪 `SaveUnknownSign`, `RematchUnknowns`. Unknown 탭 UI | AC-23 |
+| D45 | 카드 이미지 순환(사용자 사진 우선), 키워드 강조 박스(keywordBox), 사진을 못 불러왔을 때의 플레이스홀더 | |
+| D46 | 저작자 표시 화면, 오픈소스 라이선스, 카드 ⓘ. `PackValidator` 라이선스 화이트리스트(NC 거부) | AC-24 |
+| D47 | Claude가 Wikimedia Commons 등에서 **실제 간판 사진** 수집, `images.yaml` 작성(항목당 1장 이상, 저작자와 라이선스 기록). 프로토타입의 그린 간판(SVG)은 쓰지 않는다(PRD 9.2). 위키미디어 API는 연속 요청 시 429가 나므로 간격을 둔다. 못 찾은 항목 표시 → 직접 촬영 요청 👤 | 이미지 커버리지 보고(사진 없는 항목은 팩 제외) |
+| D48 | M3 회귀 테스트 📱, 버그 수정. **테스터 모집 공지 👤** | **M3 병합 확인 👤** |
+
+### M4 출시 준비 (D49~D58)
+
+| 일차 | 작업 | 완료 조건 |
+|---|---|---|
+| D49 | 🧪 `PackManifest.parse`(경로 순회 차단), `PackStore` 계약, `FilePackStore`(staging → rename → active, 손상 시 내장 팩) | 테스트 15개 이상 |
+| D50 | 🧪 `SyncContentPack`(하루 1회, minAppVersion, 데이터 절약, 해시 실패), `HttpContentPackSource`, 팩 교체 후 Rematch와 archived 처리 | AC-26·27 |
+| D51 | 콘텐츠 빌드 완성: cwebp(사전 빌드 바이너리, 설치 승인 👤), EXIF 제거, 음성 단계(5단계) 연결과 `reviewed` 검사, SHA-256, manifest, `server/public/packs`와 `app/assets/pack` 생성 | `build --release --version 1` 성공, 내장 음성 4MB 이하 |
+| D52 | `server/public`: `_headers`, `privacy`(en/zh-Hans/ko), `delete-account`(MVP 안내). `wrangler login`(사용자 👤) → **배포 확인 👤** → `wrangler deploy` | 앱에서 manifest 수신 확인 📱 |
+| D53 | Auto Backup 규칙 XML, 🧪 `BackupBudgetPolicy`와 `EnforceBackupBudget`, 백업 상태 화면. bmgr 복원 테스트 | AC-29 📱 |
+| D54 | 온보딩 3장, 설정 화면 완성(언어 즉시 전환, 안정 시간, 번역 모델 관리, 데이터 절약, 통계·진단 내보내기) | AC-28 |
+| D55 | 다국어 점검(zh-Hans 레이아웃, 한글 글꼴 locale 지정), 접근성(TalkBack, 글꼴 200%, 대비) | NFR-A11Y 📱 |
+| D56 | 릴리스 빌드: 업로드 키(`key.properties`, 저장소 밖), Play App Signing, targetSdk 확인, R8 규칙(ML Kit), AAB 크기 확인 | 설치 크기 60MB 이하 |
+| D57 | 스토어 등록정보(en, zh-Hans): "Ganpan: Learn Korean from Street Signs", 스크린샷, 기능 그래픽, Data safety, IARC, 정책 URL | 👤 검토 |
+| D58 | 전체 회귀(AC-01~30, AC-37~43), 네트워크 로그 확인(AC-30), 비행기 모드 첫 실행(AC-25) → **내부 테스트 트랙 업로드 확인 👤** → 비공개 테스트 트랙에 테스터 등록 | **체크포인트 C. M4 병합 확인 👤** |
 
 ### 비공개 테스트 (달력 14일 이상)
 
@@ -145,7 +149,7 @@
 
 ## 4. 이후 버전 개요
 
-### v1.1 로그인·동기화 (D56~D70, 약 15일)
+### v1.1 로그인·동기화 (D59~D73, 약 15일)
 
 | 묶음 | 내용 |
 |---|---|
@@ -154,7 +158,7 @@
 | 동기화(5일) | 🧪 로그 합집합, 카드 LWW, server_seq 증분 pull. 앱: `HttpSyncGateway`, 게스트 데이터 첫 업로드, 백그라운드 동기화 시점(앱 시작과 세션 종료) |
 | 출시 작업(3일) | Data safety 갱신, 계정 삭제 웹 페이지, 개인정보처리방침 개정, 회귀 테스트 |
 
-### v1.2 LLM 하이브리드 + 음성 2단계 (D71~D85, 약 15일)
+### v1.2 LLM 하이브리드 + 음성 2단계 (D74~D88, 약 15일)
 
 | 묶음 | 내용 |
 |---|---|
@@ -168,5 +172,5 @@
 
 ## 5. 위험 대응 일정 여유
 
-- 체크포인트마다 하루씩 여유를 둔다. 일정이 밀리면 **S 우선순위 FR**(FR-SWIPE-14·15, FR-CAM-07·08, FR-OVERLAY-06, FR-DECK-06·07, FR-SRS-08, FR-SET-03, FR-CONTENT-05)을 v1.0.x로 미룬다.
-- M2에서 OCR 품질이 기준(70%)에 못 미치면 D34~D35를 튜닝에 쓰고, 정지 프레임 재인식과 텍스트 직접 검색을 M3 앞에 넣는다.
+- 체크포인트마다 하루씩 여유를 둔다. 일정이 밀리면 **S 우선순위 FR**(FR-SWIPE-14·15, FR-CAM-07·08, FR-MT-06, FR-SIMILAR-05, FR-DECK-06·07, FR-SRS-08, FR-SET-03, FR-CONTENT-05)을 v1.0.x로 미룬다.
+- M2에서 OCR 품질이 기준(70%)에 못 미치면 D37~D38를 튜닝에 쓰고, 정지 프레임 재인식과 텍스트 직접 검색을 M3 앞에 넣는다.
