@@ -2,8 +2,8 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.6 |
-| 작성일 | 2026-10-07 (v1.6: 2026-10-21) |
+| 문서 버전 | v1.7 |
+| 작성일 | 2026-10-07 (v1.7: 2026-10-21) |
 | 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
@@ -13,6 +13,7 @@
 | 변경 | v1.4 (2026-10-21): 첫 실행 안내와 방문 경험 — `VisitExperience`, RoundPlanner의 기본 표지 규칙(3.3), `ApplyVisitExperience`·`CompleteOnboarding`(5장), 안내 화면(7.6), `basic` 필드 |
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
+| 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -178,7 +179,7 @@ SignMatcher.match(String raw) → MatchResult?   // (entry, kind, matchedText, s
 enum Rating { again, good }
 enum SrsPhase { fresh, learning, review, relearning }
 
-final class Card {
+final class StudyCard {        // Flutter의 Card 위젯과 이름이 겹치지 않게(v1.7)
   String entryId;
   bool favorite;
   bool inDeck;              // false = 사용자가 덱에서 뺌(FR-DECK-06)
@@ -187,7 +188,7 @@ final class Card {
   DateTime updatedAt;
 }
 final class ReviewLog { String id; String entryId; Rating rating; DateTime reviewedAt; String roundId; bool undone; }
-final class ReviewState { String entryId; SrsPhase phase; double stability, difficulty; DateTime due; int reps, lapses; DateTime? lastReview; }
+final class ReviewState { String entryId; SrsPhase phase; double? stability, difficulty; int? step; DateTime due; int reps, lapses; DateTime? lastReview; }  // step = FSRS learning 단계
 ```
 
 **카드 지연 생성**: 내장 entry는 모두 처음부터 카테고리별 기본 덱에 속한다. `Card` 행은 처음으로 채점하거나, ☆를 누르거나, 덱에서 빼거나, 카메라에서 추가할 때 만든다. 행이 없는 entry는 `favorite=false, inDeck=true, archived=false`로 본다. 새 카드 후보는 학습 범위 안에서 ReviewState가 없고 `inDeck && !archived`인 entry이다.
@@ -215,7 +216,8 @@ final class ReviewState { String entryId; SrsPhase phase; double stability, diff
 1. 후보 = 학습 범위 안에서 `inDeck && !archived`인 entry. 범위는 `sealed class StudyScope = All | Essentials | Category(id) | Favorites | MyStreet`이다. `Essentials`는 `catalog`에서 `essential`인 카테고리의 합집합이다.
 2. 순서: ① priority(퀴즈 오답 후 추가) ② 현재 정거장의 새 지역 카드 ③ 만기 복습(due ≤ now, 오래된 순) ④ 지나온 정거장의 새 지역 카드 ⑤ `stopId`가 없는 새 카드(추가 순).
 2a. 범위가 `All`이 아니면 ⑤ 뒤에 ⑥ 아직 안 간 정거장의 새 지역 카드(order 순)를 붙인다(고른 범위가 비지 않게, PRD FR-SRS-08).
-3. 앞에서부터 10장. 모자라면 이미 본 카드 중 due가 가까운 순으로 채운다(조기 복습). 그래도 0장이면 빈 목록(노선도에 "All caught up").
+3. 앞에서부터 10장. 1~9장이면 **이미 채점한 카드(reps > 0)** 중 due가 가까운 순으로 채운다(조기 복습). 0장이면 조기 복습 없이 빈 목록(노선도에 "All caught up", 프로토타입과 같음). '이미 앎'으로 시작해 한 번도 채점하지 않은 카드는 만기 전에 꺼내지 않는다(AC-52).
+   - `Round.grade(rating, nextInt)`: domain은 포트를 import하지 않으므로 `RandomSource.nextInt`를 함수로 받는다.
 4. `ROUND_SIZE = 10`은 상수다(설정 없음).
 5. **방문 경험**(`enum VisitExperience { first, once, repeat }`, 답 없음 = `once`)으로 새 카드 순서를 조정한다(PRD FR-ONBOARD-04).
    - `first`: 2의 ④⑤에서 `basic` 카드를 먼저 모아 ③ 바로 뒤에 둔다 → ① → ② → ③ → 기본 표지(④⑤에서) → ④ 나머지 → ⑤ 나머지.
@@ -330,7 +332,8 @@ final class FrameResult { Duration timestamp; List<RecognizedLine> lines; Size i
   - 카테고리: id·order 중복, 없는 카테고리를 가리키는 entry, 색 대비(라이트 `#FFFFFF`·다크 `#1F2748` 위 3:1 이상), 지원 로케일 이름 누락(PRD FR-CAT-04)
   - 정거장: 40곳 순서·id 중복, 정거장마다 지역 카드 3장(사진이 끝내 없을 때 1~3장 허용할지는 미정, PRD O-16), 그림 파일 존재, 지역 카드 사진이 실사진(own·cc)인지(그린 간판 금지, PRD 9.2)
   - 이미지 참조 무결성
-  - 라이선스 화이트리스트: `CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-2.0/3.0`, `CC-BY-SA-2.0/3.0`, `own`
+  - 라이선스 화이트리스트: `CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-2.0/3.0`, `CC-BY-SA-2.0/3.0`, `PD`(퍼블릭 도메인), `own`
+  - 이미지 id는 항목마다 따로 둔다(`img_<entry>_<n>`). 한 사진을 두 항목이 다른 키워드 상자로 쓸 수 있다(예: 출발·도착 전광판)
 
 ### 3.8 백업 예산 (`BackupBudgetPolicy`)
 
@@ -373,6 +376,8 @@ final class StopCatalog {            // 활성 팩의 stops.json. 팩이 바뀔 
 }
 final class StopRecord { int bestStars; DateTime? clearedAt; DateTime firstSeenAt; DateTime? visitedAt; }
 final class TripProgress { String currentStopId; int roundNo; DateTime? completedAt; Map<String,StopRecord> records; }
+// TripProgress.begin(catalog, now): 여행 시작 때 모든 정거장에 같은 시각의 빈 기록(별 0)을 만든다.
+// isNew = 아직 들르지 않았고 firstSeenAt이 그 시작 시각보다 늦은 정거장(이후 팩에 생긴 정거장만 NEW, v1.7)
 ```
 
 | 연산 | 규칙 |
@@ -411,6 +416,8 @@ abstract interface class RandomSource { int nextInt(int max); }
 abstract interface class DictionaryRepository {
   Future<List<SignEntry>> all();
   Future<SignEntry?> byId(String id);
+  Future<CategoryCatalog> categories();      // 팩 categories.json
+  Future<StopCatalog> stops();               // 팩 stops.json
   Future<ImageAsset?> image(String id);
   Stream<int> packVersionChanges();          // 팩 교체 알림
 }
@@ -442,6 +449,7 @@ abstract interface class StudyRepository {
 abstract interface class ReviewScheduler {
   ReviewState initial(String entryId, DateTime now);
   ReviewState next(ReviewState s, Rating r, DateTime now);
+  ReviewState assumeKnown(String entryId, DateTime now, Duration interval); // '이미 앎'(방문 경험 repeat)
   // 기록으로 상태를 다시 만든다. undone 기록은 건너뛴다(기본 구현은 fold)
   ReviewState replay(String entryId, List<ReviewLog> logs, DateTime createdAt);
 }
@@ -490,6 +498,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | 유스케이스 | 입력 → 출력 | 쓰는 포트 | 규칙과 실패 처리 | FR |
 |---|---|---|---|---|
 | `StartRound` | (scope) → Round? | Study, Dictionary, Settings, Clock, IdGen | 열린 회차가 있으면 그것을 반환(이어하기). 없으면 RoundPlanner로 10장을 뽑고 `roundNo += 1` 후 저장. 0장이면 null | SRS-02~04·07·08, ROUTE-02 |
+| `SetVisitExperience` | (visit) → 바꾼 카드 수 | Study(profile) | 설정 → Trips to Korea. 답만 바꾸고(안내 완료 시각 유지) `ApplyVisitExperience` | ONBOARD-03·05 |
 | `CompleteOnboarding` | (visit?) → () | Study(profile), Clock | `onboarded_at` 기록, 방문 경험 저장 후 `ApplyVisitExperience`. 건너뛰면 visit = null | ONBOARD-01·02 |
 | `ApplyVisitExperience` | (visit) → 바꾼 카드 수 | Study, Dictionary, Scheduler, Clock | `repeat`일 때만: ReviewState가 없고 `stopId`가 없는 `basic` 카드에 '이미 앎' 상태를 만든다(phase review, due = now + 7일, 복습 기록은 남기지 않음). 다른 값은 저장만 한다. 이미 있는 상태는 건드리지 않는다 | ONBOARD-04·05 |
 | `FinishRound` | (round) → {stars, firstGood, stop, nextStop} | Study | StarRule로 별 계산, 최고 별 저장, 회차 닫기 | SRS-05, ROUTE-03·04 |
@@ -634,7 +643,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 ```
 /onboarding (첫 실행만)
 / (ShellRoute, 하단 탭)
- ├─ /learn            (현재 회차 스와이프) → /learn/arrive(도착) → /learn/route(노선도)
+ ├─ /learn            회차 → 도착 → 노선도. 경로가 아니라 `LearnController` 상태(`LearnView`)로 전환한다(뒤로 가기 스택 없음, v1.7)
  ├─ /camera           (풀이/퀴즈 토글, 상세 시트·퀴즈 시트는 모달)
  ├─ /deck             → /deck/:deckId → /card/:entryId
  └─ /settings         → /settings/attribution, /settings/licenses, /settings/backup
@@ -710,9 +719,9 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | accent(도장·Again·강조) | `#E8553A` | 같음 |
 | air(에어메일 파랑) | `#2A62C9` | `#8FB0FF` |
 | good / fav / gold(별) | `#0E9F6E` / `#E9A100` / `#F2C14E` | 같음 |
-| 카테고리 색 | **팩 `categories.json`의 `color.light`** (MVP: transit `#00A84D`, info `#0052A4`, food `#EF7C1C`, medical `#00A5DE`, services `#996CAC`, chain `#CD7C2F`, 서울 지하철 노선색) | **`color.dark`** (MVP: `#2EC16F`, `#6E9EEB`, `#F59A4A`, `#3DC0EE`, `#C29BD3`, `#E49C58`) |
+| 카테고리 색 | **팩 `categories.json`의 `color.light`** (MVP: transit `#00A84D`, info `#0052A4`, food `#E97310`, medical `#009FD6`, services `#996CAC`, chain `#CD7C2F`, 서울 지하철 노선색. food·medical은 흰 바탕 대비 3:1을 맞추려고 원래 노선색(#EF7C1C 2.77, #00A5DE 2.82)보다 조금 어둡게) | **`color.dark`** (MVP: `#2EC16F`, `#6E9EEB`, `#F59A4A`, `#3DC0EE`, `#C29BD3`, `#E49C58`) |
 | 장식 | 여권 지문 무늬(guilloche), 에어메일 줄무늬 테두리, 우표·원형 도장, 탑승권 진행선 | 같음(종이색만 바뀜) |
-| 글꼴 | 본문·제목 IBM Plex Sans KR, 라벨 IBM Plex Mono(대문자·자간), 메모 Nanum Pen Script. 한국어 학습 텍스트는 `Locale('ko')` 지정(9장) | 같음 |
+| 글꼴 | 본문·제목 IBM Plex Sans KR(Regular·Bold 번들), 라벨 IBM Plex Mono(대문자·자간, 한글은 Plex KR로 대체), 손글씨 Nanum Pen Script(영어 문구용 라틴 부분집합). zh UI의 간체자는 기기 글꼴로 대체. 한국어 학습 텍스트는 `Locale('ko')` 지정(9장) | 같음 |
 | 카드 | 엽서 비율, 높이 430dp, 테두리 6dp 에어메일 | 같음 |
 
 - **앱 아이콘**(PRD O-02, 시안 2 '단어장 여권'): `design/app-icon/`에 적응형 아이콘 레이어 `background.svg`(하늘색 `#A9CFF2`), `foreground.svg`(남색 수첩·금색 '가'·주황 끈, 66dp 안전 영역 안으로 86% 축소), `monochrome.svg`(Android 13+ 테마 아이콘, 무늬는 뚫린 모양), 미리보기 `icon.svg`, 스토어용 `play-store-512.png`(512×512). '가'는 IBM Plex Sans KR Bold 윤곽을 경로(path)로 바꿔 글꼴 없이도 같은 모양이다. 앱에는 수동 `mipmap-anydpi-v26/ic_launcher.xml`(배경 = 색 리소스, 전경·단색 = 밀도별 PNG)로 넣었다(D03, 새 도구 없음). SVG를 고치면 PNG를 다시 렌더링한다.
@@ -755,7 +764,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | 도메인·유스케이스 단위 | `packages/ganpan_core/test` | `package:test` | 가장 많음 | CI (Linux) |
 | 포트 계약 | `ganpan_core/test/contracts` (인메모리), `app/test/adapters` (Drift 등 같은 계약 재사용) | test, flutter_test | 포트마다 | CI |
 | 위젯 | `app/test/ui` | flutter_test, 가짜 프로바이더 덮어쓰기 | 화면별 | CI |
-| 골든 | `app/test/golden` | `matchesGoldenFile` | 카드 앞뒤 × 로케일 | CI (Linux에서만 갱신) |
+| 골든 | `app/test/golden` | `matchesGoldenFile` | 카드 앞뒤 × 로케일 × 테마, 도착, 노선도 | 로컬 macOS(태그 `golden`) |
 | 평가 세트 | `content/tools/test` | test (core 매칭기) | 300건 이상, 성공률 기준선 | CI |
 | 기기 통합 | `app/integration_test` | integration_test | 핵심 흐름 | 실기기·에뮬레이터 수동 |
 | 서버 | `server/test` | vitest (`@cloudflare/vitest-pool-workers`) | v1.1부터 | CI |
@@ -905,6 +914,7 @@ content/eval/signs.csv ─┘          │
   reviewStatus: reviewed
 ```
 
+- 개발용: `dart run bin/ganpan_content.dart build --out ../../app/assets/pack`은 1·2·7·8단계만 한다(이미지 원본 그대로, 음성은 있는 클립만, 해시·manifest 없음). 검사는 YAML 형식 → core `PackValidator` 순서이고 경고(지역 카드 수 등)는 빌드를 막지 않는다(M1).
 - `cwebp`는 이 맥(Intel)에서 brew가 소스 빌드로 빠질 수 있으므로 Google의 사전 빌드 libwebp 바이너리를 쓴다. 경로는 `CWEBP` 환경변수로 받는다.
 - 평가 기준선은 `content/eval/baseline.json`에 성공률을 기록한다. 기준선보다 떨어지면 실패한다. 기준선은 의도적으로 갱신할 때만 바꾼다.
 
@@ -923,7 +933,7 @@ jobs:
 ```
 
 - private 저장소 무료 한도(월 2,000분, Linux)를 고려해 macOS 러너는 쓰지 않는다. APK와 AAB 빌드는 로컬에서 한다.
-- 골든 파일은 CI(Linux) 렌더링 기준으로 둔다. 로컬(macOS)에서는 골든 테스트를 `--exclude-tags golden`으로 건너뛰고, 갱신은 CI 아티팩트로 한다.
+- 골든 기준 이미지는 macOS에서 만든다(`flutter test --update-goldens --tags golden`). 글꼴 렌더링이 달라 CI(Linux)는 `--exclude-tags golden`으로 건너뛴다. 테스트 환경에는 시스템 대체 글꼴이 없어 간체자 확인용으로 macOS 유니코드 글꼴을 테스트에서만 대체 글꼴로 쓴다(v1.7).
 
 ---
 
