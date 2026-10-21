@@ -8,6 +8,7 @@ import '../common/paper.dart';
 import '../common/tokens.dart';
 import '../common/typography.dart';
 import '../providers.dart';
+import '../route/stop_view.dart';
 import 'learn_controller.dart';
 import 'widgets/card_faces.dart';
 import 'widgets/round_ticket.dart';
@@ -91,13 +92,18 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       child: Column(children: [
-        RoundTicket(
-          roundNo: round.no,
-          total: s.total,
-          done: s.doneCount,
-          destination: null,
-          destinationKo: null,
-        ),
+        Consumer(builder: (context, ref, _) {
+          final stop = ref.watch(stopViewProvider(round.stopId)).value;
+          final tag = Localizations.localeOf(context).toLanguageTag();
+          return RoundTicket(
+            roundNo: round.no,
+            total: s.total,
+            done: s.doneCount,
+            destination: stop?.stop.nameFor(tag),
+            destinationKo: stop?.stop.name['ko'],
+            illustration: stop?.svg,
+          );
+        }),
         const SizedBox(height: 30),
         Expanded(
           child: Align(

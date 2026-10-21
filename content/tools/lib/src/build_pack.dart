@@ -1,3 +1,6 @@
+import 'package:ganpan_core/ganpan_core.dart' show EntryAudio;
+
+import 'pack_models.dart';
 import 'schema.dart';
 import 'validate.dart';
 
@@ -12,14 +15,14 @@ final class PackOutput {
 /// 개발용 내장 팩 빌드(설계서 12장의 1·2·7·8단계만). 이미지 변환·음성 생성·해시는 D57.
 /// [audioFiles]는 content/audio/ 안의 파일 이름. 검사에 실패하면 StateError.
 PackOutput buildPack(ContentSource src, {required Set<String> audioFiles, required int version}) {
-  final issues = validateContent(src);
+  final issues = validateContent(src).where((i) => !i.warning).toList();
   if (issues.isNotEmpty) throw StateError('검사 실패:\n${issues.join('\n')}');
 
   final copies = <String, String>{};
   final entries = <Object?>[];
   for (final doc in src.entryFiles.values) {
     for (final raw in (doc as List?) ?? const []) {
-      final e = _plain(raw)! as Map<String, Object?>;
+      final e = plain(raw)! as Map<String, Object?>;
       final id = e['id']! as String;
       String? clip(String kind) {
         final name = '${id}_$kind.m4a';
@@ -28,32 +31,13 @@ PackOutput buildPack(ContentSource src, {required Set<String> audioFiles, requir
         return 'audio/$name';
       }
 
-      entries.add({
-        'id': id,
-        'keyword': e['keyword'],
-        'aliases': e['aliases'],
-        'matchType': e['matchType'],
-        'category': e['category'],
-        'romanization': e['romanization'],
-        'pronunciation': e['pronunciation'],
-        'stop': e['stop'],
-        'basic': e['basic'] ?? false,
-        'sentenceKo': e['sentenceKo'],
-        'translations': e['translations'],
-        'imageIds': e['images'],
-        'related': e['related'] ?? const <String>[],
-        'speechText': e['speechText'],
-        'audio': {'keyword': clip('kw'), 'sentence': clip('ko')},
-        'source': e['source'] ?? 'curated',
-        'reviewStatus': e['reviewStatus'],
-        'updatedInPack': version,
-      });
+      entries.add(entryJson(e, version: version, audio: EntryAudio(keyword: clip('kw'), sentence: clip('ko'))));
     }
   }
 
   final images = <Object?>[];
   for (final raw in (src.images as List?) ?? const []) {
-    final m = _plain(raw)! as Map<String, Object?>;
+    final m = plain(raw)! as Map<String, Object?>;
     final file = m['file']! as String;
     copies['images/$file'] = 'images/$file';
     final license = Schema.licenses[m['license']]!;
@@ -70,16 +54,16 @@ PackOutput buildPack(ContentSource src, {required Set<String> audioFiles, requir
     });
   }
 
+  final stops = plain(src.stops) as Map<String, Object?>?;
+  for (final s in (stops?['stops'] as List?) ?? const []) {
+    final ill = (s! as Map)['illustration'];
+    if (ill is String) copies[ill] = ill;
+  }
+
   return PackOutput({
     'entries.json': {'version': version, 'entries': entries},
-    'categories.json': {'categories': _plain(src.categories)},
+    'categories.json': {'categories': plain(src.categories)},
     'images.json': {'images': images},
+    'stops.json': ?stops,
   }, copies);
 }
-
-/// yaml 노드 → 일반 Map·List.
-Object? _plain(Object? v) => switch (v) {
-      final Map<dynamic, dynamic> m => {for (final e in m.entries) '${e.key}': _plain(e.value)},
-      final List<dynamic> l => [for (final x in l) _plain(x)],
-      _ => v,
-    };

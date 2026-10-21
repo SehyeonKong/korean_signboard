@@ -26,6 +26,7 @@ List<Override> bootstrap() {
     dictionaryProvider.overrideWithValue(dictionary),
     reviewSchedulerProvider.overrideWithValue(FsrsReviewScheduler()),
     packLocatorProvider.overrideWithValue(dictionary.locate),
+    packTextProvider.overrideWithValue(dictionary.readText),
     speechSourceProvider.overrideWithValue(PackAudioSource(dictionary, dictionary.locate)),
     audioPlayerProvider.overrideWithValue(JustAudioPlayer()),
     deviceTtsProvider.overrideWithValue(FlutterDeviceTts()),

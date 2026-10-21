@@ -29,6 +29,7 @@ List<Override> testOverrides({
     dictionaryProvider.overrideWithValue(dict),
     reviewSchedulerProvider.overrideWithValue(FixedIntervalScheduler()),
     packLocatorProvider.overrideWithValue(dict.locate),
+    packTextProvider.overrideWithValue(dict.readText),
     speechSourceProvider.overrideWithValue(PackAudioSource(dict, dict.locate)),
     audioPlayerProvider.overrideWithValue(player ?? RecordingPlayer()),
     deviceTtsProvider.overrideWithValue(tts ?? RecordingTts()),

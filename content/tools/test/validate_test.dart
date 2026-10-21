@@ -8,13 +8,13 @@ const _categories = '''
   kind: place
   essential: false
   name: { en: Food, zh-Hans: 餐饮 }
-  color: { light: "#EF7C1C", dark: "#F59A4A" }
+  color: { light: "#E97310", dark: "#F59A4A" }
 - id: medical
   order: 400
   kind: place
   essential: true
   name: { en: Medical, zh-Hans: 医疗 }
-  color: { light: "#00A5DE", dark: "#3DC0EE" }
+  color: { light: "#009FD6", dark: "#3DC0EE" }
 ''';
 
 const _bunsik = '''
@@ -153,7 +153,7 @@ void main() {
     });
 
     test('색은 #RRGGBB', () {
-      final bad = _categories.replaceFirst('"#00A5DE"', 'blue');
+      final bad = _categories.replaceFirst('"#009FD6"', 'blue');
       expect(_messages(_src(categories: bad)), contains(contains('color.light')));
     });
 

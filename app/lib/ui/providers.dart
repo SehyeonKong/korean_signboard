@@ -17,6 +17,9 @@ final reviewSchedulerProvider = Provider<ReviewScheduler>((ref) => _inject('Revi
 /// 팩 상대 경로(사진·음성) → 화면에서 쓸 위치(asset 키 또는 파일 경로).
 final packLocatorProvider = Provider<String Function(String packPath)>((ref) => _inject('packLocator'));
 
+/// 팩 안의 텍스트 파일(정거장 그림 SVG 등). 없으면 null.
+final packTextProvider = Provider<Future<String?> Function(String packPath)>((ref) => _inject('packText'));
+
 final speechSourceProvider = Provider<SpeechSource>((ref) => _inject('SpeechSource'));
 final audioPlayerProvider = Provider<AudioPlayer>((ref) => _inject('AudioPlayer'));
 final deviceTtsProvider = Provider<DeviceTts>((ref) => _inject('DeviceTts'));
@@ -69,6 +72,28 @@ final completeOnboardingProvider = Provider((ref) => CompleteOnboarding(
       study: ref.watch(studyRepositoryProvider),
       applyVisit: ref.watch(applyVisitExperienceProvider),
       clock: ref.watch(clockProvider),
+    ));
+
+final finishRoundProvider = Provider((ref) => FinishRound(
+      study: ref.watch(studyRepositoryProvider),
+      dictionary: ref.watch(dictionaryProvider),
+      clock: ref.watch(clockProvider),
+    ));
+
+final retryRoundProvider = Provider((ref) => RetryRound(
+      study: ref.watch(studyRepositoryProvider),
+      clock: ref.watch(clockProvider),
+      ids: ref.watch(idGeneratorProvider),
+    ));
+
+final nextFlightProvider = Provider((ref) => NextFlight(
+      study: ref.watch(studyRepositoryProvider),
+      dictionary: ref.watch(dictionaryProvider),
+    ));
+
+final getRouteMapProvider = Provider((ref) => GetRouteMap(
+      study: ref.watch(studyRepositoryProvider),
+      dictionary: ref.watch(dictionaryProvider),
     ));
 
 // ---- 설정 ----

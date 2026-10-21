@@ -58,6 +58,7 @@ ContentSource? _load(Directory root) {
   }
   final files = entriesDir.listSync().whereType<File>().where((f) => f.path.endsWith('.yaml')).toList()
     ..sort((a, b) => a.path.compareTo(b.path));
+  final stopsYaml = File('${root.path}/stops.yaml');
   final imagesYaml = File('${root.path}/images/images.yaml');
   final imagesDir = Directory('${root.path}/images');
   return ContentSource(
@@ -66,6 +67,8 @@ ContentSource? _load(Directory root) {
     entryFiles: {for (final f in files) 'entries/${f.uri.pathSegments.last}': loadYaml(f.readAsStringSync())},
     images: imagesYaml.existsSync() ? loadYaml(imagesYaml.readAsStringSync()) : null,
     imageFiles: imagesDir.existsSync() ? _names(imagesDir) : const {},
+    stops: stopsYaml.existsSync() ? loadYaml(stopsYaml.readAsStringSync()) : null,
+    stopFiles: _names(Directory('${root.path}/stops')),
   );
 }
 
@@ -75,16 +78,19 @@ Set<String> _names(Directory d) =>
 int _validate(Directory root) {
   final src = _load(root);
   if (src == null) return 66;
-  final issues = validateContent(src);
+  final all = validateContent(src);
+  final errors = all.where((i) => !i.warning).toList();
+  final warnings = all.where((i) => i.warning).toList();
   final count = src.entryFiles.values.whereType<List<Object?>>().fold(0, (n, l) => n + l.length);
-  if (issues.isEmpty) {
+  if (warnings.isNotEmpty) stdout.writeln('! 경고 ${warnings.length}개 (예: ${warnings.first})');
+  if (errors.isEmpty) {
     stdout.writeln('✓ validate 통과: 항목 $count개, 파일 ${src.entryFiles.length}개');
     return 0;
   }
-  for (final i in issues) {
+  for (final i in errors) {
     stderr.writeln('✗ $i');
   }
-  stderr.writeln('문제 ${issues.length}개');
+  stderr.writeln('문제 ${errors.length}개');
   return 1;
 }
 

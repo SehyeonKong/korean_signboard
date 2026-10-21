@@ -9,7 +9,7 @@ const _categories = '''
   kind: place
   essential: false
   name: { en: Food, zh-Hans: 餐饮 }
-  color: { light: "#EF7C1C", dark: "#F59A4A" }
+  color: { light: "#E97310", dark: "#F59A4A" }
 ''';
 
 const _entries = '''
@@ -39,8 +39,27 @@ const _images = '''
   keywordBox: { x: 0.5, y: 0.795, w: 0.18, h: 0.065 }
 ''';
 
-ContentSource _src({String entries = _entries, String images = _images, Set<String> files = const {'hotteok.jpg'}}) =>
+const _stops = '''
+regions:
+  - { id: seoul, order: 200, name: { en: Seoul, zh-Hans: 首尔 } }
+stops:
+  - id: myeongdong
+    order: 300
+    region: seoul
+    name: { ko: 명동, en: Myeong-dong, zh-Hans: 明洞 }
+    illustration: stops/myeongdong.svg
+''';
+
+ContentSource _src({
+  String entries = _entries,
+  String images = _images,
+  Set<String> files = const {'hotteok.jpg'},
+  String? stops,
+  Set<String> stopFiles = const {'myeongdong.svg'},
+}) =>
     ContentSource(
+      stops: stops == null ? null : loadYaml(stops),
+      stopFiles: stopFiles,
       categoriesFile: 'categories.yaml',
       categories: loadYaml(_categories),
       entryFiles: {'entries/food.yaml': loadYaml(entries)},
@@ -106,6 +125,30 @@ void main() {
 
     test('검사에 실패하면 StateError', () {
       expect(() => buildPack(_src(files: const {}), audioFiles: const {}, version: 0), throwsStateError);
+    });
+  });
+
+  group('정거장', () {
+    test('stops.json은 core StopCatalog로 읽히고 그림을 복사한다', () {
+      final pack = buildPack(_src(stops: _stops), audioFiles: const {}, version: 0);
+      final c = StopCatalog.fromJson(pack.json['stops.json']! as Map<String, Object?>);
+      expect(c.byId('myeongdong')!.name['ko'], '명동');
+      expect(pack.copies['stops/myeongdong.svg'], 'stops/myeongdong.svg');
+    });
+
+    test('그림 파일이 없으면 오류', () {
+      expect(_msgs(_src(stops: _stops, stopFiles: const {})), contains(contains('myeongdong.svg')));
+    });
+
+    test('항목의 stop이 없는 정거장이면 오류(core PackValidator)', () {
+      expect(_msgs(_src(stops: _stops, entries: _entries.replaceFirst('  basic: true', '  basic: true\n  stop: nowhere'))),
+          contains(contains("'nowhere'")));
+    });
+
+    test('지역 카드 수는 경고만(빌드는 통과)', () {
+      final issues = validateContent(_src(stops: _stops));
+      expect(issues.where((i) => !i.warning), isEmpty);
+      expect(issues.where((i) => i.warning).map((i) => i.message), contains(contains('지역 카드')));
     });
   });
 }

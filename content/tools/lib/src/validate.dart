@@ -1,3 +1,6 @@
+import 'package:ganpan_core/ganpan_core.dart' as core;
+
+import 'pack_models.dart';
 import 'schema.dart';
 
 /// 검증할 원본: categories.yaml과 entries/*.yaml을 파싱한 값(yaml 노드 그대로).
@@ -9,6 +12,9 @@ final class ContentSource {
     this.imagesFile = 'images/images.yaml',
     this.images,
     this.imageFiles,
+    this.stopsFile = 'stops.yaml',
+    this.stops,
+    this.stopFiles,
   });
 
   final String categoriesFile;
@@ -23,14 +29,24 @@ final class ContentSource {
 
   /// content/images/ 안에 실제로 있는 파일 이름. null이면 파일 존재 검사를 건너뛴다.
   final Set<String>? imageFiles;
+  final String stopsFile;
+
+  /// stops.yaml을 파싱한 값({regions, stops}). null이면 정거장 없음.
+  final Object? stops;
+
+  /// content/stops/ 안의 그림 파일 이름. null이면 존재 검사를 건너뛴다.
+  final Set<String>? stopFiles;
 }
 
 final class Issue {
-  const Issue(this.file, this.message, {this.entryId});
+  const Issue(this.file, this.message, {this.entryId, this.warning = false});
 
   final String file;
   final String? entryId;
   final String message;
+
+  /// 경고는 빌드를 막지 않는다.
+  final bool warning;
 
   @override
   String toString() => entryId == null ? '$file: $message' : '$file [$entryId]: $message';
@@ -120,6 +136,8 @@ List<Issue> validateContent(ContentSource src) {
     }
   }
 
+  _validateStops(src, issues);
+
   for (final (file, id, refs) in related) {
     for (final r in refs.whereType<String>()) {
       if (r == id) {
@@ -129,7 +147,50 @@ List<Issue> validateContent(ContentSource src) {
       }
     }
   }
+  // 형식이 맞으면 core 의미 규칙(색 대비, 정거장, 참조)
+  if (issues.isEmpty) {
+    try {
+      final m = parseModels(src);
+      for (final i in core.PackValidator.validate(
+        entries: m.entries,
+        categories: m.categories,
+        regions: m.regions,
+        stops: m.stops,
+        locales: Schema.locales,
+        imageIds: src.images == null ? null : m.imageIds,
+      )) {
+        issues.add(Issue('pack', i.message, entryId: i.where, warning: i.level == core.IssueLevel.warning));
+      }
+    } on FormatException catch (e) {
+      issues.add(Issue('pack', '모델로 읽지 못했다: ${e.message}'));
+    }
+  }
   return issues;
+}
+
+void _validateStops(ContentSource src, List<Issue> issues) {
+  final doc = src.stops;
+  if (doc == null) return;
+  final file = src.stopsFile;
+  if (doc is! Map || doc['regions'] is! List || doc['stops'] is! List) {
+    issues.add(Issue(file, '최상위는 {regions: [...], stops: [...]}이어야 한다'));
+    return;
+  }
+  for (final raw in doc['stops'] as List) {
+    if (raw is! Map) {
+      issues.add(Issue(file, '정거장 항목이 맵이 아니다'));
+      continue;
+    }
+    final id = '${raw['id']}';
+    for (final k in ['id', 'order', 'region', 'name']) {
+      if (!raw.containsKey(k)) issues.add(Issue(file, "필수 필드 '$k'가 없다", entryId: id));
+    }
+    final ill = raw['illustration'];
+    if (ill is String && src.stopFiles != null) {
+      final name = ill.startsWith('stops/') ? ill.substring(6) : ill;
+      if (!src.stopFiles!.contains(name)) issues.add(Issue(file, "그림 파일 '$ill'이 없다", entryId: id));
+    }
+  }
 }
 
 Set<String> _validateImages(ContentSource src, List<Issue> issues) {

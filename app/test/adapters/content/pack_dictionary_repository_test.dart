@@ -46,8 +46,14 @@ void main() {
     });
   });
 
-  test('stops.json이 없으면 빈 노선', () async {
+  test('정거장 40곳과 지역 8개, 그림 SVG를 읽는다', () async {
     final repo = PackDictionaryRepository(BundledPackReader());
-    expect((await repo.stops()).isEmpty, isTrue);
+    final stops = await repo.stops();
+    expect(stops.ordered, hasLength(40));
+    expect(stops.ordered.first.id, 'incheon');
+    expect(stops.regions, hasLength(8));
+    for (final s in stops.ordered) {
+      expect(await repo.readText(s.illustration!), startsWith('<svg'), reason: s.id);
+    }
   });
 }

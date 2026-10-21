@@ -59,6 +59,9 @@ final class PackDictionaryRepository implements DictionaryRepository {
   /// 팩 상대 경로(음성 등)를 실제 위치로.
   String locate(String packPath) => _reader.locate(packPath);
 
+  /// 팩 안의 텍스트 파일(정거장 그림 SVG 등).
+  Future<String?> readText(String packPath) => _reader.readText(packPath);
+
   @override
   Future<List<SignEntry>> all() async => (await _loaded).entries;
 

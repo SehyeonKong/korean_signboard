@@ -38,7 +38,7 @@
     "zh-Hans": "餐饮"
    },
    "color": {
-    "light": "#EF7C1C",
+    "light": "#E97310",
     "dark": "#F59A4A"
    }
   },
@@ -52,7 +52,7 @@
     "zh-Hans": "医疗"
    },
    "color": {
-    "light": "#00A5DE",
+    "light": "#009FD6",
     "dark": "#3DC0EE"
    }
   },

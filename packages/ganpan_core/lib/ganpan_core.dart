@@ -18,6 +18,7 @@ export 'src/application/usecases/undo_last_grade.dart';
 export 'src/application/usecases/visit_experience_usecases.dart';
 export 'src/domain/common/locale_pick.dart';
 export 'src/domain/common/rgb.dart';
+export 'src/domain/content/pack_validator.dart';
 export 'src/domain/dictionary/category.dart';
 export 'src/domain/dictionary/image_asset.dart';
 export 'src/domain/dictionary/sign_entry.dart';
