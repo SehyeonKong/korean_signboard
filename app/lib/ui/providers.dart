@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
+import 'camera/camera_feed.dart';
+
 /// 포트 프로바이더. 기본값은 throw이고 실제 구현은 bootstrap.dart에서 주입한다
 /// (테스트에서는 가짜로 덮어쓴다). UI는 어댑터를 직접 import하지 않는다.
 Never _inject(String name) => throw UnimplementedError('$name: bootstrap에서 주입');
@@ -23,6 +25,11 @@ final packTextProvider = Provider<Future<String?> Function(String packPath)>((re
 final speechSourceProvider = Provider<SpeechSource>((ref) => _inject('SpeechSource'));
 final audioPlayerProvider = Provider<AudioPlayer>((ref) => _inject('AudioPlayer'));
 final deviceTtsProvider = Provider<DeviceTts>((ref) => _inject('DeviceTts'));
+
+final cameraPermissionProvider = Provider<CameraPermission>((ref) => _inject('CameraPermission'));
+
+/// 카메라를 켤 때마다 새 피드를 만든다(설계서 7.4 생명주기).
+final cameraFeedFactoryProvider = Provider<CameraFeedFactory>((ref) => _inject('CameraFeedFactory'));
 
 // ---- 유스케이스(포트로 조립) ----
 

@@ -2,8 +2,8 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.7 |
-| 작성일 | 2026-10-07 (v1.7: 2026-10-21) |
+| 문서 버전 | v1.7.1 |
+| 작성일 | 2026-10-07 (v1.7.1: 2026-10-22) |
 | 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
@@ -14,6 +14,7 @@
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
+| 변경 | v1.7.1 (2026-10-22): D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -456,6 +457,12 @@ abstract interface class ReviewScheduler {
 abstract interface class SettingsRepository { Future<Settings> load(); Future<void> save(Settings s); }
 
 // 카메라와 이미지
+enum CameraPermissionStatus { granted, denied, permanentlyDenied }   // restricted·limited → permanentlyDenied
+abstract interface class CameraPermission {
+  Future<CameraPermissionStatus> status();
+  Future<CameraPermissionStatus> request();   // 영구 거부면 창 없이 바로 돌아온다
+  Future<bool> openSettings();
+}
 abstract interface class SignTextRecognizer<F> { Future<FrameResult> recognize(F frame); Future<void> close(); }
 abstract interface class FrameColorSampler<F> {          // 판 색용 고리 표본(6.10)
   List<Rgb> ring(F frame, Quad quad, {int maxSamples = 64});
@@ -688,6 +695,9 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 - **비슷한 간판 탭**: 같은 시트 안에서 그 항목의 상세로 바뀐다(뒤로 버튼으로 돌아옴).
 - **퀴즈 시트**: 보기 4개 버튼 → 고르면 정답(✓ 초록)과 오답(✕ 빨강) 표시 → 뜻과 한 문장 공개 → "+ Add to deck"(틀렸으면 "Study first"라는 문구로).
 - **생명주기**: 탭을 떠나거나 앱이 백그라운드로 가면 카메라 컨트롤러와 번역기를 dispose하고, 돌아오면 다시 초기화한다.
+- **구현(D26)**: 프리뷰는 위젯이라 core가 아닌 `app/lib/ui/camera/camera_feed.dart`의 `CameraFeed{open, preview, close}`를 포트로 두고, `cameraFeedFactoryProvider`가 켤 때마다 새 피드를 만든다(어댑터 `PluginCameraFeed`). `CameraSession`(ChangeNotifier)이 `off → checking → permissionNeeded ⇄ requesting → initializing → running | error`를 맡는다. 화면이 보이는지는 go_router 탭의 `TickerMode`로, 앱이 앞에 있는지는 `AppLifecycleState.resumed`로 판단해 `activate/deactivate`한다. 권한 창이 떠 있는 동안(requesting)과 설명 화면(permissionNeeded)에서는 생명주기 변화로 상태를 바꾸지 않고, 설명 화면에서 앱으로 돌아오면 권한을 다시 확인한다(설정에서 켠 경우). 여는 도중 꺼지면 세대 번호로 늦게 끝난 결과를 버리고 피드를 닫는다.
+- **권한 화면(FR-CAM-01, AC-13)**: 처음 = 설명 + "Allow camera". 이번 실행에서 거부 = "Camera access is off" + "Allow camera" + "Open settings". 영구 거부 = "Open settings"만. Android는 한 번도 안 물은 상태도 `denied`라 거부 이력은 세션이 기억한다. `permission_handler`는 12.x(13.x는 AGP 9 필요)
+- **매니페스트**: CAMERA만 선언하고 camera 플러그인이 넣는 RECORD_AUDIO·WRITE_EXTERNAL_STORAGE는 `tools:node="remove"`. `android.hardware.camera.any`는 required=false(카메라 없어도 학습 가능)
 
 ### 7.5 Deck
 

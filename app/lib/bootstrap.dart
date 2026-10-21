@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/misc.dart';
 
+import 'adapters/camera/camera_adapters.dart';
 import 'adapters/content/pack_dictionary_repository.dart';
 import 'adapters/content/pack_reader.dart';
 import 'adapters/db/database.dart';
@@ -30,6 +31,8 @@ List<Override> bootstrap() {
     speechSourceProvider.overrideWithValue(PackAudioSource(dictionary, dictionary.locate)),
     audioPlayerProvider.overrideWithValue(JustAudioPlayer()),
     deviceTtsProvider.overrideWithValue(FlutterDeviceTts()),
+    cameraPermissionProvider.overrideWithValue(const PluginCameraPermission()),
+    cameraFeedFactoryProvider.overrideWithValue(PluginCameraFeed.new),
   ];
 }
 

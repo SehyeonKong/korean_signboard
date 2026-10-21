@@ -1,6 +1,7 @@
 /// Ganpan 도메인과 유스케이스 공개 API.
 library;
 
+export 'src/application/ports/camera_permission.dart';
 export 'src/application/ports/dictionary_repository.dart';
 export 'src/application/ports/meaning_resolver.dart';
 export 'src/application/ports/review_scheduler.dart';

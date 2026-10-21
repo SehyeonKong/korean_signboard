@@ -572,6 +572,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Applies from your next round'**
   String get visitSaved;
+
+  /// No description provided for @camPermTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read signs with your camera'**
+  String get camPermTitle;
+
+  /// 카메라 권한 설명 화면(FR-CAM-01). ML Kit는 기기 안에서 인식한다
+  ///
+  /// In en, this message translates to:
+  /// **'Point your phone at a Korean sign and its text is covered with a translation. Text is read on your phone, and camera images aren\'t saved or uploaded.'**
+  String get camPermBody;
+
+  /// No description provided for @camPermDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off'**
+  String get camPermDeniedTitle;
+
+  /// No description provided for @camPermDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To translate signs, Ganpan needs the camera. You can turn it on in your phone\'s Settings → Apps → Ganpan → Permissions. Learning works without it.'**
+  String get camPermDeniedBody;
+
+  /// No description provided for @camAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera'**
+  String get camAllow;
+
+  /// No description provided for @camOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get camOpenSettings;
+
+  /// No description provided for @camErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start the camera'**
+  String get camErrorTitle;
+
+  /// No description provided for @camErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Another app may be using it. Learning still works.'**
+  String get camErrorBody;
+
+  /// No description provided for @camRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get camRetry;
+
+  /// No description provided for @camAim.
+  ///
+  /// In en, this message translates to:
+  /// **'Point at a sign'**
+  String get camAim;
 }
 
 class _AppLocalizationsDelegate

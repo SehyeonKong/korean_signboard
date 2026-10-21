@@ -30,3 +30,6 @@ node_modules/
 
 # local secrets
 .env.local
+
+# 골든 비교 실패 시 생기는 차이 이미지
+app/test/golden/failures/

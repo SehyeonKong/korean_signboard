@@ -167,5 +167,18 @@
       }
     }
   },
-  "visitSaved": "Applies from your next round"
+  "visitSaved": "Applies from your next round",
+  "camPermTitle": "Read signs with your camera",
+  "camPermBody": "Point your phone at a Korean sign and its text is covered with a translation. Text is read on your phone, and camera images aren't saved or uploaded.",
+  "camPermDeniedTitle": "Camera access is off",
+  "camPermDeniedBody": "To translate signs, Ganpan needs the camera. You can turn it on in your phone's Settings → Apps → Ganpan → Permissions. Learning works without it.",
+  "camAllow": "Allow camera",
+  "camOpenSettings": "Open settings",
+  "camErrorTitle": "Couldn't start the camera",
+  "camErrorBody": "Another app may be using it. Learning still works.",
+  "camRetry": "Retry",
+  "camAim": "Point at a sign",
+  "@camPermBody": {
+    "description": "카메라 권한 설명 화면(FR-CAM-01). ML Kit는 기기 안에서 인식한다"
+  }
 }

@@ -1,0 +1,147 @@
+import 'package:flutter/foundation.dart';
+import 'package:ganpan_core/ganpan_core.dart';
+
+import 'camera_feed.dart';
+
+/// 카메라 화면 단계(설계서 7.4). paused·idle은 D38에서 더한다.
+enum CameraPhase {
+  /// 탭이 안 보이거나 앱이 백그라운드: 카메라를 닫아 둔 상태.
+  off,
+  checking,
+  permissionNeeded,
+  requesting,
+  initializing,
+  running,
+  error,
+}
+
+/// 권한 확인 → 카메라 열기 → 닫기를 맡는 상태 기계. 화면이 보일 때 [activate], 가려지면 [deactivate].
+/// 켜고 끄기가 겹치면 세대 번호로 늦게 끝난 쪽 결과를 버린다.
+class CameraSession extends ChangeNotifier {
+  CameraSession({required CameraPermission permission, required CameraFeedFactory feeds})
+      : _permission = permission,
+        _feeds = feeds;
+
+  final CameraPermission _permission;
+  final CameraFeedFactory _feeds;
+
+  CameraPhase _phase = CameraPhase.off;
+  CameraPermissionStatus? _status;
+  bool _deniedThisRun = false;
+  CameraFeed? _feed;
+  int _gen = 0;
+  bool _disposed = false;
+
+  CameraPhase get phase => _phase;
+
+  /// 마지막으로 확인한 권한 상태. 아직 확인 전이면 null.
+  CameraPermissionStatus? get permissionStatus => _status;
+
+  /// [CameraPhase.running]일 때만 있다.
+  CameraFeed? get feed => _phase == CameraPhase.running ? _feed : null;
+
+  /// 이번 실행에서 권한 창을 띄워 거부됐는지. Android는 한 번도 안 물은 상태도 denied라 따로 기억한다.
+  bool get deniedThisRun => _deniedThisRun;
+
+  /// 화면이 보이게 됐다. 이미 켜져 있으면 그대로, 권한 화면이면 설정에서 돌아온 경우를 위해 다시 확인한다.
+  Future<void> activate() async {
+    switch (_phase) {
+      case CameraPhase.off || CameraPhase.permissionNeeded:
+        break;
+      case CameraPhase.checking ||
+            CameraPhase.requesting ||
+            CameraPhase.initializing ||
+            CameraPhase.running ||
+            CameraPhase.error:
+        return;
+    }
+    final gen = ++_gen;
+    if (_phase == CameraPhase.off) _set(CameraPhase.checking);
+    final s = await _permission.status();
+    if (gen != _gen) return;
+    _status = s;
+    if (s == CameraPermissionStatus.granted) {
+      await _open(gen);
+    } else {
+      _set(CameraPhase.permissionNeeded);
+    }
+  }
+
+  /// 화면이 가려졌다(다른 탭, 백그라운드). 카메라를 닫는다. 권한 창이 떠 있는 동안은 무시한다.
+  Future<void> deactivate() async {
+    if (_phase == CameraPhase.off || _phase == CameraPhase.requesting) return;
+    if (_phase == CameraPhase.permissionNeeded) return;
+    _gen++;
+    final feed = _feed;
+    _feed = null;
+    _set(CameraPhase.off);
+    await feed?.close();
+  }
+
+  /// 설명 화면의 "Allow camera".
+  Future<void> requestPermission() async {
+    if (_phase != CameraPhase.permissionNeeded) return;
+    final gen = ++_gen;
+    _set(CameraPhase.requesting);
+    final s = await _permission.request();
+    if (gen != _gen) return;
+    _status = s;
+    if (s == CameraPermissionStatus.granted) {
+      await _open(gen);
+    } else {
+      _deniedThisRun = true;
+      _set(CameraPhase.permissionNeeded);
+    }
+  }
+
+  Future<bool> openSettings() => _permission.openSettings();
+
+  /// 오류 화면의 "Retry".
+  Future<void> retry() async {
+    if (_phase != CameraPhase.error) return;
+    _set(CameraPhase.off);
+    await activate();
+  }
+
+  Future<void> _open(int gen) async {
+    _set(CameraPhase.initializing);
+    final feed = _feeds();
+    try {
+      await feed.open();
+    } catch (e, st) {
+      debugPrint('camera open failed: $e\n$st');
+      await _closeQuietly(feed);
+      if (gen == _gen) _set(CameraPhase.error);
+      return;
+    }
+    if (gen != _gen) {
+      // 여는 동안 탭을 떠났다.
+      await _closeQuietly(feed);
+      return;
+    }
+    _feed = feed;
+    _set(CameraPhase.running);
+  }
+
+  Future<void> _closeQuietly(CameraFeed feed) async {
+    try {
+      await feed.close();
+    } catch (_) {}
+  }
+
+  void _set(CameraPhase p) {
+    if (_disposed) return;
+    _phase = p;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _gen++;
+    final feed = _feed;
+    _feed = null;
+    if (feed != null) _closeQuietly(feed);
+    super.dispose();
+  }
+}

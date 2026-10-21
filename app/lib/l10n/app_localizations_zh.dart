@@ -266,6 +266,37 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get visitSaved => '从下一轮开始生效';
+
+  @override
+  String get camPermTitle => '用相机读招牌';
+
+  @override
+  String get camPermBody => '把手机对准韩文招牌，文字上会显示译文。文字在手机上识别，相机画面不会保存或上传。';
+
+  @override
+  String get camPermDeniedTitle => '相机权限已关闭';
+
+  @override
+  String get camPermDeniedBody =>
+      '翻译招牌需要使用相机。可以在手机的 设置 → 应用 → Ganpan → 权限 中打开。不用相机也能继续学习。';
+
+  @override
+  String get camAllow => '允许使用相机';
+
+  @override
+  String get camOpenSettings => '打开设置';
+
+  @override
+  String get camErrorTitle => '无法启动相机';
+
+  @override
+  String get camErrorBody => '可能有其他应用正在使用相机。学习功能仍可使用。';
+
+  @override
+  String get camRetry => '重试';
+
+  @override
+  String get camAim => '对准招牌';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -530,4 +561,35 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get visitSaved => '从下一轮开始生效';
+
+  @override
+  String get camPermTitle => '用相机读招牌';
+
+  @override
+  String get camPermBody => '把手机对准韩文招牌，文字上会显示译文。文字在手机上识别，相机画面不会保存或上传。';
+
+  @override
+  String get camPermDeniedTitle => '相机权限已关闭';
+
+  @override
+  String get camPermDeniedBody =>
+      '翻译招牌需要使用相机。可以在手机的 设置 → 应用 → Ganpan → 权限 中打开。不用相机也能继续学习。';
+
+  @override
+  String get camAllow => '允许使用相机';
+
+  @override
+  String get camOpenSettings => '打开设置';
+
+  @override
+  String get camErrorTitle => '无法启动相机';
+
+  @override
+  String get camErrorBody => '可能有其他应用正在使用相机。学习功能仍可使用。';
+
+  @override
+  String get camRetry => '重试';
+
+  @override
+  String get camAim => '对准招牌';
 }

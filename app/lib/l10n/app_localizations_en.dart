@@ -268,4 +268,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visitSaved => 'Applies from your next round';
+
+  @override
+  String get camPermTitle => 'Read signs with your camera';
+
+  @override
+  String get camPermBody =>
+      'Point your phone at a Korean sign and its text is covered with a translation. Text is read on your phone, and camera images aren\'t saved or uploaded.';
+
+  @override
+  String get camPermDeniedTitle => 'Camera access is off';
+
+  @override
+  String get camPermDeniedBody =>
+      'To translate signs, Ganpan needs the camera. You can turn it on in your phone\'s Settings → Apps → Ganpan → Permissions. Learning works without it.';
+
+  @override
+  String get camAllow => 'Allow camera';
+
+  @override
+  String get camOpenSettings => 'Open settings';
+
+  @override
+  String get camErrorTitle => 'Couldn\'t start the camera';
+
+  @override
+  String get camErrorBody =>
+      'Another app may be using it. Learning still works.';
+
+  @override
+  String get camRetry => 'Retry';
+
+  @override
+  String get camAim => 'Point at a sign';
 }
