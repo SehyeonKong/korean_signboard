@@ -463,6 +463,15 @@ kbd{background:#fff;border-color:var(--line)}
 .stn.now .tag2{text-transform:uppercase;height:22px;padding:0 10px;border-radius:11px;background:var(--navy);color:var(--gold);display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:9px;font-weight:700;letter-spacing:.14em}
 .stn.now .plane-badge{position:absolute;left:-14px;top:-10px;width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;transform:rotate(45deg);box-shadow:0 2px 6px rgba(20,33,61,.35)}
 .stn.now .plane-badge svg{width:20px;height:20px;fill:#fff}
+.rt-flyer{position:absolute;left:0;top:0;z-index:4;width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 4px 10px rgba(20,33,61,.35);pointer-events:none}
+.rt-flyer svg{width:20px;height:20px;fill:#fff}
+.stn.now.landing .plane-badge,.stn.now.landing .tag2{opacity:0}
+.stn.now.landed .plane-badge{animation:planeLand .45s cubic-bezier(.2,1.6,.4,1) both}
+.stn.now.landed .disc{animation:stopPulse .6s ease-out both}
+.stn.now.landed .tag2{animation:fadeUp .35s .15s ease-out both}
+@keyframes planeLand{from{transform:rotate(45deg) scale(1.6);opacity:.4}to{transform:rotate(45deg) scale(1)}}
+@keyframes stopPulse{0%{box-shadow:0 0 0 0 rgba(232,85,58,.45),var(--shadow)}100%{box-shadow:0 0 0 14px rgba(232,85,58,0),var(--shadow)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}}
 .stn.locked .disc{background:#F2F5F9;color:#9AA7BA;box-shadow:none;border:2px dashed #C3CEDD}
 .stn.locked .en{color:#6B7891}
 .stars{display:inline-flex;gap:1px}
@@ -1458,6 +1467,8 @@ function renderRoute(){
   const H=y+40, pts=pos.map(([x,yy],i)=>[x+88,yy+35+(i===cur?11:0)]);
   const curve=list=>'M'+list.map(([a,b],k)=>k?`C${list[k-1][0]},${list[k-1][1]+70} ${a},${b-70} ${a},${b}`:`${a},${b}`).join(' ');
   const cleared=Object.keys(S.trip).length, starSum=Object.values(S.trip).reduce((a,b)=>a+b,0);
+  // flight from the stop just finished to the new current stop (Next flight); wrapping from the last stop to the first is not animated
+  const from=S.flyFrom, fly=from!=null&&from===cur-1&&!matchMedia('(prefers-reduced-motion: reduce)').matches; S.flyFrom=null;
   const stn=STOPS.map((st,i)=>{
     const now=i===cur, done=!now&&S.trip[i];
     const cls=now?'now':done?'cleared':'locked', [x,yy]=pos[i];
@@ -1472,11 +1483,39 @@ function renderRoute(){
       <div class="rt-sum"><span class="mono">${t('cleared')}</span><span>${cleared} / ${STOPS.length}</span><span class="bar"><i style="width:${cleared/STOPS.length*100}%"></i></span><span class="mono">★ ${starSum}</span></div>
       <div class="rt-map" style="height:${H}px"><svg class="path" width="358" height="${H}" viewBox="0 0 358 ${H}" aria-hidden="true">
         <path class="todo" d="${curve(pts)}" fill="none" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-        ${cur>0?`<path d="${curve(pts.slice(0,cur+1))}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>`:''}</svg>${heads.map(([hy,r])=>`<div class="rt-region" style="top:${hy}px"><span>${esc(REGIONS[r][S.locale==='zh'?1:0])}</span></div>`).join('')}${stn}</div>
+        ${cur>0?`<path id="rtFlown" d="${curve(pts.slice(0,(fly?from:cur)+1))}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>`:''}
+        ${fly?`<path id="rtLeg" d="${curve([pts[from],pts[cur]])}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>`:''}</svg>${heads.map(([hy,r])=>`<div class="rt-region" style="top:${hy}px"><span>${esc(REGIONS[r][S.locale==='zh'?1:0])}</span></div>`).join('')}${stn}</div>
     </div><div class="rt-fade"></div>
     <button class="rt-cta" id="rtGo" ${s||more?'':'disabled'}><span class="sub">${sub?`<span class="mono">${sub}</span>`:''}${esc(label)}</span><span class="go"><svg viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></span></button></div>`;
-  const body=$('#rtBody'), now=body.querySelector('.stn.now'); if(now) body.scrollTop=Math.max(0,now.offsetTop-150);
+  const body=$('#rtBody'), now=body.querySelector('.stn.now');
+  if(fly) flyPlane(body, now, pts[from]); else if(now) body.scrollTop=Math.max(0,now.offsetTop-150);
   $('#rtGo').onclick=()=>{ if(!S.session) startSession(); S.view='session'; render(); };
+}
+// the plane leaves the cleared stop, follows the dashed route (drawing it in coral behind it), then lands on the new stop
+function flyPlane(body, now, start){
+  const leg=$('#rtLeg'), map=body.querySelector('.rt-map'); if(!leg||!map) return;
+  const L=leg.getTotalLength(), DUR=1700, ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  leg.style.strokeDasharray=L; leg.style.strokeDashoffset=L;
+  now.classList.add('landing');
+  const pl=document.createElement('span'); pl.className='rt-flyer'; pl.setAttribute('aria-hidden','true');
+  pl.innerHTML=`<svg viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`; map.appendChild(pl);
+  const place=(p,a)=>{ pl.style.transform=`translate(${p.x-17}px,${p.y-17}px) rotate(${a}deg)`; };
+  place(leg.getPointAtLength(0), 180);
+  body.scrollTop=Math.max(0,start[1]-200);
+  const btn=$('#rtGo'); if(btn) btn.disabled=true;
+  let t0=null;
+  const step=ts=>{
+    if(!pl.isConnected) return;
+    if(t0===null) t0=ts+350;                       // short pause on the cleared stop before take-off
+    const k=Math.max(0,Math.min(1,(ts-t0)/DUR)), d=L*ease(k);
+    const p=leg.getPointAtLength(d), q=leg.getPointAtLength(Math.min(L,d+1));
+    place(p, Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI+90);
+    leg.style.strokeDashoffset=L-d;
+    body.scrollTop=Math.max(0,p.y-220);
+    if(k<1) requestAnimationFrame(step);
+    else { pl.remove(); now.classList.remove('landing'); now.classList.add('landed'); if(btn) btn.disabled=false; }
+  };
+  requestAnimationFrame(step);
 }
 // arrival: the round's stop, a one-line intro, stars for first-try answers, then the next stop
 function renderArrive(){
@@ -1497,7 +1536,7 @@ function renderArrive(){
     <div class="btns"><button class="btn ghost" id="retry">${m.stars<3?t('retry3'):t('flyAgain')}</button><button class="btn primary" id="nextFlight">${t('nextFlight')}</button></div>
   </div>`;
   $('#retry').onclick=()=>{ startSession(S.lastIds); render(); };
-  $('#nextFlight').onclick=()=>{ S.stop=(m.stop+1)%STOPS.length; S.lastSummary=null; S.view='route'; render(); };
+  $('#nextFlight').onclick=()=>{ S.flyFrom=m.stop; S.stop=(m.stop+1)%STOPS.length; S.lastSummary=null; S.view='route'; render(); };
 }
 document.addEventListener('keydown',e=>{
   if($('#onb')||S.tab!=='learn'||S.view!=='session'||!S.session||$('#sheet').classList.contains('on')) return;
