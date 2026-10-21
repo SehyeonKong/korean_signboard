@@ -27,3 +27,47 @@
     zh-Hans: { label: "牙科", meaning: "牙科诊所，通常在楼上，名字贴在窗户上。", sentence: "我牙疼。" }
   images: [img_chigwa_1]
   reviewStatus: unreviewed
+# D25 초안(Claude, 2026-10-21): 사진은 실사진 수집(D47) 때 붙인다
+- id: byeongwon
+  keyword: "병원"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "byeongwon"
+  sentenceKo: "병원에 가야 해요."
+  translations:
+    en: { label: "Hospital", meaning: "Hospital or doctor's office. Smaller clinics say 의원.", sentence: "I need to go to the hospital." }
+    zh-Hans: { label: "医院", meaning: "医院。小诊所写作의원。", sentence: "我得去医院。" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: hanuiwon
+  keyword: "한의원"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "hanuiwon"
+  pronunciation: "하니원"
+  sentenceKo: "침 맞을 수 있어요?"
+  translations:
+    en: { label: "Korean medicine clinic", meaning: "A clinic for traditional Korean medicine: acupuncture and herbal remedies.", sentence: "Can I get acupuncture?" }
+    zh-Hans: { label: "韩医院", meaning: "传统韩医诊所，提供针灸和草药。", sentence: "可以扎针吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: eunggeupsil
+  keyword: "응급실"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "eunggeupsil"
+  pronunciation: "응급씰"
+  sentenceKo: "응급실이 어디예요?"
+  translations:
+    en: { label: "Emergency room", meaning: "Emergency room at a hospital. For an ambulance, call 119.", sentence: "Where is the emergency room?" }
+    zh-Hans: { label: "急诊室", meaning: "医院的急诊室。叫救护车请打119。", sentence: "急诊室在哪里？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed

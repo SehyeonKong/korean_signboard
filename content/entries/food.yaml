@@ -85,3 +85,86 @@
   images: [img_odeng_1]
   related: [hotteok]
   reviewStatus: unreviewed
+# D25 초안(Claude, 2026-10-21): 사진은 실사진 수집(D47) 때 붙인다
+- id: tteokbokki
+  keyword: "떡볶이"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "tteokbokki"
+  pronunciation: "떡뽀끼"
+  sentenceKo: "떡볶이 1인분 주세요."
+  translations:
+    en: { label: "Spicy rice cakes", meaning: "Chewy rice cakes in a sweet, spicy red sauce. The classic snack-bar dish.", sentence: "One serving of tteokbokki, please." }
+    zh-Hans: { label: "炒年糕", meaning: "甜辣酱汁里的有嚼劲的年糕，小吃店的招牌菜。", sentence: "请给我一份炒年糕。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: gukbap
+  keyword: "국밥"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "gukbap"
+  pronunciation: "국빱"
+  sentenceKo: "국밥 하나 주세요."
+  translations:
+    en: { label: "Rice soup", meaning: "Hot soup with rice in it. Cheap, filling and often open late.", sentence: "One gukbap, please." }
+    zh-Hans: { label: "汤饭", meaning: "加了米饭的热汤，便宜管饱，很多店营业到很晚。", sentence: "请给我一碗汤饭。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: naengmyeon
+  keyword: "냉면"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "naengmyeon"
+  sentenceKo: "물냉면 하나 주세요."
+  translations:
+    en: { label: "Cold noodles", meaning: "Thin buckwheat noodles in icy broth (물냉면) or with spicy sauce (비빔냉면). A summer favorite.", sentence: "One cold noodle soup, please." }
+    zh-Hans: { label: "冷面", meaning: "荞麦细面，有冰汤的물냉면和拌辣酱的비빔냉면，夏天最受欢迎。", sentence: "请给我一碗水冷面。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: samgyeopsal
+  keyword: "삼겹살"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "samgyeopsal"
+  pronunciation: "삼겹쌀"
+  sentenceKo: "삼겹살 2인분 주세요."
+  translations:
+    en: { label: "Pork belly BBQ", meaning: "Grilled pork belly cooked at your table. Usually ordered for two or more people.", sentence: "Pork belly for two, please." }
+    zh-Hans: { label: "五花肉", meaning: "在桌上现烤的五花肉，通常两人份起点。", sentence: "请给我两人份五花肉。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: kape
+  keyword: "카페"
+  aliases: ["커피"]
+  matchType: category
+  category: food
+  romanization: "kape"
+  sentenceKo: "아이스 아메리카노 하나 주세요."
+  translations:
+    en: { label: "Café", meaning: "Café. Korea has cafés on almost every corner; iced Americano is the default order.", sentence: "One iced Americano, please." }
+    zh-Hans: { label: "咖啡店", meaning: "咖啡店。韩国几乎每个街角都有，冰美式是最常点的。", sentence: "请给我一杯冰美式。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: ppangjip
+  keyword: "빵집"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "ppangjip"
+  pronunciation: "빵찝"
+  sentenceKo: "이 빵 하나 주세요."
+  translations:
+    en: { label: "Bakery", meaning: "The everyday word for a bakery. Signs may also borrow 베이커리.", sentence: "One of these breads, please." }
+    zh-Hans: { label: "面包店", meaning: "面包店的日常说法，招牌上也常写베이커리。", sentence: "请给我一个这个面包。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed

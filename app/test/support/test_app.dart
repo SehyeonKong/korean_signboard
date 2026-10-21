@@ -10,6 +10,35 @@ import 'package:ganpan_core/ganpan_core.dart';
 
 import '../../../packages/ganpan_core/test/fakes/fakes.dart';
 
+/// 실제 팩에서 [ids] 항목만 보이게 한다(사진·카테고리·정거장은 그대로).
+final class SubsetDictionary implements DictionaryRepository {
+  SubsetDictionary(this._inner, this.ids);
+
+  final PackDictionaryRepository _inner;
+  final List<String> ids;
+
+  @override
+  Future<List<SignEntry>> all() async {
+    final all = {for (final e in await _inner.all()) e.id: e};
+    return [for (final id in ids) all[id]!];
+  }
+
+  @override
+  Future<SignEntry?> byId(String id) async => ids.contains(id) ? _inner.byId(id) : null;
+
+  @override
+  Future<CategoryCatalog> categories() => _inner.categories();
+
+  @override
+  Future<StopCatalog> stops() => _inner.stops();
+
+  @override
+  Future<ImageAsset?> image(String id) => _inner.image(id);
+
+  @override
+  Stream<int> packVersionChanges() => _inner.packVersionChanges();
+}
+
 /// 위젯 테스트용 조립: 인메모리 저장소 + 실제 내장 팩 + 고정 시계·난수.
 List<Override> testOverrides({
   InMemoryStudyRepository? study,
@@ -17,9 +46,13 @@ List<Override> testOverrides({
   ThemeMode? themeMode,
   RecordingPlayer? player,
   RecordingTts? tts,
+
+  /// 이 항목들만 쓰는 사전(순서대로). 없으면 팩 전체.
+  List<String>? only,
   List<int> randoms = const [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 }) {
-  final dict = PackDictionaryRepository(BundledPackReader());
+  final pack = PackDictionaryRepository(BundledPackReader());
+  final DictionaryRepository dict = only == null ? pack : SubsetDictionary(pack, only);
   return [
     clockProvider.overrideWithValue(FixedClock(DateTime.utc(2026, 10, 21, 9))),
     idGeneratorProvider.overrideWithValue(SeqIdGenerator()),
@@ -28,9 +61,9 @@ List<Override> testOverrides({
     settingsRepositoryProvider.overrideWithValue(settings ?? InMemorySettingsRepository()),
     dictionaryProvider.overrideWithValue(dict),
     reviewSchedulerProvider.overrideWithValue(FixedIntervalScheduler()),
-    packLocatorProvider.overrideWithValue(dict.locate),
-    packTextProvider.overrideWithValue(dict.readText),
-    speechSourceProvider.overrideWithValue(PackAudioSource(dict, dict.locate)),
+    packLocatorProvider.overrideWithValue(pack.locate),
+    packTextProvider.overrideWithValue(pack.readText),
+    speechSourceProvider.overrideWithValue(PackAudioSource(dict, pack.locate)),
     audioPlayerProvider.overrideWithValue(player ?? RecordingPlayer()),
     deviceTtsProvider.overrideWithValue(tts ?? RecordingTts()),
     if (themeMode != null) themeModeProvider.overrideWithValue(themeMode),

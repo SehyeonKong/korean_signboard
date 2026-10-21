@@ -1,0 +1,1688 @@
+# 정거장 지역 카드(정거장마다 3장, PRD FR-ROUTE-07). 프로토타입 데이터에서 옮김(2026-10-21).
+# 프로토타입의 그린 간판은 쓰지 않는다 → 실사진은 D52에 붙인다(PRD 9.2, O-16). zh-Hans는 검수 전.
+
+# ---- incheon ----
+- id: ipguksimsa
+  keyword: "입국심사"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "ipguk simsa"
+  pronunciation: "입꾹씸사"
+  stop: incheon
+  sentenceKo: "입국심사는 어디서 해요?"
+  translations:
+    en: { label: "Immigration", meaning: "Passport control when you arrive. Have your passport and arrival details ready.", sentence: "Where is immigration?" }
+    zh-Hans: { label: "入境审查", meaning: "下飞机后先过入境审查，准备好护照。", sentence: "入境审查在哪里？" }
+  images: []
+  basic: true
+  reviewStatus: unreviewed
+- id: suhamul
+  keyword: "수하물 찾는 곳"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "suhamul channeun got"
+  pronunciation: "수하물 찬는 곧"
+  stop: incheon
+  sentenceKo: "수하물 찾는 곳이 어디예요?"
+  translations:
+    en: { label: "Baggage claim", meaning: "Where you pick up checked bags after immigration.", sentence: "Where is baggage claim?" }
+    zh-Hans: { label: "行李提取处", meaning: "过完入境后在这里取托运行李。", sentence: "行李提取处在哪里？" }
+  images: []
+  basic: true
+  reviewStatus: unreviewed
+- id: arex
+  keyword: "공항철도"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "gonghang cheoldo"
+  pronunciation: "공항철또"
+  stop: incheon
+  sentenceKo: "서울역 가는 공항철도 어디서 타요?"
+  translations:
+    en: { label: "Airport Railroad (AREX)", meaning: "The train between the airport and Seoul Station.", sentence: "Where do I take the airport train to Seoul Station?" }
+    zh-Hans: { label: "机场铁路", meaning: "往返机场和首尔站的列车。", sentence: "去首尔站的机场铁路在哪里坐？" }
+  images: []
+  basic: true
+  reviewStatus: unreviewed
+
+# ---- chinatown ----
+- id: jjajangmyeon
+  keyword: "짜장면"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "jjajangmyeon"
+  stop: chinatown
+  sentenceKo: "짜장면 하나 주세요."
+  translations:
+    en: { label: "Black-bean noodles", meaning: "Noodles in black-bean sauce. Incheon's Chinatown is where the Korean version began.", sentence: "One jjajangmyeon, please." }
+    zh-Hans: { label: "炸酱面", meaning: "黑酱拌面，韩式炸酱面就起源于仁川中华街。", sentence: "请给我一份炸酱面。" }
+  images: []
+  reviewStatus: unreviewed
+- id: tangsuyuk
+  keyword: "탕수육"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "tangsuyuk"
+  stop: chinatown
+  sentenceKo: "탕수육 작은 거 하나 주세요."
+  translations:
+    en: { label: "Sweet-sour pork", meaning: "Crispy fried pork with sweet and sour sauce, often shared with jjajangmyeon.", sentence: "A small sweet and sour pork, please." }
+    zh-Hans: { label: "糖醋肉", meaning: "酥炸猪肉配酸甜酱，常和炸酱面一起点。", sentence: "请给我一份小份糖醋肉。" }
+  images: []
+  reviewStatus: unreviewed
+- id: incheonyeok
+  keyword: "인천역"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "incheon-yeok"
+  stop: chinatown
+  sentenceKo: "인천역에서 내려요."
+  translations:
+    en: { label: "Incheon Station", meaning: "Last stop of Seoul Subway Line 1, right across from Chinatown.", sentence: "I get off at Incheon Station." }
+    zh-Hans: { label: "仁川站", meaning: "首尔地铁1号线终点站，出来就是中华街。", sentence: "我在仁川站下车。" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- myeongdong ----
+- id: myeonsejeom
+  keyword: "면세점"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "myeonsejeom"
+  stop: myeongdong
+  sentenceKo: "여권 필요해요?"
+  translations:
+    en: { label: "Duty-free shop", meaning: "Tax-free shopping for travellers. Bring your passport.", sentence: "Do I need my passport?" }
+    zh-Hans: { label: "免税店", meaning: "游客免税购物的地方，记得带护照。", sentence: "需要护照吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: hwajangpum
+  keyword: "화장품"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "hwajangpum"
+  stop: myeongdong
+  sentenceKo: "샘플 있어요?"
+  translations:
+    en: { label: "Cosmetics", meaning: "Myeong-dong is lined with Korean cosmetics shops.", sentence: "Do you have samples?" }
+    zh-Hans: { label: "化妆品", meaning: "明洞到处都是韩国化妆品店。", sentence: "有试用装吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: gilgeori
+  keyword: "길거리 음식"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "gilgeori eumsik"
+  pronunciation: "길꺼리 음식"
+  stop: myeongdong
+  sentenceKo: "이거 얼마예요?"
+  translations:
+    en: { label: "Street food", meaning: "Food stalls that fill the main street every evening.", sentence: "How much is this?" }
+    zh-Hans: { label: "街头小吃", meaning: "每天傍晚摆满主街的小吃摊。", sentence: "这个多少钱？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- namdaemun ----
+- id: sungnyemun
+  keyword: "숭례문"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "sungnyemun"
+  pronunciation: "숭녜문"
+  stop: namdaemun
+  sentenceKo: "숭례문이 어디예요?"
+  translations:
+    en: { label: "Sungnyemun Gate", meaning: "Seoul's Great South Gate, also called Namdaemun.", sentence: "Where is Sungnyemun Gate?" }
+    zh-Hans: { label: "崇礼门", meaning: "首尔的南大门，也叫南大门。", sentence: "崇礼门在哪里？" }
+  images: []
+  reviewStatus: unreviewed
+- id: galchijorim
+  keyword: "갈치조림"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "galchi jorim"
+  stop: namdaemun
+  sentenceKo: "갈치조림 2인분 주세요."
+  translations:
+    en: { label: "Braised cutlassfish", meaning: "Spicy braised fish, the dish of Namdaemun's famous food alley.", sentence: "Braised cutlassfish for two, please." }
+    zh-Hans: { label: "辣炖带鱼", meaning: "辣味炖带鱼，南大门美食胡同的招牌菜。", sentence: "请给我两人份辣炖带鱼。" }
+  images: []
+  reviewStatus: unreviewed
+- id: domae
+  keyword: "도매"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "domae"
+  stop: namdaemun
+  sentenceKo: "낱개로도 팔아요?"
+  translations:
+    en: { label: "Wholesale", meaning: "Wholesale shops. Some sell only in bulk.", sentence: "Do you sell single items too?" }
+    zh-Hans: { label: "批发", meaning: "批发店，有的只按批卖。", sentence: "也零卖吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- gyeongbokgung ----
+- id: maepyoso
+  keyword: "매표소"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "maepyoso"
+  stop: gyeongbokgung
+  sentenceKo: "어른 표 두 장 주세요."
+  translations:
+    en: { label: "Ticket office", meaning: "Buy entry tickets here.", sentence: "Two adult tickets, please." }
+    zh-Hans: { label: "售票处", meaning: "在这里买门票。", sentence: "请给我两张成人票。" }
+  images: []
+  basic: true
+  reviewStatus: unreviewed
+- id: hanbokdaeyeo
+  keyword: "한복 대여"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "hanbok daeyeo"
+  stop: gyeongbokgung
+  sentenceKo: "한복 대여 얼마예요?"
+  translations:
+    en: { label: "Hanbok rental", meaning: "Rent traditional clothes. Palaces let hanbok wearers in free.", sentence: "How much is hanbok rental?" }
+    zh-Hans: { label: "韩服租赁", meaning: "租传统服装，穿韩服进宫免门票。", sentence: "租韩服多少钱？" }
+  images: []
+  reviewStatus: unreviewed
+- id: gyodaesik
+  keyword: "수문장 교대식"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "sumunjang gyodaesik"
+  stop: gyeongbokgung
+  sentenceKo: "교대식은 몇 시에 해요?"
+  translations:
+    en: { label: "Guard ceremony", meaning: "The royal gate-guard ceremony at the palace gate.", sentence: "What time is the guard ceremony?" }
+    zh-Hans: { label: "守门将交接仪式", meaning: "宫门前的王宫守卫换岗仪式。", sentence: "交接仪式几点开始？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- bukchon ----
+- id: joyonghi
+  keyword: "조용히"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "joyonghi"
+  stop: bukchon
+  sentenceKo: "여기 사진 찍어도 돼요?"
+  translations:
+    en: { label: "Quiet, please", meaning: "People live in these hanok. Keep your voice down.", sentence: "Can I take photos here?" }
+    zh-Hans: { label: "请安静", meaning: "这里的韩屋有人居住，请小声。", sentence: "这里可以拍照吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: churipgeumji
+  keyword: "출입금지"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "churip geumji"
+  pronunciation: "추립끔지"
+  stop: bukchon
+  sentenceKo: "여기 들어가면 안 돼요?"
+  translations:
+    en: { label: "No entry", meaning: "Private homes and closed areas. Do not go in.", sentence: "Am I not allowed in here?" }
+    zh-Hans: { label: "禁止入内", meaning: "私人住宅或封闭区域，不要进去。", sentence: "这里不能进吗？" }
+  images: []
+  basic: true
+  reviewStatus: unreviewed
+- id: hanokstay
+  keyword: "한옥 체험"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "hanok cheheom"
+  pronunciation: "하녹 체험"
+  stop: bukchon
+  sentenceKo: "한옥에서 하룻밤 잘 수 있어요?"
+  translations:
+    en: { label: "Hanok stay", meaning: "Some hanok take guests for a night.", sentence: "Can I stay a night in a hanok?" }
+    zh-Hans: { label: "韩屋体验", meaning: "有些韩屋可以住一晚。", sentence: "可以在韩屋住一晚吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- insadong ----
+- id: chatjip
+  keyword: "전통찻집"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "jeontong chatjip"
+  pronunciation: "전통찯찝"
+  stop: insadong
+  sentenceKo: "대추차 한 잔 주세요."
+  translations:
+    en: { label: "Traditional tea house", meaning: "Tea houses serving jujube, ginger and other Korean teas.", sentence: "One jujube tea, please." }
+    zh-Hans: { label: "传统茶馆", meaning: "供应大枣茶、生姜茶等韩国传统茶的茶馆。", sentence: "请给我一杯大枣茶。" }
+  images: []
+  reviewStatus: unreviewed
+- id: gongyepum
+  keyword: "공예품"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "gongyepum"
+  stop: insadong
+  sentenceKo: "선물 포장해 주세요."
+  translations:
+    en: { label: "Crafts", meaning: "Handmade crafts like pottery, paper and fans.", sentence: "Please gift-wrap it." }
+    zh-Hans: { label: "工艺品", meaning: "陶瓷、韩纸、扇子等手工艺品。", sentence: "请帮我包装成礼物。" }
+  images: []
+  reviewStatus: unreviewed
+- id: ssamzigil
+  keyword: "쌈지길"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "ssamjigil"
+  stop: insadong
+  sentenceKo: "쌈지길이 어디예요?"
+  translations:
+    en: { label: "Ssamziegil", meaning: "A spiral shopping lane of small craft shops.", sentence: "Where is Ssamziegil?" }
+    zh-Hans: { label: "Ssamziegil", meaning: "螺旋形的小店购物街。", sentence: "Ssamziegil在哪里？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- changdeokgung ----
+- id: huwon
+  keyword: "후원"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "huwon"
+  stop: changdeokgung
+  sentenceKo: "후원 관람 예약했어요."
+  translations:
+    en: { label: "Secret Garden (Huwon)", meaning: "The palace's rear garden, open on guided tours.", sentence: "I booked the Secret Garden tour." }
+    zh-Hans: { label: "后苑（秘苑）", meaning: "宫殿后面的园林，需跟随导览参观。", sentence: "我预约了后苑参观。" }
+  images: []
+  reviewStatus: unreviewed
+- id: gwallamsigan
+  keyword: "관람 시간"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "gwallam sigan"
+  pronunciation: "괄람 시간"
+  stop: changdeokgung
+  sentenceKo: "몇 시까지 관람할 수 있어요?"
+  translations:
+    en: { label: "Visiting hours", meaning: "Opening hours. Ticket sales close earlier.", sentence: "Until what time can I visit?" }
+    zh-Hans: { label: "参观时间", meaning: "开放时间，售票会更早结束。", sentence: "可以参观到几点？" }
+  images: []
+  reviewStatus: unreviewed
+- id: haeseol
+  keyword: "해설"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "haeseol"
+  stop: changdeokgung
+  sentenceKo: "영어 해설 있어요?"
+  translations:
+    en: { label: "Guided tour", meaning: "Free guided tours run at set times in several languages.", sentence: "Is there an English tour?" }
+    zh-Hans: { label: "讲解", meaning: "定时提供多语种讲解。", sentence: "有英语讲解吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- gwangjang ----
+- id: bindaetteok
+  keyword: "빈대떡"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "bindaetteok"
+  stop: gwangjang
+  sentenceKo: "빈대떡 하나 주세요."
+  translations:
+    en: { label: "Mung-bean pancake", meaning: "Crispy pancakes ground and fried right at the stall.", sentence: "One mung-bean pancake, please." }
+    zh-Hans: { label: "绿豆煎饼", meaning: "现磨现煎的酥脆绿豆煎饼。", sentence: "请给我一个绿豆煎饼。" }
+  images: []
+  reviewStatus: unreviewed
+- id: yukhoe
+  keyword: "육회"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "yukhoe"
+  pronunciation: "유쾨"
+  stop: gwangjang
+  sentenceKo: "육회 비빔밥 있어요?"
+  translations:
+    en: { label: "Beef tartare", meaning: "Seasoned raw beef, a market favourite.", sentence: "Do you have beef tartare bibimbap?" }
+    zh-Hans: { label: "生拌牛肉", meaning: "调味生牛肉，市场里的人气菜。", sentence: "有生拌牛肉拌饭吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: mayakgimbap
+  keyword: "마약김밥"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "mayak gimbap"
+  pronunciation: "마약낌밥"
+  stop: gwangjang
+  sentenceKo: "마약김밥 한 접시 주세요."
+  translations:
+    en: { label: "\"Addictive\" gimbap", meaning: "Little gimbap rolls with mustard sauce. 'Mayak' means they're addictive.", sentence: "One plate of mayak gimbap, please." }
+    zh-Hans: { label: "麻药紫菜包饭", meaning: "配芥末酱的小紫菜包饭，“麻药”是好吃到上瘾的意思。", sentence: "请给我一盘麻药紫菜包饭。" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- ddp ----
+- id: ddpchulgu
+  keyword: "DDP"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "di-di-pi"
+  stop: ddp
+  sentenceKo: "DDP는 몇 번 출구예요?"
+  translations:
+    en: { label: "DDP", meaning: "Dongdaemun Design Plaza, reached from Dongdaemun History & Culture Park Station.", sentence: "Which exit is DDP?" }
+    zh-Hans: { label: "东大门设计广场", meaning: "从东大门历史文化公园站出来就到。", sentence: "DDP是几号出口？" }
+  images: []
+  reviewStatus: unreviewed
+- id: yasijang
+  keyword: "야시장"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "yasijang"
+  stop: ddp
+  sentenceKo: "야시장은 언제 열어요?"
+  translations:
+    en: { label: "Night market", meaning: "Food and craft stalls that open after dark.", sentence: "When does the night market open?" }
+    zh-Hans: { label: "夜市", meaning: "天黑后才开的小吃和手工艺摊位。", sentence: "夜市什么时候开？" }
+  images: []
+  reviewStatus: unreviewed
+- id: pittingrum
+  keyword: "피팅룸"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "pitingnum"
+  pronunciation: "피팅눔"
+  stop: ddp
+  sentenceKo: "입어 봐도 돼요?"
+  translations:
+    en: { label: "Fitting room", meaning: "Where you try on clothes in fashion malls.", sentence: "Can I try it on?" }
+    zh-Hans: { label: "试衣间", meaning: "服装商场里试衣服的地方。", sentence: "可以试穿吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- ikseon ----
+- id: hanokkape
+  keyword: "한옥 카페"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "hanok kape"
+  pronunciation: "하녹 카페"
+  stop: ikseon
+  sentenceKo: "자리 있어요?"
+  translations:
+    en: { label: "Hanok café", meaning: "Cafés set inside 1920s hanok.", sentence: "Are there any seats?" }
+    zh-Hans: { label: "韩屋咖啡馆", meaning: "开在1920年代韩屋里的咖啡馆。", sentence: "有位子吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: weiting
+  keyword: "웨이팅"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "weiting"
+  stop: ikseon
+  sentenceKo: "얼마나 기다려야 해요?"
+  translations:
+    en: { label: "Waiting list", meaning: "Write your name and wait. Popular spots have long lines.", sentence: "How long do I have to wait?" }
+    zh-Hans: { label: "排队等位", meaning: "登记名字等位，热门店要排很久。", sentence: "要等多久？" }
+  images: []
+  reviewStatus: unreviewed
+- id: pojang
+  keyword: "포장"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "pojang"
+  stop: ikseon
+  sentenceKo: "포장돼요?"
+  translations:
+    en: { label: "Takeout", meaning: "Ask this if you want to take food or drinks away.", sentence: "Can I get it to go?" }
+    zh-Hans: { label: "打包", meaning: "想打包带走时用。", sentence: "可以打包吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- namsan ----
+- id: keibeulka
+  keyword: "케이블카"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "keibeulka"
+  stop: namsan
+  sentenceKo: "왕복 두 장 주세요."
+  translations:
+    en: { label: "Cable car", meaning: "The Namsan cable car up to N Seoul Tower.", sentence: "Two round-trip tickets, please." }
+    zh-Hans: { label: "缆车", meaning: "上N首尔塔的南山缆车。", sentence: "请给我两张往返票。" }
+  images: []
+  reviewStatus: unreviewed
+- id: jamulsoe
+  keyword: "자물쇠"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "jamulsoe"
+  pronunciation: "자물쐬"
+  stop: namsan
+  sentenceKo: "자물쇠 어디서 사요?"
+  translations:
+    en: { label: "Love locks", meaning: "Couples hang padlocks on the fences at the top.", sentence: "Where can I buy a lock?" }
+    zh-Hans: { label: "爱情锁", meaning: "情侣们把锁挂在塔下的栏杆上。", sentence: "锁在哪里买？" }
+  images: []
+  reviewStatus: unreviewed
+- id: sunhwanbeoseu
+  keyword: "순환버스"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "sunhwan beoseu"
+  stop: namsan
+  sentenceKo: "이 버스 남산타워 가요?"
+  translations:
+    en: { label: "Circular bus", meaning: "Small buses that loop up Namsan to the tower.", sentence: "Does this bus go to N Seoul Tower?" }
+    zh-Hans: { label: "循环巴士", meaning: "绕南山上塔的小巴。", sentence: "这辆车去南山塔吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- itaewon ----
+- id: hallal
+  keyword: "할랄"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "hallal"
+  stop: itaewon
+  sentenceKo: "할랄 음식점 있어요?"
+  translations:
+    en: { label: "Halal", meaning: "Halal restaurants cluster near the Seoul Central Mosque.", sentence: "Is there a halal restaurant?" }
+    zh-Hans: { label: "清真", meaning: "首尔中央清真寺附近有很多清真餐厅。", sentence: "有清真餐厅吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: rupeutap
+  keyword: "루프탑"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "rupeutap"
+  stop: itaewon
+  sentenceKo: "루프탑 자리 있어요?"
+  translations:
+    en: { label: "Rooftop", meaning: "Rooftop bars and cafés with city views.", sentence: "Is there a rooftop seat?" }
+    zh-Hans: { label: "屋顶", meaning: "能看城市风景的屋顶酒吧和咖啡馆。", sentence: "有屋顶的位子吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: beureonchi
+  keyword: "브런치"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "beureonchi"
+  stop: itaewon
+  sentenceKo: "브런치 메뉴 몇 시까지예요?"
+  translations:
+    en: { label: "Brunch", meaning: "Brunch cafés are everywhere here.", sentence: "Until what time is the brunch menu?" }
+    zh-Hans: { label: "早午餐", meaning: "这里到处都是早午餐店。", sentence: "早午餐供应到几点？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- hongdae ----
+- id: beoseuking
+  keyword: "버스킹"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "beoseuking"
+  stop: hongdae
+  sentenceKo: "공연 몇 시에 해요?"
+  translations:
+    en: { label: "Busking", meaning: "Street performance spots, busiest on weekend evenings.", sentence: "What time is the show?" }
+    zh-Hans: { label: "街头表演", meaning: "街头表演区，周末晚上最热闹。", sentence: "表演几点开始？" }
+  images: []
+  reviewStatus: unreviewed
+- id: noraebang
+  keyword: "노래방"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "noraebang"
+  stop: hongdae
+  sentenceKo: "한 시간에 얼마예요?"
+  translations:
+    en: { label: "Karaoke room", meaning: "Private karaoke rooms, paid by the hour.", sentence: "How much per hour?" }
+    zh-Hans: { label: "练歌房", meaning: "按小时收费的包间卡拉OK。", sentence: "一小时多少钱？" }
+  images: []
+  reviewStatus: unreviewed
+- id: hongdaeyeok
+  keyword: "홍대입구"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "hongdae ipgu"
+  pronunciation: "홍대입꾸"
+  stop: hongdae
+  sentenceKo: "공항철도 갈아타는 곳이 어디예요?"
+  translations:
+    en: { label: "Hongik Univ. Station", meaning: "The station name on the platform sign. Line 2 and the airport railroad meet here.", sentence: "Where do I transfer to the airport train?" }
+    zh-Hans: { label: "弘大入口站", meaning: "站台上写的站名。2号线和机场铁路在这里换乘。", sentence: "机场铁路在哪里换乘？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- yeonnam ----
+- id: supgil
+  keyword: "경의선숲길"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "gyeonguiseon supgil"
+  pronunciation: "경이선숩낄"
+  stop: yeonnam
+  sentenceKo: "숲길 따라 걸어가면 돼요?"
+  translations:
+    en: { label: "Gyeongui Forest Park", meaning: "A park built on an old railway line.", sentence: "Can I just walk along the park?" }
+    zh-Hans: { label: "京义线林荫公园", meaning: "在旧铁路上建成的公园。", sentence: "沿着林荫路走就可以吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: sopumsyap
+  keyword: "소품샵"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "sopum syap"
+  stop: yeonnam
+  sentenceKo: "구경만 해도 돼요?"
+  translations:
+    en: { label: "Gift shop", meaning: "Small shops selling stationery and accessories.", sentence: "Can I just look around?" }
+    zh-Hans: { label: "杂货小店", meaning: "卖文具和小饰品的小店。", sentence: "可以只看看吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: ballyeogyeon
+  keyword: "반려견 동반"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "ballyeogyeon dongban"
+  pronunciation: "발려견 동반"
+  stop: yeonnam
+  sentenceKo: "강아지 데리고 들어가도 돼요?"
+  translations:
+    en: { label: "Dogs welcome", meaning: "This place allows pets.", sentence: "Can I bring my dog in?" }
+    zh-Hans: { label: "可带宠物", meaning: "这家店允许带宠物进入。", sentence: "可以带狗进去吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- yeouido ----
+- id: chikin
+  keyword: "치킨"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "chikin"
+  stop: yeouido
+  sentenceKo: "치킨 배달 돼요?"
+  translations:
+    en: { label: "Fried chicken", meaning: "Korean fried chicken. Delivery reaches the riverside parks.", sentence: "Can you deliver chicken?" }
+    zh-Hans: { label: "炸鸡", meaning: "韩式炸鸡，可以外送到江边公园。", sentence: "炸鸡能外送吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: ttareungi
+  keyword: "따릉이"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "ttareungi"
+  stop: yeouido
+  sentenceKo: "따릉이 어떻게 빌려요?"
+  translations:
+    en: { label: "Ttareungi bikes", meaning: "Seoul's public rental bikes, rented with an app.", sentence: "How do I rent a Ttareungi bike?" }
+    zh-Hans: { label: "首尔公共自行车", meaning: "首尔的公共租赁自行车，用应用程序租借。", sentence: "首尔公共自行车怎么借？" }
+  images: []
+  reviewStatus: unreviewed
+- id: pyeonuijeom
+  keyword: "편의점"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "pyeonuijeom"
+  pronunciation: "펴니점"
+  stop: yeouido
+  sentenceKo: "라면 끓이는 기계 어디 있어요?"
+  translations:
+    en: { label: "Convenience store", meaning: "Riverside stores have instant-ramyeon cooking machines.", sentence: "Where is the ramyeon machine?" }
+    zh-Hans: { label: "便利店", meaning: "江边便利店有煮拉面的机器。", sentence: "煮拉面的机器在哪里？" }
+  images: []
+  basic: true
+  reviewStatus: unreviewed
+
+# ---- seongsu ----
+- id: papeop
+  keyword: "팝업스토어"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "pabeop seutoeo"
+  pronunciation: "파법쓰토어"
+  stop: seongsu
+  sentenceKo: "예약해야 들어갈 수 있어요?"
+  translations:
+    en: { label: "Pop-up store", meaning: "Short-run brand shops, some needing a booking.", sentence: "Do I need a booking to get in?" }
+    zh-Hans: { label: "快闪店", meaning: "短期开的品牌店，有的要预约。", sentence: "要预约才能进吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: sujehwa
+  keyword: "수제화"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "sujehwa"
+  stop: seongsu
+  sentenceKo: "이 신발 다른 사이즈 있어요?"
+  translations:
+    en: { label: "Handmade shoes", meaning: "Seongsu has been Seoul's shoemaking district for decades.", sentence: "Do you have these shoes in another size?" }
+    zh-Hans: { label: "手工鞋", meaning: "圣水几十年来都是首尔的手工制鞋区。", sentence: "这双鞋有别的尺码吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: kapegeori
+  keyword: "카페거리"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "kape geori"
+  stop: seongsu
+  sentenceKo: "여기 시그니처 메뉴가 뭐예요?"
+  translations:
+    en: { label: "Café street", meaning: "Streets of cafés in old warehouses.", sentence: "What's the signature drink here?" }
+    zh-Hans: { label: "咖啡街", meaning: "旧仓库改成的咖啡街。", sentence: "这里的招牌饮品是什么？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- starfield ----
+- id: doseogwan
+  keyword: "도서관"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "doseogwan"
+  stop: starfield
+  sentenceKo: "책 읽어도 돼요?"
+  translations:
+    en: { label: "Library", meaning: "Starfield Library's books are free to read.", sentence: "Can I read the books?" }
+    zh-Hans: { label: "图书馆", meaning: "星空图书馆的书可以免费看。", sentence: "可以看书吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: koekseu
+  keyword: "코엑스"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "koekseu"
+  stop: starfield
+  sentenceKo: "코엑스 가는 출구가 어디예요?"
+  translations:
+    en: { label: "COEX", meaning: "The big mall and convention centre in Gangnam.", sentence: "Which exit goes to COEX?" }
+    zh-Hans: { label: "COEX", meaning: "江南的大型商场和会展中心。", sentence: "去COEX走哪个出口？" }
+  images: []
+  reviewStatus: unreviewed
+- id: akuarium
+  keyword: "아쿠아리움"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "akuarium"
+  stop: starfield
+  sentenceKo: "아쿠아리움 입구가 어디예요?"
+  translations:
+    en: { label: "Aquarium", meaning: "COEX Aquarium is inside the mall.", sentence: "Where is the aquarium entrance?" }
+    zh-Hans: { label: "水族馆", meaning: "COEX水族馆就在商场里。", sentence: "水族馆入口在哪里？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- lotteworld ----
+- id: iyonggwon
+  keyword: "이용권"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "iyonggwon"
+  pronunciation: "이용꿘"
+  stop: lotteworld
+  sentenceKo: "1일 이용권 두 장 주세요."
+  translations:
+    en: { label: "Ride pass", meaning: "Theme-park tickets. A one-day pass covers the rides.", sentence: "Two one-day passes, please." }
+    zh-Hans: { label: "通票", meaning: "游乐园门票，一日票可以玩所有设施。", sentence: "请给我两张一日票。" }
+  images: []
+  reviewStatus: unreviewed
+- id: daegisigan
+  keyword: "대기시간"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "daegi sigan"
+  stop: lotteworld
+  sentenceKo: "대기시간이 얼마나 돼요?"
+  translations:
+    en: { label: "Wait time", meaning: "How long the line is for each ride.", sentence: "How long is the wait?" }
+    zh-Hans: { label: "等待时间", meaning: "每个设施要排多久。", sentence: "要等多长时间？" }
+  images: []
+  reviewStatus: unreviewed
+- id: kijehan
+  keyword: "키 제한"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "ki jehan"
+  stop: lotteworld
+  sentenceKo: "아이도 탈 수 있어요?"
+  translations:
+    en: { label: "Height limit", meaning: "Minimum height to ride.", sentence: "Can kids ride too?" }
+    zh-Hans: { label: "身高限制", meaning: "乘坐设施的最低身高。", sentence: "小孩也能坐吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- jamsil ----
+- id: jeonmangdae
+  keyword: "전망대"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "jeonmangdae"
+  stop: jamsil
+  sentenceKo: "전망대 표는 어디서 사요?"
+  translations:
+    en: { label: "Observatory", meaning: "Seoul Sky sits near the top of the tower.", sentence: "Where do I buy observatory tickets?" }
+    zh-Hans: { label: "观景台", meaning: "首尔天空观景台在塔的顶部。", sentence: "观景台的票在哪里买？" }
+  images: []
+  reviewStatus: unreviewed
+- id: seokchonhosu
+  keyword: "석촌호수"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "seokchon hosu"
+  stop: jamsil
+  sentenceKo: "호수 한 바퀴 걷는 데 얼마나 걸려요?"
+  translations:
+    en: { label: "Seokchon Lake", meaning: "A lake path famous for cherry blossoms in spring.", sentence: "How long does it take to walk around the lake?" }
+    zh-Hans: { label: "石村湖", meaning: "春天樱花很有名的湖边步道。", sentence: "绕湖走一圈要多久？" }
+  images: []
+  reviewStatus: unreviewed
+- id: jamsilyeok
+  keyword: "잠실"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "jamsil"
+  stop: jamsil
+  sentenceKo: "잠실역 몇 번 출구로 나가요?"
+  translations:
+    en: { label: "Jamsil Station", meaning: "The station name on the platform sign. Lines 2 and 8 meet under the tower.", sentence: "Which exit at Jamsil Station?" }
+    zh-Hans: { label: "蚕室站", meaning: "站台上写的站名。2号线和8号线在塔下换乘。", sentence: "在蚕室站几号出口出去？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- suwon ----
+- id: haenggung
+  keyword: "화성행궁"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "hwaseong haenggung"
+  stop: suwon
+  sentenceKo: "행궁 입장료가 얼마예요?"
+  translations:
+    en: { label: "Hwaseong Haenggung", meaning: "The king's travel palace inside the fortress.", sentence: "How much is entry to the palace?" }
+    zh-Hans: { label: "华城行宫", meaning: "城墙里的国王行宫。", sentence: "行宫门票多少钱？" }
+  images: []
+  reviewStatus: unreviewed
+- id: seonggwakgil
+  keyword: "성곽길"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "seonggwak gil"
+  pronunciation: "성곽낄"
+  stop: suwon
+  sentenceKo: "성곽길 한 바퀴 몇 시간 걸려요?"
+  translations:
+    en: { label: "Fortress wall trail", meaning: "A walking path along the 5.7 km wall.", sentence: "How many hours to walk the whole wall?" }
+    zh-Hans: { label: "城墙步道", meaning: "沿5.7公里城墙的步道。", sentence: "城墙走一圈要几个小时？" }
+  images: []
+  reviewStatus: unreviewed
+- id: wanggalbi
+  keyword: "수원 왕갈비"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "suwon wanggalbi"
+  stop: suwon
+  sentenceKo: "왕갈비 2인분 주세요."
+  translations:
+    en: { label: "Suwon king ribs", meaning: "Big marinated beef ribs, Suwon's famous dish.", sentence: "King ribs for two, please." }
+    zh-Hans: { label: "水原大排骨", meaning: "水原有名的大块腌牛排骨。", sentence: "请给我两人份大排骨。" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- everland ----
+- id: pandawoldeu
+  keyword: "판다월드"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "panda woldeu"
+  stop: everland
+  sentenceKo: "판다 보려면 어디로 가요?"
+  translations:
+    en: { label: "Panda World", meaning: "Where Everland's giant pandas live.", sentence: "Where do I go to see the pandas?" }
+    zh-Hans: { label: "熊猫世界", meaning: "爱宝乐园大熊猫住的地方。", sentence: "看熊猫往哪里走？" }
+  images: []
+  reviewStatus: unreviewed
+- id: syeoteul
+  keyword: "셔틀버스"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "syeoteul beoseu"
+  stop: everland
+  sentenceKo: "에버랜드 가는 셔틀버스 어디서 타요?"
+  translations:
+    en: { label: "Shuttle bus", meaning: "Free buses between stations, car parks and the park.", sentence: "Where do I catch the shuttle to Everland?" }
+    zh-Hans: { label: "班车", meaning: "往返车站、停车场和乐园的免费班车。", sentence: "去爱宝乐园的班车在哪里坐？" }
+  images: []
+  reviewStatus: unreviewed
+- id: pereideu
+  keyword: "퍼레이드"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "pereideu"
+  stop: everland
+  sentenceKo: "퍼레이드 몇 시에 시작해요?"
+  translations:
+    en: { label: "Parade", meaning: "Daily parades through the park.", sentence: "What time does the parade start?" }
+    zh-Hans: { label: "游行", meaning: "园内每天都有游行。", sentence: "游行几点开始？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- dmz ----
+- id: churiptongje
+  keyword: "출입통제"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "churip tongje"
+  pronunciation: "추립통제"
+  stop: dmz
+  sentenceKo: "여기서부터 못 들어가요?"
+  translations:
+    en: { label: "Restricted area", meaning: "Military area. Entry is controlled.", sentence: "Can't I go in from here?" }
+    zh-Hans: { label: "禁止出入", meaning: "军事区域，出入受管制。", sentence: "从这里开始不能进吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: dorajeonmangdae
+  keyword: "도라전망대"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "dora jeonmangdae"
+  stop: dmz
+  sentenceKo: "도라전망대 가는 투어 있어요?"
+  translations:
+    en: { label: "Dora Observatory", meaning: "Look into North Korea from here, on a tour.", sentence: "Is there a tour to Dora Observatory?" }
+    zh-Hans: { label: "都罗瞭望台", meaning: "跟团在这里可以远眺朝鲜。", sentence: "有去都罗瞭望台的团吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: imjingak
+  keyword: "임진각"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "imjingak"
+  stop: dmz
+  sentenceKo: "임진각 가는 버스 어디서 타요?"
+  translations:
+    en: { label: "Imjingak", meaning: "A park by the Imjin River, start point of DMZ tours.", sentence: "Where do I catch the bus to Imjingak?" }
+    zh-Hans: { label: "临津阁", meaning: "临津江边的公园，DMZ旅游的出发点。", sentence: "去临津阁的巴士在哪里坐？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- nami ----
+- id: seonchakjang
+  keyword: "선착장"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "seonchakjang"
+  pronunciation: "선착짱"
+  stop: nami
+  sentenceKo: "배는 몇 분마다 있어요?"
+  translations:
+    en: { label: "Ferry dock", meaning: "Boats to Nami Island leave from here.", sentence: "How often do the boats run?" }
+    zh-Hans: { label: "码头", meaning: "去南怡岛的船从这里出发。", sentence: "船几分钟一班？" }
+  images: []
+  reviewStatus: unreviewed
+- id: jipwaieo
+  keyword: "짚와이어"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "jip waieo"
+  stop: nami
+  sentenceKo: "짚와이어 예약할 수 있어요?"
+  translations:
+    en: { label: "Zipline", meaning: "A zipline flies over the water to the island.", sentence: "Can I book the zipline?" }
+    zh-Hans: { label: "滑索", meaning: "可以坐滑索飞越水面上岛。", sentence: "可以预约滑索吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: dakgalbi
+  keyword: "닭갈비"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "dakgalbi"
+  pronunciation: "닥깔비"
+  stop: nami
+  sentenceKo: "닭갈비 2인분이랑 볶음밥 주세요."
+  translations:
+    en: { label: "Dakgalbi", meaning: "Spicy stir-fried chicken, a Chuncheon specialty.", sentence: "Dakgalbi for two and fried rice, please." }
+    zh-Hans: { label: "辣炒鸡排", meaning: "春川特色的辣炒鸡肉。", sentence: "请给我两人份辣炒鸡排和炒饭。" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- seorak ----
+- id: deungsanno
+  keyword: "등산로"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "deungsanno"
+  pronunciation: "등산노"
+  stop: seorak
+  sentenceKo: "이 등산로 얼마나 걸려요?"
+  translations:
+    en: { label: "Hiking trail", meaning: "Trail signs show distance and time.", sentence: "How long does this trail take?" }
+    zh-Hans: { label: "登山路", meaning: "路标上写着距离和时间。", sentence: "这条登山路要走多久？" }
+  images: []
+  reviewStatus: unreviewed
+- id: tambangannaeso
+  keyword: "탐방안내소"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "tambang annaeso"
+  stop: seorak
+  sentenceKo: "지도 있어요?"
+  translations:
+    en: { label: "Visitor centre", meaning: "National park information and maps.", sentence: "Do you have a map?" }
+    zh-Hans: { label: "游客中心", meaning: "国家公园的咨询和地图。", sentence: "有地图吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: dakgangjeong
+  keyword: "닭강정"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "dakgangjeong"
+  pronunciation: "닥깡정"
+  stop: seorak
+  sentenceKo: "닭강정 하나 주세요."
+  translations:
+    en: { label: "Sweet crispy chicken", meaning: "Sticky fried chicken, the hit of Sokcho's central market.", sentence: "One box of dakgangjeong, please." }
+    zh-Hans: { label: "甜辣炸鸡块", meaning: "裹着甜辣酱的炸鸡块，束草中央市场的人气美食。", sentence: "请给我一盒甜辣炸鸡块。" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- gangneung ----
+- id: keopigeori
+  keyword: "커피거리"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "keopi geori"
+  stop: gangneung
+  sentenceKo: "아이스 아메리카노 한 잔 주세요."
+  translations:
+    en: { label: "Coffee street", meaning: "Cafés lined up facing the sea.", sentence: "One iced americano, please." }
+    zh-Hans: { label: "咖啡街", meaning: "面朝大海的一排咖啡馆。", sentence: "请给我一杯冰美式。" }
+  images: []
+  reviewStatus: unreviewed
+- id: haesuyokjang
+  keyword: "해수욕장"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "haesuyokjang"
+  pronunciation: "해수욕짱"
+  stop: gangneung
+  sentenceKo: "여기서 수영해도 돼요?"
+  translations:
+    en: { label: "Swimming beach", meaning: "Beaches with lifeguards in summer.", sentence: "Can I swim here?" }
+    zh-Hans: { label: "海水浴场", meaning: "夏天有救生员的海滩。", sentence: "这里可以游泳吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: sundubu
+  keyword: "초당순두부"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "chodang sundubu"
+  stop: gangneung
+  sentenceKo: "순두부 하나 주세요."
+  translations:
+    en: { label: "Chodang soft tofu", meaning: "Silky tofu made with seawater, a Gangneung specialty.", sentence: "One soft tofu, please." }
+    zh-Hans: { label: "草堂嫩豆腐", meaning: "用海水点的嫩豆腐，江陵特产。", sentence: "请给我一份嫩豆腐。" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- andong ----
+- id: hahoetal
+  keyword: "하회탈"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "hahoetal"
+  stop: andong
+  sentenceKo: "탈춤 공연은 언제 해요?"
+  translations:
+    en: { label: "Hahoe mask", meaning: "Wooden masks used in the village's mask dance.", sentence: "When is the mask dance show?" }
+    zh-Hans: { label: "河回假面", meaning: "村里假面舞用的木制面具。", sentence: "假面舞表演什么时候开始？" }
+  images: []
+  reviewStatus: unreviewed
+- id: jjimdak
+  keyword: "안동찜닭"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "andong jjimdak"
+  pronunciation: "안동찜닥"
+  stop: andong
+  sentenceKo: "찜닭 반 마리 주세요."
+  translations:
+    en: { label: "Andong braised chicken", meaning: "Chicken braised in soy sauce with glass noodles.", sentence: "Half a braised chicken, please." }
+    zh-Hans: { label: "安东焖鸡", meaning: "酱油焖鸡配粉条。", sentence: "请给我半只焖鸡。" }
+  images: []
+  reviewStatus: unreviewed
+- id: minbak
+  keyword: "민박"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "minbak"
+  stop: andong
+  sentenceKo: "오늘 방 있어요?"
+  translations:
+    en: { label: "Guesthouse", meaning: "Homestay rooms in village houses.", sentence: "Do you have a room tonight?" }
+    zh-Hans: { label: "民宿", meaning: "村里人家的民宿房间。", sentence: "今晚有房间吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- jeonju ----
+- id: bibimbap
+  keyword: "비빔밥"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "bibimbap"
+  pronunciation: "비빔빱"
+  stop: jeonju
+  sentenceKo: "비빔밥 하나 주세요."
+  translations:
+    en: { label: "Bibimbap", meaning: "Rice with vegetables and chili paste, Jeonju's signature dish.", sentence: "One bibimbap, please." }
+    zh-Hans: { label: "拌饭", meaning: "米饭拌蔬菜和辣椒酱，全州的招牌菜。", sentence: "请给我一份拌饭。" }
+  images: []
+  reviewStatus: unreviewed
+- id: gyeonggijeon
+  keyword: "경기전"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "gyeonggijeon"
+  stop: jeonju
+  sentenceKo: "경기전 입장료가 얼마예요?"
+  translations:
+    en: { label: "Gyeonggijeon", meaning: "A shrine holding the portrait of Joseon's first king.", sentence: "How much is entry to Gyeonggijeon?" }
+    zh-Hans: { label: "庆基殿", meaning: "供奉朝鲜太祖画像的地方。", sentence: "庆基殿门票多少钱？" }
+  images: []
+  reviewStatus: unreviewed
+- id: kongnamulgukbap
+  keyword: "콩나물국밥"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "kongnamul gukbap"
+  pronunciation: "콩나물국빱"
+  stop: jeonju
+  sentenceKo: "콩나물국밥 하나 주세요."
+  translations:
+    en: { label: "Bean-sprout soup", meaning: "Rice soup with bean sprouts, a Jeonju breakfast.", sentence: "One bean-sprout rice soup, please." }
+    zh-Hans: { label: "豆芽汤饭", meaning: "全州人常吃的豆芽汤饭早餐。", sentence: "请给我一份豆芽汤饭。" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- bulguksa ----
+- id: iljumun
+  keyword: "일주문"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "iljumun"
+  pronunciation: "일쭈문"
+  stop: bulguksa
+  sentenceKo: "불국사 입구가 어디예요?"
+  translations:
+    en: { label: "Temple gate", meaning: "The first gate on the way into a temple.", sentence: "Where is the entrance to Bulguksa?" }
+    zh-Hans: { label: "一柱门", meaning: "进寺庙的第一道门。", sentence: "佛国寺入口在哪里？" }
+  images: []
+  reviewStatus: unreviewed
+- id: dabotap
+  keyword: "다보탑"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "dabotap"
+  stop: bulguksa
+  sentenceKo: "다보탑 앞에서 사진 찍어 주세요."
+  translations:
+    en: { label: "Dabotap Pagoda", meaning: "An ornate stone pagoda from the Silla era.", sentence: "Please take a photo of me in front of Dabotap." }
+    zh-Hans: { label: "多宝塔", meaning: "新罗时代的精美石塔。", sentence: "请帮我在多宝塔前拍张照。" }
+  images: []
+  reviewStatus: unreviewed
+- id: tempeulseutei
+  keyword: "템플스테이"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "tempeul seutei"
+  stop: bulguksa
+  sentenceKo: "템플스테이 하루 해 볼 수 있어요?"
+  translations:
+    en: { label: "Temple stay", meaning: "Spend a night living like a monk.", sentence: "Can I try a one-day temple stay?" }
+    zh-Hans: { label: "寺院寄宿", meaning: "在寺庙里像僧人一样住一晚。", sentence: "可以体验一天寺院寄宿吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- gyeongju ----
+- id: hwangnidangil
+  keyword: "황리단길"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "hwangnidan-gil"
+  pronunciation: "황니단낄"
+  stop: gyeongju
+  sentenceKo: "황리단길까지 걸어갈 수 있어요?"
+  translations:
+    en: { label: "Hwangnidan-gil", meaning: "A trendy street of hanok cafés near the royal tombs.", sentence: "Can I walk to Hwangnidan-gil?" }
+    zh-Hans: { label: "皇理团路", meaning: "古坟附近满是韩屋咖啡馆的潮流街。", sentence: "可以走到皇理团路吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: gyeongjuppang
+  keyword: "경주빵"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "gyeongjuppang"
+  stop: gyeongju
+  sentenceKo: "경주빵 한 상자 주세요."
+  translations:
+    en: { label: "Gyeongju bread", meaning: "Small buns filled with red-bean paste, a classic gift.", sentence: "One box of Gyeongju bread, please." }
+    zh-Hans: { label: "庆州面包", meaning: "红豆馅小面包，经典伴手礼。", sentence: "请给我一盒庆州面包。" }
+  images: []
+  reviewStatus: unreviewed
+- id: daereungwon
+  keyword: "대릉원"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "daereungwon"
+  stop: gyeongju
+  sentenceKo: "대릉원 입구가 어디예요?"
+  translations:
+    en: { label: "Daereungwon", meaning: "A park of grassy Silla royal tombs.", sentence: "Where is the entrance to Daereungwon?" }
+    zh-Hans: { label: "大陵苑", meaning: "新罗王陵的草坡公园。", sentence: "大陵苑入口在哪里？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- haeundae ----
+- id: parasol
+  keyword: "파라솔 대여"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "parasol daeyeo"
+  stop: haeundae
+  sentenceKo: "파라솔 하루에 얼마예요?"
+  translations:
+    en: { label: "Parasol rental", meaning: "Rent beach umbrellas and chairs by the day.", sentence: "How much is a parasol for the day?" }
+    zh-Hans: { label: "遮阳伞出租", meaning: "按天出租海滩遮阳伞和椅子。", sentence: "遮阳伞一天多少钱？" }
+  images: []
+  reviewStatus: unreviewed
+- id: haeundaeyeok
+  keyword: "해운대역"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "haeundae-yeok"
+  stop: haeundae
+  sentenceKo: "해운대역에서 바다까지 걸어가요?"
+  translations:
+    en: { label: "Haeundae Station", meaning: "Busan Line 2, a short walk to the beach.", sentence: "Can I walk from Haeundae Station to the sea?" }
+    zh-Hans: { label: "海云台站", meaning: "釜山地铁2号线，走几分钟就到海边。", sentence: "从海云台站可以走到海边吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: seukaikaepsul
+  keyword: "스카이캡슐"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "seukai kaepsul"
+  stop: haeundae
+  sentenceKo: "스카이캡슐 예약했어요."
+  translations:
+    en: { label: "Sky Capsule", meaning: "Little rail pods along the coast at Haeundae Blue Line Park.", sentence: "I booked the Sky Capsule." }
+    zh-Hans: { label: "天空胶囊列车", meaning: "海云台蓝线公园沿海的小轨道车。", sentence: "我预约了天空胶囊列车。" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- gwangalli ----
+- id: gwangandaegyo
+  keyword: "광안대교"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "gwangandaegyo"
+  stop: gwangalli
+  sentenceKo: "다리 불은 몇 시에 켜져요?"
+  translations:
+    en: { label: "Gwangan Bridge", meaning: "The bridge lights up over the sea at night.", sentence: "What time do the bridge lights come on?" }
+    zh-Hans: { label: "广安大桥", meaning: "夜里在海上亮灯的大桥。", sentence: "大桥几点亮灯？" }
+  images: []
+  reviewStatus: unreviewed
+- id: deuronsyo
+  keyword: "드론쇼"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "deuron syo"
+  stop: gwangalli
+  sentenceKo: "드론쇼 오늘 해요?"
+  translations:
+    en: { label: "Drone show", meaning: "Weekend drone light shows over the beach.", sentence: "Is there a drone show today?" }
+    zh-Hans: { label: "无人机表演", meaning: "周末在海滩上空的无人机灯光秀。", sentence: "今天有无人机表演吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: hoetjip
+  keyword: "횟집"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "hoetjip"
+  pronunciation: "회찝"
+  stop: gwangalli
+  sentenceKo: "광어회 작은 거 주세요."
+  translations:
+    en: { label: "Raw-fish restaurant", meaning: "Restaurants serving sliced raw fish.", sentence: "A small plate of flatfish sashimi, please." }
+    zh-Hans: { label: "生鱼片店", meaning: "卖生鱼片的餐厅。", sentence: "请给我小份比目鱼生鱼片。" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- seomyeon ----
+- id: dwaejigukbap
+  keyword: "돼지국밥"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "dwaeji gukbap"
+  pronunciation: "돼지국빱"
+  stop: seomyeon
+  sentenceKo: "돼지국밥 하나 주세요."
+  translations:
+    en: { label: "Pork rice soup", meaning: "Busan's comfort food, with a whole alley of it in Seomyeon.", sentence: "One pork rice soup, please." }
+    zh-Hans: { label: "猪肉汤饭", meaning: "釜山的家常美食，西面有一整条汤饭街。", sentence: "请给我一份猪肉汤饭。" }
+  images: []
+  reviewStatus: unreviewed
+- id: jihasangga
+  keyword: "지하상가"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "jiha sangga"
+  stop: seomyeon
+  sentenceKo: "지하상가로 가면 돼요?"
+  translations:
+    en: { label: "Underground arcade", meaning: "Shops in the tunnels under the streets.", sentence: "Can I go through the underground arcade?" }
+    zh-Hans: { label: "地下商街", meaning: "街道下面的地下商店街。", sentence: "走地下商街可以吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: seomyeonyeok
+  keyword: "서면"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "seomyeon"
+  stop: seomyeon
+  sentenceKo: "1호선 갈아타는 곳이 어디예요?"
+  translations:
+    en: { label: "Seomyeon Station", meaning: "The station name on the platform sign. Busan Lines 1 and 2 cross here.", sentence: "Where do I transfer to Line 1?" }
+    zh-Hans: { label: "西面站", meaning: "站台上写的站名。釜山地铁1号线和2号线在这里换乘。", sentence: "1号线在哪里换乘？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- gamcheon ----
+- id: eorinwangja
+  keyword: "어린왕자"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "eorin wangja"
+  stop: gamcheon
+  sentenceKo: "어린왕자 동상 어디 있어요?"
+  translations:
+    en: { label: "The Little Prince", meaning: "A Little Prince statue looks out over the village.", sentence: "Where is the Little Prince statue?" }
+    zh-Hans: { label: "小王子", meaning: "小王子雕像俯瞰着整个村子。", sentence: "小王子雕像在哪里？" }
+  images: []
+  reviewStatus: unreviewed
+- id: seutaempeu
+  keyword: "스탬프 투어"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "seutaempeu tueo"
+  stop: gamcheon
+  sentenceKo: "스탬프 지도 어디서 사요?"
+  translations:
+    en: { label: "Stamp tour", meaning: "Collect stamps around the village with a map.", sentence: "Where can I buy the stamp map?" }
+    zh-Hans: { label: "集章游", meaning: "拿着地图在村里集印章。", sentence: "集章地图在哪里买？" }
+  images: []
+  reviewStatus: unreviewed
+- id: maeulbeoseu
+  keyword: "마을버스"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "maeul beoseu"
+  stop: gamcheon
+  sentenceKo: "감천문화마을 가는 마을버스 맞아요?"
+  translations:
+    en: { label: "Village bus", meaning: "Small local buses that climb the steep hills.", sentence: "Is this the village bus to Gamcheon?" }
+    zh-Hans: { label: "社区巴士", meaning: "爬陡坡的小型社区巴士。", sentence: "这是去甘川文化村的社区巴士吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- jagalchi ----
+- id: hwareo
+  keyword: "활어"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "hwareo"
+  pronunciation: "화러"
+  stop: jagalchi
+  sentenceKo: "이 생선 1킬로에 얼마예요?"
+  translations:
+    en: { label: "Live fish", meaning: "Fish sold live from tanks.", sentence: "How much per kilo is this fish?" }
+    zh-Hans: { label: "活鱼", meaning: "从水箱里现捞现卖的活鱼。", sentence: "这条鱼一公斤多少钱？" }
+  images: []
+  reviewStatus: unreviewed
+- id: chojangjip
+  keyword: "초장집"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "chojangjip"
+  stop: jagalchi
+  sentenceKo: "초장집 자릿세 얼마예요?"
+  translations:
+    en: { label: "Fish-cooking spot", meaning: "Buy seafood downstairs, then a chojangjip prepares it for a table charge.", sentence: "How much is the table charge?" }
+    zh-Hans: { label: "加工店", meaning: "在楼下买海鲜，再去加工店付桌费帮你做。", sentence: "桌费多少钱？" }
+  images: []
+  reviewStatus: unreviewed
+- id: nampodong
+  keyword: "남포동"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "nampo-dong"
+  stop: jagalchi
+  sentenceKo: "남포동까지 걸어가면 돼요?"
+  translations:
+    en: { label: "Nampo-dong", meaning: "Shopping area next to the market, home of BIFF Square.", sentence: "Can I walk to Nampo-dong?" }
+    zh-Hans: { label: "南浦洞", meaning: "市场旁边的购物区，BIFF广场就在这里。", sentence: "可以走到南浦洞吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- yonggungsa ----
+- id: baekpalgyedan
+  keyword: "108계단"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "baekpal gyedan"
+  stop: yonggungsa
+  sentenceKo: "계단 내려가면 바로 절이에요?"
+  translations:
+    en: { label: "108 steps", meaning: "The stairs down to the temple by the sea.", sentence: "Is the temple right at the bottom of the stairs?" }
+    zh-Hans: { label: "108级台阶", meaning: "通往海边寺庙的台阶。", sentence: "下台阶就是寺庙吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: sowon
+  keyword: "소원"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "sowon"
+  stop: yonggungsa
+  sentenceKo: "소원 빌어도 돼요?"
+  translations:
+    en: { label: "Wishes", meaning: "Visitors toss coins and make wishes here.", sentence: "Can I make a wish?" }
+    zh-Hans: { label: "许愿", meaning: "游客在这里投硬币许愿。", sentence: "可以许愿吗？" }
+  images: []
+  reviewStatus: unreviewed
+- id: jeongnyujang
+  keyword: "버스 정류장"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "beoseu jeongnyujang"
+  pronunciation: "버스 정뉴장"
+  stop: yonggungsa
+  sentenceKo: "버스 정류장이 어디예요?"
+  translations:
+    en: { label: "Bus stop", meaning: "Where to catch the bus back to the city.", sentence: "Where is the bus stop?" }
+    zh-Hans: { label: "公交车站", meaning: "回市区的公交车在这里坐。", sentence: "公交车站在哪里？" }
+  images: []
+  basic: true
+  reviewStatus: unreviewed
+
+# ---- yeosu ----
+- id: nangmanpocha
+  keyword: "낭만포차"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "nangman pocha"
+  stop: yeosu
+  sentenceKo: "해물삼합 하나 주세요."
+  translations:
+    en: { label: "Romantic street tents", meaning: "Seafood tents along the harbour at night.", sentence: "One haemul samhap, please." }
+    zh-Hans: { label: "浪漫布帐马车", meaning: "夜里港口边的海鲜大排档。", sentence: "请给我一份海鲜三合。" }
+  images: []
+  reviewStatus: unreviewed
+- id: haesangkeibeulka
+  keyword: "해상케이블카"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "haesang keibeulka"
+  stop: yeosu
+  sentenceKo: "크리스탈 캐빈 두 장 주세요."
+  translations:
+    en: { label: "Sea cable car", meaning: "A cable car over the sea. Crystal cabins have glass floors.", sentence: "Two crystal-cabin tickets, please." }
+    zh-Hans: { label: "海上缆车", meaning: "跨海缆车，水晶车厢是玻璃地板。", sentence: "请给我两张水晶车厢票。" }
+  images: []
+  reviewStatus: unreviewed
+- id: gatkimchi
+  keyword: "돌산 갓김치"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "dolsan gatkimchi"
+  pronunciation: "돌산 갇낌치"
+  stop: yeosu
+  sentenceKo: "택배로 보내 주실 수 있어요?"
+  translations:
+    en: { label: "Dolsan mustard-leaf kimchi", meaning: "Yeosu's famous spicy kimchi.", sentence: "Can you ship it for me?" }
+    zh-Hans: { label: "突山芥菜泡菜", meaning: "丽水有名的辣芥菜泡菜。", sentence: "可以帮我寄快递吗？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- seongsan ----
+- id: ilchul
+  keyword: "일출"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "ilchul"
+  stop: seongsan
+  sentenceKo: "일출은 몇 시예요?"
+  translations:
+    en: { label: "Sunrise", meaning: "Times for the sunrise view from the peak.", sentence: "What time is sunrise?" }
+    zh-Hans: { label: "日出", meaning: "山顶看日出的时间。", sentence: "日出是几点？" }
+  images: []
+  reviewStatus: unreviewed
+- id: haenyeo
+  keyword: "해녀"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "haenyeo"
+  stop: seongsan
+  sentenceKo: "해녀 공연 언제 해요?"
+  translations:
+    en: { label: "Haenyeo divers", meaning: "Jeju's women divers, who dive without air tanks.", sentence: "When is the haenyeo show?" }
+    zh-Hans: { label: "海女", meaning: "济州不背氧气瓶潜水的海女。", sentence: "海女表演什么时候？" }
+  images: []
+  reviewStatus: unreviewed
+- id: tambangno
+  keyword: "탐방로"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "tambangno"
+  pronunciation: "탐방노"
+  stop: seongsan
+  sentenceKo: "정상까지 얼마나 걸려요?"
+  translations:
+    en: { label: "Trail", meaning: "The path up to the crater rim.", sentence: "How long to the top?" }
+    zh-Hans: { label: "步道", meaning: "通往火山口顶的步道。", sentence: "到山顶要多久？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- udo ----
+- id: ttangkong
+  keyword: "땅콩아이스크림"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "ttangkong aiseukeurim"
+  stop: udo
+  sentenceKo: "땅콩아이스크림 하나 주세요."
+  translations:
+    en: { label: "Peanut ice cream", meaning: "Udo's famous treat, topped with local peanuts.", sentence: "One peanut ice cream, please." }
+    zh-Hans: { label: "花生冰淇淋", meaning: "牛岛特色甜品，撒上本地花生。", sentence: "请给我一个花生冰淇淋。" }
+  images: []
+  reviewStatus: unreviewed
+- id: jeongijajeongeo
+  keyword: "전기자전거"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "jeongi jajeongeo"
+  stop: udo
+  sentenceKo: "전기자전거 두 대 빌려 주세요."
+  translations:
+    en: { label: "E-bike rental", meaning: "Rent e-bikes or scooters to ride around the island.", sentence: "Two e-bikes, please." }
+    zh-Hans: { label: "电动自行车", meaning: "租电动自行车或小车环岛。", sentence: "请租给我两辆电动自行车。" }
+  images: []
+  reviewStatus: unreviewed
+- id: dohangseon
+  keyword: "도항선"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "dohangseon"
+  stop: udo
+  sentenceKo: "마지막 배가 몇 시예요?"
+  translations:
+    en: { label: "Ferry to Udo", meaning: "The ferry from Seongsan Port to Udo.", sentence: "What time is the last boat?" }
+    zh-Hans: { label: "渡轮", meaning: "从城山港开往牛岛的渡轮。", sentence: "最后一班船是几点？" }
+  images: []
+  reviewStatus: unreviewed
+
+# ---- hallasan ----
+- id: seongpanak
+  keyword: "성판악"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "seongpanak"
+  pronunciation: "성파낙"
+  stop: hallasan
+  sentenceKo: "성판악 가는 버스 어디서 타요?"
+  translations:
+    en: { label: "Seongpanak trailhead", meaning: "A main starting point for the Hallasan summit trail.", sentence: "Where do I catch the bus to Seongpanak?" }
+    zh-Hans: { label: "城板岳", meaning: "登汉拿山顶的主要起点。", sentence: "去城板岳的巴士在哪里坐？" }
+  images: []
+  reviewStatus: unreviewed
+- id: tambangyeyak
+  keyword: "탐방 예약"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "tambang yeyak"
+  stop: hallasan
+  sentenceKo: "탐방 예약 확인해 주세요."
+  translations:
+    en: { label: "Hiking reservation", meaning: "Summit trails need an online booking.", sentence: "Please check my hiking reservation." }
+    zh-Hans: { label: "登山预约", meaning: "上山顶的步道需要网上预约。", sentence: "请帮我确认登山预约。" }
+  images: []
+  reviewStatus: unreviewed
+- id: gamgyul
+  keyword: "감귤"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "gamgyul"
+  stop: hallasan
+  sentenceKo: "감귤 한 박스 택배 돼요?"
+  translations:
+    en: { label: "Jeju tangerines", meaning: "Jeju's sweet tangerines, sold everywhere in winter.", sentence: "Can you ship a box of tangerines?" }
+    zh-Hans: { label: "济州柑橘", meaning: "冬天到处都在卖的济州甜柑橘。", sentence: "可以寄一箱柑橘吗？" }
+  images: []
+  reviewStatus: unreviewed

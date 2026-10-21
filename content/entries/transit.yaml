@@ -85,3 +85,47 @@
   related: [chulbal, ipgukjang]
   basic: true
   reviewStatus: unreviewed
+# D25 초안(Claude, 2026-10-21): 사진은 실사진 수집(D47) 때 붙인다
+- id: taneungot
+  keyword: "타는 곳"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "taneun got"
+  pronunciation: "타는 곧"
+  sentenceKo: "2호선 타는 곳이 어디예요?"
+  translations:
+    en: { label: "Platform", meaning: "The boarding area for trains and buses. Follow 타는 곳 and the line number to get on.", sentence: "Where is the platform for Line 2?" }
+    zh-Hans: { label: "乘车处", meaning: "乘坐地铁或公交的地方。跟着“타는 곳”和线路号走就能上车。", sentence: "2号线在哪里坐车？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: jihacheol
+  keyword: "지하철"
+  aliases: ["지하철역"]
+  matchType: category
+  category: transit
+  romanization: "jihacheol"
+  sentenceKo: "지하철역이 어디예요?"
+  translations:
+    en: { label: "Subway", meaning: "The subway. Stations show the line number and color on blue or green signs.", sentence: "Where is the subway station?" }
+    zh-Hans: { label: "地铁", meaning: "地铁。车站标牌上有线路号码和颜色。", sentence: "地铁站在哪里？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: gyotongkadeu
+  keyword: "교통카드 충전"
+  aliases: ["교통카드"]
+  matchType: category
+  category: transit
+  romanization: "gyotong kadeu chungjeon"
+  sentenceKo: "교통카드 충전하고 싶어요."
+  translations:
+    en: { label: "Card top-up", meaning: "Where you add money to a T-money transit card. Machines in stations take cash; convenience stores can do it too.", sentence: "I want to top up my transit card." }
+    zh-Hans: { label: "交通卡充值", meaning: "给T-money交通卡充值的地方。车站的机器收现金，便利店也能充。", sentence: "我想给交通卡充值。" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed

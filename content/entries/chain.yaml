@@ -38,3 +38,45 @@
     zh-Hans: { label: "面包连锁店", meaning: "韩国最大的面包连锁店，有面包、蛋糕和咖啡。", sentence: "可以预订蛋糕吗？" }
   images: [img_parisbaguette_1]
   reviewStatus: unreviewed
+# D25 초안(Claude, 2026-10-21): 사진은 실사진 수집(D47) 때 붙인다
+- id: cu
+  keyword: "CU"
+  aliases: ["씨유"]
+  matchType: brand
+  category: chain
+  romanization: "ssi-yu"
+  speechText: "씨유"
+  sentenceKo: "봉투 하나 주세요."
+  translations:
+    en: { label: "Convenience store", meaning: "One of the big convenience store chains, with GS25 and 7-Eleven. Most are open 24 hours.", sentence: "Can I get a bag, please?" }
+    zh-Hans: { label: "便利店", meaning: "韩国主要便利店连锁之一（还有GS25、7-Eleven），大多24小时营业。", sentence: "请给我一个袋子。" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: daiso
+  keyword: "다이소"
+  aliases: ["DAISO"]
+  matchType: brand
+  category: chain
+  romanization: "daiso"
+  sentenceKo: "이거 얼마예요?"
+  translations:
+    en: { label: "Discount store", meaning: "A huge discount chain: household goods, snacks and souvenirs, mostly 1,000–5,000 won.", sentence: "How much is this?" }
+    zh-Hans: { label: "大创", meaning: "超大的平价连锁店，卖日用品、零食和纪念品，大多1000到5000韩元。", sentence: "这个多少钱？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: oliveyoung
+  keyword: "올리브영"
+  aliases: ["OLIVE YOUNG"]
+  matchType: brand
+  category: chain
+  romanization: "ollibeu-yeong"
+  sentenceKo: "선크림 어디 있어요?"
+  translations:
+    en: { label: "Beauty store", meaning: "Korea's biggest health and beauty chain: skincare, cosmetics and snacks.", sentence: "Where is the sunscreen?" }
+    zh-Hans: { label: "Olive Young", meaning: "韩国最大的美妆健康连锁店：护肤品、化妆品和零食。", sentence: "防晒霜在哪里？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
