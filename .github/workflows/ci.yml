@@ -34,7 +34,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter analyze --fatal-infos
-      - run: flutter test
+      - run: flutter test --exclude-tags golden # 골든 기준 이미지는 macOS에서 만든다(글꼴 렌더링 차이)
 
   content:
     runs-on: ubuntu-latest

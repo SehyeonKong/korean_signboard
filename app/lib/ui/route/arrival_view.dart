@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../common/ganpan_icons.dart';
 import '../common/paper.dart';
 import '../common/stars.dart';
 import '../common/tokens.dart';
@@ -135,7 +136,7 @@ class ArrivalView extends ConsumerWidget {
                       child: next == null
                           ? starIcon(t.gold, 30)
                           : (next.svg == null
-                              ? Icon(Icons.flag_outlined, color: t.ink)
+                              ? GIcon(GIcons.flag, size: 24, color: t.ink)
                               : SvgPicture.string(next.svg!, width: 36, height: 36, theme: SvgTheme(currentColor: t.ink))),
                     ),
                   ),
@@ -226,7 +227,7 @@ class _Scene extends StatelessWidget {
           ),
           Center(
             child: svg == null
-                ? Icon(Icons.flag_outlined, size: 80, color: t.ink)
+                ? GIcon(GIcons.flag, size: 80, color: t.ink)
                 : SvgPicture.string(svg!, width: 150, height: 150, theme: SvgTheme(currentColor: t.ink)),
           ),
         ]),

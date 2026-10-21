@@ -468,7 +468,7 @@ class _Station extends ConsumerWidget {
       ),
       child: Center(
         child: v?.svg == null
-            ? Icon(Icons.flag_outlined, color: ink)
+            ? GIcon(GIcons.flag, size: 24, color: ink)
             : SvgPicture.string(v!.svg!, width: now ? 62 : 46, height: now ? 62 : 46, theme: SvgTheme(currentColor: ink)),
       ),
     );
@@ -498,7 +498,7 @@ class _Station extends ConsumerWidget {
               width: 26,
               height: 26,
               decoration: BoxDecoration(color: t.accent, shape: BoxShape.circle),
-              child: const Icon(Icons.check, size: 15, color: Colors.white),
+              child: GIcon(GIcons.check, size: 15, color: Colors.white),
             ),
           ),
         ),

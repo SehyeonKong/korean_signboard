@@ -199,8 +199,8 @@ class RoundTicket extends StatelessWidget {
                                                 ),
                                                 child: Center(
                                                   child: illustration == null
-                                                      ? Icon(
-                                                          Icons.flag_outlined,
+                                                      ? GIcon(
+                                                          GIcons.flag,
                                                           size: 16,
                                                           color: t.ink,
                                                         )
