@@ -1,0 +1,16 @@
+name: ganpan_content
+description: Ganpan 콘텐츠 도구(사전 YAML 검증, 팩 빌드). 설계서 12장.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  ganpan_core:
+    path: ../../packages/ganpan_core
+  yaml: ^3.1.2
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6
