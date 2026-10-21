@@ -22,19 +22,25 @@ class CameraSession extends ChangeNotifier {
     required CameraPermission permission,
     required CameraFeedFactory feeds,
     required SignTextRecognizer<Object> Function() recognizers,
+    required ResolveSignText resolve,
   })  : _permission = permission,
         _feeds = feeds,
-        _recognizers = recognizers;
+        _recognizers = recognizers,
+        _resolve = resolve;
 
   final CameraPermission _permission;
   final CameraFeedFactory _feeds;
   final SignTextRecognizer<Object> Function() _recognizers;
+  final ResolveSignText _resolve;
 
   /// 마지막 인식 결과(카메라를 켤 때마다 비운다).
   final lastResult = ValueNotifier<FrameResult?>(null);
 
   /// 지금 추적 중인 줄(프레임마다 갱신).
   final tracks = ValueNotifier<List<TrackedLine>>(const []);
+
+  /// 안정된 트랙의 사전 풀이(트랙 id → 풀이, 사전에 없으면 null). 안정 전 트랙은 키가 없다.
+  final resolutions = ValueNotifier<Map<int, Resolution?>>(const {});
 
   CameraPhase _phase = CameraPhase.off;
   CameraPermissionStatus? _status;
@@ -137,6 +143,7 @@ class CameraSession extends ChangeNotifier {
   void _startRecognition(CameraFeed feed, int gen) {
     lastResult.value = null;
     tracks.value = const [];
+    resolutions.value = const {};
     final clock = Stopwatch()..start();
     final tracker = StableLineTracker();
     final loop = RecognizeFrames<Object>(feed.frames, _recognizers(), elapsed: () => clock.elapsed);
@@ -145,6 +152,7 @@ class CameraSession extends ChangeNotifier {
       final events = tracker.update(r);
       tracks.value = tracker.tracks;
       if (kDebugMode) _logTrackEvents(events, r.timestamp);
+      _onTrackEvents(events, gen);
       if (kDebugMode && loop.stats.processed % 20 == 0) {
         final st = loop.stats;
         debugPrint('[ocr] stats processed=${st.processed} dropped=${st.dropped} last=${st.lastOcr.inMilliseconds}ms '
@@ -159,6 +167,27 @@ class CameraSession extends ChangeNotifier {
       await _shutdown();
     });
     _loop = loop..start();
+  }
+
+  /// 안정·글자 바뀜 → 사전 풀이(FR-CAM-04). 잃은 트랙은 풀이도 지운다.
+  void _onTrackEvents(List<TrackEvent> events, int gen) {
+    for (final e in events) {
+      switch (e) {
+        case StableReached(:final trackId, :final text) || TextChanged(:final trackId, :final text):
+          _resolve(text).then((r) {
+            if (gen != _gen || _disposed) return;
+            if (!tracks.value.any((t) => t.id == trackId)) return;
+            resolutions.value = {...resolutions.value, trackId: r};
+            if (kDebugMode) debugPrint('[resolve] #$trackId "$text" → ${r == null ? '-' : '${r.entry.id} (${r.match.kind.name})'}');
+          });
+        case TrackLost(:final trackId):
+          if (resolutions.value.containsKey(trackId)) {
+            resolutions.value = {...resolutions.value}..remove(trackId);
+          }
+        case TrackStarted() || TrackMoved():
+          break;
+      }
+    }
   }
 
   static void _logTrackEvents(List<TrackEvent> events, Duration at) {
@@ -203,6 +232,7 @@ class CameraSession extends ChangeNotifier {
     _shutdown();
     lastResult.dispose();
     tracks.dispose();
+    resolutions.dispose();
     super.dispose();
   }
 }

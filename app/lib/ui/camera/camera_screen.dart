@@ -25,6 +25,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
     permission: ref.read(cameraPermissionProvider),
     feeds: ref.read(cameraFeedFactoryProvider),
     recognizers: ref.read(signTextRecognizerFactoryProvider),
+    resolve: ref.read(resolveSignTextProvider),
   );
   ValueListenable<TickerModeData>? _tabVisible;
   bool _foreground = true;
@@ -118,7 +119,7 @@ class _Running extends StatelessWidget {
   }
 }
 
-/// 디버그 빌드 전용: 추적 중인 줄 테두리(안정 전 하늘색, 안정 뒤 초록색). 판 그리기(PlateLayer)가 생기면 뺀다.
+/// 디버그 빌드 전용: 추적 중인 줄 테두리(안정 전 하늘색, 안정 뒤 초록색, 사전에 맞으면 노란색). 판 그리기(PlateLayer)가 생기면 뺀다.
 class _DebugLineBoxes extends StatelessWidget {
   const _DebugLineBoxes({required this.session});
 
@@ -132,7 +133,7 @@ class _DebugLineBoxes extends StatelessWidget {
             final image = session.lastResult.value?.imageSize;
             return CustomPaint(
               key: const ValueKey('ocr-debug-boxes'),
-              painter: image == null ? null : _TrackBoxPainter(tracks, image),
+              painter: image == null ? null : _TrackBoxPainter(tracks, image, session.resolutions.value),
               size: Size.infinite,
             );
           },
@@ -141,16 +142,22 @@ class _DebugLineBoxes extends StatelessWidget {
 }
 
 class _TrackBoxPainter extends CustomPainter {
-  _TrackBoxPainter(this.tracks, this.image);
+  _TrackBoxPainter(this.tracks, this.image, this.resolutions);
 
   final List<TrackedLine> tracks;
   final ImageSize image;
+  final Map<int, Resolution?> resolutions;
 
   @override
   void paint(Canvas canvas, Size size) {
     final m = ViewMapping.cover(image, size.width, size.height);
     for (final t in tracks) {
-      final color = t.stable ? const Color(0xFF00E676) : const Color(0xFF00E5FF);
+      final hit = resolutions[t.id];
+      final color = hit != null
+          ? const Color(0xFFFFD600)
+          : t.stable
+              ? const Color(0xFF00E676)
+              : const Color(0xFF00E5FF);
       final pts = [for (final (x, y) in m.mapQuad(t.quad)) Offset(x, y)];
       canvas.drawPath(
         Path()..addPolygon(pts, true),
@@ -160,7 +167,10 @@ class _TrackBoxPainter extends CustomPainter {
           ..color = color,
       );
       final tp = TextPainter(
-        text: TextSpan(text: '#${t.id} ${t.text}', style: TextStyle(color: color, fontSize: 11)),
+        text: TextSpan(
+          text: '#${t.id} ${t.text}${hit == null ? '' : ' → ${hit.entry.id}'}',
+          style: TextStyle(color: color, fontSize: 11),
+        ),
         textDirection: TextDirection.ltr,
       )..layout(maxWidth: size.width);
       tp.paint(canvas, pts.first - Offset(0, tp.height + 1));

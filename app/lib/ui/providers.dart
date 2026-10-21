@@ -38,6 +38,16 @@ final signTextRecognizerFactoryProvider =
 // ---- 유스케이스(포트로 조립) ----
 
 /// 음성은 앱 전체에서 한 인스턴스(요청 토큰을 공유해야 이전 소리가 멈춘다).
+/// 간판 글자 → 풀이(사전 → v1.2 LLM).
+final meaningResolverProvider = Provider<MeaningResolver>((ref) {
+  final local = LocalDictionaryResolver(ref.watch(dictionaryProvider));
+  ref.onDispose(local.dispose);
+  return ResolverChain([local]);
+});
+
+/// 카메라 세션 캐시(LRU 200)를 둔 풀이. 앱 전체에서 하나.
+final resolveSignTextProvider = Provider((ref) => ResolveSignText(ref.watch(meaningResolverProvider)));
+
 final speakTextProvider = Provider((ref) => SpeakText(
       pack: ref.watch(speechSourceProvider),
       player: ref.watch(audioPlayerProvider),

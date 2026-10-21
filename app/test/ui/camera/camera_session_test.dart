@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ganpan/ui/camera/camera_session.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
+import '../../../../packages/ganpan_core/test/builders/builders.dart';
 import '../../../../packages/ganpan_core/test/fakes/fakes.dart';
 import '../../support/camera_fakes.dart';
 
@@ -15,8 +16,13 @@ void main() {
     ocr = FakeRecognizers();
   });
 
-  CameraSession session(FakeCameraPermission p) =>
-      CameraSession(permission: p, feeds: feeds.call, recognizers: ocr.call);
+  CameraSession session(FakeCameraPermission p) => CameraSession(
+        permission: p,
+        feeds: feeds.call,
+        recognizers: ocr.call,
+        resolve: ResolveSignText(LocalDictionaryResolver(
+            InMemoryDictionary(entries: [SignEntryBuilder().id('yakguk').keyword('약국').category('medical').build()]))),
+      );
 
   test('권한이 있으면 activate 한 번으로 카메라가 켜진다', () async {
     final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
@@ -168,6 +174,24 @@ void main() {
       feeds.last.push('약국');
       await pumpEventQueue();
       expect(s.tracks.value.single.stable, isTrue);
+    });
+
+    test('안정되면 사전으로 풀이하고, 잃으면 지운다(D30)', () async {
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      for (final text in ['약국', '약국', '세탁소']) {
+        feeds.last.push(text);
+        await Future<void>.delayed(const Duration(milliseconds: 420));
+      }
+      await pumpEventQueue();
+      final yak = s.tracks.value.firstWhere((t) => t.text == '약국');
+      expect(s.resolutions.value[yak.id]!.entry.id, 'yakguk');
+      expect(s.resolutions.value.length, 1, reason: '세탁소는 아직 안정 전');
+
+      await Future<void>.delayed(const Duration(milliseconds: 1100));
+      feeds.last.push('세탁소');
+      await pumpEventQueue();
+      expect(s.resolutions.value.containsKey(yak.id), isFalse);
     });
 
     test('OCR이 연속 10회 실패하면 error, 카메라를 닫는다(설계서 8장)', () async {

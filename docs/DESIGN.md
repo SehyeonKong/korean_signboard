@@ -14,7 +14,7 @@
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
-| 변경 | v1.7.1 (2026-10-22): D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
+| 변경 | v1.7.1 (2026-10-22): D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -292,6 +292,7 @@ final class FrameResult { Duration timestamp; List<RecognizedLine> lines; Size i
 1. 버린다: 한글이 한 글자도 없는 줄, 판 높이(화면 기준) < 화면 높이 × 2.5%.
 2. 점수 = 박스 넓이 × (1 − 화면 중앙까지 정규화 거리).
 3. 사전에 매칭된 줄을 먼저, 그다음 점수 순으로 최대 `maxLines`(10)개. 일시정지 프레임에서는 `maxLines = ∞`.
+4. 구현(D30): 판 높이 = 판의 두 변(윗·아랫변 평균, 왼·오른변 평균) 중 짧은 쪽(세로 간판이면 글자 폭). 화면 밖으로 잘린 줄(`ViewMapping.isVisible` 거짓)도 뺀다. 중앙과의 거리는 화면 대각선 절반으로 나눠 0~1로 자른다.
 
 **PlateStyle**(FR-OVERLAY-02, 순수)
 - 입력: 줄 quad 바깥의 고리 3개(줄의 짧은 변 대비 12% / 25% / 40% 떨어진 곳)에서 각각 뽑은 RGB 표본 최대 64개(6.10).
@@ -317,7 +318,8 @@ final class FrameResult { Duration timestamp; List<RecognizedLine> lines; Size i
 | 퀴즈 모드 | — | (덮지 않음) | 학습 간판만 "?" 배지 | 퀴즈 시트 |
 
 - 원문 보기(FR-OVERLAY-08) 중에는 planner 결과를 그대로 두고 레이어만 숨긴다.
-- 번역문이 원문과 같으면(예: 고유명사를 그대로 둔 경우) 덮지 않는다.
+- 번역문이 원문과 같으면(예: 고유명사를 그대로 둔 경우, 정규화 비교) 번역이 없는 것으로 본다. 빈 번역도 같다.
+- 구현(D30): 입력은 `MatchResult?`(domain이 application의 `Resolution`을 모르게). 부분 포함(`partial`)만 따로 다루고 brand·exact·fuzzy는 '정확·별칭 일치' 행. '원문 나머지'는 매칭 구간을 뺀 원문에서 앞뒤 공백·기호를 지운 것(비면 label만). 출력은 `NoPlate | TextPlate{text, source, tap, entry?, bookmark, underlineCategory?} | QuizMarker(entry)`.
 
 **보간**: 꼭짓점 위치는 지수 이동 평균(α = 0.35). `TrackLost` 후 1초 페이드아웃.
 
@@ -519,7 +521,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | `GradeCard` | (round, entryId, rating) → round′ | Study, Scheduler, Clock, IdGen, Random | 하나의 트랜잭션에서 로그 추가, 상태 갱신, 회차 저장. 상태가 없으면 initial부터 | SWIPE-07~09, SRS-01·06 |
 | `UndoLastGrade` | (round) → round′ | Study, Scheduler | 마지막 로그 undone=true → replay로 상태 재계산 → 회차 복원 | SWIPE-11 |
 | `ToggleFavorite` | (entryId) → bool | Study, Clock | 카드 행이 없으면 만든다(지연 생성). 학습 화면과 카메라 상세 시트에서 같은 유스케이스를 쓴다 | SWIPE-13, OVERLAY-06 |
-| `ResolveSignText` | (raw) → Resolution? | MeaningResolver | 세션 캐시(LRU 200)를 먼저 확인 | CAM-04·05, DICT |
+| `ResolveSignText` | (raw) → Resolution? | MeaningResolver | 세션 캐시(LRU 200, 키 = `Normalizer.brandKey`)를 먼저 확인. 없음(null)도 캐시하고 같은 글자 동시 요청은 한 번만 부른다. 팩 교체 때 `clear` | CAM-04·05, DICT |
 | `AddSignToDeck` | (entryId, jpegBytes?, fromQuizWrong) → AddResult{added / photoAdded} | Study, ImageStore, Clock | `streetAddedAt`이 이미 있으면 사진만 추가(SRS 상태 유지). 없으면 설정하고 `inDeck=true`. fromQuizWrong이면 priority 큐에 등록 | DECK-03·04, QUIZ-04 |
 | `BuildQuiz` / `AnswerQuiz` | entry → Quiz / (quiz, index) → 정오 | Dictionary, Random, Study | 퀴즈 로그만 남긴다 | QUIZ-02~04 |
 | `SaveUnknownSign` / `RematchUnknowns` | (raw, mt, jpeg) / () → 새로 매칭된 수 | Study, ImageStore, MeaningResolver | 팩 교체 이벤트에서 Rematch 실행 | OVERLAY-06, DECK-07 |
