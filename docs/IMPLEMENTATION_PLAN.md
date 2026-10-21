@@ -44,7 +44,7 @@
 |---|---|---|
 | D01 | (없어도 됨) Android 에뮬레이터 | M0~M1(D01~D25)은 에뮬레이터로 진행한다. 이 맥은 인텔이라 느릴 수 있다 |
 | D26 전 | 실기기: **갤럭시 노트8**(Android 9, USB 디버깅 켬, 사용자 결정 2026-10-21) | 카메라·거리 간판·속도·햅틱 확인용. 기준 기기(2022년 이후 중급)보다 오래돼 속도 측정은 보수적인 값이 된다. 다크 화면은 설정의 화면 테마로 고정해서 확인할 수 있다(나이트 모드 전달 여부와 상관없음) |
-| D17 전 | 앱 아이콘 | 화면 디자인은 E안(간판 여권)·라이트/다크로 확정(DESIGN 7.7). 아이콘이 없으면 임시 아이콘으로 진행 |
+| D17 전 | (해결됨) 앱 아이콘 → 시안 2 '단어장 여권'으로 확정, 파일은 `design/app-icon/`(DESIGN 7.7) | |
 | D21 전 | (해결됨) 여행 노선 2바퀴째 규칙 → 완주 후 자유 여행(PRD K12) | |
 | D39 전 | Typecast 요금제와 생성 음성의 상업적 이용·표기 조건 확인(PRD O-09) | 팩 음성 생성 전에 필요 |
 | D39~D41 | 사전 200항목 초안과 지역 카드 120장 검토 | Claude가 초안 작성 |
@@ -69,7 +69,7 @@
 |---|---|---|
 | D01 | 환경 점검: Flutter 3.41, Android SDK, `adb` PATH 등록, 에뮬레이터(API 28 = 노트8과 같은 Android 9, API 36 두 개) 만들기. 모노레포 생성: `packages/ganpan_core`(dart create -t package), `app`(flutter create --org com.sehyeonkong --project-name ganpan --platforms android) | 에뮬레이터에서 기본 앱 실행. 패키지명 `com.sehyeonkong.ganpan` 확인 |
 | D02 | 🧪 core 기반: `Clock`, `IdGenerator`, `RandomSource` 포트와 가짜(Fixed/Seq/Scripted), 빌더 골격, `analysis_options`(strict), `tool/check_imports.sh`(core의 flutter·dart:io import 금지 검사) | `dart test` 통과 |
-| D03 | app 골격: `bootstrap.dart`(조립 지점), Riverpod `ProviderScope(overrides)`, go_router 4탭 셸, gen-l10n(en, zh, zh_Hans) 기본 문자열, 테마 토큰 | 위젯 스모크 테스트 통과, 탭 전환 📱 |
+| D03 | app 골격: `bootstrap.dart`(조립 지점), Riverpod `ProviderScope(overrides)`, go_router 4탭 셸, gen-l10n(en, zh, zh_Hans) 기본 문자열, 테마 토큰, 앱 아이콘 적용(`design/app-icon/`의 적응형 레이어, '가'는 경로로 변환) | 위젯 스모크 테스트 통과, 탭 전환 📱 |
 | D04 | CI(`.github/workflows/ci.yml`: core, app, content 잡). `server/` wrangler 골격(`assets`만, `public/packs/manifest.json` 샘플), `wrangler dev`로 로컬 확인(배포 안 함) | GitHub에서 CI 초록 |
 | D05 | 🧪 `content/tools` 패키지 골격(core 의존), YAML 스키마 정의, 샘플 항목 5개, `validate` 명령 | `dart run … validate` 통과. **M0 완료 → 병합 확인 👤** |
 

@@ -715,6 +715,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | 글꼴 | 본문·제목 IBM Plex Sans KR, 라벨 IBM Plex Mono(대문자·자간), 메모 Nanum Pen Script. 한국어 학습 텍스트는 `Locale('ko')` 지정(9장) | 같음 |
 | 카드 | 엽서 비율, 높이 430dp, 테두리 6dp 에어메일 | 같음 |
 
+- **앱 아이콘**(PRD O-02, 시안 2 '단어장 여권'): `design/app-icon/`에 적응형 아이콘 레이어 `background.svg`(하늘색 `#A9CFF2`), `foreground.svg`(남색 수첩·금색 '가'·주황 끈, 66dp 안전 영역 안으로 86% 축소), `monochrome.svg`(Android 13+ 테마 아이콘, 무늬는 뚫린 모양), 미리보기 `icon.svg`, 스토어용 `play-store-512.png`(512×512). D03에 `flutter_launcher_icons`(설치 승인 필요)나 수동 `mipmap-anydpi-v26/ic_launcher.xml`로 넣는다. '가'는 SVG 글꼴(IBM Plex Sans KR 700)에 기대므로 넣기 전에 경로(path)로 변환한다.
 - 테마는 `Settings.themeMode`(`system` | `light` | `dark`, 기본 `system`)를 `MaterialApp.themeMode`에 그대로 넣는다. `system`일 때만 `MediaQuery.platformBrightness`를 따른다. 설정 화면에서 바꾸면 리빌드로 즉시 적용되고 `SettingsRepository`에 저장한다. 라이트·다크 `ThemeData`를 둘 다 만들어 두고, 토큰은 `ThemeExtension<GanpanTokens>` 하나에 모은다. 사진과 카메라 화면은 테마와 상관없이 그대로 둔다.
 - 골든 테스트는 라이트·다크 두 벌을 둔다(AC-49).
 
