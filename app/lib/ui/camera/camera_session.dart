@@ -15,20 +15,29 @@ enum CameraPhase {
   error,
 }
 
-/// 권한 확인 → 카메라 열기 → 닫기를 맡는 상태 기계. 화면이 보일 때 [activate], 가려지면 [deactivate].
+/// 권한 확인 → 카메라 열기 → 글자 인식 → 닫기를 맡는 상태 기계. 화면이 보일 때 [activate], 가려지면 [deactivate].
 /// 켜고 끄기가 겹치면 세대 번호로 늦게 끝난 쪽 결과를 버린다.
 class CameraSession extends ChangeNotifier {
-  CameraSession({required CameraPermission permission, required CameraFeedFactory feeds})
-      : _permission = permission,
-        _feeds = feeds;
+  CameraSession({
+    required CameraPermission permission,
+    required CameraFeedFactory feeds,
+    required SignTextRecognizer<Object> Function() recognizers,
+  })  : _permission = permission,
+        _feeds = feeds,
+        _recognizers = recognizers;
 
   final CameraPermission _permission;
   final CameraFeedFactory _feeds;
+  final SignTextRecognizer<Object> Function() _recognizers;
+
+  /// 마지막 인식 결과(카메라를 켤 때마다 비운다).
+  final lastResult = ValueNotifier<FrameResult?>(null);
 
   CameraPhase _phase = CameraPhase.off;
   CameraPermissionStatus? _status;
   bool _deniedThisRun = false;
   CameraFeed? _feed;
+  RecognizeFrames<Object>? _loop;
   int _gen = 0;
   bool _disposed = false;
 
@@ -72,10 +81,8 @@ class CameraSession extends ChangeNotifier {
     if (_phase == CameraPhase.off || _phase == CameraPhase.requesting) return;
     if (_phase == CameraPhase.permissionNeeded) return;
     _gen++;
-    final feed = _feed;
-    _feed = null;
     _set(CameraPhase.off);
-    await feed?.close();
+    await _shutdown();
   }
 
   /// 설명 화면의 "Allow camera".
@@ -120,7 +127,41 @@ class CameraSession extends ChangeNotifier {
       return;
     }
     _feed = feed;
+    _startRecognition(feed, gen);
     _set(CameraPhase.running);
+  }
+
+  void _startRecognition(CameraFeed feed, int gen) {
+    lastResult.value = null;
+    final clock = Stopwatch()..start();
+    final loop = RecognizeFrames<Object>(feed.frames, _recognizers(), elapsed: () => clock.elapsed);
+    loop.results.listen((r) {
+      lastResult.value = r;
+      if (kDebugMode && loop.stats.processed % 20 == 0) {
+        final st = loop.stats;
+        debugPrint('[ocr] stats processed=${st.processed} dropped=${st.dropped} last=${st.lastOcr.inMilliseconds}ms '
+            '(${(st.processed / clock.elapsed.inMilliseconds * 1000).toStringAsFixed(1)}/s)');
+      }
+    });
+    // 연속 10회 실패하면 error(설계서 8장).
+    loop.failures.listen((_) async {
+      if (gen != _gen) return;
+      _gen++;
+      _set(CameraPhase.error);
+      await _shutdown();
+    });
+    _loop = loop..start();
+  }
+
+  /// 인식을 멈추고(진행 중인 OCR이 끝난 뒤 인식기 닫기) 카메라를 닫는다.
+  Future<void> _shutdown() async {
+    final loop = _loop, feed = _feed;
+    _loop = null;
+    _feed = null;
+    try {
+      await loop?.stop();
+    } catch (_) {}
+    if (feed != null) await _closeQuietly(feed);
   }
 
   Future<void> _closeQuietly(CameraFeed feed) async {
@@ -139,9 +180,8 @@ class CameraSession extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _gen++;
-    final feed = _feed;
-    _feed = null;
-    if (feed != null) _closeQuietly(feed);
+    _shutdown();
+    lastResult.dispose();
     super.dispose();
   }
 }

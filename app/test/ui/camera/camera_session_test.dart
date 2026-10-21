@@ -9,9 +9,14 @@ import '../../support/camera_fakes.dart';
 
 void main() {
   late FakeCameraFeeds feeds;
-  setUp(() => feeds = FakeCameraFeeds());
+  late FakeRecognizers ocr;
+  setUp(() {
+    feeds = FakeCameraFeeds();
+    ocr = FakeRecognizers();
+  });
 
-  CameraSession session(FakeCameraPermission p) => CameraSession(permission: p, feeds: feeds.call);
+  CameraSession session(FakeCameraPermission p) =>
+      CameraSession(permission: p, feeds: feeds.call, recognizers: ocr.call);
 
   test('권한이 있으면 activate 한 번으로 카메라가 켜진다', () async {
     final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
@@ -124,5 +129,46 @@ void main() {
     s.dispose();
     await pumpEventQueue();
     expect(feeds.log, ['open', 'close']);
+  });
+
+  group('글자 인식(D27)', () {
+    test('켜지면 프레임을 인식해 lastResult에 둔다', () async {
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      expect(feeds.last.streaming, isTrue);
+      feeds.last.push('약국');
+      await pumpEventQueue();
+      expect(s.lastResult.value!.lines.single.text, '약국');
+    });
+
+    test('끄면 프레임 구독을 끊고 인식기와 카메라를 닫는다. 다시 켜면 새 인식기, 결과는 비운다', () async {
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      feeds.last.push('약국');
+      await pumpEventQueue();
+      final first = feeds.last;
+      await s.deactivate();
+      expect(first.streaming, isFalse);
+      expect(ocr.last.closed, isTrue);
+      expect(feeds.log, ['open', 'close']);
+
+      await s.activate();
+      expect(ocr.made, hasLength(2));
+      expect(s.lastResult.value, isNull);
+    });
+
+    test('OCR이 연속 10회 실패하면 error, 카메라를 닫는다(설계서 8장)', () async {
+      ocr.failing = true;
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      for (var i = 0; i < 10; i++) {
+        feeds.last.push('x$i');
+        await Future<void>.delayed(const Duration(milliseconds: 160));
+      }
+      await pumpEventQueue();
+      expect(s.phase, CameraPhase.error);
+      expect(feeds.log, ['open', 'close']);
+      expect(ocr.last.closed, isTrue);
+    });
   });
 }

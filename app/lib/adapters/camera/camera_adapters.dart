@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:camera/camera.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 import 'package:permission_handler/permission_handler.dart' as ph;
@@ -27,6 +30,18 @@ final class PluginCameraPermission implements CameraPermission {
         ph.PermissionStatus.provisional =>
           CameraPermissionStatus.permanentlyDenied,
       };
+}
+
+/// 카메라 프레임 하나와 OCR 회전 계산에 필요한 정보.
+final class CameraFrame {
+  const CameraFrame(this.image, {required this.sensorOrientation, required this.deviceRotation});
+
+  /// NV21 한 평면(camerax는 nv21을 요청하면 평면 하나로 합쳐 준다).
+  final CameraImage image;
+  final int sensorOrientation;
+
+  /// 기기를 돌린 각도(세로 0, 가로 왼쪽 90, 거꾸로 180, 가로 오른쪽 270).
+  final int deviceRotation;
 }
 
 /// `camera` 패키지 후면 카메라(설계서 6.1): high(약 1280×720), NV21, 소리 없음.
@@ -60,6 +75,34 @@ final class PluginCameraFeed implements CameraFeed {
       ),
     );
   }
+
+  @override
+  Stream<Object> get frames {
+    final c = _controller!;
+    late final StreamController<CameraFrame> out;
+    out = StreamController<CameraFrame>(
+      onListen: () => c.startImageStream((image) {
+        if (out.isClosed) return;
+        out.add(CameraFrame(
+          image,
+          sensorOrientation: c.description.sensorOrientation,
+          deviceRotation: _deviceRotation[c.value.deviceOrientation]!,
+        ));
+      }),
+      onCancel: () async {
+        await out.close();
+        if (c.value.isStreamingImages) await c.stopImageStream();
+      },
+    );
+    return out.stream;
+  }
+
+  static const _deviceRotation = {
+    DeviceOrientation.portraitUp: 0,
+    DeviceOrientation.landscapeLeft: 90,
+    DeviceOrientation.portraitDown: 180,
+    DeviceOrientation.landscapeRight: 270,
+  };
 
   @override
   Future<void> close() async {

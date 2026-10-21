@@ -11,7 +11,7 @@ import '../common/tokens.dart';
 import '../providers.dart';
 import 'camera_session.dart';
 
-/// Camera 탭(설계서 7.4). D26: 권한 설명·거부 처리, 프리뷰, 생명주기.
+/// Camera 탭(설계서 7.4). D26: 권한 설명·거부 처리, 프리뷰, 생명주기. D27: 줄 단위 글자 인식(아직 화면에는 안 그림).
 /// 탭이 보이고(TickerMode) 앱이 앞에 있을 때만 카메라를 연다.
 class CameraScreen extends ConsumerStatefulWidget {
   const CameraScreen({super.key});
@@ -24,6 +24,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
   late final CameraSession _session = CameraSession(
     permission: ref.read(cameraPermissionProvider),
     feeds: ref.read(cameraFeedFactoryProvider),
+    recognizers: ref.read(signTextRecognizerFactoryProvider),
   );
   ValueListenable<TickerModeData>? _tabVisible;
   bool _foreground = true;

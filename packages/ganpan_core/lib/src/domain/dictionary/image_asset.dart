@@ -2,7 +2,7 @@ import '../common/json_read.dart';
 
 enum ImageSource { cc, own, user }
 
-/// 0~1로 정규화한 사각형(사진에서 키워드 위치).
+/// 0~1로 정규화한 사각형(사진의 키워드 위치, 카메라 줄의 외접 사각형).
 final class NormRect {
   const NormRect({required this.x, required this.y, required this.w, required this.h});
 
@@ -26,6 +26,9 @@ final class NormRect {
   final double w;
   final double h;
 
+  double get right => x + w;
+  double get bottom => y + h;
+
   Map<String, Object?> toJson() => {'x': x, 'y': y, 'w': w, 'h': h};
 
   @override
@@ -33,6 +36,9 @@ final class NormRect {
 
   @override
   int get hashCode => Object.hash(x, y, w, h);
+
+  @override
+  String toString() => 'NormRect($x, $y, $w, $h)';
 }
 
 /// PRD 7.2. 사용자 사진은 source = user이고 license·author·sourceUrl이 없다.

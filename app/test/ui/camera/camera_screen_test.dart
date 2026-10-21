@@ -9,6 +9,12 @@ import '../../support/test_app.dart';
 Finder _tab(String label) => find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
 final _preview = find.byKey(const ValueKey('fake-preview'));
 
+/// 카메라를 끌 때 기다리는 스트림 구독 취소 Future는 루트 존에서 끝나 가짜 시간으로는 안 넘어간다.
+Future<void> _settle(WidgetTester t) async {
+  await t.runAsync(() => Future<void>.delayed(Duration.zero));
+  await t.pump();
+}
+
 Future<void> _start(WidgetTester t, FakeCameraPermission p, FakeCameraFeeds feeds) async {
   await t.pumpWidget(testApp(overrides: testOverrides(cameraPermission: p, cameraFeeds: feeds)));
   await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
@@ -84,6 +90,7 @@ void main() {
     await t.tap(_tab('DECK'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 600));
+    await _settle(t);
     expect(feeds.log, ['open', 'close']);
 
     await t.tap(_tab('CAMERA'));
@@ -97,6 +104,7 @@ void main() {
     await _start(t, FakeCameraPermission(CameraPermissionStatus.granted), feeds);
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     await t.pump();
+    await _settle(t);
     expect(feeds.log, ['open', 'close']);
 
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -114,5 +122,19 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 300));
     expect(_preview, findsOneWidget);
+  });
+
+  testWidgets('카메라가 켜지면 프레임을 인식기에 넘긴다(D27)', (t) async {
+    final ocr = FakeRecognizers();
+    await t.pumpWidget(testApp(overrides: testOverrides(cameraFeeds: feeds, recognizers: ocr)));
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(ocr.made, isEmpty, reason: 'Learn 탭에서는 인식기를 만들지 않는다');
+    await t.tap(_tab('CAMERA'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 600));
+    feeds.last.push('약국');
+    await t.pump();
+    expect(ocr.last.seen, ['약국']);
   });
 }

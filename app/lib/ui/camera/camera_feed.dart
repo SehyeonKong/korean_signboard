@@ -9,6 +9,10 @@ abstract interface class CameraFeed {
   /// 화면을 꽉 채우는(cover) 프리뷰. [open]이 끝난 뒤에만 부른다.
   Widget preview();
 
+  /// 카메라 프레임. 구독하면 흘려보내기 시작하고, 끊으면 멈춘다. 프레임 형식은 어댑터끼리만 안다
+  /// (인식기 `SignTextRecognizer<Object>`가 받는다).
+  Stream<Object> get frames;
+
   Future<void> close();
 }
 

@@ -8,6 +8,7 @@ import 'adapters/content/pack_reader.dart';
 import 'adapters/db/database.dart';
 import 'adapters/db/drift_settings_repository.dart';
 import 'adapters/db/drift_study_repository.dart';
+import 'adapters/ocr/mlkit_sign_text_recognizer.dart';
 import 'adapters/srs/fsrs_review_scheduler.dart';
 import 'adapters/system/system_adapters.dart';
 import 'adapters/voice/voice_adapters.dart';
@@ -33,6 +34,7 @@ List<Override> bootstrap() {
     deviceTtsProvider.overrideWithValue(FlutterDeviceTts()),
     cameraPermissionProvider.overrideWithValue(const PluginCameraPermission()),
     cameraFeedFactoryProvider.overrideWithValue(PluginCameraFeed.new),
+    signTextRecognizerFactoryProvider.overrideWithValue(MlKitSignTextRecognizer.new),
   ];
 }
 

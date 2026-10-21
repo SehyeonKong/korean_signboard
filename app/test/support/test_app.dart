@@ -49,6 +49,7 @@ List<Override> testOverrides({
   RecordingTts? tts,
   FakeCameraPermission? cameraPermission,
   FakeCameraFeeds? cameraFeeds,
+  FakeRecognizers? recognizers,
 
   /// 이 항목들만 쓰는 사전(순서대로). 없으면 팩 전체.
   List<String>? only,
@@ -71,6 +72,7 @@ List<Override> testOverrides({
     deviceTtsProvider.overrideWithValue(tts ?? RecordingTts()),
     cameraPermissionProvider.overrideWithValue(cameraPermission ?? FakeCameraPermission(CameraPermissionStatus.granted)),
     cameraFeedFactoryProvider.overrideWithValue((cameraFeeds ?? FakeCameraFeeds()).call),
+    signTextRecognizerFactoryProvider.overrideWithValue((recognizers ?? FakeRecognizers()).call),
     if (themeMode != null) themeModeProvider.overrideWithValue(themeMode),
   ];
 }

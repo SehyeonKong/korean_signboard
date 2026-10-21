@@ -31,6 +31,10 @@ final cameraPermissionProvider = Provider<CameraPermission>((ref) => _inject('Ca
 /// 카메라를 켤 때마다 새 피드를 만든다(설계서 7.4 생명주기).
 final cameraFeedFactoryProvider = Provider<CameraFeedFactory>((ref) => _inject('CameraFeedFactory'));
 
+/// 카메라를 켤 때마다 새 인식기를 만든다(끌 때 닫는다). 프레임 형식은 [CameraFeed.frames]와 짝.
+final signTextRecognizerFactoryProvider =
+    Provider<SignTextRecognizer<Object> Function()>((ref) => _inject('SignTextRecognizer'));
+
 // ---- 유스케이스(포트로 조립) ----
 
 /// 음성은 앱 전체에서 한 인스턴스(요청 토큰을 공유해야 이전 소리가 멈춘다).

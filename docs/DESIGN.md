@@ -14,7 +14,7 @@
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
-| 변경 | v1.7.1 (2026-10-22): D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
+| 변경 | v1.7.1 (2026-10-22): D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -463,7 +463,7 @@ abstract interface class CameraPermission {
   Future<CameraPermissionStatus> request();   // 영구 거부면 창 없이 바로 돌아온다
   Future<bool> openSettings();
 }
-abstract interface class SignTextRecognizer<F> { Future<FrameResult> recognize(F frame); Future<void> close(); }
+abstract interface class SignTextRecognizer<F> { Future<FrameResult> recognize(F frame, Duration timestamp); Future<void> close(); }  // timestamp = 카메라를 켠 뒤 지난 시간
 abstract interface class FrameColorSampler<F> {          // 판 색용 고리 표본(6.10)
   List<Rgb> ring(F frame, Quad quad, {int maxSamples = 64});
 }
@@ -543,10 +543,11 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | 카메라 | `camera` 패키지, 후면 카메라, `ResolutionPreset.high`(약 1280×720), `imageFormatGroup: ImageFormatGroup.nv21` |
 | 출력 | `RecognizedText.blocks[].lines[]`를 펼쳐 `RecognizedLine`으로 만든다. `cornerPoints` 4개를 회전 후 크기로 나눠 `Quad`로 정규화 |
 | 회전 | `InputImageRotation`은 센서 방향(`sensorOrientation`)과 기기 방향으로 계산한다. ML Kit가 돌려주는 박스는 똑바로 세운 이미지 기준이다. 정규화할 때 회전 후 크기(90°/270°면 가로와 세로를 바꿈)로 나눈다 |
-| 백프레셔 | `_busy` 플래그로 처리 중 들어온 프레임은 버리고, 처리 간격은 최소 150ms로 둔다(최대 약 6.6회/초) |
+| 백프레셔 | 처리 중 들어온 프레임은 버리고, 처리 시작 간격은 최소 150ms로 둔다(최대 약 6.6회/초). 규칙은 core `FrameGate`, 프레임 구독·인식·연속 실패 집계는 core `RecognizeFrames<F>`(끌 때 진행 중인 OCR이 끝난 뒤 인식기를 닫는다). 앱은 `CameraFeed.frames`(구독하면 이미지 스트림 시작, 끊으면 멈춤)와 `SignTextRecognizer<Object>`를 짝지어 `CameraSession`에서 돌린다 |
 | 마지막 프레임 보관 | 덱 추가 크롭용으로 마지막 처리 프레임의 NV21 바이트와 메타를 1장만 보관한다 |
 | 계측 | 디버그 빌드에서 프레임별 OCR 시간, 번역 시간, 안정→판 표시 시간을 기록한다(NFR-PERF-01·04 측정용) |
-| 모델 배포 | 번들(앱 크기 증가, 즉시 사용)과 Play 서비스(설치 후 다운로드) 방식을 M2에서 측정해 정한다. 기본 후보는 번들(오프라인 첫 실행 보장, AC-25) |
+| 모델 배포 | 번들(앱 크기 증가, 즉시 사용)과 Play 서비스(설치 후 다운로드) 방식을 M2에서 측정해 정한다. 기본 후보는 번들(오프라인 첫 실행 보장, AC-25). D27: 번들 `com.google.mlkit:text-recognition-korean:16.0.1`로 시작 |
+| 노트8 실측(D27, 디버그 빌드) | 1280×720 NV21, 회전 90°, OCR 약 100~240ms, 처리 약 3.6회/초 |
 
 ### 6.2 이미지 크롭: `Cropper`
 
