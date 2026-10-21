@@ -135,8 +135,7 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .post-photo{position:relative;flex:1;min-height:0;border-radius:10px;overflow:hidden}
 .tag{position:absolute;left:10px;top:12px;z-index:2;height:28px;padding:0 12px 0 8px;display:inline-flex;align-items:center;gap:6px;background:var(--tag);color:var(--tag-ink);border-radius:4px 14px 14px 4px;transform:rotate(-6deg);box-shadow:0 2px 6px rgba(20,33,61,.3)}
 .tag::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}
-.post-text{flex-shrink:0;min-height:120px;padding-right:112px;display:flex;flex-direction:column;gap:3px}
-.post-text .cap{color:var(--muted)}
+.post-text{flex-shrink:0;min-height:96px;padding-right:112px;display:flex;flex-direction:column;gap:3px}
 .post-text .hand{font-family:var(--f-hand);font-size:24px;line-height:1;color:var(--air)}
 .post-text .q{font-family:var(--f-hand);font-size:31px;line-height:1;color:var(--ink);text-wrap:balance}
 .post-text .q:lang(zh){font-family:var(--f-body);font-size:19px;font-weight:700;line-height:1.3}
@@ -1301,7 +1300,7 @@ const kwSize = kw => { const n=kw.replace(/\s/g,'').length; return n<=2?60:n===3
 function postFront(id, p, withText){
   const e=E[id];
   return `<div class="face front post"><div class="post-photo">${photoHTML(p)}${withText?`<span class="tag mono">${esc(catName(e.cat))}</span>`:''}</div>
-    ${withText?`<div class="post-text"><span class="cap mono">Postcard · <span lang="ko">엽서</span></span><span class="hand">${t('spotted')}</span>
+    ${withText?`<div class="post-text"><span class="hand">${t('spotted')}</span>
       <span class="q" lang="${S.locale}">${question(e)}</span><span class="hint">${I.flip}${t('tapFlip')}</span></div>
     <div class="pstamp" aria-hidden="true"><div><span>KOREA</span><svg viewBox="0 0 36 30" style="color:var(--accent)">${CAT_ICON[e.cat]}</svg><span>₩500</span></div></div>
     <svg class="pmark" viewBox="0 0 130 70" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="96" cy="34" r="26" stroke-width="2"/><circle cx="96" cy="34" r="20"/><path stroke-width="2" d="M0 22q8-6 16 0t16 0 16 0 16 0M0 34q8-6 16 0t16 0 16 0 16 0M0 46q8-6 16 0t16 0 16 0 16 0"/></g><g fill="currentColor" font-family="IBM Plex Mono,monospace" font-weight="700" text-anchor="middle"><text x="96" y="31" font-size="8">KOREA</text><text x="96" y="42" font-size="8">${today()}</text></g></svg>`:''}
