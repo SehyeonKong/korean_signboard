@@ -10,6 +10,8 @@ final class DriftSettingsRepository implements SettingsRepository {
 
   static const _scope = 'study_scope';
   static const _theme = 'theme_mode';
+  static const _autoPlay = 'auto_play';
+  static const _voiceNotice = 'device_voice_notice_shown';
 
   @override
   Future<Settings> load() async {
@@ -17,12 +19,19 @@ final class DriftSettingsRepository implements SettingsRepository {
     return Settings(
       studyScope: StudyScope.decode(kv[_scope]),
       themeMode: AppThemeMode.values.asNameMap()[kv[_theme]] ?? AppThemeMode.system,
+      autoPlay: kv[_autoPlay] != 'false',
+      deviceVoiceNoticeShown: kv[_voiceNotice] == 'true',
     );
   }
 
   @override
   Future<void> save(Settings s) => _db.transaction(() async {
-        for (final (k, v) in [(_scope, s.studyScope.code), (_theme, s.themeMode.name)]) {
+        for (final (k, v) in [
+          (_scope, s.studyScope.code),
+          (_theme, s.themeMode.name),
+          (_autoPlay, '${s.autoPlay}'),
+          (_voiceNotice, '${s.deviceVoiceNoticeShown}'),
+        ]) {
           await _db.into(_db.settingsTable).insertOnConflictUpdate(SettingsTableCompanion.insert(key: k, value: v));
         }
       });

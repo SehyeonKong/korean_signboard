@@ -56,9 +56,7 @@ final class _Player implements AudioPlayer {
 }
 
 final class _Tts implements DeviceTts {
-  _Tts({this.korean = true});
-
-  bool korean;
+  bool korean = true;
   final spoken = <String>[];
   int stops = 0;
 
@@ -148,14 +146,14 @@ void main() {
 
     test('늦게 끝난 이전 요청은 재생하지 않는다(새 요청이 이김)', () async {
       final s = make();
-      source.gate = Completer<void>();
+      final gate = Completer<void>();
+      source.gate = gate;
       final first = s(req);
       source.gate = null;
       final second = await s(const SpeechRequest(text: '두통약 있어요?', kind: SpeechKind.sentence, entryId: 'yakguk'));
       expect(second, const Played(SpeechStage.pack));
-      // 첫 요청의 gate를 연다
-      expect(await first.timeout(const Duration(milliseconds: 50), onTimeout: () => const Superseded()),
-          const Superseded());
+      gate.complete();
+      expect(await first, const Superseded());
       expect(player.played, hasLength(1));
     });
 

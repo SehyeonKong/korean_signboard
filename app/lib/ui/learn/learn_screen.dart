@@ -7,6 +7,7 @@ import '../common/ganpan_icons.dart';
 import '../common/paper.dart';
 import '../common/tokens.dart';
 import '../common/typography.dart';
+import '../providers.dart';
 import 'learn_controller.dart';
 import 'widgets/card_faces.dart';
 import 'widgets/round_ticket.dart';
@@ -22,6 +23,44 @@ class LearnScreen extends ConsumerStatefulWidget {
 
 class _LearnScreenState extends ConsumerState<LearnScreen> {
   final _swipe = SwipeCardController();
+  late final SpeakText _speaker;
+
+  @override
+  void initState() {
+    super.initState();
+    _speaker = ref.read(speakTextProvider);
+  }
+
+  @override
+  void dispose() {
+    _speaker.stop(); // 학습 화면을 떠나면 멈춘다(FR-VOICE-09)
+    super.dispose();
+  }
+
+  Future<void> _speak(String entryId, SpeechKind kind) async {
+    final view = ref.read(cardViewProvider(entryId)).value;
+    if (view == null) return;
+    final e = view.entry;
+    final text = kind == SpeechKind.keyword ? (e.speechText ?? e.keyword) : e.sentenceKo;
+    final r = await _speaker(SpeechRequest(text: text, kind: kind, entryId: entryId));
+    if (!mounted) return;
+    final l = AppLocalizations.of(context);
+    final msg = switch (r) {
+      Played(firstDeviceFallback: true) => l.deviceVoiceShort,
+      Unavailable() => l.noKoreanVoice,
+      _ => null,
+    };
+    if (msg != null) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(msg), duration: const Duration(seconds: 2)));
+    }
+  }
+
+  void _onFace(String entryId, CardFace face) {
+    final auto = ref.read(settingsProvider).value?.autoPlay ?? true;
+    if (face.side == Side.back && auto) _speak(entryId, SpeechKind.keyword);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,10 +114,19 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
                         behindIds: s.behindIds,
                         initialFace: s.face,
                         controller: _swipe,
-                        builder: (context, id, side) => _CardFace(id: id, side: side, visaNo: s.doneCount + 1),
+                        builder: (context, id, side) => _CardFace(
+                          id: id,
+                          side: side,
+                          visaNo: s.doneCount + 1,
+                          onSpeak: (kind) => _speak(id, kind),
+                        ),
                         stampBuilder: (context, stamp) => _Stamp(stamp),
                         onGrade: controller.grade,
-                        onDismissed: (_) => controller.dismissed(),
+                        onFaceChanged: (face) => _onFace(s.displayedId!, face),
+                        onDismissed: (_) {
+                          _speaker.stop();
+                          controller.dismissed();
+                        },
                       ),
               ),
             ),
@@ -97,11 +145,12 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
 }
 
 class _CardFace extends ConsumerWidget {
-  const _CardFace({required this.id, required this.side, required this.visaNo});
+  const _CardFace({required this.id, required this.side, required this.visaNo, required this.onSpeak});
 
   final String id;
   final Side side;
   final int visaNo;
+  final void Function(SpeechKind kind) onSpeak;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -114,7 +163,13 @@ class _CardFace extends ConsumerWidget {
     void star() => toggleFavorite(ref, id);
     return side == Side.front
         ? PostcardFront(view: view, onStar: star)
-        : VisaBack(view: view, visaNo: visaNo, onStar: star, onSpeakKeyword: null, onSpeakSentence: null);
+        : VisaBack(
+            view: view,
+            visaNo: visaNo,
+            onStar: star,
+            onSpeakKeyword: () => onSpeak(SpeechKind.keyword),
+            onSpeakSentence: () => onSpeak(SpeechKind.sentence),
+          );
   }
 }
 

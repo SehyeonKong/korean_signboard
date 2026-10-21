@@ -179,6 +179,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get playSentence => '播放句子';
+
+  @override
+  String get deviceVoiceShort => '设备语音';
+
+  @override
+  String get noKoreanVoice => '此设备没有韩语语音。请在 Android 设置 → 文字转语音 中添加。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -356,4 +362,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get playSentence => '播放句子';
+
+  @override
+  String get deviceVoiceShort => '设备语音';
+
+  @override
+  String get noKoreanVoice => '此设备没有韩语语音。请在 Android 设置 → 文字转语音 中添加。';
 }

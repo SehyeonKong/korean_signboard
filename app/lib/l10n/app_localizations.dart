@@ -410,6 +410,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Play sentence'**
   String get playSentence;
+
+  /// No description provided for @deviceVoiceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Device voice'**
+  String get deviceVoiceShort;
+
+  /// No description provided for @noKoreanVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'No Korean voice on this device. Add one in Android Settings → Text-to-speech.'**
+  String get noKoreanVoice;
 }
 
 class _AppLocalizationsDelegate

@@ -179,4 +179,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playSentence => 'Play sentence';
+
+  @override
+  String get deviceVoiceShort => 'Device voice';
+
+  @override
+  String get noKoreanVoice =>
+      'No Korean voice on this device. Add one in Android Settings → Text-to-speech.';
 }

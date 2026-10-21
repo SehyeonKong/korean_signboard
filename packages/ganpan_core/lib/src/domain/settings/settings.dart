@@ -5,18 +5,43 @@ enum AppThemeMode { system, light, dark }
 
 /// 앱 설정(PRD FR-SET-01). 항목은 필요한 일차에 늘린다.
 final class Settings {
-  const Settings({this.studyScope = const ScopeAll(), this.themeMode = AppThemeMode.system});
+  const Settings({
+    this.studyScope = const ScopeAll(),
+    this.themeMode = AppThemeMode.system,
+    this.autoPlay = true,
+    this.deviceVoiceNoticeShown = false,
+  });
 
   final StudyScope studyScope;
   final AppThemeMode themeMode;
 
-  Settings copyWith({StudyScope? studyScope, AppThemeMode? themeMode}) =>
-      Settings(studyScope: studyScope ?? this.studyScope, themeMode: themeMode ?? this.themeMode);
+  /// 뒷면이 보이면 키워드 발음을 자동 재생(FR-SET-01).
+  final bool autoPlay;
+
+  /// "device voice" 표시를 이미 보여줬는지(FR-VOICE-07).
+  final bool deviceVoiceNoticeShown;
+
+  Settings copyWith({
+    StudyScope? studyScope,
+    AppThemeMode? themeMode,
+    bool? autoPlay,
+    bool? deviceVoiceNoticeShown,
+  }) =>
+      Settings(
+        studyScope: studyScope ?? this.studyScope,
+        themeMode: themeMode ?? this.themeMode,
+        autoPlay: autoPlay ?? this.autoPlay,
+        deviceVoiceNoticeShown: deviceVoiceNoticeShown ?? this.deviceVoiceNoticeShown,
+      );
 
   @override
   bool operator ==(Object other) =>
-      other is Settings && other.studyScope == studyScope && other.themeMode == themeMode;
+      other is Settings &&
+      other.studyScope == studyScope &&
+      other.themeMode == themeMode &&
+      other.autoPlay == autoPlay &&
+      other.deviceVoiceNoticeShown == deviceVoiceNoticeShown;
 
   @override
-  int get hashCode => Object.hash(studyScope, themeMode);
+  int get hashCode => Object.hash(studyScope, themeMode, autoPlay, deviceVoiceNoticeShown);
 }

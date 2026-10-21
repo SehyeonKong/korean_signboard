@@ -40,6 +40,7 @@ class SwipeCardStack extends StatefulWidget {
     required this.onDismissed,
     this.controller,
     this.stampBuilder,
+    this.onFaceChanged,
   });
 
   final Object cardKey;
@@ -55,6 +56,9 @@ class SwipeCardStack extends StatefulWidget {
   /// 카드가 화면 밖으로 날아간 뒤 부른다. 부모는 다음 카드로 바꾼다.
   final void Function(SwipeDir dir) onDismissed;
   final SwipeCardController? controller;
+
+  /// 같은 카드에서 면이 바뀌었을 때(뒷면 자동 재생 등).
+  final void Function(CardFace face)? onFaceChanged;
 
   /// 도장 모양. 기본은 테두리 글자.
   final Widget Function(BuildContext context, Stamp stamp)? stampBuilder;
@@ -163,7 +167,10 @@ class _SwipeCardStackState extends State<SwipeCardStack> with TickerProviderStat
       }
     }
     final next = result.next;
-    if (next != null) _face = next;
+    if (next != null && next != _face) {
+      _face = next;
+      widget.onFaceChanged?.call(next);
+    }
     await Future.wait(running);
     if (!mounted) return;
     final dismissed = result.effects.whereType<Dismiss>().firstOrNull;

@@ -116,5 +116,7 @@
   "undo": "Undo",
   "favorite": "Favorite",
   "playPronunciation": "Play pronunciation",
-  "playSentence": "Play sentence"
+  "playSentence": "Play sentence",
+  "deviceVoiceShort": "Device voice",
+  "noKoreanVoice": "No Korean voice on this device. Add one in Android Settings → Text-to-speech."
 }

@@ -17,7 +17,20 @@ final reviewSchedulerProvider = Provider<ReviewScheduler>((ref) => _inject('Revi
 /// 팩 상대 경로(사진·음성) → 화면에서 쓸 위치(asset 키 또는 파일 경로).
 final packLocatorProvider = Provider<String Function(String packPath)>((ref) => _inject('packLocator'));
 
+final speechSourceProvider = Provider<SpeechSource>((ref) => _inject('SpeechSource'));
+final audioPlayerProvider = Provider<AudioPlayer>((ref) => _inject('AudioPlayer'));
+final deviceTtsProvider = Provider<DeviceTts>((ref) => _inject('DeviceTts'));
+
 // ---- 유스케이스(포트로 조립) ----
+
+/// 음성은 앱 전체에서 한 인스턴스(요청 토큰을 공유해야 이전 소리가 멈춘다).
+final speakTextProvider = Provider((ref) => SpeakText(
+      pack: ref.watch(speechSourceProvider),
+      player: ref.watch(audioPlayerProvider),
+      tts: ref.watch(deviceTtsProvider),
+      settings: ref.watch(settingsRepositoryProvider),
+    ));
+
 
 final startRoundProvider = Provider((ref) => StartRound(
       study: ref.watch(studyRepositoryProvider),

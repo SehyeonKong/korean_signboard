@@ -9,6 +9,7 @@ import 'adapters/db/drift_settings_repository.dart';
 import 'adapters/db/drift_study_repository.dart';
 import 'adapters/srs/fsrs_review_scheduler.dart';
 import 'adapters/system/system_adapters.dart';
+import 'adapters/voice/voice_adapters.dart';
 import 'ui/providers.dart';
 
 /// 조립 지점(설계서 1장 의존성 주입). 포트의 실제 구현은 여기서만 만든다.
@@ -25,6 +26,9 @@ List<Override> bootstrap() {
     dictionaryProvider.overrideWithValue(dictionary),
     reviewSchedulerProvider.overrideWithValue(FsrsReviewScheduler()),
     packLocatorProvider.overrideWithValue(dictionary.locate),
+    speechSourceProvider.overrideWithValue(PackAudioSource(dictionary, dictionary.locate)),
+    audioPlayerProvider.overrideWithValue(JustAudioPlayer()),
+    deviceTtsProvider.overrideWithValue(FlutterDeviceTts()),
   ];
 }
 
