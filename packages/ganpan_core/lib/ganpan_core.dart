@@ -8,3 +8,5 @@ export 'src/domain/dictionary/category.dart';
 export 'src/domain/dictionary/image_asset.dart';
 export 'src/domain/dictionary/sign_entry.dart';
 export 'src/domain/dictionary/translation.dart';
+export 'src/domain/matching/jamo.dart';
+export 'src/domain/matching/normalizer.dart';
