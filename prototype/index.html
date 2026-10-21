@@ -1067,11 +1067,12 @@ try{ const l=localStorage.getItem('ganpan.locale'); if(l==='zh'||l==='en') S.loc
 S.visit=null; S.onboarded=false;
 try{ const v=localStorage.getItem('ganpan.visit'); if(['first','once','repeat'].includes(v)) S.visit=v; S.onboarded=localStorage.getItem('ganpan.onboarded')==='1'; }catch(e){}
 // repeat visitors: basic signs they have not seen yet start as known (review, due in 7 days). Cards already seen stay as they are.
+// Stop cards are left out, so every stop still shows its own signs when you land there.
 function applyVisit(v){
   S.visit=v; try{ v?localStorage.setItem('ganpan.visit',v):localStorage.removeItem('ganpan.visit'); }catch(e){}
   if(v!=='repeat') return 0;
   let n=0; const now=Date.now();
-  ENTRIES.forEach(e=>{ const c=S.cards[e.id]; if(e.basic&&c&&c.phase==='new'){ c.phase='review'; c.ivl=7; c.due=now+7*86400000; c.reps=1; n++; } });
+  ENTRIES.forEach(e=>{ const c=S.cards[e.id]; if(e.basic&&!e.stop&&c&&c.phase==='new'){ c.phase='review'; c.ivl=7; c.due=now+7*86400000; c.reps=1; n++; } });
   return n;
 }
 S.theme='system';

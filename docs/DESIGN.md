@@ -459,7 +459,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 |---|---|---|---|---|
 | `StartRound` | (scope) → Round? | Study, Dictionary, Settings, Clock, IdGen | 열린 회차가 있으면 그것을 반환(이어하기). 없으면 RoundPlanner로 10장을 뽑고 `roundNo += 1` 후 저장. 0장이면 null | SRS-02~04·07·08, ROUTE-02 |
 | `CompleteOnboarding` | (visit?) → () | Study(profile), Clock | `onboarded_at` 기록, 방문 경험 저장 후 `ApplyVisitExperience`. 건너뛰면 visit = null | ONBOARD-01·02 |
-| `ApplyVisitExperience` | (visit) → 바꾼 카드 수 | Study, Dictionary, Scheduler, Clock | `repeat`일 때만: ReviewState가 없는 `basic` 카드에 '이미 앎' 상태를 만든다(phase review, due = now + 7일, 복습 기록은 남기지 않음). 다른 값은 저장만 한다. 이미 있는 상태는 건드리지 않는다 | ONBOARD-04·05 |
+| `ApplyVisitExperience` | (visit) → 바꾼 카드 수 | Study, Dictionary, Scheduler, Clock | `repeat`일 때만: ReviewState가 없고 `stopId`가 없는 `basic` 카드에 '이미 앎' 상태를 만든다(phase review, due = now + 7일, 복습 기록은 남기지 않음). 다른 값은 저장만 한다. 이미 있는 상태는 건드리지 않는다 | ONBOARD-04·05 |
 | `FinishRound` | (round) → {stars, firstGood, stop, nextStop} | Study | StarRule로 별 계산, 최고 별 저장, 회차 닫기 | SRS-05, ROUTE-03·04 |
 | `RetryRound` / `NextFlight` | (round) → Round / () → TripProgress | Study, Clock, IdGen | Retry는 같은 entryIds로 새 회차. NextFlight는 정거장 +1(40 다음은 0) | ROUTE-05·08 |
 | `GetRouteMap` | () → {stops, current, bestStars, cleared, starSum, nextRound?} | Study, Dictionary | 노선도 화면용 | ROUTE-06 |
