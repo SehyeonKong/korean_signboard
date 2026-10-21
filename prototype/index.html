@@ -1463,7 +1463,7 @@ function renderRoute(){
   const cur=S.stop, pos=[], heads=[]; let y=4;
   STOPS.forEach((st,i)=>{
     if(!i||st.region!==STOPS[i-1].region){ heads.push([y,st.region]); y+=34; }
-    pos.push([i%2?164:18,y]); y+=i===cur?150:132; });
+    pos.push([i%2?164:18,y]); y+=i===cur?186:132; });   // the current stop is taller (bigger disc + NEXT FLIGHT tag)
   const H=y+40, pts=pos.map(([x,yy],i)=>[x+88,yy+35+(i===cur?11:0)]);
   const curve=list=>'M'+list.map(([a,b],k)=>k?`C${list[k-1][0]},${list[k-1][1]+70} ${a},${b-70} ${a},${b}`:`${a},${b}`).join(' ');
   const cleared=Object.keys(S.trip).length, starSum=Object.values(S.trip).reduce((a,b)=>a+b,0);
