@@ -13,6 +13,7 @@ export 'src/application/usecases/resolvers.dart';
 export 'src/application/usecases/speak_text.dart';
 export 'src/application/usecases/start_round.dart';
 export 'src/application/usecases/toggle_favorite.dart';
+export 'src/application/usecases/trip_usecases.dart';
 export 'src/application/usecases/undo_last_grade.dart';
 export 'src/application/usecases/visit_experience_usecases.dart';
 export 'src/domain/common/locale_pick.dart';
