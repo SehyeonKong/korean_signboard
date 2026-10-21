@@ -27,7 +27,7 @@ void main() {
       expect([5, 4, 3].map((g) => StarRule.of(g, 5)), [3, 2, 1]);
     });
 
-    test('0장 회차는 별 1(빈 회차는 만들지 않지만 경계값)', () => expect(StarRule.of(0, 0), 3));
+    test('경계값: 0장 회차는 firstGood == total이라 3(빈 회차는 만들지 않음)', () => expect(StarRule.of(0, 0), 3));
   });
 
   group('finishRound', () {
@@ -116,8 +116,6 @@ void main() {
   });
 
   group('stateOf (노선도 표시)', () {
-    final cat = _catalog(['a', 'b', 'c']);
-
     test('완주 전: current / cleared / locked', () {
       final t = _trip('b', {'a': 2});
       expect(['a', 'b', 'c'].map((id) => t.stateOf(id)), [StopState.cleared, StopState.current, StopState.locked]);
