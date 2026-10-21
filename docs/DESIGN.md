@@ -14,7 +14,7 @@
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
-| 변경 | v1.7.1 (2026-10-22): D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
+| 변경 | v1.7.1 (2026-10-22): D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -299,12 +299,14 @@ final class FrameResult { Duration timestamp; List<RecognizedLine> lines; Size i
 - 고리마다 채널별 중앙값과 중앙 절대 편차를 구하고, **색이 가장 고른 고리**의 중앙값을 판 색으로 쓴다. 글자 테두리·그림자가 바로 옆 고리에 섞이는 간판(프로토타입의 '나도먹고너도먹고')에서 필요했다. 표본이 8개 미만이면 반투명 검정(#000000, 알파 0.72).
 - 표본은 화면에 보이는 색과 같은 sRGB로 변환한 값이어야 한다(Display P3 사진에서 값이 달라짐).
 - 글자 색 후보 `#111111`, `#FFFFFF` 중 판 색과 WCAG 대비가 큰 것. 둘 다 4.5 미만이면 판 색을 명도 방향으로 20%씩 옮겨 4.5 이상이 될 때까지 반복(최대 3회).
+- 구현(D32): 중앙값은 정렬 후 가운데(짝수면 위쪽) 값, 고름 = 채널별 중앙 절대 편차의 합. 명도 이동은 글자가 흰색이면 판을 ×0.8(어둡게), 어두운 글자면 흰색 쪽으로 20%.
 
 **TextFit**(FR-OVERLAY-03, 순수, 글자 폭 측정은 함수로 주입)
 - `fit(text, Size plate, double Function(String, double size) widthOf) → FitResult{size, lines, plate′, ellipsis}`
 - 가로 줄: 시작 크기 = 판 높이 × 0.8. ① 원래 폭 안에서 줄여 보되 판 높이 × 0.5(최소 11sp)까지만 줄인다. ② 그래도 넘치면 **판을 가운데 기준으로 최대 1.6배 넓혀** 같은 크기 범위에서 다시 맞춘다(번역문이 원문보다 긴 경우가 많아 글자를 지나치게 줄이지 않기 위해). ③ 그래도 넘치면 11sp까지 줄이고 두 줄로 나눠(단어 경계) 판 높이를 늘린다. 끝에 말줄임.
 - 세로 간판(높이 > 폭 × 1.5): 시작 크기 = 판 폭 × 0.6, 여러 줄 허용, 넓힐 때는 최대 2.2배.
 - 앱은 `TextPainter`로 `widthOf`를 만든다. core 테스트는 고정 폭(글자당 0.55em) 가짜를 쓴다.
+- 구현(D32, 프로토타입 `fitText`와 같은 수치): 여백 = max(2, 판 짧은 변 × 6%), 시작 크기 상한 64, 바닥 크기 = max(11, 판 높이(세로 간판은 폭) × 0.5), 줄 높이 1.12. ③단계는 판 높이를 1.5배까지 늘린다. 한 단어가 폭을 넘으면 CJK(띄어쓰기 없는 중국어 번역 등)는 글자 단위로 나누고 라틴 단어는 그 크기에서 실패로 본다. 말줄임은 11에서 글자 단위로 자르고 '…'.
 
 **OverlayPlanner**(FR-OVERLAY-04·05, 순수): 트랙마다 판에 쓸 내용을 정한다.
 
@@ -646,6 +648,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 - NV21 프레임에서 quad 바깥 고리의 픽셀 좌표를 뽑아(둘레를 따라 고르게 최대 64점) 그 점들만 YUV → RGB로 바꾼다. 프레임 전체를 변환하지 않으므로 줄당 0.1ms 수준이다.
 - 줄이 안정될 때와 이후 1초마다만 다시 뽑는다(매 프레임 아님).
 - 일시정지 프레임은 같은 함수로 처리한다.
+- 구현(D32): 고리 계산·NV21 읽기·YUV→RGB(BT.601 전 범위)는 core 순수 함수(`RingSampler`, `Nv21Image`, `yuvToRgb`, `fromUpright`). 고리 = quad의 각 변을 바깥 법선으로 짧은 변 × 12/25/40%만큼 민 사각형, 둘레를 따라 64점, 이미지 밖 점은 버림. 세운 좌표를 `fromUpright`로 원래 프레임 좌표로 되돌려 읽는다.
 
 ---
 
