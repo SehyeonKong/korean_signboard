@@ -1,0 +1,51 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Chinese (`zh`).
+class AppLocalizationsZh extends AppLocalizations {
+  AppLocalizationsZh([String locale = 'zh']) : super(locale);
+
+  @override
+  String get appTitle => 'Ganpan';
+
+  @override
+  String get tabLearn => '学习';
+
+  @override
+  String get tabCamera => '相机';
+
+  @override
+  String get tabDeck => '卡组';
+
+  @override
+  String get tabSettings => '设置';
+
+  @override
+  String get comingSoon => '即将推出';
+}
+
+/// The translations for Chinese, using the Han script (`zh_Hans`).
+class AppLocalizationsZhHans extends AppLocalizationsZh {
+  AppLocalizationsZhHans() : super('zh_Hans');
+
+  @override
+  String get appTitle => 'Ganpan';
+
+  @override
+  String get tabLearn => '学习';
+
+  @override
+  String get tabCamera => '相机';
+
+  @override
+  String get tabDeck => '卡组';
+
+  @override
+  String get tabSettings => '设置';
+
+  @override
+  String get comingSoon => '即将推出';
+}
