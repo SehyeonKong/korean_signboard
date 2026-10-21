@@ -657,7 +657,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 
 - Settings: PRD FR-SET-01 항목. 화면 테마는 세 칸 선택(Light / Dark / Match device). 언어를 바꾸면 `MaterialApp.locale`을 즉시 바꾸고, 그 언어 번역 모델이 없으면 다음 Camera 진입 때 받는다. "Translation models" 화면에서 언어별 상태·크기·삭제.
 - 백업 상태 화면: Auto Backup 안내, 백업 포함 사진 수와 제외 사진 수.
-- 첫 실행 안내(`/onboarding`, `profile.onboarded_at`이 없을 때만): 가로로 넘기는 4장(`PageView`) + 질문 1장. 디자인 E 엽서 카드 안에 그림과 두 줄 문구.
+- 첫 실행 안내(`/onboarding`, `profile.onboarded_at`이 없을 때만): 가로로 넘기는 4장(`PageView`) + 질문 1장. **디자인 B '폰 목업 스토리'**(사용자 선택 2026-10-21): 위에 큰 제목과 한두 줄 설명, 가운데 휴대폰 목업 안에 **실제 앱 화면**(학습·노선도·카메라 위젯을 축소해 터치 막고 렌더링, 그림을 따로 그리지 않음), 목업 주변에 설명 칩(남색·주황·초록·흰 종이색), 아래에 Skip / 점 표시 / Next. 배경은 학습 화면과 같은 G6/G2.
   1. 앱 소개: 앱 아이콘, "Learn Korean from street signs", "For travelers who can read Hangul", 언어 칩(English / 简体中文).
   2. 뒤집고 밀기: 미니 카드가 뒤집히는 그림, 오른쪽 ✓ Got it / 왼쪽 ✕ Again.
   3. 여행 노선: 10칸 진행선과 비행기, "10 cards = one flight to the next stop".

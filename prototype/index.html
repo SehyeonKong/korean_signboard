@@ -578,44 +578,36 @@ kbd{background:#fff;border-color:var(--line)}
 .arr .blurb{color:#F7E7B8}
 .pass .route .dest,.arr .next .disc{background:#29325A;border-color:#3D4874;color:var(--ink)}
 }
-.onb{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:12px;padding:22px 16px 18px;background-color:var(--app);background-image:var(--gr);color:var(--g-ink)}
-.onb-top{display:flex;align-items:center;justify-content:space-between;min-height:32px}
-.onb-top .mono{color:var(--g-muted)}
-.onb-skip{font-size:13px;font-weight:600;color:var(--g-ink);text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
-.onb-body{flex:1;min-height:0;display:flex;align-items:center}
-.onb-card{width:100%;display:flex;flex-direction:column;gap:10px;padding:22px 20px;color:var(--ink)}
-.onb-card h2{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
-.onb-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
-.onb-card .mono{color:var(--accent)}
-.onb-card .ill{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 0 8px;min-height:150px;justify-content:center}
-.onb-plate{font-family:var(--f-display);font-size:56px;line-height:1;background:var(--signal);color:var(--signal-ink);padding:12px 20px 8px;border-radius:12px;box-shadow:var(--shadow)}
-.onb-flip{display:flex;align-items:center;gap:10px}
-.onb-flip .mini{width:92px;height:116px;border-radius:10px;border:4px solid transparent;background:linear-gradient(var(--pass),var(--pass)) padding-box,var(--airmail) border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:var(--shadow-sm)}
-.onb-flip .mini b{font-size:24px} .onb-flip .mini span{font-size:12px;color:var(--muted)}
-.onb-flip .front .ph{width:62px;height:38px;border-radius:4px;background:linear-gradient(135deg,#3B6FB6,#7FA8D9)}
-.onb-flip .onb-arrow svg{width:22px;height:22px;color:var(--muted)}
-.onb-swipe{display:flex;gap:10px} .onb-swipe span{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:14px}
-.onb-swipe svg{width:14px;height:14px}
-.onb-swipe .ag{color:var(--again);border:2px solid var(--again)} .onb-swipe .gt{color:var(--good);border:2px solid var(--good)}
-.onb-ticket{display:flex;align-items:center;gap:10px;background:var(--pass);border-radius:10px;padding:8px 12px 8px 8px;box-shadow:var(--shadow-sm);width:100%;max-width:270px}
-.onb-ticket .no{font-family:var(--f-mono);font-weight:700;font-size:18px;background:var(--accent);color:#fff;border-radius:6px;padding:6px 8px}
-.onb-ticket .line{position:relative;flex:1;display:flex;justify-content:space-between;align-items:center}
-.onb-ticket .line i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line);background:var(--pass)} .onb-ticket .line i.on{background:var(--accent);border-color:var(--accent)}
-.onb-ticket .pl{position:absolute;left:58%;top:50%;transform:translate(-50%,-55%);color:var(--navy)} .onb-ticket .pl svg{width:18px;height:18px}
-.onb-stops{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink)} .onb-stops .dash{width:40px;border-top:2px dashed var(--muted)}
-.onb-cam{display:flex;flex-direction:column;align-items:center;gap:8px}
-.onb-cam .sign{width:210px;height:120px;border-radius:10px;background:#1B2333;display:grid;place-items:center}
-.onb-cam .board{position:relative;font-weight:700;font-size:22px;color:#111;background:#F1D34B;padding:8px 18px;border-radius:4px;box-shadow:inset 0 -3px 0 var(--c-medical)}
-.onb-cam .board i{position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1.5px solid var(--c-medical);color:#14213D} .onb-cam .board i svg{width:11px;height:11px}
-.onb-cam .cap{font-size:12px;color:var(--muted)}
-.onb-opts{display:flex;flex-direction:column;gap:8px;margin-top:4px}
-.onb-opt{display:flex;flex-direction:column;gap:2px;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface-2);color:var(--ink)}
-.onb-opt b{font-size:15.5px} .onb-opt span{font-size:12.5px;color:var(--muted)}
-.onb-opt[aria-checked="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
-.onb-foot{display:flex;flex-direction:column;align-items:center;gap:12px}
-.onb-foot .dots{display:flex;gap:6px} .onb-foot .dots i{width:7px;height:7px;border-radius:50%;background:var(--g-line)} .onb-foot .dots i.on{background:var(--accent)}
-.onb-btns{display:flex;gap:10px;width:100%} .onb-btns .btn{flex:1}
-.onb-btns .btn[disabled]{opacity:.45;cursor:not-allowed}
+/* first-run intro, design B "phone story": headline on top, the real app running inside a phone mock-up, notes around it */
+.onb{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:14px;padding:26px 22px 20px;background-color:var(--app);background-image:var(--gr);color:var(--g-ink)}
+.onb-head{display:flex;flex-direction:column;gap:8px}
+.onb-head .mono{color:var(--accent)}
+.onb-head h2{margin:0;font-size:27px;line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+.onb-head p{margin:0;font-size:14.5px;line-height:1.5;color:var(--g-muted)}
+.onb-head .chips{margin-top:4px}
+.onb-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
+.onb-phone{position:relative;flex-shrink:0;border-radius:34px;padding:7px;background:var(--navy);box-shadow:0 24px 50px -20px rgba(20,33,61,.6)}
+:root[data-theme="dark"] .onb-phone{background:#060A16}
+.onb-screen{position:relative;overflow:hidden;border-radius:27px;background:var(--app)}
+.onb-screen iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;pointer-events:none}
+.onb-note{position:absolute;white-space:nowrap;font-size:12.5px;font-weight:800;padding:6px 11px;border-radius:14px;box-shadow:0 6px 14px -6px rgba(20,33,61,.5);color:#fff}
+.onb-note.navy{background:var(--navy)} .onb-note.coral{background:var(--accent)} .onb-note.green{background:var(--good)} .onb-note.paper{background:var(--pass);color:var(--ink)}
+.onb-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.onb-foot .dots{display:flex;gap:6px} .onb-foot .dots i{display:block;width:7px;height:7px;border-radius:4px;background:var(--g-line)} .onb-foot .dots i.on{width:18px;background:var(--accent)}
+.onb-link{font-size:14px;font-weight:600;color:var(--g-muted);padding:8px 2px}
+.onb-next{height:46px;padding-inline:26px;border-radius:23px;background:var(--navy);color:#fff;font-size:15px;font-weight:700}
+:root[data-theme="dark"] .onb-next{background:#fff;color:#14213D}
+.onb-opts{display:flex;flex-direction:column;gap:12px}
+.onb-opt{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:18px;border:2px solid transparent;background:var(--pass);color:var(--ink);box-shadow:0 10px 24px -14px rgba(20,33,61,.45)}
+.onb-opt .ic{width:48px;height:48px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;flex-shrink:0;color:var(--air)}
+.onb-opt .ic svg{width:26px;height:26px}
+.onb-opt b{display:block;font-size:17px} .onb-opt span.d{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.onb-opt[aria-checked="true"]{border-color:var(--accent)} .onb-opt[aria-checked="true"] .ic{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.onb-start{height:52px;width:100%;border-radius:26px;background:var(--navy);color:#fff;font-size:16px;font-weight:700}
+.onb-start[disabled]{opacity:.45;cursor:not-allowed}
+.onb-qfoot{display:flex;flex-direction:column;align-items:center;gap:6px}
+/* embedded copy of the app inside the intro phone: app only, no page chrome */
+html.embed body{overflow:hidden} html.embed .intro{display:none}
 @media (prefers-reduced-motion:reduce){.jitter{animation:none}.card-inner,.sheet,.toast,.route .plane,.route .flown{transition:none}.plate,.qbadge{animation:none}}
 </style>
 
@@ -947,7 +939,7 @@ const T = {
       introKick3:'Camera',introT3:'Point your camera at a sign',introB3:'Korean text is covered with a translation. Tap a sign with the book mark to learn it.',introCamCap:'약국 → Pharmacy',
       visitKick:'One question',visitQ:'How many times have you been to Korea?',visitD:'We use this to choose which signs come first. You can change it in Settings.',
       vs_first:'First time',vs_once:'Once before',vs_repeat:'Twice or more',vh_first:'Airport, subway and toilet signs come first',vh_once:'A mix, with more shops and food',vh_repeat:'Basic signs start as already known',
-      visitQ2:'Trips to Korea',visitD2:'Decides which signs come first',visitKnown:'{n} basic signs marked as known',visitSaved:'Applies from your next round',introAgain:'Show intro again',introAgainD:'The 4 cards you saw on first launch',show:'Show',theme:'Theme',themeD:'Match device follows your phone\'s light or dark setting',th_light:'Light',th_dark:'Dark',th_system:'Match device',quizHint:'Tap a ? to guess what the sign means',mtLabel:'Machine translation',dlTitle:'Download translation (≈30 MB)',dlD:'Until then, only signs in our dictionary are translated.',dlBtn:'Download',dlBusy:'Downloading…',dlDone:'Translation ready',similar:'Similar signs',back:'Back',stable:'Stable time',stableD:'How long text must stay still before it is translated',model:'Translation model',modelReady:'Korean → English · Downloaded (≈30 MB)',modelMissing:'Not downloaded. Get it from the camera.',del:'Delete',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
+      noteAgain:'← Again',noteGot:'Got it →',noteFlip:'Tap to flip',noteCleared:'40 stops across Korea',noteNext:'You are here',noteFly:'Start a round here',noteTrans:'Korean → English',noteLearn:'Tap marked signs to learn',visitQ2:'Trips to Korea',visitD2:'Decides which signs come first',visitKnown:'{n} basic signs marked as known',visitSaved:'Applies from your next round',introAgain:'Show intro again',introAgainD:'The 4 cards you saw on first launch',show:'Show',theme:'Theme',themeD:'Match device follows your phone\'s light or dark setting',th_light:'Light',th_dark:'Dark',th_system:'Match device',quizHint:'Tap a ? to guess what the sign means',mtLabel:'Machine translation',dlTitle:'Download translation (≈30 MB)',dlD:'Until then, only signs in our dictionary are translated.',dlBtn:'Download',dlBusy:'Downloading…',dlDone:'Translation ready',similar:'Similar signs',back:'Back',stable:'Stable time',stableD:'How long text must stay still before it is translated',model:'Translation model',modelReady:'Korean → English · Downloaded (≈30 MB)',modelMissing:'Not downloaded. Get it from the camera.',del:'Delete',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
       add:'Add to deck',inDeck:'In deck · add this photo',added:'Added to My Street',photoAdded:'Photo added',studyFirst:'Add and study it first',
       quizQ:'What does this sign mean?',correct:'Correct!',wrong:'Not quite.',saveLater:'Save for later',saved:'Saved for later',unknownDesc:'We can\'t explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.',
       readAs:'Read as',decks:'Decks',unknown:'Unknown',noFav:'No favorites yet. Tap the star on a card.',noStreet:'Nothing here yet. Add signs from the camera.',noUnknown:'Signs we couldn\'t explain will show up here.',
@@ -966,7 +958,7 @@ const T = {
       introKick3:'相机',introT3:'用相机对准招牌',introB3:'韩文会被翻译覆盖。点带书本标记的招牌就能学习。',introCamCap:'약국 → 药店',
       visitKick:'一个问题',visitQ:'你来过韩国几次？',visitD:'我们会据此决定先学哪些招牌，之后可以在设置里修改。',
       vs_first:'第一次',vs_once:'来过一次',vs_repeat:'两次以上',vh_first:'先学机场、地铁和洗手间等标志',vh_once:'混合学习，店铺和美食更多',vh_repeat:'基础标志直接算作已认识',
-      visitQ2:'来韩国的次数',visitD2:'决定先学哪些招牌',visitKnown:'已把{n}个基础标志标为认识',visitSaved:'从下一轮开始生效',introAgain:'再看一遍使用说明',introAgainD:'首次打开时看到的4张说明',show:'查看',theme:'主题',themeD:'“跟随系统”会随手机的浅色/深色设置变化',th_light:'浅色',th_dark:'深色',th_system:'跟随系统',quizHint:'点“?”猜猜招牌的意思',mtLabel:'机器翻译',dlTitle:'下载翻译模型（约30 MB）',dlD:'下载前只翻译词典里的招牌。',dlBtn:'下载',dlBusy:'下载中…',dlDone:'翻译已就绪',similar:'相似招牌',back:'返回',stable:'稳定时间',stableD:'文字保持多久不动后开始翻译',model:'翻译模型',modelReady:'韩语 → 中文 · 已下载（约30 MB）',modelMissing:'未下载。可在相机里下载。',del:'删除',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
+      noteAgain:'← 再来',noteGot:'记住了 →',noteFlip:'点一下翻面',noteCleared:'韩国40个站点',noteNext:'你在这里',noteFly:'从这里开始一轮',noteTrans:'韩文 → 中文',noteLearn:'点带标记的招牌学习',visitQ2:'来韩国的次数',visitD2:'决定先学哪些招牌',visitKnown:'已把{n}个基础标志标为认识',visitSaved:'从下一轮开始生效',introAgain:'再看一遍使用说明',introAgainD:'首次打开时看到的4张说明',show:'查看',theme:'主题',themeD:'“跟随系统”会随手机的浅色/深色设置变化',th_light:'浅色',th_dark:'深色',th_system:'跟随系统',quizHint:'点“?”猜猜招牌的意思',mtLabel:'机器翻译',dlTitle:'下载翻译模型（约30 MB）',dlD:'下载前只翻译词典里的招牌。',dlBtn:'下载',dlBusy:'下载中…',dlDone:'翻译已就绪',similar:'相似招牌',back:'返回',stable:'稳定时间',stableD:'文字保持多久不动后开始翻译',model:'翻译模型',modelReady:'韩语 → 中文 · 已下载（约30 MB）',modelMissing:'未下载。可在相机里下载。',del:'删除',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
       add:'加入卡组',inDeck:'已在卡组 · 添加这张照片',added:'已加入街头卡片',photoAdded:'照片已添加',studyFirst:'加入并优先学习',
       quizQ:'这个标志是什么意思？',correct:'答对了！',wrong:'不太对。',saveLater:'稍后再看',saved:'已保存',unknownDesc:'暂时无法解释这个招牌。保存后，词典更新收录它时会自动匹配。',
       readAs:'识别为',decks:'卡组',unknown:'未收录',noFav:'还没有收藏。点卡片上的星标。',noStreet:'这里还是空的。用相机添加招牌吧。',noUnknown:'无法解释的招牌会显示在这里。',
@@ -1798,51 +1790,62 @@ const fitDevice=()=>{ const d=$('.device'); d.style.zoom=innerWidth<=520?1:Math.
 fitDevice(); window.addEventListener('resize',fitDevice);
 window.addEventListener('resize',()=>{ if(S.tab==='learn'&&S.session&&!busy){ const st=$('#stack'); if(st) layoutStack(st); } });
 document.documentElement.lang=S.locale==='zh'?'zh-Hans':'en';
-/* ---------- first-run intro + trips-to-Korea question (PRD FR-ONBOARD) ---------- */
+/* ---------- first-run intro + trips-to-Korea question (PRD FR-ONBOARD), design B "phone story" ---------- */
+// The phone shows the real app: this same page loaded with ?embed=<screen>, scaled down and not touchable.
 function openIntro(replay){
-  let i=0, pick=null; const N=4;
+  let i=0, pick=null; const N=4, SCREENS=['learn','route','camera'];
   const el=document.createElement('div'); el.id='onb'; el.className='onb'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label',t('introTitle'));
   $('#app').appendChild(el);
-  const ill=k=>({
-    0:`<div class="onb-plate" lang="ko">간판</div>`,
-    1:`<div class="onb-flip"><div class="mini front"><span class="ph"></span><b lang="ko">약국</b></div><span class="onb-arrow">${I.flip}</span><div class="mini back"><b lang="ko">약국</b><span>Pharmacy</span></div></div>
-       <div class="onb-swipe"><span class="ag">${I.x} ${t('againBtn')}</span><span class="gt">${t('gotBtn')} ${I.check}</span></div>`,
-    2:`<div class="onb-ticket"><span class="no">01</span><span class="line">${Array.from({length:10},(_,k)=>`<i class="${k<6?'on':''}"></i>`).join('')}<span class="pl">${I.plane}</span></span></div>
-       <div class="onb-stops"><span lang="ko">인천공항</span><span class="dash"></span><span lang="ko">차이나타운</span></div>`,
-    3:`<div class="onb-cam"><div class="sign"><span class="board">Pharmacy<i>${I.book}</i></span></div><span class="cap">${t('introCamCap')}</span></div>`
-  })[k];
-  const slide=k=>`<div class="onb-card panel"><div class="ill">${ill(k)}</div><span class="mono">${t('introKick'+k)}</span><h2>${t('introT'+k)}</h2><p>${t('introB'+k)}</p>
-    ${k===0?`<div class="chips" role="group" aria-label="${t('lang')}"><button class="chip" aria-pressed="${S.locale==='en'}" data-l="en">English</button><button class="chip" aria-pressed="${S.locale==='zh'}" data-l="zh">简体中文</button></div>`:''}</div>`;
-  const question=()=>`<div class="onb-card panel"><span class="mono">${t('visitKick')}</span><h2 id="vq">${t('visitQ')}</h2><p>${t('visitD')}</p>
-    <div class="onb-opts" role="radiogroup" aria-labelledby="vq">${['first','once','repeat'].map(k=>`<button class="onb-opt" role="radio" aria-checked="${pick===k}" data-v="${k}"><b>${t('vs_'+k)}</b><span>${t('vh_'+k)}</span></button>`).join('')}</div></div>`;
+  // notes around the phone, as fractions of the phone's width / height
+  const NOTES=[[[t('noteAgain'),'coral',-.16,.45],[t('noteGot'),'green',.78,.45],[t('noteFlip'),'navy',.3,.2]],
+               [[t('noteCleared'),'paper',-.12,.1],[t('noteNext'),'navy',.55,.2],[t('noteFly'),'coral',.36,.78]],
+               [[t('noteTrans'),'navy',.55,.2],[t('noteLearn'),'paper',-.12,.72]]];
+  const ICONS=['<path d="M2 16l20-8-4 10-5-3-3 4-1-5z"/>','<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M5 11h14"/>','<path d="M4 10l1-5h14l1 5M4 10h16v10H4zM9 20v-5h6v5"/>'];
+  function phone(k, notes=true){
+    const stage=el.querySelector('.onb-stage'), avail=Math.max(260,stage.clientHeight-8), sc=Math.min(.62,avail/858), w=390*sc, h=844*sc;
+    stage.innerHTML=`<div class="onb-phone" aria-hidden="true"><div class="onb-screen" style="width:${w}px;height:${h}px"><iframe tabindex="-1" title="" src="${location.pathname}?embed=${SCREENS[k]}" style="transform:scale(${sc})"></iframe></div>
+      ${(notes?NOTES[k]:[]).map(([txt,c,x,y])=>`<span class="onb-note ${c}" style="left:${x*(w+14)}px;top:${y*(h+14)}px">${esc(txt)}</span>`).join('')}</div>`;
+  }
   function draw(){
     const q=i===N;
-    el.innerHTML=`<div class="onb-top"><span class="mono">${q?'':`${i+1} / ${N}`}</span>${q?'':`<button class="onb-skip" id="oSkip">${replay?t('close'):t('skipIntro')}</button>`}</div>
-      <div class="onb-body">${q?question():slide(i)}</div>
-      <div class="onb-foot">${q?'':`<div class="dots" aria-hidden="true">${Array.from({length:N},(_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`}
-        <div class="onb-btns">${i>0?`<button class="btn ghost" id="oBack">${t('back')}</button>`:''}
-        ${q?`<button class="btn primary" id="oStart" ${pick?'':'disabled'}>${t('startTrip')}</button>`:`<button class="btn primary" id="oNext">${i===N-1&&replay?t('done'):t('next')}</button>`}</div>
-        ${q?`<button class="onb-skip" id="oQSkip">${t('skipQ')}</button>`:''}</div>`;
+    if(q){
+      el.innerHTML=`<div class="onb-head"><span class="mono">${t('visitKick')}</span><h2 id="vq">${t('visitQ')}</h2><p>${t('visitD')}</p></div>
+        <div class="onb-stage" style="align-items:flex-start"><div class="onb-opts" role="radiogroup" aria-labelledby="vq" style="width:100%">${['first','once','repeat'].map((k,n)=>`<button class="onb-opt" role="radio" aria-checked="${pick===k}" data-v="${k}"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg></span><span><b>${t('vs_'+k)}</b><span class="d">${t('vh_'+k)}</span></span></button>`).join('')}</div></div>
+        <div class="onb-qfoot"><button class="onb-start" id="oStart" ${pick?'':'disabled'}>${t('startTrip')}</button><button class="onb-link" id="oQSkip">${t('skipQ')}</button></div>`;
+    } else {
+      el.innerHTML=`<div class="onb-head"><span class="mono">${i+1} / ${N}</span><h2>${t('introT'+i)}</h2><p>${t('introB'+i)}</p>
+        ${i===0?`<div class="chips" role="group" aria-label="${t('lang')}"><button class="chip" aria-pressed="${S.locale==='en'}" data-l="en">English</button><button class="chip" aria-pressed="${S.locale==='zh'}" data-l="zh">简体中文</button></div>`:''}</div>
+        <div class="onb-stage"></div>
+        <div class="onb-foot"><button class="onb-link" id="oSkip">${replay?t('close'):t('skipIntro')}</button><div class="dots" aria-hidden="true">${Array.from({length:N},(_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
+          <button class="onb-next" id="oNext">${i===N-1&&replay?t('done'):t('next')}</button></div>`;
+      phone(i===0?0:i-1, i>0);
+    }
     el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ S.locale=b.dataset.l; try{localStorage.setItem('ganpan.locale',S.locale);}catch(e){} document.documentElement.lang=S.locale==='zh'?'zh-Hans':'en'; render(); draw(); });
     el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ pick=b.dataset.v; draw(); el.querySelector(`[data-v="${pick}"]`).focus(); });
-    const go=k=>{ i=k; draw(); };
-    if($('#oNext')) $('#oNext').onclick=()=>{ if(replay&&i===N-1) return finish(); go(i+1); };
-    if($('#oBack')) $('#oBack').onclick=()=>go(i-1);
-    if($('#oSkip')) $('#oSkip').onclick=()=>replay?finish():go(N);
+    if($('#oNext')) $('#oNext').onclick=()=>{ if(replay&&i===N-1) return finish(); i++; draw(); };
+    if($('#oSkip')) $('#oSkip').onclick=()=>{ if(replay) return finish(); i=N; draw(); };
     if($('#oStart')) $('#oStart').onclick=()=>finish(pick);
     if($('#oQSkip')) $('#oQSkip').onclick=()=>finish(null);
   }
   function finish(v){
     el.remove();
-    if(replay){ return; }
+    if(replay) return;
     S.onboarded=true; try{ localStorage.setItem('ganpan.onboarded','1'); }catch(e){}
     applyVisit(v);
     S.tab='learn'; startSession(); render();
   }
   draw();
 }
-startSession();
-render();
-if(!S.onboarded) openIntro(false);
+const EMBED=new URLSearchParams(location.search).get('embed');
+if(EMBED){
+  document.documentElement.classList.add('embed');
+  if(EMBED==='camera'){ S.tab='camera'; S.cam.model='ready'; }
+  startSession(); if(EMBED==='route') S.view='route';
+  render();
+} else {
+  startSession();
+  render();
+  if(!S.onboarded) openIntro(false);
+}
 })();
 </script>
