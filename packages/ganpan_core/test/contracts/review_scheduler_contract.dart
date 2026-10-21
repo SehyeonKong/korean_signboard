@@ -87,5 +87,15 @@ void reviewSchedulerContract(String name, ReviewScheduler Function() create) {
     test('기록이 없으면 replay = initial', () {
       expect(s.replay('bunsik', const [], t0), s.initial('bunsik', t0));
     });
+
+    test("assumeKnown: '이미 앎' = 복습 단계, 정한 간격 뒤 만기, 다음 good은 간격을 늘린다", () {
+      const week = Duration(days: 7);
+      final st = s.assumeKnown('bunsik', t0, week);
+      expect(st.phase, SrsPhase.review);
+      expect(st.due, t0.add(week));
+      expect((st.reps, st.lapses), (0, 0));
+      final after = s.next(st, Rating.good, st.due);
+      expect(after.due.difference(after.lastReview!) > week, isTrue);
+    });
   });
 }
