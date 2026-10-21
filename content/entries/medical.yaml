@@ -1,14 +1,29 @@
+# 프로토타입 사전에서 옮김(2026-10-21). zh-Hans는 검수 전이라 unreviewed
 - id: yakguk
-  keyword: 약국
+  keyword: "약국"
   aliases: []
   matchType: category
   category: medical
-  romanization: yakguk
-  pronunciation: 약꾹
-  sentenceKo: 두통약 있어요?
+  romanization: "yakguk"
+  pronunciation: "약꾹"
+  sentenceKo: "두통약 있어요?"
   translations:
-    en: { label: Pharmacy, meaning: Pharmacy. Look for the big 약 (medicine) character. Some stay open late or on weekends., sentence: Do you have headache medicine? }
-    zh-Hans: { label: 药店, meaning: 药店。认准大大的“약”（药）字。有些营业到很晚或周末营业。, sentence: 有头疼药吗？ }
-  images: []
+    en: { label: "Pharmacy", meaning: "Pharmacy. Look for the big 약 (medicine) character. Some stay open late or on weekends.", sentence: "Do you have headache medicine?" }
+    zh-Hans: { label: "药店", meaning: "药店。认准大大的“약”（药）字。有些营业到很晚或周末营业。", sentence: "有头疼药吗？" }
+  images: [img_yakguk_1, img_yakguk_2]
+  related: [chigwa]
   basic: true
+  reviewStatus: unreviewed
+- id: chigwa
+  keyword: "치과"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "chigwa"
+  pronunciation: "치꽈"
+  sentenceKo: "이가 아파서 왔어요."
+  translations:
+    en: { label: "Dentist", meaning: "Dental clinic. Usually on an upper floor, with the name lettered on the windows.", sentence: "I have a toothache." }
+    zh-Hans: { label: "牙科", meaning: "牙科诊所，通常在楼上，名字贴在窗户上。", sentence: "我牙疼。" }
+  images: [img_chigwa_1]
   reviewStatus: unreviewed

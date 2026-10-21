@@ -1,13 +1,27 @@
+# 프로토타입 사전에서 옮김(2026-10-21). zh-Hans는 검수 전이라 unreviewed
 - id: hwajangsil
-  keyword: 화장실
+  keyword: "화장실"
   aliases: []
   matchType: category
   category: info
-  romanization: hwajangsil
-  sentenceKo: 화장실이 어디예요?
+  romanization: "hwajangsil"
+  sentenceKo: "화장실이 어디예요?"
   translations:
-    en: { label: Restroom, meaning: Toilets. In subway stations they are usually near the ticket gates., sentence: Where is the restroom? }
-    zh-Hans: { label: 洗手间, meaning: 洗手间。地铁站里通常在检票口附近。, sentence: 洗手间在哪里？ }
-  images: []
+    en: { label: "Restroom", meaning: "Toilets. In subway stations they are usually near the ticket gates.", sentence: "Where is the restroom?" }
+    zh-Hans: { label: "洗手间", meaning: "洗手间。地铁站里通常在检票口附近。", sentence: "洗手间在哪里？" }
+  images: [img_hwajangsil_1]
+  basic: true
+  reviewStatus: unreviewed
+- id: gwangwang
+  keyword: "관광경찰"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "gwangwang gyeongchal"
+  sentenceKo: "길을 잃었어요. 도와주세요."
+  translations:
+    en: { label: "Tourist police", meaning: "Police for visitors, posted in busy tourist areas. Many speak English, Chinese or Japanese.", sentence: "I'm lost. Please help me." }
+    zh-Hans: { label: "旅游警察", meaning: "在热门旅游区为游客服务的警察，很多会说英语、中文或日语。", sentence: "我迷路了，请帮帮我。" }
+  images: [img_gwangwang_1]
   basic: true
   reviewStatus: unreviewed

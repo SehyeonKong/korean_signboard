@@ -1,0 +1,39 @@
+# 프로토타입 사전에서 옮김(2026-10-21). zh-Hans는 검수 전이라 unreviewed
+- id: hwanjeon
+  keyword: "환전"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "hwanjeon"
+  sentenceKo: "달러를 원으로 바꿔 주세요."
+  translations:
+    en: { label: "Currency exchange", meaning: "Money exchange. Airport counters are convenient, but rates in the city are usually better.", sentence: "Please change dollars into won." }
+    zh-Hans: { label: "换钱", meaning: "货币兑换。机场方便，但市区的汇率通常更好。", sentence: "请把美元换成韩元。" }
+  images: [img_hwanjeon_1]
+  basic: true
+  reviewStatus: unreviewed
+- id: jjimjilbang
+  keyword: "찜질방"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "jjimjilbang"
+  pronunciation: "찜질빵"
+  sentenceKo: "한 명에 얼마예요?"
+  translations:
+    en: { label: "Korean bathhouse", meaning: "A bathhouse with saunas and heated rooms, and a cheap place to sleep overnight. Signs often add 사우나 (sauna) and 24시 (open 24 hours).", sentence: "How much for one person?" }
+    zh-Hans: { label: "汗蒸房", meaning: "带桑拿和汗蒸室的韩式澡堂，过夜也便宜。招牌上常一起写사우나（桑拿）和24시（24小时营业）。", sentence: "一个人多少钱？" }
+  images: [img_jjimjilbang_1]
+  reviewStatus: unreviewed
+- id: iyongwon
+  keyword: "이용원"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "iyongwon"
+  sentenceKo: "짧게 잘라 주세요."
+  translations:
+    en: { label: "Barbershop", meaning: "An old-style barbershop for men. Newer ones say 바버샵, and a hair salon is 미용실.", sentence: "Please cut it short." }
+    zh-Hans: { label: "理发店", meaning: "传统男士理发店。新式的叫바버샵，美发店叫미용실。", sentence: "请帮我剪短一点。" }
+  images: [img_iyongwon_1]
+  reviewStatus: unreviewed

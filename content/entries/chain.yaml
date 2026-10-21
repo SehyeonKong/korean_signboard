@@ -1,13 +1,40 @@
+# 프로토타입 사전에서 옮김(2026-10-21). zh-Hans는 검수 전이라 unreviewed
 - id: gs25
-  keyword: GS25
-  aliases: [지에스25]
+  keyword: "GS25"
+  aliases: ["지에스25"]
   matchType: brand
   category: chain
-  romanization: ji-eseu iship-o
-  speechText: 지에스 이십오
-  sentenceKo: 봉투 하나 주세요.
+  romanization: "ji-eseu iship-o"
+  speechText: "지에스 이십오"
+  sentenceKo: "봉투 하나 주세요."
   translations:
-    en: { label: Convenience store, meaning: "One of the big convenience store chains, with CU and 7-Eleven. Most are open 24 hours.", sentence: "Can I get a bag, please?" }
-    zh-Hans: { label: 便利店, meaning: 韩国主要便利店连锁之一（还有CU、7-Eleven），大多24小时营业。, sentence: 请给我一个袋子。 }
-  images: []
+    en: { label: "Convenience store", meaning: "One of the big convenience store chains, with CU and 7-Eleven. Most are open 24 hours.", sentence: "Can I get a bag, please?" }
+    zh-Hans: { label: "便利店", meaning: "韩国主要便利店连锁之一（还有CU、7-Eleven），大多24小时营业。", sentence: "请给我一个袋子。" }
+  images: [img_gs25_1]
+  basic: true
+  reviewStatus: unreviewed
+- id: hansot
+  keyword: "한솥"
+  aliases: ["한솥도시락"]
+  matchType: brand
+  category: chain
+  romanization: "hansot"
+  pronunciation: "한솓"
+  sentenceKo: "치킨마요 하나 포장해 주세요."
+  translations:
+    en: { label: "Lunch box shop", meaning: "A chain selling cheap dosirak (lunch boxes) to take out.", sentence: "One chicken-mayo bowl to go, please." }
+    zh-Hans: { label: "便当店", meaning: "卖平价便当的连锁店，可以外带。", sentence: "一份鸡肉蛋黄酱盖饭，打包。" }
+  images: [img_hansot_1]
+  reviewStatus: unreviewed
+- id: parisbaguette
+  keyword: "파리바게뜨"
+  aliases: ["PARIS BAGUETTE"]
+  matchType: brand
+  category: chain
+  romanization: "pari bagetteu"
+  sentenceKo: "케이크 예약할 수 있어요?"
+  translations:
+    en: { label: "Bakery chain", meaning: "Korea's biggest bakery chain: bread, cakes and coffee.", sentence: "Can I order a cake in advance?" }
+    zh-Hans: { label: "面包连锁店", meaning: "韩国最大的面包连锁店，有面包、蛋糕和咖啡。", sentence: "可以预订蛋糕吗？" }
+  images: [img_parisbaguette_1]
   reviewStatus: unreviewed
