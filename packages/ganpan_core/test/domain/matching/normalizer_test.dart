@@ -36,4 +36,24 @@ void main() {
       expect(Normalizer.brandKey('7-Eleven 세븐일레븐'), '7eleven세븐일레븐');
     });
   });
+
+  group('Normalizer 원문 위치 추적(강조 표시용)', () {
+    test('hangulMapped는 정규화 글자마다 원문 범위를 안다', () {
+      final m = Normalizer.hangulMapped('행복 분식!');
+      expect(m.text, '행복분식');
+      expect(m.rawSpan(2, 4), (3, 5)); // '분식'
+    });
+
+    test('NFD 결합 글자는 원문 자모 범위 전체를 가리킨다', () {
+      final m = Normalizer.hangulMapped('A\u1107\u116E\u11AB');
+      expect(m.text, '분');
+      expect(m.rawSpan(0, 1), (1, 4));
+    });
+
+    test('brandMapped도 같다', () {
+      final m = Normalizer.brandMapped('my GS 25!');
+      expect(m.text, 'mygs25');
+      expect(m.rawSpan(2, 6), (3, 8));
+    });
+  });
 }
