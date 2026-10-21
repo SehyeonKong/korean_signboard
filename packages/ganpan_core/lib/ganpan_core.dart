@@ -9,6 +9,8 @@ export 'src/domain/dictionary/category.dart';
 export 'src/domain/dictionary/image_asset.dart';
 export 'src/domain/dictionary/sign_entry.dart';
 export 'src/domain/dictionary/translation.dart';
+export 'src/domain/interaction/card_interaction.dart';
+export 'src/domain/interaction/undo_stack.dart';
 export 'src/domain/matching/aho_corasick.dart';
 export 'src/domain/matching/jamo.dart';
 export 'src/domain/matching/normalizer.dart';

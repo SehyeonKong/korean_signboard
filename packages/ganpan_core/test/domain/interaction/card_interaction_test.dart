@@ -92,7 +92,10 @@ void main() {
         s.push(i);
       }
       expect(s.length, 20);
-      final popped = [while (s.canUndo) s.pop()];
+      final popped = <int>[];
+      while (s.canUndo) {
+        popped.add(s.pop());
+      }
       expect(popped.last, 5);
     });
 
