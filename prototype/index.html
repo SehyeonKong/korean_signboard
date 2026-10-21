@@ -462,6 +462,12 @@ kbd{background:#fff;border-color:var(--line)}
 .stn.now .tag2{text-transform:uppercase;height:22px;padding:0 10px;border-radius:11px;background:var(--navy);color:var(--gold);display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:9px;font-weight:700;letter-spacing:.14em}
 .stn.now .plane-badge{position:absolute;left:-14px;top:-10px;width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;transform:rotate(45deg);box-shadow:0 2px 6px rgba(20,33,61,.35)}
 .stn.now .plane-badge svg{width:20px;height:20px;fill:#fff}
+.rt-free{display:flex;align-items:center;gap:8px;margin:2px 0 8px;padding:9px 14px;border-radius:14px;background:var(--navy);color:#fff;font-size:13px}
+.rt-free svg{width:16px;height:16px;fill:var(--gold);flex-shrink:0} .rt-free b{color:var(--gold)}
+.stn.open .disc{border:2px solid var(--accent)} .stn.open{opacity:1}
+.stn.pickable{cursor:pointer} .stn.pickable:hover .disc{transform:scale(1.06)} .stn.pickable .disc{transition:transform .15s}
+.stn.pickable:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+.arr .next.trip-end .disc{background:var(--navy);display:grid;place-items:center} .arr .next.trip-end .disc svg{width:30px;height:30px;fill:var(--gold)}
 .rt-flyer{position:absolute;left:0;top:0;z-index:4;width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 4px 10px rgba(20,33,61,.35);pointer-events:none}
 .rt-flyer svg{width:20px;height:20px;fill:#fff}
 .stn.now.landing .plane-badge,.stn.now.landing .tag2{opacity:0}
@@ -947,7 +953,7 @@ const T = {
       introKick3:'Camera',introT3:'Point your camera at a sign',introB3:'Korean text is covered with a translation. Tap a sign with the book mark to learn it.',introCamCap:'약국 → Pharmacy',
       visitKick:'One question',visitQ:'How many times have you been to Korea?',visitD:'We use this to choose which signs come first. You can change it in Settings.',
       vs_first:'First time',vs_once:'Once before',vs_repeat:'Twice or more',vh_first:'Airport, subway and toilet signs come first',vh_once:'A mix, with more shops and food',vh_repeat:'Basic signs start as already known',
-      noteAgain:'← Again',noteGot:'Got it →',noteFlip:'Tap to flip',noteCleared:'40 stops across Korea',noteNext:'You are here',noteFly:'Start a round here',noteTrans:'Korean → English',noteLearn:'Tap marked signs to learn',visitQ2:'Trips to Korea',visitD2:'Decides which signs come first',visitKnown:'{n} basic signs marked as known',visitSaved:'Applies from your next round',introAgain:'Show intro again',introAgainD:'The 4 cards you saw on first launch',show:'Show',theme:'Theme',themeD:'Match device follows your phone\'s light or dark setting',th_light:'Light',th_dark:'Dark',th_system:'Match device',quizHint:'Tap a ? to guess what the sign means',mtLabel:'Machine translation',dlTitle:'Download translation (≈30 MB)',dlD:'Until then, only signs in our dictionary are translated.',dlBtn:'Download',dlBusy:'Downloading…',dlDone:'Translation ready',similar:'Similar signs',back:'Back',stable:'Stable time',stableD:'How long text must stay still before it is translated',model:'Translation model',modelReady:'Korean → English · Downloaded (≈30 MB)',modelMissing:'Not downloaded. Get it from the camera.',del:'Delete',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
+      tripComplete:'Trip complete',tripDoneD:'All {n} stops · ★ {s}',freeTravel:'Free travel',chooseNext:'Choose your next stop',freeHint:'Tap any stop on the map to fly there.',chooseStop:'Choose any stop',finishFirst:'Finish this round first',noteAgain:'← Again',noteGot:'Got it →',noteFlip:'Tap to flip',noteCleared:'40 stops across Korea',noteNext:'You are here',noteFly:'Start a round here',noteTrans:'Korean → English',noteLearn:'Tap marked signs to learn',visitQ2:'Trips to Korea',visitD2:'Decides which signs come first',visitKnown:'{n} basic signs marked as known',visitSaved:'Applies from your next round',introAgain:'Show intro again',introAgainD:'The 4 cards you saw on first launch',show:'Show',theme:'Theme',themeD:'Match device follows your phone\'s light or dark setting',th_light:'Light',th_dark:'Dark',th_system:'Match device',quizHint:'Tap a ? to guess what the sign means',mtLabel:'Machine translation',dlTitle:'Download translation (≈30 MB)',dlD:'Until then, only signs in our dictionary are translated.',dlBtn:'Download',dlBusy:'Downloading…',dlDone:'Translation ready',similar:'Similar signs',back:'Back',stable:'Stable time',stableD:'How long text must stay still before it is translated',model:'Translation model',modelReady:'Korean → English · Downloaded (≈30 MB)',modelMissing:'Not downloaded. Get it from the camera.',del:'Delete',quiz:'Quiz',aim:'Drag to aim',notIn:'Not in our dictionary yet',tapSave:'Tap to save it',
       add:'Add to deck',inDeck:'In deck · add this photo',added:'Added to My Street',photoAdded:'Photo added',studyFirst:'Add and study it first',
       quizQ:'What does this sign mean?',correct:'Correct!',wrong:'Not quite.',saveLater:'Save for later',saved:'Saved for later',unknownDesc:'We can\'t explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.',
       readAs:'Read as',decks:'Decks',unknown:'Unknown',noFav:'No favorites yet. Tap the star on a card.',noStreet:'Nothing here yet. Add signs from the camera.',noUnknown:'Signs we couldn\'t explain will show up here.',
@@ -966,7 +972,7 @@ const T = {
       introKick3:'相机',introT3:'用相机对准招牌',introB3:'韩文会被翻译覆盖。点带书本标记的招牌就能学习。',introCamCap:'약국 → 药店',
       visitKick:'一个问题',visitQ:'你来过韩国几次？',visitD:'我们会据此决定先学哪些招牌，之后可以在设置里修改。',
       vs_first:'第一次',vs_once:'来过一次',vs_repeat:'两次以上',vh_first:'先学机场、地铁和洗手间等标志',vh_once:'混合学习，店铺和美食更多',vh_repeat:'基础标志直接算作已认识',
-      noteAgain:'← 再来',noteGot:'记住了 →',noteFlip:'点一下翻面',noteCleared:'韩国40个站点',noteNext:'你在这里',noteFly:'从这里开始一轮',noteTrans:'韩文 → 中文',noteLearn:'点带标记的招牌学习',visitQ2:'来韩国的次数',visitD2:'决定先学哪些招牌',visitKnown:'已把{n}个基础标志标为认识',visitSaved:'从下一轮开始生效',introAgain:'再看一遍使用说明',introAgainD:'首次打开时看到的4张说明',show:'查看',theme:'主题',themeD:'“跟随系统”会随手机的浅色/深色设置变化',th_light:'浅色',th_dark:'深色',th_system:'跟随系统',quizHint:'点“?”猜猜招牌的意思',mtLabel:'机器翻译',dlTitle:'下载翻译模型（约30 MB）',dlD:'下载前只翻译词典里的招牌。',dlBtn:'下载',dlBusy:'下载中…',dlDone:'翻译已就绪',similar:'相似招牌',back:'返回',stable:'稳定时间',stableD:'文字保持多久不动后开始翻译',model:'翻译模型',modelReady:'韩语 → 中文 · 已下载（约30 MB）',modelMissing:'未下载。可在相机里下载。',del:'删除',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
+      tripComplete:'旅程完成',tripDoneD:'全部{n}站 · ★ {s}',freeTravel:'自由旅行',chooseNext:'选择下一站',freeHint:'点地图上的任意一站就能飞过去。',chooseStop:'选择任意一站',finishFirst:'请先完成这一轮',noteAgain:'← 再来',noteGot:'记住了 →',noteFlip:'点一下翻面',noteCleared:'韩国40个站点',noteNext:'你在这里',noteFly:'从这里开始一轮',noteTrans:'韩文 → 中文',noteLearn:'点带标记的招牌学习',visitQ2:'来韩国的次数',visitD2:'决定先学哪些招牌',visitKnown:'已把{n}个基础标志标为认识',visitSaved:'从下一轮开始生效',introAgain:'再看一遍使用说明',introAgainD:'首次打开时看到的4张说明',show:'查看',theme:'主题',themeD:'“跟随系统”会随手机的浅色/深色设置变化',th_light:'浅色',th_dark:'深色',th_system:'跟随系统',quizHint:'点“?”猜猜招牌的意思',mtLabel:'机器翻译',dlTitle:'下载翻译模型（约30 MB）',dlD:'下载前只翻译词典里的招牌。',dlBtn:'下载',dlBusy:'下载中…',dlDone:'翻译已就绪',similar:'相似招牌',back:'返回',stable:'稳定时间',stableD:'文字保持多久不动后开始翻译',model:'翻译模型',modelReady:'韩语 → 中文 · 已下载（约30 MB）',modelMissing:'未下载。可在相机里下载。',del:'删除',quiz:'测验',aim:'拖动画面对准',notIn:'词典里还没有',tapSave:'点击保存',
       add:'加入卡组',inDeck:'已在卡组 · 添加这张照片',added:'已加入街头卡片',photoAdded:'照片已添加',studyFirst:'加入并优先学习',
       quizQ:'这个标志是什么意思？',correct:'答对了！',wrong:'不太对。',saveLater:'稍后再看',saved:'已保存',unknownDesc:'暂时无法解释这个招牌。保存后，词典更新收录它时会自动匹配。',
       readAs:'识别为',decks:'卡组',unknown:'未收录',noFav:'还没有收藏。点卡片上的星标。',noStreet:'这里还是空的。用相机添加招牌吧。',noUnknown:'无法解释的招牌会显示在这里。',
@@ -1200,10 +1206,11 @@ function buildQueue(){
   const ids=ENTRIES.map(e=>e.id).filter(inScope), now=Date.now();
   const here=STOPS[S.stop].id, reached=new Set(STOPS.slice(0,S.stop+1).map(st=>st.id));
   const pri=S.priority.filter(id=>ids.includes(id));
-  const due=ids.filter(id=>!pri.includes(id)&&S.cards[id].phase!=='new'&&S.cards[id].due<=now).sort((a,b)=>S.cards[a].due-S.cards[b].due);
+  const due=ids.filter(id=>!pri.includes(id)&&S.cards[id].phase!=='new'&&S.cards[id].due<=now&&!(S.completed&&E[id].stop===STOPS[S.stop].id)).sort((a,b)=>S.cards[a].due-S.cards[b].due);
   const isNew=id=>!pri.includes(id)&&S.cards[id].phase==='new';
   // this stop's signs first, then reviews, then signs from stops already passed, then the general deck
   const local=ids.filter(id=>isNew(id)&&E[id].stop===here);
+  if(S.completed) local.push(...ids.filter(id=>!pri.includes(id)&&!isNew(id)&&E[id].stop===here).sort((a,b)=>S.cards[a].due-S.cards[b].due));   // PRD FR-ROUTE-08a
   const missed=ids.filter(id=>isNew(id)&&E[id].stop&&E[id].stop!==here&&reached.has(E[id].stop));
   const general=ids.filter(id=>isNew(id)&&!E[id].stop);
   // visit experience (FR-ONBOARD-04): first = basic signs right after this stop's cards and reviews;
@@ -1454,46 +1461,59 @@ function finishSession(){
   const s=S.session, v=Object.values(s.first);
   const good=v.filter(r=>r==='good').length, stars=starsFor(good,s.total);
   S.trip[S.stop]=Math.max(S.trip[S.stop]||0,stars);
-  S.lastSummary={firstGood:good,total:s.total,stars,stop:S.stop};
+  const justDone=!S.completed&&STOPS.every((_,i)=>S.trip[i]); if(justDone) S.completed=true;   // every stop has a star: trip complete (PRD FR-ROUTE-08)
+  S.lastSummary={firstGood:good,total:s.total,stars,stop:S.stop,justDone};
   S.lastIds=s.ids; S.session=null; S.view='arrive'; render();
 }
+// next stop before the trip is complete: the first stop after this one without a star, else the first one from the start (PRD FR-ROUTE-11)
+function nextStop(){ const n=STOPS.length; for(let k=1;k<=n;k++){ const i=(S.stop+k)%n; if(!S.trip[i]) return i; } return null; }
 // route map: stops zigzag down the screen; cleared stops carry their best stars
 function renderRoute(){
   const cur=S.stop, pos=[], heads=[]; let y=4;
   STOPS.forEach((st,i)=>{
-    if(!i||st.region!==STOPS[i-1].region){ heads.push([y,st.region]); y+=34; }
+    if(!i||st.region!==STOPS[i-1].region){ if(i) y+=14; heads.push([y,st.region]); y+=34; }   // extra room so a cleared stop's stars clear the region band
     pos.push([i%2?164:18,y]); y+=i===cur?186:132; });   // the current stop is taller (bigger disc + NEXT FLIGHT tag)
   const H=y+40, pts=pos.map(([x,yy],i)=>[x+88,yy+35+(i===cur?11:0)]);
-  const curve=list=>'M'+list.map(([a,b],k)=>k?`C${list[k-1][0]},${list[k-1][1]+70} ${a},${b-70} ${a},${b}`:`${a},${b}`).join(' ');
+  const curve=list=>'M'+list.map(([a,b],k)=>{ if(!k) return `${a},${b}`; const [pa,pb]=list[k-1], d=b>=pb?70:-70; return `C${pa},${pb+d} ${a},${b-d} ${a},${b}`; }).join(' ');
+  const free=!!S.completed;
   const cleared=Object.keys(S.trip).length, starSum=Object.values(S.trip).reduce((a,b)=>a+b,0);
-  // flight from the stop just finished to the new current stop (Next flight); wrapping from the last stop to the first is not animated
-  const from=S.flyFrom, fly=from!=null&&from===cur-1&&!matchMedia('(prefers-reduced-motion: reduce)').matches; S.flyFrom=null;
+  // flight from the previous stop to the new current one: Next flight, or a stop picked in free travel; it follows the route through the stops in between
+  const from=S.flyFrom, fly=from!=null&&from!==cur&&!matchMedia('(prefers-reduced-motion: reduce)').matches; S.flyFrom=null;
+  const legPts=fly?(from<cur?pts.slice(from,cur+1):pts.slice(cur,from+1).reverse()):null;
   const stn=STOPS.map((st,i)=>{
     const now=i===cur, done=!now&&S.trip[i];
-    const cls=now?'now':done?'cleared':'locked', [x,yy]=pos[i];
+    const cls=now?'now':done?'cleared':free?'open':'locked', [x,yy]=pos[i];
     const extra=now?`<span class="plane-badge"><svg viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></span>`:done?`<span class="chk">${I.check}</span>`:'';
     const under=now?`<span class="tag2">${t('nextTag')}</span>`:done?starsHTML(S.trip[i]):'';
-    return `<div class="stn ${cls}" style="left:${now?x-10:x}px;top:${yy}px"><span class="disc">${illSVG(st.id)}${extra}</span><span class="no">${t('stopNo').replace('{n}',String(i+1).padStart(2,'0'))}</span><span class="en">${esc(stopName(st))}</span><span class="ko" lang="ko">${esc(st.ko)}</span>${under}</div>`;
+    const tag=free&&!now?'button':'div', attrs=free&&!now?` data-pick="${i}" aria-label="${esc(t('flyTo').replace('{x}',stopName(st)))}"`:'';
+    return `<${tag} class="stn ${cls}${free?' pickable':''}"${attrs} style="left:${now?x-10:x}px;top:${yy}px"><span class="disc">${illSVG(st.id)}${extra}</span><span class="no">${t('stopNo').replace('{n}',String(i+1).padStart(2,'0'))}</span><span class="en">${esc(stopName(st))}</span><span class="ko" lang="ko">${esc(st.ko)}</span>${under}</${tag}>`;
   }).join('');
   const s=S.session, more=!s&&buildQueue().queue.length>0, st=STOPS[cur];
   const sub=s?`${t('round')} ${String(S.round).padStart(2,'0')}`:more?t('roundSigns').replace('{n}',String(S.round+1).padStart(2,'0')).replace('{k}',ROUND):'';
   const label=s?t('continueTo').replace('{x}',stopName(st)):more?t('flyTo').replace('{x}',stopName(st)):t('allCaught');
   view.innerHTML=`<div class="rt-wrap"><div class="rt-body" id="rtBody">
+      ${free?`<div class="rt-free" role="status"><svg viewBox="0 0 24 24" aria-hidden="true">${STAR_I.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><span><b>${t('tripComplete')}</b> · ${t('freeHint')}</span></div>`:''}
       <div class="rt-sum"><span class="mono">${t('cleared')}</span><span>${cleared} / ${STOPS.length}</span><span class="bar"><i style="width:${cleared/STOPS.length*100}%"></i></span><span class="mono">★ ${starSum}</span></div>
       <div class="rt-map" style="height:${H}px"><svg class="path" width="358" height="${H}" viewBox="0 0 358 ${H}" aria-hidden="true">
         <path class="todo" d="${curve(pts)}" fill="none" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-        ${cur>0?`<path id="rtFlown" d="${curve(pts.slice(0,(fly?from:cur)+1))}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>`:''}
-        ${fly?`<path id="rtLeg" d="${curve([pts[from],pts[cur]])}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>`:''}</svg>${heads.map(([hy,r])=>`<div class="rt-region" style="top:${hy}px"><span>${esc(REGIONS[r][S.locale==='zh'?1:0])}</span></div>`).join('')}${stn}</div>
+        ${free?`<path id="rtFlown" d="${curve(pts)}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>`:cur>0?`<path id="rtFlown" d="${curve(pts.slice(0,(fly?from:cur)+1))}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>`:''}
+        ${fly?`<path id="rtLeg" d="${curve(legPts)}" fill="none" stroke="${free?'var(--navy)':'var(--accent)'}" stroke-width="3.5" stroke-linecap="round"/>`:''}</svg>${heads.map(([hy,r])=>`<div class="rt-region" style="top:${hy}px"><span>${esc(REGIONS[r][S.locale==='zh'?1:0])}</span></div>`).join('')}${stn}</div>
     </div><div class="rt-fade"></div>
     <button class="rt-cta" id="rtGo" ${s||more?'':'disabled'}><span class="sub">${sub?`<span class="mono">${sub}</span>`:''}${esc(label)}</span><span class="go"><svg viewBox="0 0 24 24">${I.plane.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></span></button></div>`;
   const body=$('#rtBody'), now=body.querySelector('.stn.now');
-  if(fly) flyPlane(body, now, pts[from]); else if(now) body.scrollTop=Math.max(0,now.offsetTop-150);
+  const hops=fly?Math.abs(cur-from):0, dur=!free&&hops===1?1700:Math.max(900,Math.min(3000,900+120*hops));
+  if(fly) flyPlane(body, now, pts[from], dur); else if(now) body.scrollTop=Math.max(0,now.offsetTop-150);
   $('#rtGo').onclick=()=>{ if(!S.session) startSession(); S.view='session'; render(); };
+  // free travel: tap any stop to fly there; it becomes the next round's destination (PRD FR-ROUTE-08)
+  body.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+    if(S.session){ toast(t('finishFirst')); return; }
+    if($('.rt-flyer')) return;
+    S.flyFrom=S.stop; S.stop=+b.dataset.pick; render(); });
 }
 // the plane leaves the cleared stop, follows the dashed route (drawing it in coral behind it), then lands on the new stop
-function flyPlane(body, now, start){
+function flyPlane(body, now, start, DUR=1700){
   const leg=$('#rtLeg'), map=body.querySelector('.rt-map'); if(!leg||!map) return;
-  const L=leg.getTotalLength(), DUR=1700, ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const L=leg.getTotalLength(), ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   leg.style.strokeDasharray=L; leg.style.strokeDashoffset=L;
   now.classList.add('landing');
   const pl=document.createElement('span'); pl.className='rt-flyer'; pl.setAttribute('aria-hidden','true');
@@ -1518,7 +1538,8 @@ function flyPlane(body, now, start){
 }
 // arrival: the round's stop, a one-line intro, stars for first-try answers, then the next stop
 function renderArrive(){
-  const m=S.lastSummary, st=STOPS[m.stop], nx=STOPS[(m.stop+1)%STOPS.length], N=10, at=k=>stopAt(N,k), z=n=>String(n).padStart(2,'0');
+  const m=S.lastSummary, st=STOPS[m.stop], ni=S.completed?null:nextStop(), nx=ni==null?null:STOPS[ni], N=10, at=k=>stopAt(N,k), z=n=>String(n).padStart(2,'0');
+  const starSum=Object.values(S.trip).reduce((a,b)=>a+b,0);
   const L=S.locale==='zh'?1:0;
   view.innerHTML=`<div class="arr">
     <div class="pass" role="group" aria-label="${t('round')} ${S.round} · ${t('arrivedTag')}"><div class="stub"><span class="mono">${t('round')}</span><b>${z(S.round)}</b></div>
@@ -1531,11 +1552,12 @@ function renderArrive(){
       <p class="blurb">${esc(st.blurb[L])}</p>
       <div class="res"><div style="display:flex;flex-direction:column;gap:2px"><span class="mono">${t('firstTry')}</span><b>${m.firstGood} / ${m.total}</b></div>${starsHTML(m.stars)}</div>
     </div>${ringSVG(z(m.stop+1),'STOP','arrRing',`ARRIVED · ${stopName(st).toUpperCase()} ·`)}</div>
-    <div class="next"><span class="disc">${illSVG(nx.id)}</span><span class="t"><span class="mono">${t('nextStop').replace('{n}',z((m.stop+1)%STOPS.length+1))}</span><b>${esc(stopName(nx))}</b><span lang="ko" style="font-size:12px;color:var(--muted)">${esc(nx.ko)}</span></span></div>
-    <div class="btns"><button class="btn ghost" id="retry">${m.stars<3?t('retry3'):t('flyAgain')}</button><button class="btn primary" id="nextFlight">${t('nextFlight')}</button></div>
+    ${nx?`<div class="next"><span class="disc">${illSVG(nx.id)}</span><span class="t"><span class="mono">${t('nextStop').replace('{n}',z(ni+1))}</span><b>${esc(stopName(nx))}</b><span lang="ko" style="font-size:12px;color:var(--muted)">${esc(nx.ko)}</span></span></div>`
+      :`<div class="next trip-end"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true">${STAR_I.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></span><span class="t"><span class="mono">${m.justDone?t('tripComplete'):t('freeTravel')}</span><b>${m.justDone?t('tripDoneD').replace('{n}',STOPS.length).replace('{s}',starSum):t('chooseNext')}</b><span style="font-size:12px;color:var(--muted)">${t('freeHint')}</span></span></div>`}
+    <div class="btns"><button class="btn ghost" id="retry">${m.stars<3?t('retry3'):t('flyAgain')}</button><button class="btn primary" id="nextFlight">${nx?t('nextFlight'):t('chooseStop')}</button></div>
   </div>`;
   $('#retry').onclick=()=>{ startSession(S.lastIds); render(); };
-  $('#nextFlight').onclick=()=>{ S.flyFrom=m.stop; S.stop=(m.stop+1)%STOPS.length; S.lastSummary=null; S.view='route'; render(); };
+  $('#nextFlight').onclick=()=>{ if(nx){ S.flyFrom=m.stop; S.stop=ni; } S.lastSummary=null; S.view='route'; render(); };
 }
 document.addEventListener('keydown',e=>{
   if($('#onb')||S.tab!=='learn'||S.view!=='session'||!S.session||$('#sheet').classList.contains('on')) return;
@@ -1882,7 +1904,15 @@ if(EMBED){
   startSession(); if(EMBED==='route') S.view='route';
   render();
 } else {
+  // prototype only: ?demo=end puts you one round before the last stop, ?demo=free starts with the trip complete
+  const DEMO=new URLSearchParams(location.search).get('demo');
+  if(DEMO==='end'||DEMO==='free'){
+    S.onboarded=true; const last=STOPS.length-1, upto=DEMO==='end'?last:STOPS.length;
+    for(let i=0;i<upto;i++) S.trip[i]=1+(i*7)%3;
+    S.stop=last; S.round=upto; if(DEMO==='free') S.completed=true;
+  }
   startSession();
+  if(DEMO==='free'){ S.session=null; S.round=STOPS.length; S.view='route'; }
   render();
   if(!S.onboarded) openIntro(false);
 }
