@@ -33,7 +33,7 @@ class SwipeCardStack extends StatefulWidget {
     super.key,
     required this.cardKey,
     required this.entryId,
-    this.nextEntryId,
+    this.behindIds = const [],
     this.initialFace = CardFace.initial,
     required this.builder,
     required this.onGrade,
@@ -44,7 +44,8 @@ class SwipeCardStack extends StatefulWidget {
 
   final Object cardKey;
   final String entryId;
-  final String? nextEntryId;
+  /// 뒤에 쌓아 보일 카드(가까운 순, 최대 2장).
+  final List<String> behindIds;
   final CardFace initialFace;
   final CardFaceBuilder builder;
 
@@ -207,12 +208,18 @@ class _SwipeCardStackState extends State<SwipeCardStack> with TickerProviderStat
       return Stack(
         clipBehavior: Clip.none,
         children: [
-          if (widget.nextEntryId != null)
+          // 뒤 카드: 아래 중심으로 depth마다 10px 내려가고 4.5% 작게(프로토타입 peek).
+          // 앞 카드를 밀수록 한 칸씩 올라온다.
+          for (final (i, id) in widget.behindIds.take(2).toList().indexed.toList().reversed)
             Positioned.fill(
-              child: Transform.scale(
-                scale: 0.95 + 0.05 * p,
-                child: IgnorePointer(
-                  child: ExcludeSemantics(child: widget.builder(context, widget.nextEntryId!, Side.front)),
+              child: Transform.translate(
+                offset: Offset(0, 10 * (i + 1 - p)),
+                child: Transform.scale(
+                  alignment: Alignment.bottomCenter,
+                  scale: 1 - 0.045 * (i + 1 - p),
+                  child: IgnorePointer(
+                    child: ExcludeSemantics(child: widget.builder(context, id, Side.front)),
+                  ),
                 ),
               ),
             ),

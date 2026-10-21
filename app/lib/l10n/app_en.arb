@@ -6,5 +6,115 @@
   "tabDeck": "Deck",
   "tabSettings": "Settings",
   "comingSoon": "Coming soon",
-  "@comingSoon": { "description": "아직 만들지 않은 화면의 자리 표시 문구" }
+  "@comingSoon": {
+    "description": "아직 만들지 않은 화면의 자리 표시 문구"
+  },
+  "qPlace": "What kind of place is this?",
+  "qSign": "What does this sign mean?",
+  "tapFlip": "Tap the card to flip",
+  "spotted": "Spotted on your trip —",
+  "howSay": "How to say it",
+  "said": "Written {kw}, said [{pr}]",
+  "@said": {
+    "placeholders": {
+      "kw": {
+        "type": "String"
+      },
+      "pr": {
+        "type": "String"
+      }
+    }
+  },
+  "againBtn": "Again",
+  "gotBtn": "Got it",
+  "round": "Round",
+  "toDest": "To {x}",
+  "@toDest": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "say": "Say it here",
+  "photo": "Photo",
+  "stampGot": "GOT IT",
+  "stampAgain": "AGAIN",
+  "stampNext": "NEXT",
+  "deviceVoice": "Device voice for now (studio voice coming soon)",
+  "allCaught": "All caught up for now",
+  "routeMap": "Route map",
+  "filter": "Cards",
+  "doneTitle": "Nice work",
+  "nextFlight": "Next flight",
+  "retry3": "Retry for ★★★",
+  "flyAgain": "Fly again",
+  "arrived": "Arrived",
+  "stopNo": "Stop {n}",
+  "@stopNo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nextStop": "Next stop · {n}",
+  "@nextStop": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cleared": "Cleared",
+  "flyTo": "Fly to {x}",
+  "@flyTo": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "continueTo": "Back to {x}",
+  "@continueTo": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "roundSigns": "Round {n} · {k} signs",
+  "@roundSigns": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "k": {
+        "type": "int"
+      }
+    }
+  },
+  "scopeAll": "All cards",
+  "scopeFavs": "Favorites",
+  "scopeStreet": "My Street",
+  "scopeEssentials": "Travel essentials",
+  "byCategory": "By category",
+  "apply": "Apply",
+  "myRoute": "My route",
+  "tripKick": "Korea trip · {n} stops",
+  "@tripKick": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nextTag": "Next flight",
+  "arrivedTag": "Arrived",
+  "firstTry": "right first try",
+  "visa": "Visa",
+  "undo": "Undo",
+  "favorite": "Favorite",
+  "playPronunciation": "Play pronunciation",
+  "playSentence": "Play sentence"
 }

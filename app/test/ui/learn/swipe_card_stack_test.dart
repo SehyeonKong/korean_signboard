@@ -28,7 +28,7 @@ class _HarnessState extends State<_Harness> {
             child: SwipeCardStack(
               cardKey: key,
               entryId: ids[i],
-              nextEntryId: i + 1 < ids.length ? ids[i + 1] : null,
+              behindIds: ids.skip(i + 1).toList(),
               controller: widget.controller,
               builder: (context, id, side) => ColoredBox(
                 color: Colors.white,
@@ -135,7 +135,7 @@ void main() {
   testWidgets('☆를 탭해도 카드는 뒤집히지 않는다 (AC-09)', (t) async {
     final log = <String>[];
     await t.pumpWidget(_Harness(log: log));
-    await t.tap(find.byIcon(Icons.star_border).first);
+    await t.tap(find.byIcon(Icons.star_border).last); // 앞 카드(뒤 카드도 별이 있음)
     await t.pumpAndSettle();
     expect(find.text('a front'), findsOneWidget);
     expect(find.byIcon(Icons.star), findsWidgets);

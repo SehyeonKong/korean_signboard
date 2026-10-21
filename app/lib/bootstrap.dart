@@ -1,11 +1,40 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/misc.dart';
 
+import 'adapters/content/pack_dictionary_repository.dart';
+import 'adapters/content/pack_reader.dart';
+import 'adapters/db/database.dart';
+import 'adapters/db/drift_settings_repository.dart';
+import 'adapters/db/drift_study_repository.dart';
+import 'adapters/srs/fsrs_review_scheduler.dart';
 import 'adapters/system/system_adapters.dart';
 import 'ui/providers.dart';
 
 /// 조립 지점(설계서 1장 의존성 주입). 포트의 실제 구현은 여기서만 만든다.
-List<Override> bootstrap() => [
-      clockProvider.overrideWithValue(const SystemClock()),
-      idGeneratorProvider.overrideWithValue(UuidGenerator()),
-      randomSourceProvider.overrideWithValue(DartRandomSource()),
-    ];
+List<Override> bootstrap() {
+  _registerFontLicenses();
+  final db = GanpanDatabase.open();
+  final dictionary = PackDictionaryRepository(BundledPackReader());
+  return [
+    clockProvider.overrideWithValue(const SystemClock()),
+    idGeneratorProvider.overrideWithValue(UuidGenerator()),
+    randomSourceProvider.overrideWithValue(DartRandomSource()),
+    studyRepositoryProvider.overrideWithValue(DriftStudyRepository(db)),
+    settingsRepositoryProvider.overrideWithValue(DriftSettingsRepository(db)),
+    dictionaryProvider.overrideWithValue(dictionary),
+    reviewSchedulerProvider.overrideWithValue(FsrsReviewScheduler()),
+    packLocatorProvider.overrideWithValue(dictionary.locate),
+  ];
+}
+
+void _registerFontLicenses() {
+  LicenseRegistry.addLicense(() async* {
+    for (final (pkg, file) in [
+      (['IBM Plex Sans KR', 'IBM Plex Mono'], 'OFL-IBMPlex.txt'),
+      (['Nanum Pen Script'], 'OFL-NanumPenScript.txt'),
+    ]) {
+      yield LicenseEntryWithLineBreaks(pkg, await rootBundle.loadString('assets/fonts/$file'));
+    }
+  });
+}

@@ -35,6 +35,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.3.2
+  flutter_svg: ^2.3.0
   fsrs: ^2.0.1
   ganpan_core:
     path: ../packages/ganpan_core
@@ -74,6 +75,25 @@ flutter:
     - assets/pack/
     - assets/pack/images/
     - assets/pack/audio/
+    - assets/fonts/OFL-IBMPlex.txt
+    - assets/fonts/OFL-NanumPenScript.txt
+
+  # 글꼴(OFL, assets/fonts/OFL-*.txt). Nanum Pen은 영어 손글씨 문구용 라틴 부분집합
+  fonts:
+    - family: IBMPlexSansKR
+      fonts:
+        - asset: assets/fonts/IBMPlexSansKR-Regular.ttf
+        - asset: assets/fonts/IBMPlexSansKR-Bold.ttf
+          weight: 700
+    - family: IBMPlexMono
+      fonts:
+        - asset: assets/fonts/IBMPlexMono-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexMono-Bold.ttf
+          weight: 700
+    - family: NanumPen
+      fonts:
+        - asset: assets/fonts/NanumPenScript-Latin.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

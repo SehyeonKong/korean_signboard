@@ -25,4 +25,158 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoon => 'Coming soon';
+
+  @override
+  String get qPlace => 'What kind of place is this?';
+
+  @override
+  String get qSign => 'What does this sign mean?';
+
+  @override
+  String get tapFlip => 'Tap the card to flip';
+
+  @override
+  String get spotted => 'Spotted on your trip —';
+
+  @override
+  String get howSay => 'How to say it';
+
+  @override
+  String said(String kw, String pr) {
+    return 'Written $kw, said [$pr]';
+  }
+
+  @override
+  String get againBtn => 'Again';
+
+  @override
+  String get gotBtn => 'Got it';
+
+  @override
+  String get round => 'Round';
+
+  @override
+  String toDest(String x) {
+    return 'To $x';
+  }
+
+  @override
+  String get say => 'Say it here';
+
+  @override
+  String get photo => 'Photo';
+
+  @override
+  String get stampGot => 'GOT IT';
+
+  @override
+  String get stampAgain => 'AGAIN';
+
+  @override
+  String get stampNext => 'NEXT';
+
+  @override
+  String get deviceVoice => 'Device voice for now (studio voice coming soon)';
+
+  @override
+  String get allCaught => 'All caught up for now';
+
+  @override
+  String get routeMap => 'Route map';
+
+  @override
+  String get filter => 'Cards';
+
+  @override
+  String get doneTitle => 'Nice work';
+
+  @override
+  String get nextFlight => 'Next flight';
+
+  @override
+  String get retry3 => 'Retry for ★★★';
+
+  @override
+  String get flyAgain => 'Fly again';
+
+  @override
+  String get arrived => 'Arrived';
+
+  @override
+  String stopNo(int n) {
+    return 'Stop $n';
+  }
+
+  @override
+  String nextStop(int n) {
+    return 'Next stop · $n';
+  }
+
+  @override
+  String get cleared => 'Cleared';
+
+  @override
+  String flyTo(String x) {
+    return 'Fly to $x';
+  }
+
+  @override
+  String continueTo(String x) {
+    return 'Back to $x';
+  }
+
+  @override
+  String roundSigns(int n, int k) {
+    return 'Round $n · $k signs';
+  }
+
+  @override
+  String get scopeAll => 'All cards';
+
+  @override
+  String get scopeFavs => 'Favorites';
+
+  @override
+  String get scopeStreet => 'My Street';
+
+  @override
+  String get scopeEssentials => 'Travel essentials';
+
+  @override
+  String get byCategory => 'By category';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get myRoute => 'My route';
+
+  @override
+  String tripKick(int n) {
+    return 'Korea trip · $n stops';
+  }
+
+  @override
+  String get nextTag => 'Next flight';
+
+  @override
+  String get arrivedTag => 'Arrived';
+
+  @override
+  String get firstTry => 'right first try';
+
+  @override
+  String get visa => 'Visa';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get favorite => 'Favorite';
+
+  @override
+  String get playPronunciation => 'Play pronunciation';
+
+  @override
+  String get playSentence => 'Play sentence';
 }
