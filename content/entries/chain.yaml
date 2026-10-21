@@ -1,0 +1,13 @@
+- id: gs25
+  keyword: GS25
+  aliases: [지에스25]
+  matchType: brand
+  category: chain
+  romanization: ji-eseu iship-o
+  speechText: 지에스 이십오
+  sentenceKo: 봉투 하나 주세요.
+  translations:
+    en: { label: Convenience store, meaning: "One of the big convenience store chains, with CU and 7-Eleven. Most are open 24 hours.", sentence: "Can I get a bag, please?" }
+    zh-Hans: { label: 便利店, meaning: 韩国主要便利店连锁之一（还有CU、7-Eleven），大多24小时营业。, sentence: 请给我一个袋子。 }
+  images: []
+  reviewStatus: unreviewed

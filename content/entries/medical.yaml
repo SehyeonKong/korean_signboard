@@ -1,0 +1,14 @@
+- id: yakguk
+  keyword: 약국
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: yakguk
+  pronunciation: 약꾹
+  sentenceKo: 두통약 있어요?
+  translations:
+    en: { label: Pharmacy, meaning: Pharmacy. Look for the big 약 (medicine) character. Some stay open late or on weekends., sentence: Do you have headache medicine? }
+    zh-Hans: { label: 药店, meaning: 药店。认准大大的“약”（药）字。有些营业到很晚或周末营业。, sentence: 有头疼药吗？ }
+  images: []
+  basic: true
+  reviewStatus: unreviewed
