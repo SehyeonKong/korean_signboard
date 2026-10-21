@@ -14,3 +14,6 @@ export 'src/domain/matching/jamo.dart';
 export 'src/domain/matching/normalizer.dart';
 export 'src/domain/matching/sign_matcher.dart';
 export 'src/domain/study/review.dart';
+export 'src/domain/study/round.dart';
+export 'src/domain/study/round_planner.dart';
+export 'src/domain/study/study_card.dart';
