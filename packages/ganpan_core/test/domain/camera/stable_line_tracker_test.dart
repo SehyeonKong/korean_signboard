@@ -1,0 +1,186 @@
+import 'package:ganpan_core/ganpan_core.dart';
+import 'package:test/test.dart';
+
+/// 0~1 상자 (x, y, w, h)인 줄.
+RecognizedLine line(String text, double x, double y, double w, double h) =>
+    RecognizedLine(text, Quad(NormPoint(x, y), NormPoint(x + w, y), NormPoint(x + w, y + h), NormPoint(x, y + h)));
+
+FrameResult frame(int ms, List<RecognizedLine> lines) =>
+    FrameResult(Duration(milliseconds: ms), lines, const ImageSize(720, 1280));
+
+List<T> only<T>(List<TrackEvent> events) => events.whereType<T>().toList();
+
+void main() {
+  late StableLineTracker tracker;
+  setUp(() => tracker = StableLineTracker());
+
+  final yak = line('약국', 0.2, 0.2, 0.4, 0.1);
+
+  test('처음 보는 줄은 TrackStarted', () {
+    final e = tracker.update(frame(0, [yak]));
+    final s = only<TrackStarted>(e).single;
+    expect(s.text, '약국');
+    expect(tracker.tracks.single.id, s.trackId);
+  });
+
+  group('안정 판정(AC-14)', () {
+    test('0.39초까지는 StableReached 없음, 0.4초에 한 번', () {
+      tracker.update(frame(0, [yak]));
+      expect(only<StableReached>(tracker.update(frame(200, [yak]))), isEmpty);
+      expect(only<StableReached>(tracker.update(frame(390, [yak]))), isEmpty);
+      final st = only<StableReached>(tracker.update(frame(400, [yak]))).single;
+      expect(st.text, '약국');
+      expect(tracker.tracks.single.stable, isTrue);
+    });
+
+    test('StableReached는 트랙마다 한 번만', () {
+      for (final t in [0, 400, 600, 800, 1500]) {
+        final n = only<StableReached>(tracker.update(frame(t, [yak]))).length;
+        expect(n, t == 400 ? 1 : 0, reason: '$t ms');
+      }
+    });
+
+    test('안정 시간은 설정으로 바꾼다(0.2초)', () {
+      tracker = StableLineTracker(stableFor: const Duration(milliseconds: 200));
+      tracker.update(frame(0, [yak]));
+      expect(only<StableReached>(tracker.update(frame(200, [yak]))), hasLength(1));
+    });
+
+    test('0.39초에서 끊기면(1초 뒤 lost) 안정 없이 끝난다', () {
+      tracker.update(frame(0, [yak]));
+      tracker.update(frame(390, [yak]));
+      final e = tracker.update(frame(1390, []));
+      expect(only<TrackLost>(e), hasLength(1));
+      expect(only<StableReached>(e), isEmpty);
+    });
+  });
+
+  group('같은 줄 판정(FR-CAM-03)', () {
+    test('IoU 0.5 이상이면 같은 트랙(TrackMoved), 미만이면 새 트랙', () {
+      // 0.4×0.1 상자를 오른쪽으로 d만큼 옮기면 IoU = (0.4−d)/(0.4+d)
+      final first = only<TrackStarted>(tracker.update(frame(0, [yak]))).single.trackId;
+      final same = tracker.update(frame(100, [line('약국', 0.33, 0.2, 0.4, 0.1)])); // IoU ≈ 0.509
+      expect(only<TrackMoved>(same).single.trackId, first);
+
+      tracker = StableLineTracker();
+      tracker.update(frame(0, [yak]));
+      final other = tracker.update(frame(100, [line('약국', 0.2 + 0.1355, 0.2, 0.4, 0.1)])); // IoU ≈ 0.494
+      expect(only<TrackStarted>(other), hasLength(1));
+      expect(only<TrackMoved>(other), isEmpty);
+    });
+
+    test('공백·기호·대소문자만 다르면 같은 글자', () {
+      tracker.update(frame(0, [line('GS25 편의점', 0.2, 0.2, 0.4, 0.1)]));
+      final e = tracker.update(frame(100, [line('gs25편의점.', 0.2, 0.2, 0.4, 0.1)]));
+      expect(only<TrackMoved>(e), hasLength(1));
+    });
+
+    test('자모 편집거리 1이면 같은 트랙, 2 이상이면 새 트랙', () {
+      tracker.update(frame(0, [line('한국은행 총재', 0.2, 0.2, 0.4, 0.1)]));
+      expect(only<TrackMoved>(tracker.update(frame(100, [line('한국은행 종재', 0.2, 0.2, 0.4, 0.1)]))), hasLength(1));
+
+      tracker = StableLineTracker();
+      tracker.update(frame(0, [yak]));
+      final e = tracker.update(frame(100, [line('약사', 0.2, 0.2, 0.4, 0.1)])); // ㄱ+ㅜ+ㄱ → ㅅ+ㅏ
+      expect(only<TrackStarted>(e), hasLength(1));
+    });
+
+    test('TrackMoved는 새 꼭짓점을 싣는다', () {
+      tracker.update(frame(0, [yak]));
+      final moved = line('약국', 0.22, 0.21, 0.4, 0.1);
+      expect(only<TrackMoved>(tracker.update(frame(100, [moved]))).single.quad, moved.quad);
+      expect(tracker.tracks.single.quad, moved.quad);
+    });
+  });
+
+  group('다수결(FR-OVERLAY-07)', () {
+    test('동률이면 가장 최근에 읽은 글자', () {
+      for (final (t, s) in [(0, '약국'), (100, '약극')]) {
+        tracker.update(frame(t, [line(s, 0.2, 0.2, 0.4, 0.1)]));
+      }
+      expect(tracker.tracks.single.text, '약극');
+    });
+
+    test('트랙 글자는 최근 5프레임 다수결', () {
+      for (final (t, s) in [(0, '약국'), (100, '약국'), (200, '약극'), (300, '약국')]) {
+        tracker.update(frame(t, [line(s, 0.2, 0.2, 0.4, 0.1)]));
+      }
+      expect(tracker.tracks.single.text, '약국');
+    });
+
+    test('안정 뒤 다수결이 바뀔 때만 TextChanged(한 번)', () {
+      final seq = [(0, '약국'), (100, '약국'), (400, '약국'), (500, '약극'), (600, '약극'), (700, '약극'), (800, '약극')];
+      final changed = <String>[];
+      for (final (t, s) in seq) {
+        changed.addAll(only<TextChanged>(tracker.update(frame(t, [line(s, 0.2, 0.2, 0.4, 0.1)]))).map((e) => e.text));
+      }
+      // 5프레임 창: 600ms 약국3·약극2 → 그대로, 700ms 약국2·약극3 → 약극
+      expect(changed, ['약극']);
+    });
+
+    test('안정 전에 바뀐 글자는 TextChanged 없이 StableReached에 실린다', () {
+      final events = <TrackEvent>[];
+      for (final (t, s) in [(0, '약극'), (100, '약국'), (200, '약국'), (400, '약국')]) {
+        events.addAll(tracker.update(frame(t, [line(s, 0.2, 0.2, 0.4, 0.1)])));
+      }
+      expect(only<TextChanged>(events), isEmpty);
+      expect(only<StableReached>(events).single.text, '약국');
+    });
+  });
+
+  group('추적 잃음', () {
+    test('마지막으로 본 뒤 1초가 지나면 TrackLost, 그 전에는 유지', () {
+      tracker.update(frame(0, [yak]));
+      expect(only<TrackLost>(tracker.update(frame(999, []))), isEmpty);
+      expect(only<TrackLost>(tracker.update(frame(1000, []))), hasLength(1));
+      expect(tracker.tracks, isEmpty);
+    });
+
+    test('잠깐 놓쳤다가(1초 안) 다시 보이면 같은 트랙', () {
+      final id = only<TrackStarted>(tracker.update(frame(0, [yak]))).single.trackId;
+      tracker.update(frame(300, []));
+      expect(only<TrackMoved>(tracker.update(frame(600, [yak]))).single.trackId, id);
+    });
+
+    test('잃은 뒤 다시 보이면 새 트랙이고, 다시 0.4초 뒤 안정', () {
+      final first = only<TrackStarted>(tracker.update(frame(0, [yak]))).single.trackId;
+      tracker.update(frame(400, [yak]));
+      tracker.update(frame(1400, []));
+      final again = only<TrackStarted>(tracker.update(frame(1500, [yak]))).single.trackId;
+      expect(again, isNot(first));
+      expect(only<StableReached>(tracker.update(frame(1900, [yak]))), hasLength(1));
+    });
+  });
+
+  test('여러 줄을 따로 추적한다', () {
+    final cafe = line('카페', 0.2, 0.6, 0.3, 0.1);
+    tracker.update(frame(0, [yak, cafe]));
+    tracker.update(frame(200, [yak]));
+    final e = tracker.update(frame(400, [yak, cafe]));
+    expect(only<StableReached>(e).map((s) => s.text), unorderedEquals(['약국', '카페']));
+    expect(tracker.tracks, hasLength(2));
+    expect(only<TrackLost>(tracker.update(frame(1400, [cafe]))).length, 1);
+    expect(tracker.tracks.single.text, '카페');
+  });
+
+  test('한 프레임의 두 줄이 같은 트랙을 놓고 겨루면 IoU가 큰 쪽이 가진다', () {
+    final id = only<TrackStarted>(tracker.update(frame(0, [yak]))).single.trackId;
+    final close = line('약국', 0.21, 0.2, 0.4, 0.1);
+    final far = line('약국', 0.3, 0.2, 0.4, 0.1);
+    final e = tracker.update(frame(100, [far, close]));
+    expect(only<TrackMoved>(e).single, isA<TrackMoved>().having((m) => m.trackId, 'id', id).having((m) => m.quad, 'quad', close.quad));
+    expect(only<TrackStarted>(e), hasLength(1));
+  });
+
+  test('reset하면 트랙을 모두 지운다(이벤트 없음)', () {
+    tracker.update(frame(0, [yak]));
+    tracker.reset();
+    expect(tracker.tracks, isEmpty);
+    expect(only<TrackStarted>(tracker.update(frame(100, [yak]))), hasLength(1));
+  });
+
+  test('iou: 겹침/합집합', () {
+    expect(iou(const NormRect(x: 0, y: 0, w: 0.2, h: 0.2), const NormRect(x: 0.1, y: 0, w: 0.2, h: 0.2)), closeTo(1 / 3, 1e-9));
+    expect(iou(const NormRect(x: 0, y: 0, w: 0.1, h: 0.1), const NormRect(x: 0.5, y: 0.5, w: 0.1, h: 0.1)), 0);
+  });
+}

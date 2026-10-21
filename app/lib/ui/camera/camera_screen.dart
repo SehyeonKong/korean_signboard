@@ -100,7 +100,7 @@ class _Running extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return Stack(fit: StackFit.expand, children: [
       session.feed!.preview(),
-      if (kDebugMode) _DebugLineBoxes(result: session.lastResult),
+      if (kDebugMode) _DebugLineBoxes(session: session),
       Align(
         alignment: Alignment.bottomCenter,
         child: Padding(
@@ -118,42 +118,49 @@ class _Running extends StatelessWidget {
   }
 }
 
-/// 디버그 빌드 전용: 인식된 줄 테두리(ViewMapping 확인용). 판 그리기(PlateLayer)가 생기면 뺀다.
+/// 디버그 빌드 전용: 추적 중인 줄 테두리(안정 전 하늘색, 안정 뒤 초록색). 판 그리기(PlateLayer)가 생기면 뺀다.
 class _DebugLineBoxes extends StatelessWidget {
-  const _DebugLineBoxes({required this.result});
+  const _DebugLineBoxes({required this.session});
 
-  final ValueListenable<FrameResult?> result;
+  final CameraSession session;
 
   @override
   Widget build(BuildContext context) => IgnorePointer(
         child: ValueListenableBuilder(
-          valueListenable: result,
-          builder: (context, r, _) => CustomPaint(
-            key: const ValueKey('ocr-debug-boxes'),
-            painter: r == null ? null : _LineBoxPainter(r),
-            size: Size.infinite,
-          ),
+          valueListenable: session.tracks,
+          builder: (context, tracks, _) {
+            final image = session.lastResult.value?.imageSize;
+            return CustomPaint(
+              key: const ValueKey('ocr-debug-boxes'),
+              painter: image == null ? null : _TrackBoxPainter(tracks, image),
+              size: Size.infinite,
+            );
+          },
         ),
       );
 }
 
-class _LineBoxPainter extends CustomPainter {
-  _LineBoxPainter(this.result);
+class _TrackBoxPainter extends CustomPainter {
+  _TrackBoxPainter(this.tracks, this.image);
 
-  final FrameResult result;
+  final List<TrackedLine> tracks;
+  final ImageSize image;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final m = ViewMapping.cover(result.imageSize, size.width, size.height);
-    final stroke = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..color = const Color(0xFF00E5FF);
-    for (final line in result.lines) {
-      final pts = [for (final (x, y) in m.mapQuad(line.quad)) Offset(x, y)];
-      canvas.drawPath(Path()..addPolygon(pts, true), stroke);
+    final m = ViewMapping.cover(image, size.width, size.height);
+    for (final t in tracks) {
+      final color = t.stable ? const Color(0xFF00E676) : const Color(0xFF00E5FF);
+      final pts = [for (final (x, y) in m.mapQuad(t.quad)) Offset(x, y)];
+      canvas.drawPath(
+        Path()..addPolygon(pts, true),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = t.stable ? 3 : 1.5
+          ..color = color,
+      );
       final tp = TextPainter(
-        text: TextSpan(text: line.text, style: const TextStyle(color: Color(0xFF00E5FF), fontSize: 11)),
+        text: TextSpan(text: '#${t.id} ${t.text}', style: TextStyle(color: color, fontSize: 11)),
         textDirection: TextDirection.ltr,
       )..layout(maxWidth: size.width);
       tp.paint(canvas, pts.first - Offset(0, tp.height + 1));
@@ -161,7 +168,7 @@ class _LineBoxPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_LineBoxPainter old) => old.result != result;
+  bool shouldRepaint(_TrackBoxPainter old) => true;
 }
 
 /// 권한 설명(FR-CAM-01). 거부 뒤에는 설정으로 가는 버튼을 앞에 둔다(AC-13).

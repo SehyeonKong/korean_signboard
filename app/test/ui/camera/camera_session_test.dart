@@ -157,6 +157,19 @@ void main() {
       expect(s.lastResult.value, isNull);
     });
 
+    test('같은 줄이 0.4초 이어지면 추적 중인 줄이 안정으로 바뀐다(D29)', () async {
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      feeds.last.push('약국');
+      await pumpEventQueue();
+      expect(s.tracks.value.single.text, '약국');
+      expect(s.tracks.value.single.stable, isFalse);
+      await Future<void>.delayed(const Duration(milliseconds: 420));
+      feeds.last.push('약국');
+      await pumpEventQueue();
+      expect(s.tracks.value.single.stable, isTrue);
+    });
+
     test('OCR이 연속 10회 실패하면 error, 카메라를 닫는다(설계서 8장)', () async {
       ocr.failing = true;
       final s = session(FakeCameraPermission(CameraPermissionStatus.granted));

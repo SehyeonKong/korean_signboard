@@ -14,7 +14,7 @@
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
-| 변경 | v1.7.1 (2026-10-22): D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
+| 변경 | v1.7.1 (2026-10-22): D29 — StableLineTracker 구현 세부(3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -278,6 +278,7 @@ final class FrameResult { Duration timestamp; List<RecognizedLine> lines; Size i
 - 같은 트랙 판정: IoU ≥ 0.5 **그리고** (정규화 텍스트가 같음 **또는** 자모 편집거리 ≤ 1).
 - 트랙의 텍스트는 최근 5프레임 다수결이다. 다수결 결과가 바뀔 때만 `TextChanged`를 낸다(판 깜빡임 방지, FR-OVERLAY-07).
 - `StableReached`는 트랙마다 한 번만 낸다.
+- 구현 세부(D29): 정규화는 `Normalizer.brandKey`(공백·기호 제거, 소문자), 자모 비교는 트랙의 다수결 글자와 최근 글자 둘 다와 한다. 한 프레임에서 여러 줄이 한 트랙을 노리면 IoU가 큰 쌍부터 짝짓는다. `StableReached`는 그 줄이 보인 프레임에서만(첫 관측 후 `stableFor` 이상) 낸다. 다수결 동률이면 가장 최근 글자. `TextChanged`는 안정 뒤에만 낸다(안정 전 변화는 `StableReached`의 글자에 반영). 잃은 뒤 다시 보이면 새 트랙(id 새로)
 
 **ViewMapping**: `mapToView(Point p, Size image, Size view, BoxFit.cover) → Offset`(꼭짓점마다 적용)
 - `scale = max(view.w / image.w, view.h / image.h)`

@@ -33,6 +33,9 @@ class CameraSession extends ChangeNotifier {
   /// 마지막 인식 결과(카메라를 켤 때마다 비운다).
   final lastResult = ValueNotifier<FrameResult?>(null);
 
+  /// 지금 추적 중인 줄(프레임마다 갱신).
+  final tracks = ValueNotifier<List<TrackedLine>>(const []);
+
   CameraPhase _phase = CameraPhase.off;
   CameraPermissionStatus? _status;
   bool _deniedThisRun = false;
@@ -133,10 +136,15 @@ class CameraSession extends ChangeNotifier {
 
   void _startRecognition(CameraFeed feed, int gen) {
     lastResult.value = null;
+    tracks.value = const [];
     final clock = Stopwatch()..start();
+    final tracker = StableLineTracker();
     final loop = RecognizeFrames<Object>(feed.frames, _recognizers(), elapsed: () => clock.elapsed);
     loop.results.listen((r) {
       lastResult.value = r;
+      final events = tracker.update(r);
+      tracks.value = tracker.tracks;
+      if (kDebugMode) _logTrackEvents(events, r.timestamp);
       if (kDebugMode && loop.stats.processed % 20 == 0) {
         final st = loop.stats;
         debugPrint('[ocr] stats processed=${st.processed} dropped=${st.dropped} last=${st.lastOcr.inMilliseconds}ms '
@@ -151,6 +159,18 @@ class CameraSession extends ChangeNotifier {
       await _shutdown();
     });
     _loop = loop..start();
+  }
+
+  static void _logTrackEvents(List<TrackEvent> events, Duration at) {
+    for (final e in events) {
+      final msg = switch (e) {
+        StableReached(:final text) => 'stable "$text"',
+        TextChanged(:final text) => 'changed "$text"',
+        TrackLost() => 'lost',
+        TrackStarted() || TrackMoved() => null,
+      };
+      if (msg != null) debugPrint('[track] ${at.inMilliseconds}ms #${e.trackId} $msg');
+    }
   }
 
   /// 인식을 멈추고(진행 중인 OCR이 끝난 뒤 인식기 닫기) 카메라를 닫는다.
@@ -182,6 +202,7 @@ class CameraSession extends ChangeNotifier {
     _gen++;
     _shutdown();
     lastResult.dispose();
+    tracks.dispose();
     super.dispose();
   }
 }
