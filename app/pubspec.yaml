@@ -69,6 +69,12 @@ flutter:
   uses-material-design: true
   generate: true
 
+  # 내장 콘텐츠 팩(content/tools build가 만든다)
+  assets:
+    - assets/pack/
+    - assets/pack/images/
+    - assets/pack/audio/
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

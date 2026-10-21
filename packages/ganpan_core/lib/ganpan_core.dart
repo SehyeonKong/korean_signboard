@@ -2,11 +2,13 @@
 library;
 
 export 'src/application/ports/dictionary_repository.dart';
+export 'src/application/ports/meaning_resolver.dart';
 export 'src/application/ports/review_scheduler.dart';
 export 'src/application/ports/settings_repository.dart';
 export 'src/application/ports/study_repository.dart';
 export 'src/application/ports/system.dart';
 export 'src/application/usecases/grade_card.dart';
+export 'src/application/usecases/resolvers.dart';
 export 'src/application/usecases/start_round.dart';
 export 'src/application/usecases/toggle_favorite.dart';
 export 'src/application/usecases/undo_last_grade.dart';
