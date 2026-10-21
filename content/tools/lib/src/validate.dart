@@ -6,6 +6,9 @@ final class ContentSource {
     required this.categoriesFile,
     required this.categories,
     required this.entryFiles,
+    this.imagesFile = 'images/images.yaml',
+    this.images,
+    this.imageFiles,
   });
 
   final String categoriesFile;
@@ -13,6 +16,13 @@ final class ContentSource {
 
   /// 파일 경로 → 그 파일의 항목 목록.
   final Map<String, Object?> entryFiles;
+  final String imagesFile;
+
+  /// images.yaml을 파싱한 값. null이면 사진 검사를 건너뛴다.
+  final Object? images;
+
+  /// content/images/ 안에 실제로 있는 파일 이름. null이면 파일 존재 검사를 건너뛴다.
+  final Set<String>? imageFiles;
 }
 
 final class Issue {
@@ -31,6 +41,8 @@ final class Issue {
 List<Issue> validateContent(ContentSource src) {
   final issues = <Issue>[];
   final categoryIds = _validateCategories(src.categoriesFile, src.categories, issues);
+
+  final imageIds = src.images == null ? null : _validateImages(src, issues);
 
   final seenIds = <String, String>{}; // id → 파일
   final words = <String, String>{}; // 키워드·별칭 → 항목 id
@@ -100,6 +112,11 @@ List<Issue> validateContent(ContentSource src) {
       }
 
       if (raw['related'] is List) related.add((file, id, raw['related'] as List));
+      if (imageIds != null && raw['images'] is List) {
+        for (final img in (raw['images'] as List).whereType<String>()) {
+          if (!imageIds.contains(img)) add("사진 '$img'가 images.yaml에 없다");
+        }
+      }
     }
   }
 
@@ -113,6 +130,52 @@ List<Issue> validateContent(ContentSource src) {
     }
   }
   return issues;
+}
+
+Set<String> _validateImages(ContentSource src, List<Issue> issues) {
+  final file = src.imagesFile;
+  final doc = src.images;
+  final ids = <String>{};
+  if (doc is! List) {
+    issues.add(Issue(file, '최상위는 사진 목록(- id: …)이어야 한다'));
+    return ids;
+  }
+  for (final (i, raw) in doc.indexed) {
+    if (raw is! Map) {
+      issues.add(Issue(file, '${i + 1}번째 사진이 맵이 아니다'));
+      continue;
+    }
+    final id = raw['id'] is String ? raw['id'] as String : '#${i + 1}';
+    void add(String m) => issues.add(Issue(file, m, entryId: id));
+    _checkKeys(raw, Schema.imageRequired, Schema.imageOptional, add);
+    if (raw['id'] is String && !ids.add(id)) add('사진 id 중복');
+    _oneOf(raw, 'source', Schema.imageSources, add);
+    final license = raw['license'];
+    if (raw.containsKey('license') && !Schema.licenses.containsKey(license)) {
+      add("라이선스 '$license'는 허용 목록(${Schema.licenses.keys.join(', ')})에 없다");
+    }
+    if (raw['source'] == 'cc') {
+      for (final k in ['author', 'sourceUrl']) {
+        if (raw[k] is! String || (raw[k] as String).isEmpty) add("cc 사진은 '$k'가 있어야 한다");
+      }
+    }
+    final f = raw['file'];
+    if (f is String && src.imageFiles != null && !src.imageFiles!.contains(f)) add("원본 파일 '$f'가 없다");
+    final box = raw['keywordBox'];
+    if (box != null) {
+      final v = box is Map ? [for (final k in ['x', 'y', 'w', 'h']) box[k]] : const <Object?>[];
+      final ok = v.length == 4 &&
+          v.every((n) => n is num) &&
+          (v[0]! as num) >= 0 &&
+          (v[1]! as num) >= 0 &&
+          (v[2]! as num) > 0 &&
+          (v[3]! as num) > 0 &&
+          (v[0]! as num) + (v[2]! as num) <= 1 + 1e-9 &&
+          (v[1]! as num) + (v[3]! as num) <= 1 + 1e-9;
+      if (!ok) add('keywordBox는 {x, y, w, h}이고 0~1 안에 있어야 한다');
+    }
+  }
+  return ids;
 }
 
 /// 카테고리를 검사하고 id 집합을 돌려준다. 파일 자체가 잘못됐으면 null(항목의 카테고리 검사 생략).

@@ -33,6 +33,23 @@ abstract final class Schema {
   static const categoryRequired = {'id', 'order', 'kind', 'essential', 'name', 'color'};
   static const categoryKinds = {'place', 'sign'};
 
+  static const imageRequired = {'id', 'file', 'source', 'license'};
+  static const imageOptional = {'author', 'sourceUrl', 'keywordBox', 'attribution'};
+  static const imageSources = {'cc', 'own'};
+
+  /// 허용 라이선스(설계서 3.7) → 표시 이름. PD = 퍼블릭 도메인.
+  static const licenses = {
+    'CC0-1.0': 'CC0 1.0',
+    'CC-BY-2.0': 'CC BY 2.0',
+    'CC-BY-3.0': 'CC BY 3.0',
+    'CC-BY-4.0': 'CC BY 4.0',
+    'CC-BY-SA-2.0': 'CC BY-SA 2.0',
+    'CC-BY-SA-3.0': 'CC BY-SA 3.0',
+    'CC-BY-SA-4.0': 'CC BY-SA 4.0',
+    'PD': 'Public domain',
+    'own': 'own photo',
+  };
+
   static final slug = RegExp(r'^[a-z0-9]+(_[a-z0-9]+)*$');
   static final hexColor = RegExp(r'^#[0-9A-Fa-f]{6}$');
 }

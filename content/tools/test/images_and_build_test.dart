@@ -95,8 +95,7 @@ void main() {
       expect(a.path, 'images/hotteok.jpg');
       expect(a.attribution, 'Photo by MatthieuRicard, CC0 1.0');
       expect(a.keywordBox!.x, 0.5);
-      expect(pack.copies, {'images/hotteok.jpg': 'images/hotteok.jpg', 'audio/hotteok_kw.m4a': 'audio/hotteok_kw.m4a'}
-        ..remove('audio/hotteok_kw.m4a'));
+      expect(pack.copies, {'images/hotteok.jpg': 'images/hotteok.jpg'});
     });
 
     test('categories.json은 core CategoryCatalog로 읽힌다', () {
