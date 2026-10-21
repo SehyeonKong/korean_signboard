@@ -53,6 +53,15 @@ final class TripProgress {
 
   factory TripProgress.start(String firstStopId) => TripProgress(currentStopId: firstStopId, roundNo: 0);
 
+  /// 여행 시작: 첫 정거장, 모든 정거장에 같은 시각의 빈 기록(이후 팩에 생긴 정거장만 NEW가 된다).
+  factory TripProgress.begin(StopCatalog catalog, DateTime now) => TripProgress(
+        currentStopId: catalog.isEmpty ? '' : catalog.ordered.first.id,
+        roundNo: 0,
+        records: Map.unmodifiable({
+          for (final s in catalog.ordered) s.id: StopRecord(bestStars: 0, firstSeenAt: now),
+        }),
+      );
+
   final String currentStopId;
 
   /// 마지막으로 시작한 회차 번호.
@@ -127,6 +136,56 @@ final class TripProgress {
   int starSum(StopCatalog catalog) =>
       catalog.ordered.fold(0, (n, s) => n + (records[s.id]?.bestStars ?? 0));
 
+  /// NEW 배지(FR-ROUTE-12): 여행 시작 뒤 팩에 새로 생겼고 아직 들르지 않은 정거장.
+  bool isNew(String stopId) {
+    final rec = records[stopId];
+    if (rec == null || rec.visitedAt != null || records.isEmpty) return false;
+    final baseline = records.values.map((r) => r.firstSeenAt).reduce((a, b) => a.isBefore(b) ? a : b);
+    return rec.firstSeenAt.isAfter(baseline);
+  }
+
+  /// 자유 여행 기본 목적지: 첫 NEW 정거장, 없으면 현재 정거장(FR-ROUTE-12).
+  String freeTravelDefault(StopCatalog catalog) {
+    for (final s in catalog.ordered) {
+      if (isNew(s.id)) return s.id;
+    }
+    return currentStopId;
+  }
+
+  /// 자유 여행에서 정거장 고르기. 완주 전에는 노선 순서대로라 거부한다.
+  TripProgress chooseStop(String stopId, StopCatalog catalog) {
+    if (!isComplete) throw StateError('완주 전에는 정거장을 고를 수 없다');
+    if (catalog.byId(stopId) == null) throw ArgumentError.value(stopId, 'stopId', '카탈로그에 없는 정거장');
+    return copyWith(currentStopId: stopId);
+  }
+
+  /// 팩 교체 직후(설계서 3.10 ReconcileTrip): 새 정거장 기록(NEW), 현재 정거장이 빠졌으면
+  /// 예전 order 기준 다음 정거장(없으면 첫 정거장)으로. 빠진 정거장 기록과 완주 상태는 그대로.
+  ReconcileResult reconcile({required StopCatalog previous, required StopCatalog next, required DateTime now}) {
+    final added = [for (final s in next.ordered) if (!records.containsKey(s.id)) s.id];
+    final recs = {
+      ...records,
+      for (final id in added) id: StopRecord(bestStars: 0, firstSeenAt: now),
+    };
+    var current = currentStopId;
+    var moved = false;
+    if (next.byId(current) == null && !next.isEmpty) {
+      final oldOrder = previous.byId(current)?.order;
+      current = (oldOrder == null ? null : next.after(oldOrder))?.id ?? next.ordered.first.id;
+      moved = true;
+    }
+    return ReconcileResult(
+      trip: TripProgress(
+        currentStopId: current,
+        roundNo: roundNo,
+        completedAt: completedAt,
+        records: Map.unmodifiable(recs),
+      ),
+      newStops: added,
+      movedCurrent: moved,
+    );
+  }
+
   StopState stateOf(String stopId) {
     if (stopId == currentStopId) return StopState.current;
     if (_cleared(stopId)) return StopState.cleared;
@@ -166,4 +225,14 @@ final class TripProgress {
 
   @override
   String toString() => 'TripProgress($currentStopId, round $roundNo, complete: $isComplete, $records)';
+}
+
+final class ReconcileResult {
+  const ReconcileResult({required this.trip, required this.newStops, required this.movedCurrent});
+
+  final TripProgress trip;
+
+  /// 노선도 "N new stops added" 띠.
+  final List<String> newStops;
+  final bool movedCurrent;
 }

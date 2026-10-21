@@ -24,6 +24,9 @@ abstract final class RoundPlanner {
     required DateTime now,
     List<String> priority = const [],
     VisitExperience visit = VisitExperience.once,
+
+    /// 완주 후 자유 여행(FR-ROUTE-08a): ②에 고른 정거장의 본 카드도 넣는다.
+    bool freeTravel = false,
   }) {
     // 팩에서 사라진 카테고리 범위는 All처럼 본다.
     final effective = scope is ScopeCategory && catalog.byId(scope.categoryId) == null ? const ScopeAll() : scope;
@@ -47,11 +50,17 @@ abstract final class RoundPlanner {
     final priSet = pri.toSet();
     bool isNew(SignEntry e) => !priSet.contains(e.id) && states[e.id] == null;
 
-    final local = [for (final e in pool) if (isNew(e) && e.stopId == currentStopId && e.stopId != null) e];
+    bool here(SignEntry e) => e.stopId != null && e.stopId == currentStopId;
+    int byDue(SignEntry a, SignEntry b) => states[a.id]!.due.compareTo(states[b.id]!.due);
+    final local = [
+      for (final e in pool) if (isNew(e) && here(e)) e,
+      if (freeTravel)
+        ...[for (final e in pool) if (!priSet.contains(e.id) && states[e.id] != null && here(e)) e]..sort(byDue),
+    ];
     final due = [
       for (final e in pool)
-        if (!priSet.contains(e.id) && (states[e.id]?.isDue(now) ?? false)) e,
-    ]..sort((a, b) => states[a.id]!.due.compareTo(states[b.id]!.due));
+        if (!priSet.contains(e.id) && (states[e.id]?.isDue(now) ?? false) && !(freeTravel && here(e))) e,
+    ]..sort(byDue);
     final missed = [
       for (final e in pool)
         if (isNew(e) && e.stopId != null && e.stopId != currentStopId && reachedStopIds.contains(e.stopId)) e,

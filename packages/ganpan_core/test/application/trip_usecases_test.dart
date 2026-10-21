@@ -31,6 +31,8 @@ final class _World {
   RetryRound get retry => RetryRound(study: repo, clock: clock, ids: ids);
   NextFlight get nextFlight => NextFlight(study: repo, dictionary: dict);
   GetRouteMap get routeMap => GetRouteMap(study: repo, dictionary: dict);
+  ChooseStop get choose => ChooseStop(study: repo, dictionary: dict, clock: clock);
+  ReconcileTrip get reconcile => ReconcileTrip(study: repo, dictionary: dict, clock: clock);
 
   /// 회차를 끝까지 채점한다. againAt에 해당하는 순번은 처음에 again.
   Future<Round> play(Round r, {Set<int> againAt = const {}}) async {
@@ -100,5 +102,60 @@ void main() {
     expect(m.trip.currentStopId, 'myeongdong');
     expect((m.cleared, m.starSum, m.total), (1, 3, 3));
     expect(m.openRound!.id, open!.id);
+  });
+
+  Future<void> completeTrip(_World w) async {
+    for (var i = 0; i < 3; i++) {
+      await w.finish(await w.play((await w.start())!));
+      if (i < 2) await w.nextFlight();
+    }
+  }
+
+  group('ChooseStop', () {
+    test('완주 전에는 거부', () async {
+      final w = _World(40);
+      await w.start();
+      expect(await w.choose('busan'), isA<ChooseRejected>());
+    });
+
+    test('완주 후: 정거장을 바꾸고, 다음 회차가 그 정거장으로 시작 (AC-48)', () async {
+      final w = _World(40);
+      await completeTrip(w);
+      final r = await w.choose('incheon');
+      expect(r, isA<StopChosen>());
+      expect((await w.repo.trip())!.currentStopId, 'incheon');
+      expect((await w.start())!.stopId, 'incheon');
+    });
+
+    test('채점이 시작된 회차가 있으면 거부, 채점 전 회차는 버리고 바꾼다', () async {
+      final w = _World(40);
+      await completeTrip(w);
+      final open = (await w.start())!;
+      expect(await w.choose('myeongdong'), isA<StopChosen>()); // 채점 전
+      expect((await w.repo.openRound())?.id, isNot(open.id));
+      final r2 = (await w.start())!;
+      await w.grade(r2, Rating.good);
+      expect(await w.choose('incheon'), isA<ChooseRejected>());
+    });
+  });
+
+  test('ReconcileTrip: 새 정거장 기록·현재 정거장 이동을 저장한다', () async {
+    final w = _World(12);
+    await w.start(); // 여행 시작(incheon)
+    final previous = _stops;
+    w.dict.replace(
+      stops: StopCatalog(regions: const [], stops: [
+        const Stop(id: 'myeongdong', order: 200, regionId: 'r', name: {'en': 'm'}),
+        const Stop(id: 'busan', order: 300, regionId: 'r', name: {'en': 'b'}),
+        const Stop(id: 'jeju', order: 400, regionId: 'r', name: {'en': 'j'}),
+      ]),
+    );
+    w.clock.advance(const Duration(days: 1));
+    final r = await w.reconcile(previous: previous);
+    expect(r.newStops, ['jeju']);
+    expect(r.movedCurrent, isTrue);
+    final t = (await w.repo.trip())!;
+    expect(t.currentStopId, 'myeongdong');
+    expect(t.isNew('jeju'), isTrue);
   });
 }

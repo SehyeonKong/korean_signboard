@@ -5,6 +5,9 @@ import '../ports/dictionary_repository.dart';
 import '../ports/study_repository.dart';
 import '../ports/system.dart';
 
+/// 저장 전 여행을 화면용으로 만들 때 쓰는 기준 시각(모든 정거장이 같은 시각 → NEW 없음).
+final _epoch = DateTime.utc(1970);
+
 final class FinishResult {
   const FinishResult({
     required this.firstGood,
@@ -93,7 +96,7 @@ final class NextFlight {
   Future<TripProgress> call() async {
     final stops = await dictionary.stops();
     return study.transaction(() async {
-      final trip = await study.trip() ?? TripProgress.start(stops.isEmpty ? '' : stops.ordered.first.id);
+      final trip = await study.trip() ?? TripProgress.begin(stops, _epoch);
       final next = trip.nextFlight(stops);
       await study.saveTrip(next);
       return next;
@@ -128,7 +131,7 @@ final class GetRouteMap {
 
   Future<RouteMap> call() async {
     final stops = await dictionary.stops();
-    final trip = await study.trip() ?? TripProgress.start(stops.isEmpty ? '' : stops.ordered.first.id);
+    final trip = await study.trip() ?? TripProgress.begin(stops, _epoch);
     return RouteMap(
       stops: stops,
       trip: trip,
@@ -136,5 +139,65 @@ final class GetRouteMap {
       starSum: trip.starSum(stops),
       openRound: await study.openRound(),
     );
+  }
+}
+
+sealed class ChooseStopResult {
+  const ChooseStopResult();
+}
+
+final class StopChosen extends ChooseStopResult {
+  const StopChosen(this.trip);
+
+  final TripProgress trip;
+}
+
+/// 완주 전이거나, 채점을 시작한 회차가 있거나, 없는 정거장.
+final class ChooseRejected extends ChooseStopResult {
+  const ChooseRejected(this.reason);
+
+  final String reason;
+}
+
+/// 자유 여행에서 정거장 고르기(FR-ROUTE-08). 채점 전 회차는 버리고, 채점 중인 회차가 있으면 거부.
+final class ChooseStop {
+  const ChooseStop({required this.study, required this.dictionary, required this.clock});
+
+  final StudyRepository study;
+  final DictionaryRepository dictionary;
+  final Clock clock;
+
+  Future<ChooseStopResult> call(String stopId) async {
+    final stops = await dictionary.stops();
+    return study.transaction(() async {
+      final trip = await study.trip();
+      if (trip == null || !trip.isComplete) return const ChooseRejected('완주 전');
+      if (stops.byId(stopId) == null) return const ChooseRejected('없는 정거장');
+      final open = await study.openRound();
+      if (open != null && open.firstPass.isNotEmpty) return const ChooseRejected('회차 진행 중');
+      if (open != null) await study.closeRound(open.id, clock.now());
+      final next = trip.chooseStop(stopId, stops);
+      await study.saveTrip(next);
+      return StopChosen(next);
+    });
+  }
+}
+
+/// 팩 교체 직후 한 번(설계서 3.10). [previous]는 교체 전 정거장 목록.
+final class ReconcileTrip {
+  const ReconcileTrip({required this.study, required this.dictionary, required this.clock});
+
+  final StudyRepository study;
+  final DictionaryRepository dictionary;
+  final Clock clock;
+
+  Future<ReconcileResult> call({required StopCatalog previous}) async {
+    final next = await dictionary.stops();
+    return study.transaction(() async {
+      final trip = await study.trip() ?? TripProgress.begin(previous, _epoch);
+      final r = trip.reconcile(previous: previous, next: next, now: clock.now());
+      await study.saveTrip(r.trip);
+      return r;
+    });
   }
 }

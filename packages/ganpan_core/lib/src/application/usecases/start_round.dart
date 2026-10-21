@@ -30,7 +30,7 @@ final class StartRound {
 
     final now = clock.now();
     final stops = await dictionary.stops();
-    final trip = await study.trip() ?? TripProgress.start(stops.isEmpty ? '' : stops.ordered.first.id);
+    final trip = await study.trip() ?? TripProgress.begin(stops, now);
     final queue = RoundPlanner.plan(
       entries: await dictionary.all(),
       catalog: await dictionary.categories(),
@@ -42,6 +42,7 @@ final class StartRound {
       reachedStopIds: trip.reachedStopIds,
       now: now,
       visit: (await study.profile()).effectiveVisit,
+      freeTravel: trip.isComplete,
     );
 
     return study.transaction(() async {
