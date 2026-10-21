@@ -39,6 +39,7 @@ final class _World {
       );
 
   List<String> plan({
+    bool freeTravel = false,
     StudyScope scope = const ScopeAll(),
     String current = 'myeongdong',
     Set<String> reached = const {'incheon', 'myeongdong'},
@@ -57,6 +58,7 @@ final class _World {
         now: _now,
         priority: priority,
         visit: visit,
+        freeTravel: freeTravel,
       );
 }
 
@@ -186,5 +188,19 @@ void main() {
     test("'두 번 이상'의 순서는 '한 번'과 같다", () {
       expect(world().plan(visit: VisitExperience.repeat), world().plan(visit: VisitExperience.once));
     });
+  });
+
+  test('자유 여행(FR-ROUTE-08a): 고른 정거장 카드 3장 모두 — 새 카드 먼저, 본 카드는 만기가 가까운 순', () {
+    final w = _World()
+      ..add('l_new', stop: 'myeongdong')
+      ..add('l_far', stop: 'myeongdong')
+      ..add('l_near', stop: 'myeongdong')
+      ..add('d0');
+    w.seen('l_far', 20);
+    w.seen('l_near', 2);
+    w.seen('d0', -1);
+    final q = w.plan(freeTravel: true, reached: const {'incheon', 'myeongdong', 'gyeongbokgung', 'busan'});
+    expect(q.take(4), ['l_new', 'l_near', 'l_far', 'd0']);
+    expect(q.where((id) => id == 'l_near'), hasLength(1));
   });
 }
