@@ -100,6 +100,7 @@ class _Running extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return Stack(fit: StackFit.expand, children: [
       session.feed!.preview(),
+      if (kDebugMode) _DebugLineBoxes(result: session.lastResult),
       Align(
         alignment: Alignment.bottomCenter,
         child: Padding(
@@ -115,6 +116,52 @@ class _Running extends StatelessWidget {
       ),
     ]);
   }
+}
+
+/// 디버그 빌드 전용: 인식된 줄 테두리(ViewMapping 확인용). 판 그리기(PlateLayer)가 생기면 뺀다.
+class _DebugLineBoxes extends StatelessWidget {
+  const _DebugLineBoxes({required this.result});
+
+  final ValueListenable<FrameResult?> result;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+        child: ValueListenableBuilder(
+          valueListenable: result,
+          builder: (context, r, _) => CustomPaint(
+            key: const ValueKey('ocr-debug-boxes'),
+            painter: r == null ? null : _LineBoxPainter(r),
+            size: Size.infinite,
+          ),
+        ),
+      );
+}
+
+class _LineBoxPainter extends CustomPainter {
+  _LineBoxPainter(this.result);
+
+  final FrameResult result;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final m = ViewMapping.cover(result.imageSize, size.width, size.height);
+    final stroke = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..color = const Color(0xFF00E5FF);
+    for (final line in result.lines) {
+      final pts = [for (final (x, y) in m.mapQuad(line.quad)) Offset(x, y)];
+      canvas.drawPath(Path()..addPolygon(pts, true), stroke);
+      final tp = TextPainter(
+        text: TextSpan(text: line.text, style: const TextStyle(color: Color(0xFF00E5FF), fontSize: 11)),
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: size.width);
+      tp.paint(canvas, pts.first - Offset(0, tp.height + 1));
+    }
+  }
+
+  @override
+  bool shouldRepaint(_LineBoxPainter old) => old.result != result;
 }
 
 /// 권한 설명(FR-CAM-01). 거부 뒤에는 설정으로 가는 버튼을 앞에 둔다(AC-13).

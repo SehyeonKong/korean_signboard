@@ -22,6 +22,7 @@ export 'src/application/usecases/visit_experience_usecases.dart';
 export 'src/domain/camera/frame_gate.dart';
 export 'src/domain/camera/frame_geometry.dart';
 export 'src/domain/camera/recognized_line.dart';
+export 'src/domain/camera/view_mapping.dart';
 export 'src/domain/common/locale_pick.dart';
 export 'src/domain/common/rgb.dart';
 export 'src/domain/content/pack_validator.dart';

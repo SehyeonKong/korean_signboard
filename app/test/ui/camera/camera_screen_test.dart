@@ -136,5 +136,6 @@ void main() {
     feeds.last.push('약국');
     await t.pump();
     expect(ocr.last.seen, ['약국']);
+    expect(find.byKey(const ValueKey('ocr-debug-boxes')), findsOneWidget, reason: '디버그 빌드는 줄 테두리를 그린다');
   });
 }
