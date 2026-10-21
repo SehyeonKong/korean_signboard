@@ -1,0 +1,6 @@
+// Ganpan 정적 자산(콘텐츠 팩, 개인정보처리방침). 설계서 11.1. 배포는 사용자 확인 후에만.
+{
+  "name": "ganpan",
+  "compatibility_date": "2026-09-22",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" }
+}

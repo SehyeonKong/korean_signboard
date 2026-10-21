@@ -1,0 +1,10 @@
+{
+  "packId": "core",
+  "version": 1,
+  "minAppVersion": "0.1.0",
+  "locales": ["en", "zh-Hans"],
+  "files": [
+    { "path": "v1/entries.json", "sha256": "c27be3b1055de1da6e443e9d82b7628deba10056504f041d9a96bc64ba33f355", "bytes": 114 }
+  ],
+  "publishedAt": "2026-10-21T00:00:00Z"
+}

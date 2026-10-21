@@ -826,7 +826,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 // server/wrangler.jsonc
 {
   "name": "ganpan",
-  "compatibility_date": "2026-10-01",
+  "compatibility_date": "2026-09-22",
   "assets": { "directory": "./public", "not_found_handling": "404-page" }
 }
 ```
