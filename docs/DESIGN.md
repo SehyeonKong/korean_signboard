@@ -2,9 +2,9 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.5 |
-| 작성일 | 2026-10-07 (v1.5: 2026-10-21) |
-| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.9 |
+| 문서 버전 | v1.6 |
+| 작성일 | 2026-10-07 (v1.6: 2026-10-21) |
+| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
 | 변경 | v1.3 (2026-10-21): 회차(`Round`, `RoundPlanner`)와 여행 노선(`Trip`, 3.10), 카테고리 6개, 실제 발음·정거장 필드, Learn 화면(회차 티켓·도착·노선도, 7.2), 디자인 E 토큰과 라이트/다크(7.7), 콘텐츠 파이프라인의 정거장 데이터 |
@@ -12,6 +12,7 @@
 | 변경 | v1.3.2 (2026-10-21): 외부 검토 반영 — 카드 뒷면에서 손글씨 메모 제거(7.2), 팩 음성 640클립·약 6.4MB(15.7·15.8), 정거장별 지역 카드 수 규칙 보류(3.7) |
 | 변경 | v1.4 (2026-10-21): 첫 실행 안내와 방문 경험 — `VisitExperience`, RoundPlanner의 기본 표지 규칙(3.3), `ApplyVisitExperience`·`CompleteOnboarding`(5장), 안내 화면(7.6), `basic` 필드 |
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
+| 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -42,7 +43,7 @@ korean_signboard/
 │  │  ├─ ganpan_core.dart                # 공개 API export
 │  │  └─ src/
 │  │     ├─ domain/
-│  │     │  ├─ dictionary/               # SignEntry, Translation, ImageAsset, Category
+│  │     │  ├─ dictionary/               # SignEntry, Translation, ImageAsset, CategoryCatalog
 │  │     │  ├─ matching/                 # Normalizer, Jamo, AhoCorasick, SignMatcher
 │  │     │  ├─ study/                    # Card, ReviewState, ReviewLog, Rating, Round, RoundPlanner
 │  │     │  ├─ trip/                     # Stop, TripProgress, StarRule(여행 노선)
@@ -105,7 +106,14 @@ korean_signboard/
 
 ```dart
 enum MatchType { category, brand, exact }
-enum Category { transit, info, food, medical, services, chain }   // PRD v0.7에서 6개로 통일
+// 카테고리는 팩 데이터다(PRD FR-CAT). 코드에 목록을 고정하지 않는다
+enum CategoryKind { place, sign }                     // 카드 앞면 질문을 정한다
+final class Category { String id; int order; Map<String,String> name; CategoryKind kind; bool essential; Color light, dark; }
+final class CategoryCatalog {                         // 활성 팩의 categories.json
+  List<Category> get ordered;                         // order 오름차순
+  Category? byId(String id);
+  Category get fallback;                              // 알 수 없는 id용(회색, kind place). 팩 검증이 막지만 앱은 죽지 않게
+}
 enum EntrySource { curated, llm, user }
 enum ReviewStatus { reviewed, unreviewed }
 
@@ -120,7 +128,7 @@ final class SignEntry {
   final String keyword;             // 한글
   final List<String> aliases;       // 한글 별칭 또는 브랜드 원문(라틴 포함 가능)
   final MatchType matchType;
-  final Category category;
+  final String categoryId;          // CategoryCatalog의 id
   final String romanization;
   final String? pronunciation;      // 실제 발음(표기와 다를 때만). 예: "약꾹"
   final String? stopId;             // 지역 카드면 정거장 id(3.10)
@@ -204,8 +212,9 @@ final class ReviewState { String entryId; SrsPhase phase; double stability, diff
 | `firstGood` | 처음 채점이 good인 수(별 계산, 도착 화면) |
 
 **RoundPlanner**(순수, PRD FR-SRS-02): `plan({scope, stops, currentStop, now, priority, visit}) → List<entryId>(10장)`
-1. 후보 = 학습 범위(전체 / 교통·안내 / ★ / My Street) 안에서 `inDeck && !archived`인 entry.
+1. 후보 = 학습 범위 안에서 `inDeck && !archived`인 entry. 범위는 `sealed class StudyScope = All | Essentials | Category(id) | Favorites | MyStreet`이다. `Essentials`는 `catalog`에서 `essential`인 카테고리의 합집합이다.
 2. 순서: ① priority(퀴즈 오답 후 추가) ② 현재 정거장의 새 지역 카드 ③ 만기 복습(due ≤ now, 오래된 순) ④ 지나온 정거장의 새 지역 카드 ⑤ `stopId`가 없는 새 카드(추가 순).
+2a. 범위가 `All`이 아니면 ⑤ 뒤에 ⑥ 아직 안 간 정거장의 새 지역 카드(order 순)를 붙인다(고른 범위가 비지 않게, PRD FR-SRS-08).
 3. 앞에서부터 10장. 모자라면 이미 본 카드 중 due가 가까운 순으로 채운다(조기 복습). 그래도 0장이면 빈 목록(노선도에 "All caught up").
 4. `ROUND_SIZE = 10`은 상수다(설정 없음).
 5. **방문 경험**(`enum VisitExperience { first, once, repeat }`, 답 없음 = `once`)으로 새 카드 순서를 조정한다(PRD FR-ONBOARD-04).
@@ -318,6 +327,7 @@ final class FrameResult { Duration timestamp; List<RecognizedLine> lines; Size i
 - `PackManifest.parse(json)`: 필수 필드, 버전 > 0, 경로 형식(`v{n}/…`, `..` 금지), sha256 형식을 검증한다.
 - `PackValidator`(빌드 도구와 앱이 공유):
   - entry 필수 필드, 지원 로케일 번역 완비, id 중복, 키워드·별칭 충돌(서로 다른 entry가 같은 문자열을 가짐), `related`·`stop`이 없는 id를 가리킴
+  - 카테고리: id·order 중복, 없는 카테고리를 가리키는 entry, 색 대비(라이트 `#FFFFFF`·다크 `#1F2748` 위 3:1 이상), 지원 로케일 이름 누락(PRD FR-CAT-04)
   - 정거장: 40곳 순서·id 중복, 정거장마다 지역 카드 3장(사진이 끝내 없을 때 1~3장 허용할지는 미정, PRD O-16), 그림 파일 존재, 지역 카드 사진이 실사진(own·cc)인지(그린 간판 금지, PRD 9.2)
   - 이미지 참조 무결성
   - 라이선스 화이트리스트: `CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-2.0/3.0`, `CC-BY-SA-2.0/3.0`, `own`
@@ -632,7 +642,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 
 ### 7.2 Learn
 
-- **회차 화면**(앱 시작 화면, 홈 없음): 상단 회차 티켓 = 왼쪽 주황 칸(회차 번호), 10칸 진행선과 비행기, 끝에 목적지 정거장 그림, ⚙(학습 범위 시트), 노선도 버튼. 가운데 `SwipeCardStack`(카드 높이 430px, 위 여백 30px), 하단 Again / ↺ / Got it ✈. 배경 아래쪽에 스카이라인.
+- **회차 화면**(앱 시작 화면, 홈 없음): 상단 회차 티켓 = 왼쪽 주황 칸(회차 번호), 10칸 진행선과 비행기, 끝에 목적지 정거장 그림, ⚙(학습 범위 시트: 위 줄 All / Travel essentials / Favorites / My Street, 아래 "By category" 줄에 팩의 카테고리 칩을 색 점과 함께 순서대로), 노선도 버튼. 가운데 `SwipeCardStack`(카드 높이 430px, 위 여백 30px), 하단 Again / ↺ / Got it ✈. 배경 아래쪽에 스카이라인.
 - **카드**: 앞면 = 엽서(에어메일 테두리, 사진, 카테고리 태그, 우표, "Spotted on your trip —" + 질문, ☆). 뒷면 = 비자 페이지(정답, How to say it, Say it here, 원형 도장, 아래쪽에 사진 출처와 기기 음성 표시). 손글씨 메모(설명)는 뒷면에 없고 상세 시트에만 있다. 뒷면 원칙은 PRD FR-SWIPE-02.
 - **도착 화면**: 티켓(진행선 끝까지 날아감), 엽서(정거장 그림, Stop 번호·도시, 이름·태그, 소개, 처음에 맞힌 수, 별), 원형 도장 "ARRIVED", 다음 정거장 미리보기, Retry / Next flight.
 - **노선도**: 위쪽 "Cleared n / 40" 막대와 ★ 합계, 지그재그 경로(지난 구간 실선, 앞 구간 점선), 지역 구분 띠, 정거장 원(그림, 번호, 이름, 한글, 지남 = ✓ + 별, 현재 = 비행기 배지 + "Next flight", 잠김 = 흐리게), 하단 고정 버튼 "Fly to …"(회차 n · 10 signs) / "Back to …". 열 때 현재 정거장으로 스크롤.
@@ -672,7 +682,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 
 ### 7.5 Deck
 
-- 탭: **Decks**(카테고리 7개 + My Street) | **★ Favorites** | **Unknown**.
+- 탭: **Decks**(팩의 카테고리 순서대로 칩과 덱 + My Street) | **★ Favorites** | **Unknown**. 카테고리 수가 늘면 칩 줄이 가로 스크롤된다.
 - 덱 상세: 카드 그리드(썸네일, 키워드, label, 다음 복습일)와 "Study this deck" 버튼이 있다.
 - 카드 상세: 뒷면 정보, 연결된 사진 목록(사용자 사진은 삭제 가능), Similar signs(FR-SIMILAR-05), "Remove from deck" / "Restore"가 있다.
 - Unknown 탭: 원문, 저장 당시 기계 번역, 사진. 팩 갱신으로 매칭되면 배지.
@@ -700,7 +710,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | accent(도장·Again·강조) | `#E8553A` | 같음 |
 | air(에어메일 파랑) | `#2A62C9` | `#8FB0FF` |
 | good / fav / gold(별) | `#0E9F6E` / `#E9A100` / `#F2C14E` | 같음 |
-| 카테고리(서울 지하철 노선색) | transit `#00A84D`, info `#0052A4`, food `#EF7C1C`, medical `#00A5DE`, services `#996CAC`, chain `#CD7C2F` | 같음 |
+| 카테고리 색 | **팩 `categories.json`의 `color.light`** (MVP: transit `#00A84D`, info `#0052A4`, food `#EF7C1C`, medical `#00A5DE`, services `#996CAC`, chain `#CD7C2F`, 서울 지하철 노선색) | **`color.dark`** (MVP: `#2EC16F`, `#6E9EEB`, `#F59A4A`, `#3DC0EE`, `#C29BD3`, `#E49C58`) |
 | 장식 | 여권 지문 무늬(guilloche), 에어메일 줄무늬 테두리, 우표·원형 도장, 탑승권 진행선 | 같음(종이색만 바뀜) |
 | 글꼴 | 본문·제목 IBM Plex Sans KR, 라벨 IBM Plex Mono(대문자·자간), 메모 Nanum Pen Script. 한국어 학습 텍스트는 `Locale('ko')` 지정(9장) | 같음 |
 | 카드 | 엽서 비율, 높이 430dp, 테두리 6dp 에어메일 | 같음 |
@@ -766,7 +776,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | `RecordingAudioPlayer` / `RecordingDeviceTts` | 재생·정지 호출 기록, 한국어 음성 유무 토글 |
 | `ToggleConnectivity` | 온라인·오프라인 전환 |
 
-빌더: `SignEntryBuilder().keyword('분식').category(Category.food).build()`처럼 기본값이 채워진 상태에서 필요한 필드만 바꾼다.
+빌더: `SignEntryBuilder().keyword('분식').category('food').build()`처럼 기본값이 채워진 상태에서 필요한 필드만 바꾼다.
 
 ### 10.3 테스트 사례 카탈로그
 
@@ -776,6 +786,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | Jamo | 종성 없는 글자, 쌍자음, 비한글 통과, 편집거리 0/1/2 | 10 |
 | SignMatcher | 정확, 별칭, 브랜드 선행(GS25), 최장 일치, 뒤쪽 우선(행복분식), 복수 업종, 퍼지(새탁소), 2음절 퍼지 금지(붐식), exact 유형 부분 매칭 금지, 매칭 없음 | 30 |
 | Round / RoundPlanner | 5단계 순서(AC-44), 10장 채우기(AC-45), 학습 범위 4종, 빈 회차, again 재삽입 3~5(남은 0/1/2/8장), undo 20회 한도, firstGood | 24 |
+| CategoryCatalog / StudyScope | order 정렬, 새 카테고리 추가 시 덱·범위 목록 증가(AC-58), kind → 질문(AC-59), Essentials 합집합, Category 범위가 비면 안 간 정거장 카드로 채움(AC-60), 모르는 id → fallback, 빠진 카테고리 범위 → All | 12 |
 | 방문 경험 | first면 기본 표지가 ④⑤보다 앞(AC-51), once는 ⑤에서 기본 표지가 뒤, repeat 적용 시 안 본 기본 표지만 '이미 앎'(만기 7일, AC-52), 이미 본 카드 불변, 답 없음 = once | 10 |
 | Trip / StarRule / StopCatalog | 별 경계(AC-46), 최고 별 유지, Retry 정거장 유지, nextStop(뒤쪽 별 없는 정거장, 앞쪽 되돌아가기, 완주 → null), 완주 시각 기록, chooseStop(완주 전 거부), order 정렬·중간 삽입(AC-54·57), Reconcile(새 정거장 NEW, 현재 정거장 삭제 시 이동, 빠진 정거장 미집계, AC-55·56) | 22 |
 | CardInteraction | 3.4 표의 모든 행, 세로 드래그 무시, 도장 종류 | 15 |

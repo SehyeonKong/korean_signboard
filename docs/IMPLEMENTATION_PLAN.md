@@ -2,9 +2,9 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.5 |
-| 작성일 | 2026-10-07 (v1.5: 2026-10-21) |
-| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.9, [DESIGN.md](DESIGN.md) v1.5 |
+| 문서 버전 | v1.6 |
+| 작성일 | 2026-10-07 (v1.6: 2026-10-21) |
+| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10, [DESIGN.md](DESIGN.md) v1.6 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 작업 반영(D16, D19, D36~D37, D51, v1.2). 늘어난 작업량은 체크포인트 A·B의 여유일을 사용 |
 | 변경 | v1.2 (2026-10-20): 카메라 번역 덮어쓰기·온디바이스 번역·비슷한 간판으로 M2를 3일 늘림(D21~D38). 이후 일차는 모두 +3. 카드 이미지는 실사진만(D47) |
 | 변경 | v1.3 (2026-10-21): 여행 노선·회차 10장·디자인 E·라이트/다크로 M1을 4일 늘림(D06~D24), 지역 카드 120장 실사진 수집으로 M3를 1일 늘림. 출시 준비 완료 D58 → **D63** |
@@ -12,6 +12,7 @@
 | 변경 | v1.3.2 (2026-10-21): 외부 검토 반영 — 음성 청취 검수 640클립(D41), 지역 카드 사진은 장소 무관(D52), Play 데이터 보안에 ML Kit 진단 데이터 반영(D62) |
 | 변경 | v1.4 (2026-10-21): 첫 실행 안내와 방문 경험 질문(PRD FR-ONBOARD) — 규칙은 M1(D12·D14·D15)에, 화면은 M4에 1일 추가(D59). 출시 준비 완료 D63 → **D64** |
 | 변경 | v1.5 (2026-10-21): 완주 후 자유 여행과 정거장 추가 설계로 M1에 1일 추가(D22). 이후 일차 +1, 출시 준비 완료 D64 → **D65** |
+| 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로(D06 CategoryCatalog, D12 StudyScope, D21 검증). 기존 작업에 흡수해 일정 변화 없음(출시 준비 완료 D65 유지) |
 | 단위 | 1인, 1일 = 1 man-day (D01~D65 = v1.0 출시 준비 완료) |
 
 ## 0. 진행 규칙
@@ -28,7 +29,7 @@
 | 단계 | 일차 | 브랜치 | 완료 기준 | 체크포인트 |
 |---|---|---|---|---|
 | M0 셋업 | D01~D05 | `dev/m0-setup` | 빈 앱이 실기기에서 실행되고 CI 통과 | |
-| M1 학습 | D06~D25 | `dev/m1-learning` | AC-01~12, AC-31~33, AC-44~49, AC-54~57 | **A (D25)**: 여행 노선 스와이프 학습 실기기 데모 |
+| M1 학습 | D06~D25 | `dev/m1-learning` | AC-01~12, AC-31~33, AC-44~49, AC-54~61 | **A (D25)**: 여행 노선 스와이프 학습 실기기 데모 |
 | M2 카메라 | D26~D43 | `dev/m2-camera` | AC-13~18, AC-37~43, 매칭 성공률 70% 이상 | **B (D43)**: 거리 간판 실시간 번역 덮어쓰기 데모 |
 | M3 연결 | D44~D54 | `dev/m3-connect` | AC-19~24, 테스터 모집 시작 | |
 | M4 출시 준비 | D55~D65 | `dev/m4-release` | AC-25~30, AC-50·53, 내부 테스트 트랙 업로드 | **C (D65)**: 비공개 테스트 시작 |
@@ -76,13 +77,13 @@
 
 | 일차 | 작업 | 완료 조건 |
 |---|---|---|
-| D06 | 🧪 사전 도메인: `SignEntry`, `Translation(label, meaning, sentence)`, `ImageAsset`, `Category`, JSON 직렬화, `translationFor` 대체 순서 | 테스트 15개 이상 |
+| D06 | 🧪 사전 도메인: `SignEntry`, `Translation(label, meaning, sentence)`, `ImageAsset`, `CategoryCatalog`(팩 `categories.json`, kind·essential·라이트/다크 색), JSON 직렬화, `translationFor` 대체 순서 | 테스트 15개 이상 |
 | D07 | 🧪 `Normalizer`, `Jamo`(분해, 편집거리 밴드 1) | DESIGN 10.3 해당 사례 20개 |
 | D08 | 🧪 `SignMatcher` ①: 브랜드 선행 대조, 정확, 별칭 | |
 | D09 | 🧪 `SignMatcher` ②: Aho-Corasick, 최장·뒤쪽 우선, matchType 우선순위 | |
 | D10 | 🧪 `SignMatcher` ③: 자모 퍼지(3음절 이상), exact 유형 제한. AC-15·16 사례 | 매처 테스트 30개 |
 | D11 | 🧪 `Rating`, `ReviewState`, `ReviewLog`, `ReviewScheduler` 포트와 계약 테스트. `FixedIntervalScheduler`(가짜). `fsrs` 패키지 API 확인 → `FsrsReviewScheduler`(app/adapters/srs) 계약 통과 | 계약 8개 × 2 |
-| D12 | 🧪 `Round`(grade: again 재삽입 3~5, undo, firstGood), `RoundPlanner`(10장 고정, 5단계 순서, 조기 복습으로 채우기, 학습 범위 4종, 방문 경험별 기본 표지 순서) | AC-07·44·45·51 단위 테스트 |
+| D12 | 🧪 `Round`(grade: again 재삽입 3~5, undo, firstGood), `RoundPlanner`(10장 고정, 5단계 순서, 조기 복습으로 채우기, 학습 범위 `StudyScope`(All·Essentials·카테고리별·★·My Street, 안 간 정거장 카드로 채우기), 방문 경험별 기본 표지 순서) | AC-07·44·45·51 단위 테스트 |
 | D13 | 🧪 `CardInteraction` 리듀서(DESIGN 3.4 표 전체), `UndoStack`(20회) | 테스트 15개 이상 |
 | D14 | 🧪 `StudyRepository` 포트(회차·trip 포함), 인메모리 구현, 계약 테스트. 유스케이스: `StartRound`, `GradeCard`, `UndoLastGrade`, `ToggleFavorite`(지연 생성), `CompleteOnboarding`·`ApplyVisitExperience`(repeat = 안 본 기본 표지를 '이미 앎') | 유스케이스 테스트, AC-52 |
 | D15 | Drift 스키마(DESIGN 6.3, `sessions`·`trip`·`stop_progress`·`profile` 포함), `DriftStudyRepository`와 `DriftSettingsRepository` → 계약 테스트 통과. 회차 이어하기 | 인메모리 DB로 계약 통과 |
@@ -91,7 +92,7 @@
 | D18 | `SwipeCardStack` ②: 3D 플립, 앞면 왼쪽 자동 플립(리듀서 연동), 뒤 카드 스케일, 프리로드, Again / ↺ / Got it 버튼, ☆ 토글(탭 분리, 스케일 애니메이션) | AC-05·06·08·09·10 위젯 테스트 |
 | D19 | 🧪 음성: `VoiceProfile`, `SpeechPlan`, `SpeakText`(1·3단계), `PackAudioSource`, `JustAudioPlayer`, `FlutterDeviceTts`, 🔊 상태와 자동 재생, "device voice" 알림. Semantics 액션 | AC-31~33 📱 |
 | D20 | 회차 화면: 회차 티켓 헤더(번호, 10칸 진행선과 비행기, 목적지, ⚙ 학습 범위 시트, 노선도 버튼), 카드 앞면(엽서)·뒷면(비자: 정답·발음·실제 발음·예문, PRD FR-SWIPE-02) | AC-01·11·12 📱 |
-| D21 | 🧪 여행 노선 도메인: `Region`, `Stop`, `StopCatalog`(order 정렬·표시 번호), `StopRecord`, `TripProgress`(정거장 id 기준), `StarRule`, `nextStop`·완주 판정. 유스케이스 `FinishRound`·`RetryRound`·`NextFlight`·`GetRouteMap`. 정거장 40곳 `content/stops.yaml`(order 100 간격)과 선화 그림 40개를 프로토타입에서 옮김, `PackValidator` 정거장 규칙 | AC-46·47·48 단위 테스트 |
+| D21 | 🧪 여행 노선 도메인: `Region`, `Stop`, `StopCatalog`(order 정렬·표시 번호), `StopRecord`, `TripProgress`(정거장 id 기준), `StarRule`, `nextStop`·완주 판정. 유스케이스 `FinishRound`·`RetryRound`·`NextFlight`·`GetRouteMap`. 정거장 40곳 `content/stops.yaml`(order 100 간격)과 선화 그림 40개를 프로토타입에서 옮김, `PackValidator` 정거장·카테고리 규칙(색 대비 포함) | AC-46·47·48 단위 테스트 |
 | D22 | 🧪 자유 여행과 정거장 추가: `chooseStop`, `ChooseStop`, `ReconcileTrip`(새 정거장 NEW, 빠진 정거장 처리), RoundPlanner 자유 여행 ②단계(DESIGN 3.10). 테스트용 팩 픽스처 3개(중간 삽입 / 뒤쪽 추가 / 현재 정거장 삭제) | AC-54~57 단위 테스트 |
 | D23 | 도착 화면(엽서·별·다음 정거장 또는 Trip complete·Retry/Next flight)과 노선도(지그재그 경로, 지역 띠, 지난 정거장 별, NEW 배지·새 정거장 띠, 현재 위치 스크롤, Fly to 버튼, 비행 애니메이션, 자유 여행 모드의 정거장 선택) | AC-47·48 위젯 테스트 📱 |
 | D24 | 디자인 E 토큰(`ThemeExtension<GanpanTokens>`, DESIGN 7.7), 라이트 G6 / 다크 G2 배경과 도시 실루엣, 다크 종이 D1, 장식(여권 무늬·에어메일·도장), 다크 대비 점검, 설정의 화면 테마(라이트 / 다크 / 기기 설정에 맞춤, `Settings.themeMode` 저장) | AC-49, 골든 라이트/다크 |
@@ -126,7 +127,7 @@
 |---|---|---|
 | D44 | 🧪 `ImageStore` 포트, 인메모리, `FileImageStore`(backup/local 폴더). `Cropper`(isolate, NV21 → JPEG 1024 q80) | 크롭 결과 크기 120KB 이하 |
 | D45 | 🧪 `AddSignToDeck`(중복이면 사진만 추가, streetAddedAt, 퀴즈 오답 우선). 상세 시트 버튼 연결 | AC-19·20 |
-| D46 | Deck 화면: Decks(카테고리 6 + My Street), ★, Unknown 탭, 덱 상세 그리드, 카드 상세(사진 목록, 덱 제외·복원) | |
+| D46 | Deck 화면: Decks(팩의 카테고리 칩·덱 + My Street), ★, Unknown 탭, 덱 상세 그리드, 카드 상세(사진 목록, 덱 제외·복원) | |
 | D47 | 🧪 `QuizBuilder`(다른 카테고리, label 중복 없음), `BuildQuiz`, `AnswerQuiz`, quiz_logs | |
 | D48 | 퀴즈 UI: 학습 간판 "?" 배지(판 덮어쓰기 끔), 4지선다 시트, 정답 공개, 오답 후 추가 시 큐 맨 앞 | AC-21·22 📱 |
 | D49 | 🧪 `SaveUnknownSign`, `RematchUnknowns`. Unknown 탭 UI | AC-23 |
@@ -150,7 +151,7 @@
 | D62 | 다국어 점검(zh-Hans 레이아웃, 한글 글꼴 locale 지정), 접근성(TalkBack, 글꼴 200%, 대비) | NFR-A11Y 📱 |
 | D63 | 릴리스 빌드: 업로드 키(`key.properties`, 저장소 밖), Play App Signing, targetSdk 확인, R8 규칙(ML Kit), AAB 크기 확인 | 설치 크기 60MB 이하 |
 | D64 | 스토어 등록정보(en, zh-Hans): "Ganpan: Learn Korean from Street Signs", 스크린샷, 기능 그래픽, Data safety(ML Kit 진단 데이터 포함, PRD REL-05·O-15), IARC, 정책 URL | 👤 검토 |
-| D65 | 전체 회귀(AC-01~30, AC-37~57), 네트워크 로그 확인(AC-30), 비행기 모드 첫 실행(AC-25) → **내부 테스트 트랙 업로드 확인 👤** → 비공개 테스트 트랙에 테스터 등록 | **체크포인트 C. M4 병합 확인 👤** |
+| D65 | 전체 회귀(AC-01~30, AC-37~61), 네트워크 로그 확인(AC-30), 비행기 모드 첫 실행(AC-25) → **내부 테스트 트랙 업로드 확인 👤** → 비공개 테스트 트랙에 테스터 등록 | **체크포인트 C. M4 병합 확인 👤** |
 
 ### 비공개 테스트 (달력 14일 이상)
 
