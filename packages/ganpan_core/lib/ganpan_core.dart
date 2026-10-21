@@ -1,8 +1,4 @@
-/// Support for doing something awesome.
-///
-/// More dartdocs go here.
+/// Ganpan 도메인과 유스케이스 공개 API.
 library;
 
-export 'src/ganpan_core_base.dart';
-
-// TODO: Export any libraries intended for clients of this package.
+export 'src/application/ports/system.dart';
