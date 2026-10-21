@@ -2,37 +2,8 @@ import '../dictionary/category.dart';
 import '../dictionary/sign_entry.dart';
 import 'review.dart';
 import 'study_card.dart';
-
-/// 학습 범위(PRD FR-SRS-08).
-sealed class StudyScope {
-  const StudyScope();
-}
-
-final class ScopeAll extends StudyScope {
-  const ScopeAll();
-}
-
-/// essential인 카테고리의 합집합.
-final class ScopeEssentials extends StudyScope {
-  const ScopeEssentials();
-}
-
-final class ScopeCategory extends StudyScope {
-  const ScopeCategory(this.categoryId);
-
-  final String categoryId;
-}
-
-final class ScopeFavorites extends StudyScope {
-  const ScopeFavorites();
-}
-
-final class ScopeMyStreet extends StudyScope {
-  const ScopeMyStreet();
-}
-
-/// 한국 방문 경험(PRD FR-ONBOARD). 답이 없으면 once.
-enum VisitExperience { first, once, repeat }
+import 'study_scope.dart';
+import 'visit_experience.dart';
 
 /// 회차 카드 고르기(설계서 3.3, PRD FR-SRS-02). 순수 함수.
 abstract final class RoundPlanner {
@@ -40,7 +11,7 @@ abstract final class RoundPlanner {
 
   /// 순서: ① priority ② 현재 정거장 새 카드 ③ 만기 복습(오래된 순) ④ 지나온 정거장 새 카드
   /// ⑤ 정거장 없는 새 카드 ⑥ (범위 ≠ All) 안 간 정거장 새 카드(정거장 order 순).
-  /// 앞에서 10장. 1장 이상 9장 이하면 이미 본 카드 중 만기가 가까운 순으로 채운다(조기 복습).
+  /// 앞에서 10장. 1장 이상 9장 이하면 이미 채점한 카드 중 만기가 가까운 순으로 채운다(조기 복습).
   static List<String> plan({
     required List<SignEntry> entries,
     required CategoryCatalog catalog,
@@ -115,9 +86,10 @@ abstract final class RoundPlanner {
     final queue = [...pri, ...ordered.map((e) => e.id)].take(roundSize).toList();
     if (queue.isNotEmpty && queue.length < roundSize) {
       final inQueue = queue.toSet();
+      // '이미 앎'으로 시작해 한 번도 채점하지 않은 카드(reps 0)는 만기 전까지 꺼내지 않는다(AC-52).
       final early = [
         for (final e in pool)
-          if (!inQueue.contains(e.id) && states[e.id] != null) e,
+          if (!inQueue.contains(e.id) && (states[e.id]?.reps ?? 0) > 0) e,
       ]..sort((a, b) => states[a.id]!.due.compareTo(states[b.id]!.due));
       queue.addAll(early.take(roundSize - queue.length).map((e) => e.id));
     }

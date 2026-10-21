@@ -34,6 +34,7 @@ final class _World {
         entryId: id,
         phase: SrsPhase.review,
         due: _now.add(Duration(days: dueInDays)),
+        reps: 2,
         lastReview: _now.subtract(const Duration(days: 3)),
       );
 

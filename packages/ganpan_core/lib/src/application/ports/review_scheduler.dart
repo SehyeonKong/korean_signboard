@@ -4,6 +4,9 @@ abstract interface class ReviewScheduler {
   ReviewState initial(String entryId, DateTime now);
   ReviewState next(ReviewState s, Rating r, DateTime now);
 
+  /// '이미 앎'으로 시작하는 상태(복습 단계, now + interval에 만기, 기록 없음). PRD FR-ONBOARD-04.
+  ReviewState assumeKnown(String entryId, DateTime now, Duration interval);
+
   /// 기록으로 상태를 다시 만든다. undone 기록은 건너뛴다.
   ReviewState replay(String entryId, List<ReviewLog> logs, DateTime createdAt);
 }

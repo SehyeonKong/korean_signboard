@@ -50,4 +50,15 @@ final class FsrsReviewScheduler with ReplayByFold implements ReviewScheduler {
       lastReview: now.toUtc(),
     );
   }
+
+  /// '이미 앎': 복습 단계, 안정도 = 간격(일)(FSRS에서 R = 0.9가 되는 시간), 중간 난이도.
+  @override
+  ReviewState assumeKnown(String entryId, DateTime now, Duration interval) => ReviewState(
+        entryId: entryId,
+        phase: SrsPhase.review,
+        stability: interval.inHours / 24,
+        difficulty: 5,
+        due: now.toUtc().add(interval),
+        lastReview: now.toUtc(),
+      );
 }

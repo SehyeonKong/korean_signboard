@@ -1,8 +1,16 @@
 /// Ganpan 도메인과 유스케이스 공개 API.
 library;
 
+export 'src/application/ports/dictionary_repository.dart';
 export 'src/application/ports/review_scheduler.dart';
+export 'src/application/ports/settings_repository.dart';
+export 'src/application/ports/study_repository.dart';
 export 'src/application/ports/system.dart';
+export 'src/application/usecases/grade_card.dart';
+export 'src/application/usecases/start_round.dart';
+export 'src/application/usecases/toggle_favorite.dart';
+export 'src/application/usecases/undo_last_grade.dart';
+export 'src/application/usecases/visit_experience_usecases.dart';
 export 'src/domain/common/locale_pick.dart';
 export 'src/domain/common/rgb.dart';
 export 'src/domain/dictionary/category.dart';
@@ -15,7 +23,12 @@ export 'src/domain/matching/aho_corasick.dart';
 export 'src/domain/matching/jamo.dart';
 export 'src/domain/matching/normalizer.dart';
 export 'src/domain/matching/sign_matcher.dart';
+export 'src/domain/settings/settings.dart';
 export 'src/domain/study/review.dart';
 export 'src/domain/study/round.dart';
 export 'src/domain/study/round_planner.dart';
 export 'src/domain/study/study_card.dart';
+export 'src/domain/study/study_scope.dart';
+export 'src/domain/study/visit_experience.dart';
+export 'src/domain/trip/stop.dart';
+export 'src/domain/trip/trip_progress.dart';

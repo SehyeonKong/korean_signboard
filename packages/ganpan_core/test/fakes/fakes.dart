@@ -2,4 +2,7 @@
 library;
 
 export 'fixed_interval_scheduler.dart';
+export 'in_memory_dictionary.dart';
+export 'in_memory_settings_repository.dart';
+export 'in_memory_study_repository.dart';
 export 'system_fakes.dart';

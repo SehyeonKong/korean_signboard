@@ -34,4 +34,8 @@ final class FixedIntervalScheduler with ReplayByFold implements ReviewScheduler 
         );
     }
   }
+
+  @override
+  ReviewState assumeKnown(String entryId, DateTime now, Duration interval) =>
+      ReviewState(entryId: entryId, phase: SrsPhase.review, due: now.add(interval), lastReview: now);
 }

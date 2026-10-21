@@ -7,23 +7,23 @@ import '../fakes/fakes.dart';
 final _t0 = DateTime.utc(2026, 10, 21, 9);
 
 final _catalog = CategoryCatalog([
-  Category(
+  const Category(
     id: 'food',
     order: 300,
-    name: const {'en': 'Food'},
+    name: {'en': 'Food'},
     kind: CategoryKind.place,
     essential: false,
-    light: const Rgb(0, 0, 0),
-    dark: const Rgb(0, 0, 0),
+    light: Rgb(0, 0, 0),
+    dark: Rgb(0, 0, 0),
   ),
-  Category(
+  const Category(
     id: 'transit',
     order: 100,
-    name: const {'en': 'Transit'},
+    name: {'en': 'Transit'},
     kind: CategoryKind.sign,
     essential: true,
-    light: const Rgb(0, 0, 0),
-    dark: const Rgb(0, 0, 0),
+    light: Rgb(0, 0, 0),
+    dark: Rgb(0, 0, 0),
   ),
 ]);
 
