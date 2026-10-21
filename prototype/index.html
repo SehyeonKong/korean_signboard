@@ -897,8 +897,22 @@ const E = Object.fromEntries(ENTRIES.map(e=>[e.id,e]));
 const BASIC = new Set(['ipgukjang','naganeungot','chulgu','garatanun','chulbal','dochak','hwajangsil','hwanjeon','gwangwang','yakguk','gs25',
   'ipguksimsa','suhamul','arex','maepyoso','churipgeumji','pyeonuijeom','jeongnyujang']);
 ENTRIES.forEach(e=>{ e.basic=BASIC.has(e.id); });
-const CATS = {transit:['Transit & airport','交通·机场','--c-transit'],info:['Useful signs','实用标志','--c-info'],food:['Food','餐饮','--c-food'],medical:['Medical','医疗','--c-medical'],services:['Services','生活服务','--c-services'],chain:['Chains','连锁店','--c-chain']};
-const PLACE_CATS = new Set(['food','medical','services','chain']);
+// Categories are content-pack data (categories.json, PRD FR-CAT): adding one is a data change, not a code change.
+// kind decides the card question (place = "What kind of place is this?", sign = "What does this sign mean?"),
+// essential puts it in the "Travel essentials" study scope, colors follow Seoul subway line colours.
+const CATEGORIES = [
+  {id:'transit', order:100, name:['Transit & airport','交通·机场'], kind:'sign',  essential:true,  color:{light:'#00A84D', dark:'#2EC16F'}},
+  {id:'info',    order:200, name:['Useful signs','实用标志'],       kind:'sign',  essential:true,  color:{light:'#0052A4', dark:'#6E9EEB'}},
+  {id:'food',    order:300, name:['Food','餐饮'],                   kind:'place', essential:false, color:{light:'#EF7C1C', dark:'#F59A4A'}},
+  {id:'medical', order:400, name:['Medical','医疗'],                kind:'place', essential:true,  color:{light:'#00A5DE', dark:'#3DC0EE'}},
+  {id:'services',order:500, name:['Services','生活服务'],           kind:'place', essential:false, color:{light:'#996CAC', dark:'#C29BD3'}},
+  {id:'chain',   order:600, name:['Chains','连锁店'],                kind:'place', essential:false, color:{light:'#CD7C2F', dark:'#E49C58'}},
+].sort((a,b)=>a.order-b.order);
+const CAT = Object.fromEntries(CATEGORIES.map(c=>[c.id,c]));
+function applyCatColors(){
+  let dark=false; try{ dark=S.theme==='dark'||(S.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches); }catch(e){}
+  CATEGORIES.forEach(c=>document.documentElement.style.setProperty('--c-'+c.id, dark?c.color.dark:c.color.light));
+}
 // camera scenes: one entry per OCR line (DESIGN 3.5). box = unrotated rect (0~1), a = tilt in degrees,
 // id/m = dictionary match (exact | partial), mt = machine translation [en, zh] (hand-written stand-in for ML Kit),
 // bg/fg = plate colours from the most uniform of three rings just outside the line in the photo (PlateStyle)
@@ -945,7 +959,7 @@ const T = {
   en:{learn:'Learn',camera:'Camera',deck:'Deck',settings:'Settings',qPlace:'What kind of place is this?',qSign:'What does this sign mean?',tapFlip:'Tap the card to flip',spotted:'Spotted on your trip —',howSay:'How to say it',said:'Written {kw}, said [{pr}]',againBtn:'Again',gotBtn:'Got it',kCamera:'Passport control',kDeck:'Collected stamps',kSettings:'Traveler details',passport:'Sign passport',arrived:'Arrived',note:'Note',round:'Round',drawnNote:'Drawn sign · real photo coming soon',myRoute:'My route',tripKick:'Korea trip · {n} stops',cleared:'Cleared',nextTag:'Next flight',flyTo:'Fly to {x}',continueTo:'Back to {x}',roundSigns:'Round {n} · {k} signs',toDest:'To {x}',arrivedTag:'Arrived',stopNo:'Stop {n}',nextStop:'Next stop · {n}',retry3:'Retry for ★★★',flyAgain:'Fly again',nextFlight:'Next flight',allCaught:'All caught up for now',routeMap:'Route map',
       say:'Say it here',photo:'Photo',got:'GOT IT',again:'AGAIN',next:'NEXT',deviceVoice:'Device voice for now (studio voice coming soon)',
       doneTitle:'Nice work',firstTry:'right first try',relearned:'needed a second look',reviewTomorrow:'to review tomorrow',studyMore:'Learn 10 more',openCam:'Find signs with the camera',allDone:'You\'ve seen every card for now.',
-      filter:'Cards',all:'All cards',favs:'Favorites',street:'My Street',travel:'Transit & airport',apply:'Apply',
+      filter:'Cards',all:'All cards',favs:'Favorites',street:'My Street',essentials:'Travel essentials',byCategory:'By category',apply:'Apply',
       hold:'Point at Korean text',moving:'Hold still to translate…',original:'Original',inDeckOnly:'In your deck',introTitle:'How Ganpan works',skipIntro:'Skip',next:'Next',done:'Done',close:'Close',startTrip:'Start my trip',skipQ:'Skip this question',
       introKick0:'Welcome',introT0:'Learn Korean from street signs',introB0:'For travelers who can read Hangul. Learn what shops and signs mean, and what to say there.',
       introKick1:'Cards',introT1:'Tap to flip, swipe to sort',introB1:'Swipe right if you knew it. Swipe left to see it again a few cards later.',
@@ -964,7 +978,7 @@ const T = {
   zh:{learn:'学习',camera:'相机',deck:'卡组',settings:'设置',qPlace:'这是什么地方？',qSign:'这个标志是什么意思？',tapFlip:'点击卡片翻面',spotted:'旅途中看到的 —',howSay:'怎么读',said:'写作{kw}，读作[{pr}]',againBtn:'再来',gotBtn:'记住了',kCamera:'边检',kDeck:'收集的印章',kSettings:'旅客信息',passport:'招牌护照',arrived:'已抵达',note:'备注',round:'轮次',drawnNote:'示意图 · 实拍照片即将更新',myRoute:'我的路线',tripKick:'韩国之旅 · {n}站',cleared:'已到达',nextTag:'下一班',flyTo:'飞往{x}',continueTo:'返回{x}',roundSigns:'第{n}轮 · {k}个招牌',toDest:'飞往 {x}',arrivedTag:'已抵达',stopNo:'第{n}站',nextStop:'下一站 · {n}',retry3:'再飞一次拿★★★',flyAgain:'再飞一次',nextFlight:'下一班航班',allCaught:'暂时没有新卡片',routeMap:'路线图',
       say:'在这里这样说',photo:'照片',got:'记住了',again:'再来',next:'下一张',deviceVoice:'暂用设备语音（专业配音即将上线）',
       doneTitle:'做得好',firstTry:'一次答对',relearned:'需要再看一遍',reviewTomorrow:'明天复习',studyMore:'再学10张',openCam:'用相机找招牌',allDone:'目前所有卡片都学过了。',
-      filter:'卡片',all:'全部',favs:'收藏',street:'街头卡片',travel:'交通·机场',apply:'应用',
+      filter:'卡片',all:'全部',favs:'收藏',street:'街头卡片',essentials:'旅行必备',byCategory:'按类别',apply:'应用',
       hold:'对准韩文',moving:'保持不动即可翻译…',original:'原文',inDeckOnly:'已在卡组中',introTitle:'使用说明',skipIntro:'跳过',next:'下一步',done:'完成',close:'关闭',startTrip:'开始旅程',skipQ:'跳过这个问题',
       introKick0:'欢迎',introT0:'从街头招牌学韩语',introB0:'适合能读韩文的旅行者。学习招牌和店铺的意思，以及在那里该怎么说。',
       introKick1:'卡片',introT1:'点一下翻面，滑动分类',introB1:'认识就向右滑，不认识就向左滑，过几张会再出现。',
@@ -1098,16 +1112,18 @@ function applyTheme(){
   darkRules.forEach(([r,orig])=>{ r.media.mediaText = S.theme==='dark'?'all':S.theme==='light'?'not all':orig; });
   document.documentElement.style.colorScheme = S.theme==='system'?'':S.theme;
   document.documentElement.dataset.theme = S.theme;
+  applyCatColors();
 }
 applyTheme();
+try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyCatColors); }catch(e){}
 function freshCards(){ S.cards={}; ENTRIES.forEach(e=>S.cards[e.id]={fav:false,inDeck:e.deck!==false,street:[],phase:'new',due:0,ivl:0,reps:0,lapses:0}); S.priority=[]; S.unknowns=[]; S.session=null; S.lastSummary=null; S.round=0; S.stop=0; S.trip={}; S.view='session'; S.lastIds=[]; }
 freshCards();
 
 const t = k => (T[S.locale][k] ?? T.en[k]);
 const tr = e => e[S.locale] || e.en;
-const catName = c => CATS[c][S.locale==='zh'?1:0];
-const catVar = c => `var(${CATS[c][2]})`;
-const question = e => PLACE_CATS.has(e.cat) ? t('qPlace') : t('qSign');
+const catName = c => CAT[c].name[S.locale==='zh'?1:0];
+const catVar = c => `var(--c-${c})`;
+const question = e => CAT[e.cat].kind==='place' ? t('qPlace') : t('qSign');
 const $ = (s,el=document) => el.querySelector(s);
 const view = $('#view');
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1199,7 +1215,8 @@ function inScope(id){
   const c=S.cards[id]; if(!c.inDeck) return false;
   if(S.scope==='favs') return c.fav;
   if(S.scope==='street') return c.street.length>0;
-  if(S.scope==='travel') return E[id].cat==='transit'||E[id].cat==='info';
+  if(S.scope==='essentials') return CAT[E[id].cat].essential;
+  if(S.scope.startsWith('cat:')) return E[id].cat===S.scope.slice(4);
   return true;
 }
 function buildQueue(){
@@ -1213,12 +1230,14 @@ function buildQueue(){
   if(S.completed) local.push(...ids.filter(id=>!pri.includes(id)&&!isNew(id)&&E[id].stop===here).sort((a,b)=>S.cards[a].due-S.cards[b].due));   // PRD FR-ROUTE-08a
   const missed=ids.filter(id=>isNew(id)&&E[id].stop&&E[id].stop!==here&&reached.has(E[id].stop));
   const general=ids.filter(id=>isNew(id)&&!E[id].stop);
+  // a chosen scope (a category, essentials, favorites, My Street) may also pull in signs from stops not reached yet, last
+  const ahead=S.scope==='all'?[]:ids.filter(id=>isNew(id)&&E[id].stop&&!reached.has(E[id].stop));
   // visit experience (FR-ONBOARD-04): first = basic signs right after this stop's cards and reviews;
   // once / repeat / skipped = basic signs go to the back of the general deck
   const isB=id=>E[id].basic, notB=id=>!E[id].basic;
   const order = S.visit==='first'
-    ? [...pri,...local,...due,...missed.filter(isB),...general.filter(isB),...missed.filter(notB),...general.filter(notB)]
-    : [...pri,...local,...due,...missed,...general.filter(notB),...general.filter(isB)];
+    ? [...pri,...local,...due,...missed.filter(isB),...general.filter(isB),...missed.filter(notB),...general.filter(notB),...ahead]
+    : [...pri,...local,...due,...missed,...general.filter(notB),...general.filter(isB),...ahead];
   let queue=order.slice(0,ROUND);
   // a short round is topped up with cards already seen, soonest-due first, as an early review
   if(queue.length&&queue.length<ROUND) queue=[...queue,...ids.filter(id=>!queue.includes(id)&&S.cards[id].phase!=='new').sort((a,b)=>S.cards[a].due-S.cards[b].due)].slice(0,ROUND);
@@ -1269,7 +1288,9 @@ $('#tabbar').addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(
 
 function openFilter(){
   openSheet(`<div class="lbl">${t('filter')}</div>
-    <div class="chips">${['all','travel','favs','street'].map(k=>`<button class="chip" aria-pressed="${S.scope===k}" data-scope="${k}">${k==='travel'?'<span class="dot" style="--cc:var(--c-transit)"></span>':''}${t(k)}</button>`).join('')}</div>
+    <div class="chips">${['all','essentials','favs','street'].map(k=>`<button class="chip" aria-pressed="${S.scope===k}" data-scope="${k}">${t(k)}</button>`).join('')}</div>
+    <div class="mono" style="color:var(--muted)">${t('byCategory')}</div>
+    <div class="chips">${CATEGORIES.map(c=>`<button class="chip" aria-pressed="${S.scope==='cat:'+c.id}" data-scope="cat:${c.id}"><span class="dot" style="--cc:${catVar(c.id)}"></span>${esc(catName(c.id))}</button>`).join('')}</div>
     <button class="btn primary wide" id="applyF">${t('apply')}</button>`);
   let scope=S.scope;
   $('#sheet').querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{ scope=b.dataset.scope; $('#sheet').querySelectorAll('[data-scope]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
@@ -1791,7 +1812,7 @@ function renderDeck(){
   let body='';
   if(deckTab==='decks'){
     const ids=ENTRIES.map(e=>e.id).filter(id=>(E[id].deck!==false||S.cards[id].street.length)&&(deckCat==='all'||E[id].cat===deckCat));
-    body=`<div class="chips">${['all',...Object.keys(CATS)].map(k=>`<button class="chip" aria-pressed="${deckCat===k}" data-cat="${k}">${k==='all'?t('all'):`<span class="dot" style="--cc:${catVar(k)}"></span>${catName(k)}`} · ${ENTRIES.filter(e=>e.deck!==false&&(k==='all'||e.cat===k)).length}</button>`).join('')}</div>
+    body=`<div class="chips">${['all',...CATEGORIES.map(c=>c.id)].map(k=>`<button class="chip" aria-pressed="${deckCat===k}" data-cat="${k}">${k==='all'?t('all'):`<span class="dot" style="--cc:${catVar(k)}"></span>${catName(k)}`} · ${ENTRIES.filter(e=>e.deck!==false&&(k==='all'||e.cat===k)).length}</button>`).join('')}</div>
       <div class="grid">${ids.map(cell).join('')}</div>`;
   } else if(deckTab==='favs'){
     const ids=ENTRIES.map(e=>e.id).filter(id=>S.cards[id].fav);
@@ -1906,6 +1927,13 @@ if(EMBED){
 } else {
   // prototype only: ?demo=end puts you one round before the last stop, ?demo=free starts with the trip complete
   const DEMO=new URLSearchParams(location.search).get('demo');
+  // ?demo=newcat: a pack update that adds a category is only data — one CATEGORIES row plus entries pointing at it
+  if(DEMO==='newcat'){
+    CATEGORIES.push({id:'shopping',order:350,name:['Shopping','购物'],kind:'place',essential:false,color:{light:'#8B6F00',dark:'#E0C341'}});
+    CATEGORIES.sort((a,b)=>a.order-b.order); CAT.shopping=CATEGORIES.find(c=>c.id==='shopping');
+    ['myeonsejeom','hwajangpum','gongyepum','sopumsyap','sujehwa'].forEach(id=>{ if(E[id]) E[id].cat='shopping'; });
+    applyCatColors();
+  }
   if(DEMO==='end'||DEMO==='free'){
     S.onboarded=true; const last=STOPS.length-1, upto=DEMO==='end'?last:STOPS.length;
     for(let i=0;i<upto;i++) S.trip[i]=1+(i*7)%3;
