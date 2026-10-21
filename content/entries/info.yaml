@@ -1,0 +1,13 @@
+- id: hwajangsil
+  keyword: 화장실
+  aliases: []
+  matchType: category
+  category: info
+  romanization: hwajangsil
+  sentenceKo: 화장실이 어디예요?
+  translations:
+    en: { label: Restroom, meaning: Toilets. In subway stations they are usually near the ticket gates., sentence: Where is the restroom? }
+    zh-Hans: { label: 洗手间, meaning: 洗手间。地铁站里通常在检票口附近。, sentence: 洗手间在哪里？ }
+  images: []
+  basic: true
+  reviewStatus: unreviewed

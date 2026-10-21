@@ -1,0 +1,13 @@
+- id: chulgu
+  keyword: 출구
+  aliases: [출입구]
+  matchType: category
+  category: transit
+  romanization: chulgu
+  sentenceKo: 3번 출구가 어디예요?
+  translations:
+    en: { label: Exit, meaning: 'Subway exits are numbered, and people meet by number: "Exit 3" is 3번 출구.', sentence: Where is Exit 3? }
+    zh-Hans: { label: 出口, meaning: 地铁出口都有编号，约见面常说“3号出口”。, sentence: 3号出口在哪里？ }
+  images: []
+  basic: true
+  reviewStatus: unreviewed

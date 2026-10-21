@@ -1,0 +1,39 @@
+# 카테고리(PRD 7.1b, FR-CAT). 빌드가 팩의 categories.json으로 만든다.
+# 새 카테고리는 한 덩어리를 추가하고 order를 기존 값 사이(100 간격)에 둔다.
+# 색은 서울 지하철 노선색. 라이트 #FFFFFF·다크 #1F2748 위 대비 3:1 이상(D21 검사).
+- id: transit
+  order: 100
+  kind: sign
+  essential: true
+  name: { en: Transit & airport, zh-Hans: 交通·机场 }
+  color: { light: "#00A84D", dark: "#2EC16F" }
+- id: info
+  order: 200
+  kind: sign
+  essential: true
+  name: { en: Useful signs, zh-Hans: 实用标志 }
+  color: { light: "#0052A4", dark: "#6E9EEB" }
+- id: food
+  order: 300
+  kind: place
+  essential: false
+  name: { en: Food, zh-Hans: 餐饮 }
+  color: { light: "#EF7C1C", dark: "#F59A4A" }
+- id: medical
+  order: 400
+  kind: place
+  essential: true
+  name: { en: Medical, zh-Hans: 医疗 }
+  color: { light: "#00A5DE", dark: "#3DC0EE" }
+- id: services
+  order: 500
+  kind: place
+  essential: false
+  name: { en: Services, zh-Hans: 生活服务 }
+  color: { light: "#996CAC", dark: "#C29BD3" }
+- id: chain
+  order: 600
+  kind: place
+  essential: false
+  name: { en: Chains, zh-Hans: 连锁店 }
+  color: { light: "#CD7C2F", dark: "#E49C58" }

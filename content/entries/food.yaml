@@ -1,0 +1,12 @@
+- id: bunsik
+  keyword: 분식
+  aliases: [분식집]
+  matchType: category
+  category: food
+  romanization: bunsik
+  sentenceKo: 떡볶이 1인분 포장해 주세요.
+  translations:
+    en: { label: Snack bar, meaning: "Snack bar serving tteokbokki, gimbap and other quick Korean food.", sentence: "One serving of tteokbokki to go, please." }
+    zh-Hans: { label: 小吃店, meaning: 小吃店：卖炒年糕、紫菜包饭等简餐。, sentence: 请给我打包一份炒年糕。 }
+  images: []
+  reviewStatus: unreviewed

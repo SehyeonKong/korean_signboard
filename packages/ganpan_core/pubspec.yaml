@@ -1,0 +1,11 @@
+name: ganpan_core
+description: Ganpan 도메인과 유스케이스. 순수 Dart (Flutter·dart:io 의존 금지).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.1
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6
