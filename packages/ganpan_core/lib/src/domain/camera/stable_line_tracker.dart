@@ -70,12 +70,20 @@ final class StableLineTracker {
     this.iouThreshold = 0.5,
     this.lostAfter = const Duration(milliseconds: 1000),
     this.voteWindow = 5,
+    this.maxShift = 1.0,
+    this.maxSizeRatio = 1.5,
   });
 
   final Duration stableFor;
   final double iouThreshold;
   final Duration lostAfter;
   final int voteWindow;
+
+  /// 겹침이 [iouThreshold]에 못 미쳐도, 글자가 같고 중심 이동이 트랙 상자 긴 변 × [maxShift] 이내이며
+  /// 가로·세로 크기 비가 [maxSizeRatio] 이내면 같은 줄로 본다(픽셀 기준). OCR 간격(0.2~0.5초) 동안
+  /// 폰을 돌리면 상자가 크게 옮겨 가기 때문이다(노트8 실측, 사용자 결정 2026-10-22). 0이면 끈다.
+  final double maxShift;
+  final double maxSizeRatio;
 
   final _tracks = <TrackedLine>[];
   int _nextId = 1;
@@ -86,12 +94,19 @@ final class StableLineTracker {
     final now = frame.timestamp;
     final events = <TrackEvent>[];
 
-    // 1. 줄과 트랙 짝짓기: 조건(IoU·글자)을 만족하는 쌍을 IoU가 큰 순으로 하나씩.
+    // 1. 줄과 트랙 짝짓기: 글자가 같은 쌍 중 겹침으로 맞는 쌍(점수 1+IoU)을 먼저, 그다음 거리로 맞는 쌍
+    //    (점수 1 − 이동/한도)을 점수 순으로 하나씩.
     final pairs = <(double, int, TrackedLine)>[];
     for (final (i, l) in frame.lines.indexed) {
       for (final t in _tracks) {
-        final o = iou(l.box, t.quad.bounds);
-        if (o >= iouThreshold && _sameText(l.text, t)) pairs.add((o, i, t));
+        if (!_sameText(l.text, t)) continue;
+        final prev = t.quad.bounds;
+        final o = iou(l.box, prev);
+        if (o >= iouThreshold) {
+          pairs.add((1 + o, i, t));
+        } else if (_shiftScore(l.box, prev, frame.imageSize) case final d?) {
+          pairs.add((d, i, t));
+        }
       }
     }
     pairs.sort((a, b) => b.$1.compareTo(a.$1));
@@ -139,6 +154,21 @@ final class StableLineTracker {
   }
 
   void reset() => _tracks.clear();
+
+  /// 거리로 맞으면 0~1 점수(가까울수록 큼), 아니면 null.
+  double? _shiftScore(NormRect now, NormRect prev, ImageSize img) {
+    if (maxShift <= 0) return null;
+    final (w0, h0) = (prev.w * img.width, prev.h * img.height);
+    final (w1, h1) = (now.w * img.width, now.h * img.height);
+    if (w0 <= 0 || h0 <= 0 || w1 <= 0 || h1 <= 0) return null;
+    bool near(double a, double b) => a / b <= maxSizeRatio && b / a <= maxSizeRatio;
+    if (!near(w0, w1) || !near(h0, h1)) return null;
+    final dx = (now.x + now.w / 2 - prev.x - prev.w / 2) * img.width;
+    final dy = (now.y + now.h / 2 - prev.y - prev.h / 2) * img.height;
+    final limit = math.max(w0, h0) * maxShift;
+    final dist = math.sqrt(dx * dx + dy * dy);
+    return dist <= limit ? 1 - dist / limit : null;
+  }
 
   /// 정규화 글자가 같거나 자모 편집거리 1 이내. 트랙의 다수결 글자나 최근 글자 어느 쪽과든.
   bool _sameText(String raw, TrackedLine t) {

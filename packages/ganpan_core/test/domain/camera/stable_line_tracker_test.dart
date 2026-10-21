@@ -56,13 +56,14 @@ void main() {
   });
 
   group('같은 줄 판정(FR-CAM-03)', () {
-    test('IoU 0.5 이상이면 같은 트랙(TrackMoved), 미만이면 새 트랙', () {
+    test('IoU 0.5 이상이면 같은 트랙(TrackMoved), 미만이면 새 트랙(거리 규칙 끔)', () {
       // 0.4×0.1 상자를 오른쪽으로 d만큼 옮기면 IoU = (0.4−d)/(0.4+d)
+      tracker = StableLineTracker(maxShift: 0);
       final first = only<TrackStarted>(tracker.update(frame(0, [yak]))).single.trackId;
       final same = tracker.update(frame(100, [line('약국', 0.33, 0.2, 0.4, 0.1)])); // IoU ≈ 0.509
       expect(only<TrackMoved>(same).single.trackId, first);
 
-      tracker = StableLineTracker();
+      tracker = StableLineTracker(maxShift: 0);
       tracker.update(frame(0, [yak]));
       final other = tracker.update(frame(100, [line('약국', 0.2 + 0.1355, 0.2, 0.4, 0.1)])); // IoU ≈ 0.494
       expect(only<TrackStarted>(other), hasLength(1));
@@ -90,6 +91,46 @@ void main() {
       final moved = line('약국', 0.22, 0.21, 0.4, 0.1);
       expect(only<TrackMoved>(tracker.update(frame(100, [moved]))).single.quad, moved.quad);
       expect(tracker.tracks.single.quad, moved.quad);
+    });
+  });
+
+  group('움직임 허용(겹침이 모자랄 때, 사용자 결정 2026-10-22)', () {
+    // 세운 이미지 720×1280. 약국 상자 0.4×0.1 → 288×128px, 긴 변 288px.
+    test('글자가 같고 중심이 긴 변 1배 안으로 움직였으면 같은 트랙', () {
+      final id = only<TrackStarted>(tracker.update(frame(0, [yak]))).single.trackId;
+      // 오른쪽으로 0.35(252px): IoU ≈ 0.07, 이동 252px ≤ 288px
+      final e = tracker.update(frame(400, [line('약국', 0.55, 0.2, 0.4, 0.1)]));
+      expect(only<TrackMoved>(e).single.trackId, id);
+      expect(only<StableReached>(e), hasLength(1), reason: '같은 트랙이라 0.4초 안정이 이어진다');
+    });
+
+    test('긴 변 1배보다 멀리 움직이면 새 트랙', () {
+      tracker.update(frame(0, [yak]));
+      // 아래로 0.25(320px) > 288px
+      expect(only<TrackStarted>(tracker.update(frame(100, [line('약국', 0.2, 0.45, 0.4, 0.1)]))), hasLength(1));
+    });
+
+    test('자모 1 차이까지는 움직여도 이어진다', () {
+      final id = only<TrackStarted>(tracker.update(frame(0, [yak]))).single.trackId;
+      expect(only<TrackMoved>(tracker.update(frame(100, [line('약극', 0.5, 0.2, 0.4, 0.1)]))).single.trackId, id);
+    });
+
+    test('글자가 다르면 가까워도 새 트랙', () {
+      tracker.update(frame(0, [yak]));
+      expect(only<TrackStarted>(tracker.update(frame(100, [line('카페', 0.5, 0.2, 0.4, 0.1)]))), hasLength(1));
+    });
+
+    test('크기가 1.5배를 넘게 바뀌면 새 트랙', () {
+      tracker.update(frame(0, [yak]));
+      expect(only<TrackStarted>(tracker.update(frame(100, [line('약국', 0.3, 0.25, 0.65, 0.16)]))), hasLength(1));
+    });
+
+    test('겹침으로 맞는 줄이 거리로 맞는 줄보다 먼저 트랙을 가진다', () {
+      final id = only<TrackStarted>(tracker.update(frame(0, [yak]))).single.trackId;
+      final near = line('약국', 0.5, 0.2, 0.4, 0.1); // IoU 낮음, 거리로만 맞음
+      final overlap = line('약국', 0.25, 0.2, 0.4, 0.1); // IoU 높음
+      final e = tracker.update(frame(100, [near, overlap]));
+      expect(only<TrackMoved>(e).single, isA<TrackMoved>().having((m) => m.trackId, 'id', id).having((m) => m.quad, 'quad', overlap.quad));
     });
   });
 
