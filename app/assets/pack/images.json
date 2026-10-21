@@ -1,0 +1,349 @@
+{
+ "images": [
+  {
+   "id": "img_ipgukjang_1",
+   "source": "cc",
+   "license": "CC-BY-4.0",
+   "author": "Narubaru7",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%ADT2_%ED%83%9D%EC%8B%9C%EC%95%88%EB%82%B4%ED%8C%90_2024.jpg",
+   "attribution": "Photo by Narubaru7, CC BY 4.0",
+   "keywordBox": {
+    "x": 0.255,
+    "y": 0.232,
+    "w": 0.11,
+    "h": 0.04
+   },
+   "path": "images/ipgukjang.jpg"
+  },
+  {
+   "id": "img_naganeungot_1",
+   "source": "cc",
+   "license": "CC-BY-4.0",
+   "author": "Narubaru7",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EB%B6%80%EC%B2%9C%EC%97%AD_%EB%82%98%EA%B0%80%EB%8A%94_%EA%B3%B3_%ED%92%8D%EA%B2%BD.jpg",
+   "attribution": "Photo by Narubaru7, CC BY 4.0",
+   "keywordBox": {
+    "x": 0.455,
+    "y": 0.355,
+    "w": 0.135,
+    "h": 0.06
+   },
+   "path": "images/naganeungot.jpg"
+  },
+  {
+   "id": "img_chulgu_1",
+   "source": "cc",
+   "license": "CC-BY-SA-3.0",
+   "author": "阿貴",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sinchon_Station_Exit_7.jpg",
+   "attribution": "Photo by 阿貴, CC BY-SA 3.0",
+   "keywordBox": {
+    "x": 0.54,
+    "y": 0.525,
+    "w": 0.13,
+    "h": 0.165
+   },
+   "path": "images/chulgu.jpg"
+  },
+  {
+   "id": "img_garatanun_1",
+   "source": "cc",
+   "license": "CC-BY-SA-3.0",
+   "author": "Vitzro2011",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pangyo_Station_Gyeonggang_Transfor.jpg",
+   "attribution": "Photo by Vitzro2011, CC BY-SA 3.0",
+   "keywordBox": {
+    "x": 0.355,
+    "y": 0.215,
+    "w": 0.225,
+    "h": 0.07
+   },
+   "path": "images/garatanun.jpg"
+  },
+  {
+   "id": "img_chulbal_1",
+   "source": "cc",
+   "license": "CC-BY-4.0",
+   "author": "Narubaru7",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%ADT1_%EC%9E%85%EC%B6%9C%EA%B5%AD%EC%95%88%EB%82%B4%ED%8C%90_2024.jpg",
+   "attribution": "Photo by Narubaru7, CC BY 4.0",
+   "keywordBox": {
+    "x": 0.425,
+    "y": 0.24,
+    "w": 0.075,
+    "h": 0.065
+   },
+   "path": "images/chulbal.jpg"
+  },
+  {
+   "id": "img_dochak_1",
+   "source": "cc",
+   "license": "CC-BY-4.0",
+   "author": "Narubaru7",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%ADT1_%EC%9E%85%EC%B6%9C%EA%B5%AD%EC%95%88%EB%82%B4%ED%8C%90_2024.jpg",
+   "attribution": "Photo by Narubaru7, CC BY 4.0",
+   "keywordBox": {
+    "x": 0.495,
+    "y": 0.24,
+    "w": 0.065,
+    "h": 0.065
+   },
+   "path": "images/chulbal.jpg"
+  },
+  {
+   "id": "img_hwajangsil_1",
+   "source": "cc",
+   "license": "CC-BY-3.0",
+   "author": "쉰지식인",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gusan_Station_Public_toilet.JPG",
+   "attribution": "Photo by 쉰지식인, CC BY 3.0",
+   "keywordBox": {
+    "x": 0.31,
+    "y": 0.175,
+    "w": 0.3,
+    "h": 0.095
+   },
+   "path": "images/hwajangsil.jpg"
+  },
+  {
+   "id": "img_hwanjeon_1",
+   "source": "cc",
+   "license": "CC-BY-4.0",
+   "author": "Narubaru7",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%ADT2_%ED%99%98%EC%A0%84%EC%86%8C.jpg",
+   "attribution": "Photo by Narubaru7, CC BY 4.0",
+   "keywordBox": {
+    "x": 0.13,
+    "y": 0.49,
+    "w": 0.13,
+    "h": 0.055
+   },
+   "path": "images/hwanjeon.jpg"
+  },
+  {
+   "id": "img_gwangwang_1",
+   "source": "cc",
+   "license": "PD",
+   "author": "Abasaa",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korea_Tourist_Police_Myeongdong_Tourist_Information_Center.JPG",
+   "attribution": "Photo by Abasaa, Public domain",
+   "keywordBox": {
+    "x": 0.16,
+    "y": 0.05,
+    "w": 0.16,
+    "h": 0.08
+   },
+   "path": "images/gwangwang.jpg"
+  },
+  {
+   "id": "img_jjimjilbang_1",
+   "source": "cc",
+   "license": "CC-BY-SA-3.0",
+   "author": "Enni84",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jjimjilbang.JPG",
+   "attribution": "Photo by Enni84, CC BY-SA 3.0",
+   "keywordBox": {
+    "x": 0.45,
+    "y": 0.33,
+    "w": 0.15,
+    "h": 0.36
+   },
+   "path": "images/jjimjilbang.jpg"
+  },
+  {
+   "id": "img_yakguk_1",
+   "source": "cc",
+   "license": "CC-BY-SA-4.0",
+   "author": "Rickinasia",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:COVID19_South_Korea_pharmacy_long_line.jpg",
+   "attribution": "Photo by Rickinasia, CC BY-SA 4.0",
+   "keywordBox": {
+    "x": 0.015,
+    "y": 0.27,
+    "w": 0.29,
+    "h": 0.11
+   },
+   "path": "images/yakguk.jpg"
+  },
+  {
+   "id": "img_yakguk_2",
+   "source": "cc",
+   "license": "CC-BY-SA-3.0",
+   "author": "Andrewssi2",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YakPharmacy.jpg",
+   "attribution": "Photo by Andrewssi2, CC BY-SA 3.0",
+   "keywordBox": {
+    "x": 0.49,
+    "y": 0.17,
+    "w": 0.07,
+    "h": 0.43
+   },
+   "path": "images/yakguk2.jpg"
+  },
+  {
+   "id": "img_chigwa_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "Choe Kwangmo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%ED%8C%8C%EB%A6%AC%EB%B0%94%EA%B2%8C%EB%9C%A8_%ED%99%8D%EC%B2%9C%EC%A0%90IMG_3818.jpg",
+   "attribution": "Photo by Choe Kwangmo, CC0 1.0",
+   "keywordBox": {
+    "x": 0.21,
+    "y": 0.12,
+    "w": 0.185,
+    "h": 0.47
+   },
+   "path": "images/chigwa.jpg"
+  },
+  {
+   "id": "img_hotteok_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "MatthieuRicard",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020-03-11_12.24.50_%EB%B6%84%EC%8B%9D%EC%A7%91.jpg",
+   "attribution": "Photo by MatthieuRicard, CC0 1.0",
+   "keywordBox": {
+    "x": 0.5,
+    "y": 0.795,
+    "w": 0.18,
+    "h": 0.065
+   },
+   "path": "images/hotteok.jpg"
+  },
+  {
+   "id": "img_gimbap_1",
+   "source": "cc",
+   "license": "CC-BY-4.0",
+   "author": "Nesnad",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gimbabcheonguk-outside-seoul-2019-7-28.jpg",
+   "attribution": "Photo by Nesnad, CC BY 4.0",
+   "keywordBox": {
+    "x": 0.165,
+    "y": 0.32,
+    "w": 0.185,
+    "h": 0.1
+   },
+   "path": "images/gimbap.jpg"
+  },
+  {
+   "id": "img_iyongwon_1",
+   "source": "cc",
+   "license": "CC-BY-SA-4.0",
+   "author": "Seefooddiet",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seongwoo_Barbershop.jpg",
+   "attribution": "Photo by Seefooddiet, CC BY-SA 4.0",
+   "keywordBox": {
+    "x": 0.37,
+    "y": 0.24,
+    "w": 0.26,
+    "h": 0.07
+   },
+   "path": "images/iyongwon.jpg"
+  },
+  {
+   "id": "img_gs25_1",
+   "source": "cc",
+   "license": "CC-BY-SA-3.0",
+   "author": "Striker9498",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20220912_GS25_%EC%98%81%EB%93%B1%ED%8F%AC%EB%8C%80%EA%B8%B8%EC%A0%90.jpg",
+   "attribution": "Photo by Striker9498, CC BY-SA 3.0",
+   "keywordBox": {
+    "x": 0.42,
+    "y": 0.18,
+    "w": 0.23,
+    "h": 0.065
+   },
+   "path": "images/gs25.jpg"
+  },
+  {
+   "id": "img_bakery_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "Hippietrail",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC_bakery.jpg",
+   "attribution": "Photo by Hippietrail, CC0 1.0",
+   "keywordBox": {
+    "x": 0.41,
+    "y": 0.06,
+    "w": 0.55,
+    "h": 0.84
+   },
+   "path": "images/bakery.jpg"
+  },
+  {
+   "id": "img_sujebi_1",
+   "source": "cc",
+   "license": "CC-BY-SA-4.0",
+   "author": "Nicolas1981",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%82%BC%EC%B2%AD%EB%8F%99_%EC%88%98%EC%A0%9C%EB%B9%84.JPG",
+   "attribution": "Photo by Nicolas1981, CC BY-SA 4.0",
+   "keywordBox": {
+    "x": 0.18,
+    "y": 0.12,
+    "w": 0.72,
+    "h": 0.11
+   },
+   "path": "images/sujebi.jpg"
+  },
+  {
+   "id": "img_hansot_1",
+   "source": "cc",
+   "license": "CC-BY-SA-3.0",
+   "author": "Kjinhyung330",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%ED%95%9C%EC%86%A5%EC%8B%A0%EC%B4%8C%EC%97%B0%EC%84%B8%EB%A1%9C.jpg",
+   "attribution": "Photo by Kjinhyung330, CC BY-SA 3.0",
+   "keywordBox": {
+    "x": 0.45,
+    "y": 0.09,
+    "w": 0.15,
+    "h": 0.12
+   },
+   "path": "images/hansot.jpg"
+  },
+  {
+   "id": "img_dabang_1",
+   "source": "cc",
+   "license": "CC-BY-SA-4.0",
+   "author": "Seefooddiet",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hakrim_Dabang_01.jpg",
+   "attribution": "Photo by Seefooddiet, CC BY-SA 4.0",
+   "keywordBox": {
+    "x": 0.34,
+    "y": 0.105,
+    "w": 0.44,
+    "h": 0.16
+   },
+   "path": "images/dabang.jpg"
+  },
+  {
+   "id": "img_odeng_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "MatthieuRicard",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020-03-11_12.24.50_%EB%B6%84%EC%8B%9D%EC%A7%91.jpg",
+   "attribution": "Photo by MatthieuRicard, CC0 1.0",
+   "keywordBox": {
+    "x": 0.43,
+    "y": 0.74,
+    "w": 0.27,
+    "h": 0.06
+   },
+   "path": "images/hotteok.jpg"
+  },
+  {
+   "id": "img_parisbaguette_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "Choe Kwangmo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%ED%8C%8C%EB%A6%AC%EB%B0%94%EA%B2%8C%EB%9C%A8_%ED%99%8D%EC%B2%9C%EC%A0%90IMG_3818.jpg",
+   "attribution": "Photo by Choe Kwangmo, CC0 1.0",
+   "keywordBox": {
+    "x": 0.145,
+    "y": 0.235,
+    "w": 0.71,
+    "h": 0.12
+   },
+   "path": "images/parisbaguette.jpg"
+  }
+ ]
+}

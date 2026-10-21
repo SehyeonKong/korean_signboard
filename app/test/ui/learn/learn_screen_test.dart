@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan_core/ganpan_core.dart';
+
+import '../../../../packages/ganpan_core/test/fakes/fakes.dart';
+import '../../support/test_app.dart';
+
+Future<void> _settle(WidgetTester t) async {
+  await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+  await t.pump(const Duration(milliseconds: 400));
+  await t.pump(const Duration(milliseconds: 400));
+}
+
+/// 한솥(음성 있음) → 파리바게뜨 → 분식(음성·사진 없음) 순서로 나오는 작은 사전.
+const _ids = ['hansot', 'parisbaguette', 'hotteok', 'bunsik'];
+
+void main() {
+  testWidgets('뒷면이 보이면 팩 음성 자동 재생, 문장 버튼은 문장 음성 (AC-31)', (t) async {
+    final player = RecordingPlayer();
+    await t.pumpWidget(testApp(overrides: testOverrides(player: player, only: _ids)));
+    await _settle(t);
+    expect(find.text('What kind of place is this?'), findsWidgets);
+
+    await t.tap(find.byKey(const ValueKey('swipe-card')));
+    await _settle(t);
+    expect(find.text('Lunch box shop'), findsOneWidget);
+    expect(player.played, [const FileClip('assets/pack/audio/hansot_kw.m4a')]);
+
+    await t.tap(find.bySemanticsLabel('Play sentence'));
+    await _settle(t);
+    expect(player.played.last, const FileClip('assets/pack/audio/hansot_ko.m4a'));
+  });
+
+  testWidgets('Got it → 기록 1건, 다음 카드. Again → 뒤집히고 넘어가지 않음', (t) async {
+    final study = InMemoryStudyRepository();
+    await t.pumpWidget(testApp(overrides: testOverrides(study: study, only: _ids)));
+    await _settle(t);
+
+    await t.tap(find.text('Got it'));
+    await _settle(t);
+    expect((await t.runAsync(() => study.logs('hansot')))!.single.rating, Rating.good);
+
+    await t.tap(find.text('Again'));
+    await _settle(t);
+    expect(find.text('Bakery chain'), findsOneWidget); // 파리바게뜨 뒷면
+    expect((await t.runAsync(() => study.logs('parisbaguette')))!.single.rating, Rating.again);
+  });
+
+  testWidgets('팩 음성이 없고 기기 한국어 음성도 없으면 설치 안내 (AC-33)', (t) async {
+    final tts = RecordingTts()..korean = false;
+    final player = RecordingPlayer();
+    await t.pumpWidget(testApp(overrides: testOverrides(player: player, tts: tts, only: _ids)));
+    await _settle(t);
+    // 음성 없는 분식(사진도 없어 앞면에 키워드가 보임)이 나올 때까지 넘긴다
+    Finder onTop(String text) => find.descendant(of: find.byKey(const ValueKey('swipe-card')), matching: find.text(text));
+    for (var i = 0; i < 12 && onTop('분식').evaluate().isEmpty; i++) {
+      await t.tap(find.text('Got it'));
+      await _settle(t);
+    }
+    await t.tap(find.byKey(const ValueKey('swipe-card')));
+    await _settle(t);
+    expect(onTop('분식'), findsOneWidget);
+    expect(find.textContaining('No Korean voice'), findsOneWidget);
+  });
+}

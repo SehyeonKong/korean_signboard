@@ -1,0 +1,87 @@
+import '../common/json_read.dart';
+
+enum ImageSource { cc, own, user }
+
+/// 0~1로 정규화한 사각형(사진에서 키워드 위치).
+final class NormRect {
+  const NormRect({required this.x, required this.y, required this.w, required this.h});
+
+  factory NormRect.fromJson(Map<String, Object?> json) {
+    final j = JsonRead(json);
+    final r = NormRect(
+      x: j.req<num>('x').toDouble(),
+      y: j.req<num>('y').toDouble(),
+      w: j.req<num>('w').toDouble(),
+      h: j.req<num>('h').toDouble(),
+    );
+    const eps = 1e-9;
+    if (r.x < 0 || r.y < 0 || r.w <= 0 || r.h <= 0 || r.x + r.w > 1 + eps || r.y + r.h > 1 + eps) {
+      throw FormatException('keywordBox는 0~1 안에 있어야 한다', json);
+    }
+    return r;
+  }
+
+  final double x;
+  final double y;
+  final double w;
+  final double h;
+
+  Map<String, Object?> toJson() => {'x': x, 'y': y, 'w': w, 'h': h};
+
+  @override
+  bool operator ==(Object other) => other is NormRect && other.x == x && other.y == y && other.w == w && other.h == h;
+
+  @override
+  int get hashCode => Object.hash(x, y, w, h);
+}
+
+/// PRD 7.2. 사용자 사진은 source = user이고 license·author·sourceUrl이 없다.
+final class ImageAsset {
+  const ImageAsset({
+    required this.id,
+    required this.source,
+    this.license,
+    this.author,
+    this.sourceUrl,
+    this.attribution,
+    this.keywordBox,
+    required this.path,
+  });
+
+  factory ImageAsset.fromJson(Map<String, Object?> json) {
+    final j = JsonRead(json);
+    final box = j.optObj('keywordBox');
+    return ImageAsset(
+      id: j.req('id'),
+      source: j.enumOf('source', ImageSource.values),
+      license: j.opt('license'),
+      author: j.opt('author'),
+      sourceUrl: j.opt('sourceUrl'),
+      attribution: j.opt('attribution'),
+      keywordBox: box == null ? null : NormRect.fromJson(box),
+      path: j.req('path'),
+    );
+  }
+
+  final String id;
+  final ImageSource source;
+  final String? license;
+  final String? author;
+  final String? sourceUrl;
+  final String? attribution;
+  final NormRect? keywordBox;
+
+  /// 팩 상대 경로 또는 앱 내부 경로.
+  final String path;
+
+  Map<String, Object?> toJson() => {
+        'id': id,
+        'source': source.name,
+        'license': license,
+        'author': author,
+        'sourceUrl': sourceUrl,
+        'attribution': attribution,
+        'keywordBox': keywordBox?.toJson(),
+        'path': path,
+      };
+}

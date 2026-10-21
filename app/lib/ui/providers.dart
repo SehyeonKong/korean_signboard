@@ -2,13 +2,138 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
-/// 포트·유스케이스 프로바이더. 기본값은 throw이고 실제 구현은 bootstrap.dart에서 주입한다
-/// (테스트에서는 가짜로 덮어쓴다).
-final clockProvider = Provider<Clock>((ref) => throw UnimplementedError('bootstrap에서 주입'));
-final idGeneratorProvider =
-    Provider<IdGenerator>((ref) => throw UnimplementedError('bootstrap에서 주입'));
-final randomSourceProvider =
-    Provider<RandomSource>((ref) => throw UnimplementedError('bootstrap에서 주입'));
+/// 포트 프로바이더. 기본값은 throw이고 실제 구현은 bootstrap.dart에서 주입한다
+/// (테스트에서는 가짜로 덮어쓴다). UI는 어댑터를 직접 import하지 않는다.
+Never _inject(String name) => throw UnimplementedError('$name: bootstrap에서 주입');
 
-/// 화면 테마(설계서 7.7). D23에 SettingsRepository의 Settings.themeMode로 바꾼다.
-final themeModeProvider = Provider<ThemeMode>((ref) => ThemeMode.system);
+final clockProvider = Provider<Clock>((ref) => _inject('Clock'));
+final idGeneratorProvider = Provider<IdGenerator>((ref) => _inject('IdGenerator'));
+final randomSourceProvider = Provider<RandomSource>((ref) => _inject('RandomSource'));
+final studyRepositoryProvider = Provider<StudyRepository>((ref) => _inject('StudyRepository'));
+final dictionaryProvider = Provider<DictionaryRepository>((ref) => _inject('DictionaryRepository'));
+final settingsRepositoryProvider = Provider<SettingsRepository>((ref) => _inject('SettingsRepository'));
+final reviewSchedulerProvider = Provider<ReviewScheduler>((ref) => _inject('ReviewScheduler'));
+
+/// 팩 상대 경로(사진·음성) → 화면에서 쓸 위치(asset 키 또는 파일 경로).
+final packLocatorProvider = Provider<String Function(String packPath)>((ref) => _inject('packLocator'));
+
+/// 팩 안의 텍스트 파일(정거장 그림 SVG 등). 없으면 null.
+final packTextProvider = Provider<Future<String?> Function(String packPath)>((ref) => _inject('packText'));
+
+final speechSourceProvider = Provider<SpeechSource>((ref) => _inject('SpeechSource'));
+final audioPlayerProvider = Provider<AudioPlayer>((ref) => _inject('AudioPlayer'));
+final deviceTtsProvider = Provider<DeviceTts>((ref) => _inject('DeviceTts'));
+
+// ---- 유스케이스(포트로 조립) ----
+
+/// 음성은 앱 전체에서 한 인스턴스(요청 토큰을 공유해야 이전 소리가 멈춘다).
+final speakTextProvider = Provider((ref) => SpeakText(
+      pack: ref.watch(speechSourceProvider),
+      player: ref.watch(audioPlayerProvider),
+      tts: ref.watch(deviceTtsProvider),
+      settings: ref.watch(settingsRepositoryProvider),
+    ));
+
+
+final startRoundProvider = Provider((ref) => StartRound(
+      study: ref.watch(studyRepositoryProvider),
+      dictionary: ref.watch(dictionaryProvider),
+      settings: ref.watch(settingsRepositoryProvider),
+      clock: ref.watch(clockProvider),
+      ids: ref.watch(idGeneratorProvider),
+    ));
+
+final gradeCardProvider = Provider((ref) => GradeCard(
+      study: ref.watch(studyRepositoryProvider),
+      scheduler: ref.watch(reviewSchedulerProvider),
+      clock: ref.watch(clockProvider),
+      ids: ref.watch(idGeneratorProvider),
+      random: ref.watch(randomSourceProvider),
+    ));
+
+final undoLastGradeProvider = Provider((ref) => UndoLastGrade(
+      study: ref.watch(studyRepositoryProvider),
+      scheduler: ref.watch(reviewSchedulerProvider),
+    ));
+
+final toggleFavoriteProvider = Provider((ref) => ToggleFavorite(
+      study: ref.watch(studyRepositoryProvider),
+      clock: ref.watch(clockProvider),
+    ));
+
+final applyVisitExperienceProvider = Provider((ref) => ApplyVisitExperience(
+      study: ref.watch(studyRepositoryProvider),
+      dictionary: ref.watch(dictionaryProvider),
+      scheduler: ref.watch(reviewSchedulerProvider),
+      clock: ref.watch(clockProvider),
+    ));
+
+final completeOnboardingProvider = Provider((ref) => CompleteOnboarding(
+      study: ref.watch(studyRepositoryProvider),
+      applyVisit: ref.watch(applyVisitExperienceProvider),
+      clock: ref.watch(clockProvider),
+    ));
+
+final finishRoundProvider = Provider((ref) => FinishRound(
+      study: ref.watch(studyRepositoryProvider),
+      dictionary: ref.watch(dictionaryProvider),
+      clock: ref.watch(clockProvider),
+    ));
+
+final retryRoundProvider = Provider((ref) => RetryRound(
+      study: ref.watch(studyRepositoryProvider),
+      clock: ref.watch(clockProvider),
+      ids: ref.watch(idGeneratorProvider),
+    ));
+
+final nextFlightProvider = Provider((ref) => NextFlight(
+      study: ref.watch(studyRepositoryProvider),
+      dictionary: ref.watch(dictionaryProvider),
+    ));
+
+final getRouteMapProvider = Provider((ref) => GetRouteMap(
+      study: ref.watch(studyRepositoryProvider),
+      dictionary: ref.watch(dictionaryProvider),
+    ));
+
+final chooseStopProvider = Provider((ref) => ChooseStop(
+      study: ref.watch(studyRepositoryProvider),
+      dictionary: ref.watch(dictionaryProvider),
+      clock: ref.watch(clockProvider),
+    ));
+
+final setVisitExperienceProvider = Provider((ref) => SetVisitExperience(
+      study: ref.watch(studyRepositoryProvider),
+      applyVisit: ref.watch(applyVisitExperienceProvider),
+    ));
+
+/// 첫 실행 안내 완료 시각과 방문 경험.
+final profileProvider = FutureProvider.autoDispose((ref) => ref.watch(studyRepositoryProvider).profile());
+
+/// 활성 팩의 카테고리(학습 범위 시트·덱 칩).
+final categoriesProvider = FutureProvider((ref) => ref.watch(dictionaryProvider).categories());
+
+// ---- 설정 ----
+
+/// 저장된 설정. 바꾸면 [SettingsController.save]로 저장하고 다시 읽는다.
+final settingsProvider = AsyncNotifierProvider<SettingsController, Settings>(SettingsController.new);
+
+class SettingsController extends AsyncNotifier<Settings> {
+  @override
+  Future<Settings> build() => ref.watch(settingsRepositoryProvider).load();
+
+  Future<void> save(Settings s) async {
+    await ref.read(settingsRepositoryProvider).save(s);
+    state = AsyncData(s);
+  }
+}
+
+/// 화면 테마(설계서 7.7): Settings.themeMode → MaterialApp.themeMode.
+final themeModeProvider = Provider<ThemeMode>((ref) {
+  final mode = ref.watch(settingsProvider).value?.themeMode ?? AppThemeMode.system;
+  return switch (mode) {
+    AppThemeMode.system => ThemeMode.system,
+    AppThemeMode.light => ThemeMode.light,
+    AppThemeMode.dark => ThemeMode.dark,
+  };
+});

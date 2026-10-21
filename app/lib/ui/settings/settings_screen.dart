@@ -1,12 +1,153 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ganpan_core/ganpan_core.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../common/placeholder_screen.dart';
+import '../common/chips.dart';
+import '../common/paper.dart';
+import '../common/tokens.dart';
+import '../common/typography.dart';
+import '../providers.dart';
 
-class SettingsScreen extends StatelessWidget {
+/// 설정(PRD FR-SET-01). M1: 화면 테마, 방문 경험, 자동 재생. 나머지 항목은 해당 단계에서 더한다.
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      PlaceholderScreen(title: AppLocalizations.of(context).tabSettings);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
+    final l = AppLocalizations.of(context);
+    final settings = ref.watch(settingsProvider).value;
+    final profile = ref.watch(profileProvider).value;
+    if (settings == null) return const Scaffold(body: SizedBox.expand());
+
+    Future<void> save(Settings s) => ref.read(settingsProvider.notifier).save(s);
+    Future<void> setVisit(VisitExperience v) async {
+      final n = await ref.read(setVisitExperienceProvider)(v);
+      ref.invalidate(profileProvider);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(n > 0 ? l.visitKnown(n) : l.visitSaved)));
+      }
+    }
+
+    return Scaffold(
+      body: GroundBackground(
+        child: SafeArea(
+          child: ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 24), children: [
+            Text(l.tabSettings, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: t.gInk)),
+            const SizedBox(height: 12),
+            _Panel(no: 1, title: l.tabSettings, children: [
+              _Row(
+                title: l.theme,
+                desc: l.themeD,
+                child: Wrap(spacing: 8, runSpacing: 8, children: [
+                  for (final (m, label) in [
+                    (AppThemeMode.light, l.th_light),
+                    (AppThemeMode.dark, l.th_dark),
+                    (AppThemeMode.system, l.th_system),
+                  ])
+                    GChip(
+                      label: label,
+                      selected: settings.themeMode == m,
+                      onTap: () => save(settings.copyWith(themeMode: m)),
+                    ),
+                ]),
+              ),
+              _Row(
+                title: l.visitQ2,
+                desc: l.visitD2,
+                child: Wrap(spacing: 8, runSpacing: 8, children: [
+                  for (final (v, label) in [
+                    (VisitExperience.first, l.vs_first),
+                    (VisitExperience.once, l.vs_once),
+                    (VisitExperience.repeat, l.vs_repeat),
+                  ])
+                    GChip(
+                      label: label,
+                      selected: (profile?.effectiveVisit ?? VisitExperience.once) == v,
+                      onTap: () => setVisit(v),
+                    ),
+                ]),
+              ),
+              _Row(
+                title: l.autoSpeak,
+                desc: l.autoSpeakD,
+                trailing: Switch(
+                  value: settings.autoPlay,
+                  activeTrackColor: t.accent,
+                  onChanged: (v) => save(settings.copyWith(autoPlay: v)),
+                ),
+              ),
+            ]),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// 여권 페이지 패널(위에 남색 띠와 번호).
+class _Panel extends StatelessWidget {
+  const _Panel({required this.no, required this.title, required this.children});
+
+  final int no;
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return DecoratedBox(
+      decoration: BoxDecoration(color: t.paper, borderRadius: BorderRadius.circular(18), boxShadow: paperShadowSm),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Container(
+            height: 34,
+            color: t.band,
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: Row(children: [
+              Text(title.toUpperCase(), style: GFonts.label(Colors.white)),
+              const Spacer(),
+              Text('NO. ${no.toString().padLeft(2, '0')}', style: GFonts.label(t.gold)),
+            ]),
+          ),
+          for (final (i, c) in children.indexed) ...[
+            if (i > 0) Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: DashedLine(color: t.line)),
+            c,
+          ],
+        ]),
+      ),
+    );
+  }
+}
+
+class _Row extends StatelessWidget {
+  const _Row({required this.title, required this.desc, this.child, this.trailing});
+
+  final String title;
+  final String desc;
+  final Widget? child;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: t.ink)),
+              const SizedBox(height: 2),
+              Text(desc, style: TextStyle(fontSize: 12.5, color: t.inkSoft)),
+            ]),
+          ),
+          ?trailing,
+        ]),
+        if (child != null) ...[const SizedBox(height: 10), child!],
+      ]),
+    );
+  }
 }

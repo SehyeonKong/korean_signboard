@@ -1,0 +1,372 @@
+# 여행 노선(PRD 7.1a, FR-ROUTE-10). 빌드가 팩의 stops.json으로 만든다.
+# order는 100 간격. 기존 정거장 사이에 넣으려면 중간 값(예: 550)을 쓴다. id는 한 번 정하면 바꾸지 않는다.
+regions:
+  - { id: incheon, order: 100, name: { en: "Incheon", zh-Hans: "仁川" } }
+  - { id: seoul, order: 200, name: { en: "Seoul", zh-Hans: "首尔" } }
+  - { id: gyeonggi, order: 300, name: { en: "Gyeonggi", zh-Hans: "京畿" } }
+  - { id: gangwon, order: 400, name: { en: "Gangwon", zh-Hans: "江原" } }
+  - { id: inland, order: 500, name: { en: "Andong · Jeonju · Gyeongju", zh-Hans: "安东 · 全州 · 庆州" } }
+  - { id: busan, order: 600, name: { en: "Busan", zh-Hans: "釜山" } }
+  - { id: south, order: 700, name: { en: "South coast", zh-Hans: "南海岸" } }
+  - { id: jeju, order: 800, name: { en: "Jeju", zh-Hans: "济州" } }
+stops:
+  - id: incheon
+    order: 100
+    region: incheon
+    name: { ko: "인천공항", en: "Incheon Airport", zh-Hans: "仁川机场" }
+    tag: { en: "Korea's front door", zh-Hans: "韩国的大门" }
+    blurb: { en: "Korea's main gateway. The airport train reaches Seoul Station in under an hour.", zh-Hans: "韩国的主要门户。坐机场快线不到一小时就到首尔站。" }
+    city: { en: "Incheon", zh-Hans: "仁川" }
+    illustration: stops/incheon.svg
+    addedInPack: 1
+  - id: chinatown
+    order: 200
+    region: incheon
+    name: { ko: "인천 차이나타운", en: "Incheon Chinatown", zh-Hans: "仁川中华街" }
+    tag: { en: "Birthplace of jjajangmyeon", zh-Hans: "炸酱面的发源地" }
+    blurb: { en: "The birthplace of jjajangmyeon (black-bean noodles). There is even a museum for it.", zh-Hans: "韩式炸酱面的发源地，这里还有一座炸酱面博物馆。" }
+    city: { en: "Incheon", zh-Hans: "仁川" }
+    illustration: stops/chinatown.svg
+    addedInPack: 1
+  - id: myeongdong
+    order: 300
+    region: seoul
+    name: { ko: "명동", en: "Myeong-dong", zh-Hans: "明洞" }
+    tag: { en: "Shopping & street food", zh-Hans: "购物与街头小吃" }
+    blurb: { en: "Myeongdong Cathedral (1898) watches over the shopping lanes. Food stalls light up every evening.", zh-Hans: "明洞圣堂（1898年）守望着购物街，每到晚上小吃摊就亮起来。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/myeongdong.svg
+    addedInPack: 1
+  - id: namdaemun
+    order: 400
+    region: seoul
+    name: { ko: "남대문시장", en: "Namdaemun Market", zh-Hans: "南大门市场" }
+    tag: { en: "Old market by the great gate", zh-Hans: "古城门旁的老市场" }
+    blurb: { en: "One of Korea's oldest markets, right next to Sungnyemun Gate.", zh-Hans: "韩国历史最悠久的市场之一，紧挨着崇礼门。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/namdaemun.svg
+    addedInPack: 1
+  - id: gyeongbokgung
+    order: 500
+    region: seoul
+    name: { ko: "경복궁", en: "Gyeongbokgung", zh-Hans: "景福宫" }
+    tag: { en: "Joseon's main royal palace", zh-Hans: "朝鲜王朝正宫" }
+    blurb: { en: "Built in 1395. Wear a hanbok and you get in free!", zh-Hans: "建于1395年。穿韩服可以免费入场！" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/gyeongbokgung.svg
+    addedInPack: 1
+  - id: bukchon
+    order: 600
+    region: seoul
+    name: { ko: "북촌 한옥마을", en: "Bukchon Hanok Village", zh-Hans: "北村韩屋村" }
+    tag: { en: "Hanok houses on the hill", zh-Hans: "山坡上的韩屋" }
+    blurb: { en: "Hundreds of hanok homes on a hillside. People live here, so keep it quiet.", zh-Hans: "山坡上有几百座韩屋。这里有人居住，请小声参观。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/bukchon.svg
+    addedInPack: 1
+  - id: insadong
+    order: 700
+    region: seoul
+    name: { ko: "인사동", en: "Insa-dong", zh-Hans: "仁寺洞" }
+    tag: { en: "Tea houses & crafts", zh-Hans: "茶馆与传统工艺" }
+    blurb: { en: "Galleries, tea houses and traditional crafts. Walk up the spiral Ssamziegil.", zh-Hans: "画廊、茶馆和传统工艺品，别错过螺旋形的Ssamziegil。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/insadong.svg
+    addedInPack: 1
+  - id: changdeokgung
+    order: 800
+    region: seoul
+    name: { ko: "창덕궁", en: "Changdeokgung", zh-Hans: "昌德宫" }
+    tag: { en: "Palace with a secret garden", zh-Hans: "有秘苑的宫殿" }
+    blurb: { en: "A UNESCO palace with the Huwon Secret Garden, seen on guided tours.", zh-Hans: "世界文化遗产宫殿，后苑（秘苑）需跟随导览参观。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/changdeokgung.svg
+    addedInPack: 1
+  - id: gwangjang
+    order: 900
+    region: seoul
+    name: { ko: "광장시장", en: "Gwangjang Market", zh-Hans: "广藏市场" }
+    tag: { en: "Street-food market since 1905", zh-Hans: "1905年开业的小吃市场" }
+    blurb: { en: "Open since 1905. Try bindaetteok (mung-bean pancakes) and mayak gimbap.", zh-Hans: "1905年开业。尝尝绿豆煎饼和\"麻药\"紫菜包饭。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/gwangjang.svg
+    addedInPack: 1
+  - id: ddp
+    order: 1000
+    region: seoul
+    name: { ko: "동대문 DDP", en: "Dongdaemun (DDP)", zh-Hans: "东大门设计广场" }
+    tag: { en: "Silver curves, late-night shopping", zh-Hans: "银色曲线与夜间购物" }
+    blurb: { en: "Zaha Hadid's silver curves. Dongdaemun shopping runs late into the night.", zh-Hans: "扎哈·哈迪德设计的银色曲线建筑，东大门商圈营业到深夜。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/ddp.svg
+    addedInPack: 1
+  - id: ikseon
+    order: 1100
+    region: seoul
+    name: { ko: "익선동", en: "Ikseon-dong", zh-Hans: "益善洞" }
+    tag: { en: "1920s hanok alleys", zh-Hans: "1920年代韩屋胡同" }
+    blurb: { en: "Hanok alleys from the 1920s, now packed with cafés and restaurants.", zh-Hans: "1920年代的韩屋胡同，如今满是咖啡馆和餐厅。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/ikseon.svg
+    addedInPack: 1
+  - id: namsan
+    order: 1200
+    region: seoul
+    name: { ko: "남산타워", en: "N Seoul Tower", zh-Hans: "N首尔塔" }
+    tag: { en: "Seoul's night-view tower", zh-Hans: "首尔夜景塔" }
+    blurb: { en: "Ride the Namsan cable car up for the best night view of Seoul.", zh-Hans: "坐南山缆车上去，看首尔最美的夜景。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/namsan.svg
+    addedInPack: 1
+  - id: itaewon
+    order: 1300
+    region: seoul
+    name: { ko: "이태원", en: "Itaewon", zh-Hans: "梨泰院" }
+    tag: { en: "Seoul's most international street", zh-Hans: "首尔最国际化的街区" }
+    blurb: { en: "Seoul's most international neighborhood, with food from all over the world.", zh-Hans: "首尔最国际化的街区，可以吃到世界各地的美食。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/itaewon.svg
+    addedInPack: 1
+  - id: hongdae
+    order: 1400
+    region: seoul
+    name: { ko: "홍대", en: "Hongdae", zh-Hans: "弘大" }
+    tag: { en: "Indie music & buskers", zh-Hans: "独立音乐与街头表演" }
+    blurb: { en: "Buskers play on the streets almost every night.", zh-Hans: "几乎每天晚上都有街头艺人表演。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/hongdae.svg
+    addedInPack: 1
+  - id: yeonnam
+    order: 1500
+    region: seoul
+    name: { ko: "연남동", en: "Yeonnam-dong", zh-Hans: "延南洞" }
+    tag: { en: "A railway turned into a park", zh-Hans: "铁路改建的公园" }
+    blurb: { en: "The Gyeongui Line Forest Park follows an old railway, lined with cafés.", zh-Hans: "京义线林荫公园沿着旧铁路而建，两边都是咖啡馆。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/yeonnam.svg
+    addedInPack: 1
+  - id: yeouido
+    order: 1600
+    region: seoul
+    name: { ko: "여의도 한강공원", en: "Yeouido Hangang Park", zh-Hans: "汝矣岛汉江公园" }
+    tag: { en: "Picnics by the Han River", zh-Hans: "汉江边野餐" }
+    blurb: { en: "Picnic by the Han River with chimaek (chicken & beer) and convenience-store ramyeon.", zh-Hans: "在汉江边野餐，来份炸鸡啤酒和便利店拉面。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/yeouido.svg
+    addedInPack: 1
+  - id: seongsu
+    order: 1700
+    region: seoul
+    name: { ko: "성수", en: "Seongsu", zh-Hans: "圣水" }
+    tag: { en: "Factories turned cafés", zh-Hans: "旧工厂变咖啡馆" }
+    blurb: { en: "Old factories turned into cafés and pop-up stores.", zh-Hans: "老工厂改成的咖啡馆和快闪店。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/seongsu.svg
+    addedInPack: 1
+  - id: starfield
+    order: 1800
+    region: seoul
+    name: { ko: "별마당도서관", en: "Starfield Library", zh-Hans: "星空图书馆" }
+    tag: { en: "A 13 m wall of books", zh-Hans: "13米高的书墙" }
+    blurb: { en: "A 13-metre-tall wall of books in the middle of the COEX mall.", zh-Hans: "COEX商场中央有一面13米高的书墙。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/starfield.svg
+    addedInPack: 1
+  - id: lotteworld
+    order: 1900
+    region: seoul
+    name: { ko: "롯데월드", en: "Lotte World", zh-Hans: "乐天世界" }
+    tag: { en: "The world's largest indoor theme park", zh-Hans: "世界最大的室内主题乐园" }
+    blurb: { en: "Guinness once named it the largest indoor theme park in the world.", zh-Hans: "曾被吉尼斯认证为世界最大的室内主题乐园。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/lotteworld.svg
+    addedInPack: 1
+  - id: jamsil
+    order: 2000
+    region: seoul
+    name: { ko: "롯데월드타워", en: "Lotte World Tower", zh-Hans: "乐天世界塔" }
+    tag: { en: "Korea's tallest building", zh-Hans: "韩国最高建筑" }
+    blurb: { en: "555 m tall, Korea's tallest building, with a glass-floor deck.", zh-Hans: "高555米，韩国最高建筑，还有玻璃地板观景台。" }
+    city: { en: "Seoul", zh-Hans: "首尔" }
+    illustration: stops/jamsil.svg
+    addedInPack: 1
+  - id: suwon
+    order: 2100
+    region: gyeonggi
+    name: { ko: "수원 화성", en: "Suwon Hwaseong", zh-Hans: "水原华城" }
+    tag: { en: "Fortress walls from 1796", zh-Hans: "1796年建成的城墙" }
+    blurb: { en: "UNESCO fortress walls finished in 1796. Walk the 5.7 km loop.", zh-Hans: "1796年建成的世界遗产城墙，可以沿着5.7公里环线漫步。" }
+    city: { en: "Suwon", zh-Hans: "水原" }
+    illustration: stops/suwon.svg
+    addedInPack: 1
+  - id: everland
+    order: 2200
+    region: gyeonggi
+    name: { ko: "에버랜드", en: "Everland", zh-Hans: "爱宝乐园" }
+    tag: { en: "Korea's biggest theme park", zh-Hans: "韩国最大的主题乐园" }
+    blurb: { en: "Korea's biggest theme park, and home to its giant pandas.", zh-Hans: "韩国最大的主题乐园，还能看到大熊猫。" }
+    city: { en: "Yongin", zh-Hans: "龙仁" }
+    illustration: stops/everland.svg
+    addedInPack: 1
+  - id: dmz
+    order: 2300
+    region: gyeonggi
+    name: { ko: "DMZ 비무장지대", en: "DMZ", zh-Hans: "非军事区" }
+    tag: { en: "Look across to the North", zh-Hans: "远眺北方" }
+    blurb: { en: "Join a tour to an observatory near Paju and look across into North Korea.", zh-Hans: "跟团到坡州附近的瞭望台，可以远眺朝鲜。" }
+    city: { en: "Paju", zh-Hans: "坡州" }
+    illustration: stops/dmz.svg
+    addedInPack: 1
+  - id: nami
+    order: 2400
+    region: gangwon
+    name: { ko: "남이섬", en: "Nami Island", zh-Hans: "南怡岛" }
+    tag: { en: "Tree-lined island paths", zh-Hans: "林荫小岛" }
+    blurb: { en: "Its tree-lined paths became famous through the drama Winter Sonata.", zh-Hans: "因电视剧《冬季恋歌》而出名的林荫小路。" }
+    city: { en: "Chuncheon", zh-Hans: "春川" }
+    illustration: stops/nami.svg
+    addedInPack: 1
+  - id: seorak
+    order: 2500
+    region: gangwon
+    name: { ko: "설악산", en: "Seoraksan", zh-Hans: "雪岳山" }
+    tag: { en: "Mountains & cable car", zh-Hans: "雪山与缆车" }
+    blurb: { en: "A cable car climbs to Gwongeumseong. Famous for its autumn colours.", zh-Hans: "缆车直达权金城，秋天的红叶特别有名。" }
+    city: { en: "Sokcho", zh-Hans: "束草" }
+    illustration: stops/seorak.svg
+    addedInPack: 1
+  - id: gangneung
+    order: 2600
+    region: gangwon
+    name: { ko: "강릉 안목해변", en: "Gangneung Anmok Beach", zh-Hans: "江陵安木海边" }
+    tag: { en: "Coffee street by the sea", zh-Hans: "海边咖啡街" }
+    blurb: { en: "A whole street of cafés facing the East Sea.", zh-Hans: "面朝东海的一整条咖啡街。" }
+    city: { en: "Gangneung", zh-Hans: "江陵" }
+    illustration: stops/gangneung.svg
+    addedInPack: 1
+  - id: andong
+    order: 2700
+    region: inland
+    name: { ko: "안동 하회마을", en: "Andong Hahoe Village", zh-Hans: "安东河回村" }
+    tag: { en: "Joseon village & mask dance", zh-Hans: "朝鲜村落与假面舞" }
+    blurb: { en: "A UNESCO village of Joseon-era clan houses, home of the Hahoe mask dance.", zh-Hans: "保存朝鲜时代宗族村落的世界遗产，也是河回假面舞的故乡。" }
+    city: { en: "Andong", zh-Hans: "安东" }
+    illustration: stops/andong.svg
+    addedInPack: 1
+  - id: jeonju
+    order: 2800
+    region: inland
+    name: { ko: "전주 한옥마을", en: "Jeonju Hanok Village", zh-Hans: "全州韩屋村" }
+    tag: { en: "Bibimbap & hanok village", zh-Hans: "拌饭与韩屋村" }
+    blurb: { en: "Jeonju is famous for bibimbap and its hanok village.", zh-Hans: "全州以拌饭和韩屋村闻名。" }
+    city: { en: "Jeonju", zh-Hans: "全州" }
+    illustration: stops/jeonju.svg
+    addedInPack: 1
+  - id: bulguksa
+    order: 2900
+    region: inland
+    name: { ko: "불국사", en: "Bulguksa", zh-Hans: "佛国寺" }
+    tag: { en: "Silla temple & stone pagodas", zh-Hans: "新罗寺庙与石塔" }
+    blurb: { en: "A UNESCO temple from the Silla kingdom, with the stone pagodas Dabotap and Seokgatap.", zh-Hans: "新罗时代的世界遗产寺庙，有多宝塔和释迦塔两座石塔。" }
+    city: { en: "Gyeongju", zh-Hans: "庆州" }
+    illustration: stops/bulguksa.svg
+    addedInPack: 1
+  - id: gyeongju
+    order: 3000
+    region: inland
+    name: { ko: "첨성대", en: "Cheomseongdae", zh-Hans: "瞻星台" }
+    tag: { en: "One of Asia's oldest observatories", zh-Hans: "亚洲最古老的天文台之一" }
+    blurb: { en: "Built in the 7th century, it is one of Asia's oldest observatories.", zh-Hans: "建于7世纪，是亚洲最古老的天文台之一。" }
+    city: { en: "Gyeongju", zh-Hans: "庆州" }
+    illustration: stops/gyeongju.svg
+    addedInPack: 1
+  - id: haeundae
+    order: 3100
+    region: busan
+    name: { ko: "해운대", en: "Haeundae Beach", zh-Hans: "海云台" }
+    tag: { en: "Busan's most famous beach", zh-Hans: "釜山最有名的海滩" }
+    blurb: { en: "Busan's most famous beach, packed with parasols in summer.", zh-Hans: "釜山最有名的海滩，夏天撑满了遮阳伞。" }
+    city: { en: "Busan", zh-Hans: "釜山" }
+    illustration: stops/haeundae.svg
+    addedInPack: 1
+  - id: gwangalli
+    order: 3200
+    region: busan
+    name: { ko: "광안리", en: "Gwangalli Beach", zh-Hans: "广安里" }
+    tag: { en: "Beach under the lit-up bridge", zh-Hans: "灯光大桥下的海滩" }
+    blurb: { en: "Gwangan Bridge lights up over the sea every night.", zh-Hans: "广安大桥每晚在海上亮起灯光。" }
+    city: { en: "Busan", zh-Hans: "釜山" }
+    illustration: stops/gwangalli.svg
+    addedInPack: 1
+  - id: seomyeon
+    order: 3300
+    region: busan
+    name: { ko: "서면", en: "Seomyeon", zh-Hans: "西面" }
+    tag: { en: "Busan's downtown", zh-Hans: "釜山市中心" }
+    blurb: { en: "Busan's downtown, with a whole alley of dwaeji-gukbap (pork rice soup).", zh-Hans: "釜山市中心，有一整条猪肉汤饭街。" }
+    city: { en: "Busan", zh-Hans: "釜山" }
+    illustration: stops/seomyeon.svg
+    addedInPack: 1
+  - id: gamcheon
+    order: 3400
+    region: busan
+    name: { ko: "감천문화마을", en: "Gamcheon Culture Village", zh-Hans: "甘川文化村" }
+    tag: { en: "Busan's pastel hillside", zh-Hans: "釜山的彩色山坡" }
+    blurb: { en: "A hillside of pastel houses, nicknamed Busan's Machu Picchu.", zh-Hans: "满山坡的彩色房子，被称为\"釜山的马丘比丘\"。" }
+    city: { en: "Busan", zh-Hans: "釜山" }
+    illustration: stops/gamcheon.svg
+    addedInPack: 1
+  - id: jagalchi
+    order: 3500
+    region: busan
+    name: { ko: "자갈치시장", en: "Jagalchi Market", zh-Hans: "札嘎其市场" }
+    tag: { en: "Korea's biggest fish market", zh-Hans: "韩国最大的鱼市" }
+    blurb: { en: "Pick your seafood downstairs and have it cooked upstairs.", zh-Hans: "在楼下挑海鲜，到楼上请人现做。" }
+    city: { en: "Busan", zh-Hans: "釜山" }
+    illustration: stops/jagalchi.svg
+    addedInPack: 1
+  - id: yonggungsa
+    order: 3600
+    region: busan
+    name: { ko: "해동용궁사", en: "Haedong Yonggungsa", zh-Hans: "海东龙宫寺" }
+    tag: { en: "Temple on the seaside rocks", zh-Hans: "海边岩石上的寺庙" }
+    blurb: { en: "A rare temple built right on the rocks by the sea.", zh-Hans: "少见的建在海边岩石上的寺庙。" }
+    city: { en: "Busan", zh-Hans: "釜山" }
+    illustration: stops/yonggungsa.svg
+    addedInPack: 1
+  - id: yeosu
+    order: 3700
+    region: south
+    name: { ko: "여수 밤바다", en: "Yeosu Night Sea", zh-Hans: "丽水夜海" }
+    tag: { en: "Harbor lights at night", zh-Hans: "港口夜景" }
+    blurb: { en: "A hit song, \"Yeosu Night Sea\", made its harbor lights famous.", zh-Hans: "一首《丽水夜海》让这里的港口夜景出了名。" }
+    city: { en: "Yeosu", zh-Hans: "丽水" }
+    illustration: stops/yeosu.svg
+    addedInPack: 1
+  - id: seongsan
+    order: 3800
+    region: jeju
+    name: { ko: "성산일출봉", en: "Seongsan Ilchulbong", zh-Hans: "城山日出峰" }
+    tag: { en: "Sunrise peak", zh-Hans: "日出峰" }
+    blurb: { en: "Climb this volcanic crater for the sunrise. A UNESCO site.", zh-Hans: "爬上这座火山口看日出，是世界自然遗产。" }
+    city: { en: "Jeju", zh-Hans: "济州" }
+    illustration: stops/seongsan.svg
+    addedInPack: 1
+  - id: udo
+    order: 3900
+    region: jeju
+    name: { ko: "우도", en: "Udo Island", zh-Hans: "牛岛" }
+    tag: { en: "Peanut ice cream island", zh-Hans: "花生冰淇淋小岛" }
+    blurb: { en: "A small island famous for peanut ice cream and emerald water.", zh-Hans: "以花生冰淇淋和翡翠色海水闻名的小岛。" }
+    city: { en: "Jeju", zh-Hans: "济州" }
+    illustration: stops/udo.svg
+    addedInPack: 1
+  - id: hallasan
+    order: 4000
+    region: jeju
+    name: { ko: "한라산", en: "Hallasan", zh-Hans: "汉拿山" }
+    tag: { en: "Korea's highest mountain", zh-Hans: "韩国最高的山" }
+    blurb: { en: "Hallasan (1,947 m) is Korea's highest mountain. Try a Jeju tangerine!", zh-Hans: "汉拿山（1947米）是韩国最高的山。一定要尝尝济州橘子！" }
+    city: { en: "Jeju", zh-Hans: "济州" }
+    illustration: stops/hallasan.svg
+    addedInPack: 1

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../l10n/app_localizations.dart';
 import 'camera/camera_screen.dart';
+import 'common/ganpan_icons.dart';
 import 'deck/deck_screen.dart';
 import 'learn/learn_screen.dart';
 import 'settings/settings_screen.dart';
@@ -42,10 +43,13 @@ class _TabShell extends StatelessWidget {
         onDestinationSelected: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: [
-          NavigationDestination(icon: const Icon(Icons.style_outlined), label: l.tabLearn),
-          NavigationDestination(icon: const Icon(Icons.photo_camera_outlined), label: l.tabCamera),
-          NavigationDestination(icon: const Icon(Icons.collections_bookmark_outlined), label: l.tabDeck),
-          NavigationDestination(icon: const Icon(Icons.settings_outlined), label: l.tabSettings),
+          for (final (icon, label) in [
+            (GIcons.learn, l.tabLearn),
+            (GIcons.camera, l.tabCamera),
+            (GIcons.deck, l.tabDeck),
+            (GIcons.settings, l.tabSettings),
+          ])
+            NavigationDestination(icon: GIcon(icon, size: 22), label: label.toUpperCase()),
         ],
       ),
     );

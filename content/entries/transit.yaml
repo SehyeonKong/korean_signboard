@@ -1,13 +1,131 @@
-- id: chulgu
-  keyword: 출구
-  aliases: [출입구]
+# 프로토타입 사전에서 옮김(2026-10-21). zh-Hans는 검수 전이라 unreviewed
+- id: ipgukjang
+  keyword: "입국장"
+  aliases: []
   matchType: category
   category: transit
-  romanization: chulgu
-  sentenceKo: 3번 출구가 어디예요?
+  romanization: "ipgukjang"
+  pronunciation: "입꾹짱"
+  sentenceKo: "입국장에서 만나요."
   translations:
-    en: { label: Exit, meaning: 'Subway exits are numbered, and people meet by number: "Exit 3" is 3번 출구.', sentence: Where is Exit 3? }
-    zh-Hans: { label: 出口, meaning: 地铁出口都有编号，约见面常说“3号出口”。, sentence: 3号出口在哪里？ }
+    en: { label: "Arrivals hall", meaning: "Where you come out after immigration and baggage claim. A common place to meet people.", sentence: "Let's meet in the arrivals hall." }
+    zh-Hans: { label: "入境大厅", meaning: "过海关、取完行李后出来的地方，常用作见面地点。", sentence: "我们在入境大厅见吧。" }
+  images: [img_ipgukjang_1]
+  related: [naganeungot]
+  basic: true
+  reviewStatus: unreviewed
+- id: naganeungot
+  keyword: "나가는 곳"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "naganeun got"
+  pronunciation: "나가는 곧"
+  sentenceKo: "나가는 곳이 어디예요?"
+  translations:
+    en: { label: "Way out", meaning: "Signs pointing to the exit in stations and airports. Follow the yellow 나가는 곳 signs to get outside.", sentence: "Where is the way out?" }
+    zh-Hans: { label: "出口方向", meaning: "车站和机场里指向出口的牌子。跟着黄色的“나가는 곳”走就能出去。", sentence: "出口在哪里？" }
+  images: [img_naganeungot_1]
+  related: [chulgu, garatanun, ipgukjang]
+  basic: true
+  reviewStatus: unreviewed
+- id: chulgu
+  keyword: "출구"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "chulgu"
+  sentenceKo: "3번 출구가 어디예요?"
+  translations:
+    en: { label: "Exit", meaning: "Subway exits are numbered, and people meet by number: \"Exit 3\" is 3번 출구. This sign says 출입구, entrance and exit.", sentence: "Where is Exit 3?" }
+    zh-Hans: { label: "出口", meaning: "地铁出口都有编号，约见面常说“3号出口”。这块牌子写的是출입구（出入口）。", sentence: "3号出口在哪里？" }
+  images: [img_chulgu_1]
+  basic: true
+  reviewStatus: unreviewed
+- id: garatanun
+  keyword: "갈아타는 곳"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "garataneun got"
+  pronunciation: "가라타는 곧"
+  sentenceKo: "2호선 갈아타는 곳이 어디예요?"
+  translations:
+    en: { label: "Transfer", meaning: "Where you change to another subway line. Follow the line's color and number.", sentence: "Where do I transfer to Line 2?" }
+    zh-Hans: { label: "换乘", meaning: "换乘其他地铁线的地方，跟着线路的颜色和号码走。", sentence: "2号线在哪里换乘？" }
+  images: [img_garatanun_1]
+  related: [naganeungot, chulgu]
+  basic: true
+  reviewStatus: unreviewed
+- id: chulbal
+  keyword: "출발"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "chulbal"
+  sentenceKo: "출발 층이 몇 층이에요?"
+  translations:
+    en: { label: "Departures", meaning: "Departures. At the airport this is where you check in and leave Korea.", sentence: "Which floor is departures?" }
+    zh-Hans: { label: "出发", meaning: "出发。在机场是办理值机、离开韩国的地方。", sentence: "出发层在几楼？" }
+  images: [img_chulbal_1]
+  related: [dochak]
+  basic: true
+  reviewStatus: unreviewed
+- id: dochak
+  keyword: "도착"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "dochak"
+  sentenceKo: "몇 시에 도착해요?"
+  translations:
+    en: { label: "Arrivals", meaning: "Arrivals. Boards marked 도착 list incoming flights; the word also means \"to arrive\".", sentence: "What time does it arrive?" }
+    zh-Hans: { label: "到达", meaning: "到达。写着도착的屏幕显示到达航班，这个词也是“到达”的意思。", sentence: "几点到？" }
+  images: [img_dochak_1]
+  related: [chulbal, ipgukjang]
+  basic: true
+  reviewStatus: unreviewed
+# D25 초안(Claude, 2026-10-21): 사진은 실사진 수집(D47) 때 붙인다
+- id: taneungot
+  keyword: "타는 곳"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "taneun got"
+  pronunciation: "타는 곧"
+  sentenceKo: "2호선 타는 곳이 어디예요?"
+  translations:
+    en: { label: "Platform", meaning: "The boarding area for trains and buses. Follow 타는 곳 and the line number to get on.", sentence: "Where is the platform for Line 2?" }
+    zh-Hans: { label: "乘车处", meaning: "乘坐地铁或公交的地方。跟着“타는 곳”和线路号走就能上车。", sentence: "2号线在哪里坐车？" }
   images: []
   basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: jihacheol
+  keyword: "지하철"
+  aliases: ["지하철역"]
+  matchType: category
+  category: transit
+  romanization: "jihacheol"
+  sentenceKo: "지하철역이 어디예요?"
+  translations:
+    en: { label: "Subway", meaning: "The subway. Stations show the line number and color on blue or green signs.", sentence: "Where is the subway station?" }
+    zh-Hans: { label: "地铁", meaning: "地铁。车站标牌上有线路号码和颜色。", sentence: "地铁站在哪里？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: gyotongkadeu
+  keyword: "교통카드 충전"
+  aliases: ["교통카드"]
+  matchType: category
+  category: transit
+  romanization: "gyotong kadeu chungjeon"
+  sentenceKo: "교통카드 충전하고 싶어요."
+  translations:
+    en: { label: "Card top-up", meaning: "Where you add money to a T-money transit card. Machines in stations take cash; convenience stores can do it too.", sentence: "I want to top up my transit card." }
+    zh-Hans: { label: "交通卡充值", meaning: "给T-money交通卡充值的地方。车站的机器收现金，便利店也能充。", sentence: "我想给交通卡充值。" }
+  images: []
+  basic: true
+  source: curated
   reviewStatus: unreviewed

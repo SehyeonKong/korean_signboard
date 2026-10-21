@@ -1,0 +1,94 @@
+# 프로토타입 사전에서 옮김(2026-10-21). zh-Hans는 검수 전이라 unreviewed
+- id: hwanjeon
+  keyword: "환전"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "hwanjeon"
+  sentenceKo: "달러를 원으로 바꿔 주세요."
+  translations:
+    en: { label: "Currency exchange", meaning: "Money exchange. Airport counters are convenient, but rates in the city are usually better.", sentence: "Please change dollars into won." }
+    zh-Hans: { label: "换钱", meaning: "货币兑换。机场方便，但市区的汇率通常更好。", sentence: "请把美元换成韩元。" }
+  images: [img_hwanjeon_1]
+  basic: true
+  reviewStatus: unreviewed
+- id: jjimjilbang
+  keyword: "찜질방"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "jjimjilbang"
+  pronunciation: "찜질빵"
+  sentenceKo: "한 명에 얼마예요?"
+  translations:
+    en: { label: "Korean bathhouse", meaning: "A bathhouse with saunas and heated rooms, and a cheap place to sleep overnight. Signs often add 사우나 (sauna) and 24시 (open 24 hours).", sentence: "How much for one person?" }
+    zh-Hans: { label: "汗蒸房", meaning: "带桑拿和汗蒸室的韩式澡堂，过夜也便宜。招牌上常一起写사우나（桑拿）和24시（24小时营业）。", sentence: "一个人多少钱？" }
+  images: [img_jjimjilbang_1]
+  reviewStatus: unreviewed
+- id: iyongwon
+  keyword: "이용원"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "iyongwon"
+  sentenceKo: "짧게 잘라 주세요."
+  translations:
+    en: { label: "Barbershop", meaning: "An old-style barbershop for men. Newer ones say 바버샵, and a hair salon is 미용실.", sentence: "Please cut it short." }
+    zh-Hans: { label: "理发店", meaning: "传统男士理发店。新式的叫바버샵，美发店叫미용실。", sentence: "请帮我剪短一点。" }
+  images: [img_iyongwon_1]
+  reviewStatus: unreviewed
+# D25 초안(Claude, 2026-10-21): 사진은 실사진 수집(D47) 때 붙인다
+- id: eunhaeng
+  keyword: "은행"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "eunhaeng"
+  pronunciation: "으냉"
+  sentenceKo: "ATM이 어디예요?"
+  translations:
+    en: { label: "Bank", meaning: "Bank. ATMs marked Global or 외국 카드 accept foreign cards.", sentence: "Where is the ATM?" }
+    zh-Hans: { label: "银行", meaning: "银行。标着Global或외국 카드的ATM可以用外国卡。", sentence: "ATM在哪里？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: setakso
+  keyword: "세탁소"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "setakso"
+  pronunciation: "세탁쏘"
+  sentenceKo: "이거 세탁해 주세요."
+  translations:
+    en: { label: "Dry cleaner", meaning: "Dry cleaner. For self-service washing look for 코인빨래방.", sentence: "Please clean this." }
+    zh-Hans: { label: "洗衣店", meaning: "干洗店。自助洗衣请找코인빨래방。", sentence: "请帮我洗这个。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: miyongsil
+  keyword: "미용실"
+  aliases: ["헤어샵"]
+  matchType: category
+  category: services
+  romanization: "miyongsil"
+  sentenceKo: "머리 자르고 싶어요."
+  translations:
+    en: { label: "Hair salon", meaning: "Hair salon. 헤어샵 is a newer word for the same place.", sentence: "I would like a haircut." }
+    zh-Hans: { label: "美发店", meaning: "美发店，헤어샵是同一个意思的新说法。", sentence: "我想剪头发。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: ucheguk
+  keyword: "우체국"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "ucheguk"
+  sentenceKo: "이거 해외로 보내고 싶어요."
+  translations:
+    en: { label: "Post office", meaning: "Post office. You can send parcels abroad here.", sentence: "I want to send this abroad." }
+    zh-Hans: { label: "邮局", meaning: "邮局，可以寄国际包裹。", sentence: "我想把这个寄到国外。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed

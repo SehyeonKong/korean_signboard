@@ -134,6 +134,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming soon'**
   String get comingSoon;
+
+  /// No description provided for @qPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of place is this?'**
+  String get qPlace;
+
+  /// No description provided for @qSign.
+  ///
+  /// In en, this message translates to:
+  /// **'What does this sign mean?'**
+  String get qSign;
+
+  /// No description provided for @tapFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the card to flip'**
+  String get tapFlip;
+
+  /// No description provided for @spotted.
+  ///
+  /// In en, this message translates to:
+  /// **'Spotted on your trip —'**
+  String get spotted;
+
+  /// No description provided for @howSay.
+  ///
+  /// In en, this message translates to:
+  /// **'How to say it'**
+  String get howSay;
+
+  /// No description provided for @said.
+  ///
+  /// In en, this message translates to:
+  /// **'Written {kw}, said [{pr}]'**
+  String said(String kw, String pr);
+
+  /// No description provided for @againBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Again'**
+  String get againBtn;
+
+  /// No description provided for @gotBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get gotBtn;
+
+  /// No description provided for @round.
+  ///
+  /// In en, this message translates to:
+  /// **'Round'**
+  String get round;
+
+  /// No description provided for @toDest.
+  ///
+  /// In en, this message translates to:
+  /// **'To {x}'**
+  String toDest(String x);
+
+  /// No description provided for @say.
+  ///
+  /// In en, this message translates to:
+  /// **'Say it here'**
+  String get say;
+
+  /// No description provided for @photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get photo;
+
+  /// No description provided for @stampGot.
+  ///
+  /// In en, this message translates to:
+  /// **'GOT IT'**
+  String get stampGot;
+
+  /// No description provided for @stampAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'AGAIN'**
+  String get stampAgain;
+
+  /// No description provided for @stampNext.
+  ///
+  /// In en, this message translates to:
+  /// **'NEXT'**
+  String get stampNext;
+
+  /// No description provided for @deviceVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Device voice for now (studio voice coming soon)'**
+  String get deviceVoice;
+
+  /// No description provided for @allCaught.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up for now'**
+  String get allCaught;
+
+  /// No description provided for @routeMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Route map'**
+  String get routeMap;
+
+  /// No description provided for @filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get filter;
+
+  /// No description provided for @doneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice work'**
+  String get doneTitle;
+
+  /// No description provided for @nextFlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Next flight'**
+  String get nextFlight;
+
+  /// No description provided for @retry3.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry for ★★★'**
+  String get retry3;
+
+  /// No description provided for @flyAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly again'**
+  String get flyAgain;
+
+  /// No description provided for @arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get arrived;
+
+  /// No description provided for @stopNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop {n}'**
+  String stopNo(String n);
+
+  /// No description provided for @nextStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stop · {n}'**
+  String nextStop(String n);
+
+  /// No description provided for @cleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared'**
+  String get cleared;
+
+  /// No description provided for @flyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly to {x}'**
+  String flyTo(String x);
+
+  /// No description provided for @continueTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {x}'**
+  String continueTo(String x);
+
+  /// No description provided for @roundSigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {n} · {k} signs'**
+  String roundSigns(String n, int k);
+
+  /// No description provided for @scopeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All cards'**
+  String get scopeAll;
+
+  /// No description provided for @scopeFavs.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get scopeFavs;
+
+  /// No description provided for @scopeStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'My Street'**
+  String get scopeStreet;
+
+  /// No description provided for @scopeEssentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel essentials'**
+  String get scopeEssentials;
+
+  /// No description provided for @byCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get byCategory;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @myRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'My route'**
+  String get myRoute;
+
+  /// No description provided for @tripKick.
+  ///
+  /// In en, this message translates to:
+  /// **'Korea trip · {n} stops'**
+  String tripKick(int n);
+
+  /// No description provided for @nextTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Next flight'**
+  String get nextTag;
+
+  /// No description provided for @arrivedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get arrivedTag;
+
+  /// No description provided for @firstTry.
+  ///
+  /// In en, this message translates to:
+  /// **'right first try'**
+  String get firstTry;
+
+  /// No description provided for @visa.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa'**
+  String get visa;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @favorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get favorite;
+
+  /// No description provided for @playPronunciation.
+  ///
+  /// In en, this message translates to:
+  /// **'Play pronunciation'**
+  String get playPronunciation;
+
+  /// No description provided for @playSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Play sentence'**
+  String get playSentence;
+
+  /// No description provided for @deviceVoiceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Device voice'**
+  String get deviceVoiceShort;
+
+  /// No description provided for @noKoreanVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'No Korean voice on this device. Add one in Android Settings → Text-to-speech.'**
+  String get noKoreanVoice;
+
+  /// No description provided for @tripComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip complete'**
+  String get tripComplete;
+
+  /// No description provided for @tripDoneD.
+  ///
+  /// In en, this message translates to:
+  /// **'All {n} stops · ★ {s}'**
+  String tripDoneD(int n, int s);
+
+  /// No description provided for @freeTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Free travel'**
+  String get freeTravel;
+
+  /// No description provided for @chooseNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your next stop'**
+  String get chooseNext;
+
+  /// No description provided for @freeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any stop on the map to fly there.'**
+  String get freeHint;
+
+  /// No description provided for @chooseStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose any stop'**
+  String get chooseStop;
+
+  /// No description provided for @finishFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish this round first'**
+  String get finishFirst;
+
+  /// No description provided for @newBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get newBadge;
+
+  /// No description provided for @newStops.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} new stops added'**
+  String newStops(int n);
+
+  /// No description provided for @stopShort.
+  ///
+  /// In en, this message translates to:
+  /// **'STOP'**
+  String get stopShort;
+
+  /// No description provided for @lang.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get lang;
+
+  /// No description provided for @visitQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips to Korea'**
+  String get visitQ2;
+
+  /// No description provided for @visitD2.
+  ///
+  /// In en, this message translates to:
+  /// **'Decides which signs come first'**
+  String get visitD2;
+
+  /// No description provided for @theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// No description provided for @themeD.
+  ///
+  /// In en, this message translates to:
+  /// **'Match device follows your phone\'s light or dark setting'**
+  String get themeD;
+
+  /// No description provided for @th_light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get th_light;
+
+  /// No description provided for @th_dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get th_dark;
+
+  /// No description provided for @th_system.
+  ///
+  /// In en, this message translates to:
+  /// **'Match device'**
+  String get th_system;
+
+  /// No description provided for @autoSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Play sound on flip'**
+  String get autoSpeak;
+
+  /// No description provided for @autoSpeakD.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear the word when a card turns over'**
+  String get autoSpeakD;
+
+  /// No description provided for @vs_first.
+  ///
+  /// In en, this message translates to:
+  /// **'First time'**
+  String get vs_first;
+
+  /// No description provided for @vs_once.
+  ///
+  /// In en, this message translates to:
+  /// **'Once before'**
+  String get vs_once;
+
+  /// No description provided for @vs_repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Twice or more'**
+  String get vs_repeat;
+
+  /// No description provided for @visitKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} basic signs marked as known'**
+  String visitKnown(int n);
+
+  /// No description provided for @visitSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies from your next round'**
+  String get visitSaved;
 }
 
 class _AppLocalizationsDelegate

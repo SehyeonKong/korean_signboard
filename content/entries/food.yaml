@@ -1,3 +1,4 @@
+# 프로토타입 사전에서 옮김(2026-10-21). zh-Hans는 검수 전이라 unreviewed
 - id: bunsik
   keyword: 분식
   aliases: [분식집]
@@ -9,4 +10,161 @@
     en: { label: Snack bar, meaning: "Snack bar serving tteokbokki, gimbap and other quick Korean food.", sentence: "One serving of tteokbokki to go, please." }
     zh-Hans: { label: 小吃店, meaning: 小吃店：卖炒年糕、紫菜包饭等简餐。, sentence: 请给我打包一份炒年糕。 }
   images: []
+  reviewStatus: unreviewed
+- id: hotteok
+  keyword: "호떡"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "hotteok"
+  sentenceKo: "호떡 두 개 주세요."
+  translations:
+    en: { label: "Sweet pancake", meaning: "A griddle pancake filled with brown sugar syrup and nuts, sold at snack stalls, mostly in winter.", sentence: "Two hotteok, please." }
+    zh-Hans: { label: "糖饼", meaning: "煎饼里夹着红糖浆和坚果，多在小吃摊卖，冬天最常见。", sentence: "请给我两个糖饼。" }
+  images: [img_hotteok_1]
+  related: [odeng]
+  reviewStatus: unreviewed
+- id: gimbap
+  keyword: "김밥"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "gimbap"
+  sentenceKo: "김밥 한 줄 포장해 주세요."
+  translations:
+    en: { label: "Gimbap shop", meaning: "Seaweed rice rolls. 김밥천국 (\"gimbap heaven\") is a cheap chain open from early to late.", sentence: "One roll of gimbap to go, please." }
+    zh-Hans: { label: "紫菜包饭店", meaning: "紫菜包饭。김밥천국是营业时间很长的平价连锁店。", sentence: "请给我打包一条紫菜包饭。" }
+  images: [img_gimbap_1]
+  reviewStatus: unreviewed
+- id: bakery
+  keyword: "베이커리"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "beikeori"
+  sentenceKo: "이 빵 하나 포장해 주세요."
+  translations:
+    en: { label: "Bakery", meaning: "Bakery. Signs often borrow the English word; the native Korean word is 빵집.", sentence: "One of these to go, please." }
+    zh-Hans: { label: "面包店", meaning: "面包店。招牌常用英语外来词，固有说法是빵집。", sentence: "这个面包请帮我打包一个。" }
+  images: [img_bakery_1]
+  reviewStatus: unreviewed
+- id: sujebi
+  keyword: "수제비"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "sujebi"
+  sentenceKo: "수제비 2인분 주세요."
+  translations:
+    en: { label: "Hand-torn noodle soup", meaning: "Soup with hand-torn dough flakes. 전문 on a sign means the place specializes in it.", sentence: "Sujebi for two, please." }
+    zh-Hans: { label: "面片汤", meaning: "手揪面片汤。招牌上的전문意思是“专门店”。", sentence: "请给我两人份面片汤。" }
+  images: [img_sujebi_1]
+  reviewStatus: unreviewed
+- id: dabang
+  keyword: "다방"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "dabang"
+  sentenceKo: "커피 한 잔 주세요."
+  translations:
+    en: { label: "Old-style café", meaning: "A traditional coffee house from before modern cafés. Today most places say 카페.", sentence: "One coffee, please." }
+    zh-Hans: { label: "茶房", meaning: "现代咖啡店出现以前的老式咖啡馆。现在多叫카페。", sentence: "请给我一杯咖啡。" }
+  images: [img_dabang_1]
+  reviewStatus: unreviewed
+- id: odeng
+  keyword: "오뎅"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "odeng"
+  sentenceKo: "오뎅 하나 주세요."
+  translations:
+    en: { label: "Fish cake", meaning: "Fish cake skewers in hot broth. Also called 어묵.", sentence: "One fish cake, please." }
+    zh-Hans: { label: "鱼糕", meaning: "热汤里的鱼糕串，也叫어묵。", sentence: "请给我一串鱼糕。" }
+  images: [img_odeng_1]
+  related: [hotteok]
+  reviewStatus: unreviewed
+# D25 초안(Claude, 2026-10-21): 사진은 실사진 수집(D47) 때 붙인다
+- id: tteokbokki
+  keyword: "떡볶이"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "tteokbokki"
+  pronunciation: "떡뽀끼"
+  sentenceKo: "떡볶이 1인분 주세요."
+  translations:
+    en: { label: "Spicy rice cakes", meaning: "Chewy rice cakes in a sweet, spicy red sauce. The classic snack-bar dish.", sentence: "One serving of tteokbokki, please." }
+    zh-Hans: { label: "炒年糕", meaning: "甜辣酱汁里的有嚼劲的年糕，小吃店的招牌菜。", sentence: "请给我一份炒年糕。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: gukbap
+  keyword: "국밥"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "gukbap"
+  pronunciation: "국빱"
+  sentenceKo: "국밥 하나 주세요."
+  translations:
+    en: { label: "Rice soup", meaning: "Hot soup with rice in it. Cheap, filling and often open late.", sentence: "One gukbap, please." }
+    zh-Hans: { label: "汤饭", meaning: "加了米饭的热汤，便宜管饱，很多店营业到很晚。", sentence: "请给我一碗汤饭。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: naengmyeon
+  keyword: "냉면"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "naengmyeon"
+  sentenceKo: "물냉면 하나 주세요."
+  translations:
+    en: { label: "Cold noodles", meaning: "Thin buckwheat noodles in icy broth (물냉면) or with spicy sauce (비빔냉면). A summer favorite.", sentence: "One cold noodle soup, please." }
+    zh-Hans: { label: "冷面", meaning: "荞麦细面，有冰汤的물냉면和拌辣酱的비빔냉면，夏天最受欢迎。", sentence: "请给我一碗水冷面。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: samgyeopsal
+  keyword: "삼겹살"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "samgyeopsal"
+  pronunciation: "삼겹쌀"
+  sentenceKo: "삼겹살 2인분 주세요."
+  translations:
+    en: { label: "Pork belly BBQ", meaning: "Grilled pork belly cooked at your table. Usually ordered for two or more people.", sentence: "Pork belly for two, please." }
+    zh-Hans: { label: "五花肉", meaning: "在桌上现烤的五花肉，通常两人份起点。", sentence: "请给我两人份五花肉。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: kape
+  keyword: "카페"
+  aliases: ["커피"]
+  matchType: category
+  category: food
+  romanization: "kape"
+  sentenceKo: "아이스 아메리카노 하나 주세요."
+  translations:
+    en: { label: "Café", meaning: "Café. Korea has cafés on almost every corner; iced Americano is the default order.", sentence: "One iced Americano, please." }
+    zh-Hans: { label: "咖啡店", meaning: "咖啡店。韩国几乎每个街角都有，冰美式是最常点的。", sentence: "请给我一杯冰美式。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: ppangjip
+  keyword: "빵집"
+  aliases: []
+  matchType: category
+  category: food
+  romanization: "ppangjip"
+  pronunciation: "빵찝"
+  sentenceKo: "이 빵 하나 주세요."
+  translations:
+    en: { label: "Bakery", meaning: "The everyday word for a bakery. Signs may also borrow 베이커리.", sentence: "One of these breads, please." }
+    zh-Hans: { label: "面包店", meaning: "面包店的日常说法，招牌上也常写베이커리。", sentence: "请给我一个这个面包。" }
+  images: []
+  source: curated
   reviewStatus: unreviewed

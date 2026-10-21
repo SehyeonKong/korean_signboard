@@ -1,13 +1,139 @@
+# 프로토타입 사전에서 옮김(2026-10-21). zh-Hans는 검수 전이라 unreviewed
 - id: hwajangsil
-  keyword: 화장실
+  keyword: "화장실"
   aliases: []
   matchType: category
   category: info
-  romanization: hwajangsil
-  sentenceKo: 화장실이 어디예요?
+  romanization: "hwajangsil"
+  sentenceKo: "화장실이 어디예요?"
   translations:
-    en: { label: Restroom, meaning: Toilets. In subway stations they are usually near the ticket gates., sentence: Where is the restroom? }
-    zh-Hans: { label: 洗手间, meaning: 洗手间。地铁站里通常在检票口附近。, sentence: 洗手间在哪里？ }
+    en: { label: "Restroom", meaning: "Toilets. In subway stations they are usually near the ticket gates.", sentence: "Where is the restroom?" }
+    zh-Hans: { label: "洗手间", meaning: "洗手间。地铁站里通常在检票口附近。", sentence: "洗手间在哪里？" }
+  images: [img_hwajangsil_1]
+  basic: true
+  reviewStatus: unreviewed
+- id: gwangwang
+  keyword: "관광경찰"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "gwangwang gyeongchal"
+  sentenceKo: "길을 잃었어요. 도와주세요."
+  translations:
+    en: { label: "Tourist police", meaning: "Police for visitors, posted in busy tourist areas. Many speak English, Chinese or Japanese.", sentence: "I'm lost. Please help me." }
+    zh-Hans: { label: "旅游警察", meaning: "在热门旅游区为游客服务的警察，很多会说英语、中文或日语。", sentence: "我迷路了，请帮帮我。" }
+  images: [img_gwangwang_1]
+  basic: true
+  reviewStatus: unreviewed
+# D25 초안(Claude, 2026-10-21): 사진은 실사진 수집(D47) 때 붙인다
+- id: bisanggu
+  keyword: "비상구"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "bisanggu"
+  sentenceKo: "비상구가 어디예요?"
+  translations:
+    en: { label: "Emergency exit", meaning: "Emergency exit. Look for the green running-man sign.", sentence: "Where is the emergency exit?" }
+    zh-Hans: { label: "紧急出口", meaning: "紧急出口。认准绿色的奔跑小人标志。", sentence: "紧急出口在哪里？" }
   images: []
   basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: ipgu
+  keyword: "입구"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "ipgu"
+  pronunciation: "입꾸"
+  sentenceKo: "입구가 어디예요?"
+  translations:
+    en: { label: "Entrance", meaning: "Entrance. The opposite is 출구 (exit).", sentence: "Where is the entrance?" }
+    zh-Hans: { label: "入口", meaning: "入口。相反的是출구（出口）。", sentence: "入口在哪里？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: yeongeopjung
+  keyword: "영업중"
+  aliases: ["영업 중"]
+  matchType: category
+  category: info
+  romanization: "yeongeopjung"
+  pronunciation: "영업쭝"
+  sentenceKo: "지금 영업해요?"
+  translations:
+    en: { label: "Open", meaning: "Shown on doors when a shop is open. 준비중 means getting ready, not open yet.", sentence: "Are you open now?" }
+    zh-Hans: { label: "营业中", meaning: "挂在门上表示正在营业。준비중表示还在准备，没开门。", sentence: "现在营业吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: danggiseyo
+  keyword: "당기세요"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "danggiseyo"
+  sentenceKo: "문을 당기세요."
+  translations:
+    en: { label: "Pull", meaning: "Pull the door. Stuck on most shop doors together with 미세요 (push).", sentence: "Pull the door." }
+    zh-Hans: { label: "拉", meaning: "拉门。大多数店门上和미세요（推）一起贴着。", sentence: "请拉门。" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: miseyo
+  keyword: "미세요"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "miseyo"
+  sentenceKo: "문을 미세요."
+  translations:
+    en: { label: "Push", meaning: "Push the door. The other side usually says 당기세요 (pull).", sentence: "Push the door." }
+    zh-Hans: { label: "推", meaning: "推门。门的另一面通常写着당기세요（拉）。", sentence: "请推门。" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: geumyeon
+  keyword: "금연"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "geumyeon"
+  pronunciation: "그면"
+  sentenceKo: "여기서 담배 피워도 돼요?"
+  translations:
+    en: { label: "No smoking", meaning: "No smoking. Smoking is banned in most indoor places and many streets; look for a 흡연구역 (smoking area).", sentence: "Can I smoke here?" }
+    zh-Hans: { label: "禁烟", meaning: "禁止吸烟。大部分室内和很多街道都禁烟，请找흡연구역（吸烟区）。", sentence: "这里可以抽烟吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: juchajang
+  keyword: "주차장"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "juchajang"
+  sentenceKo: "주차장이 어디예요?"
+  translations:
+    en: { label: "Parking lot", meaning: "Parking lot. Often underground, marked with a big P.", sentence: "Where is the parking lot?" }
+    zh-Hans: { label: "停车场", meaning: "停车场，常在地下，标着大大的P。", sentence: "停车场在哪里？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: elribeiteo
+  keyword: "엘리베이터"
+  aliases: ["승강기"]
+  matchType: category
+  category: info
+  romanization: "ellibeiteo"
+  sentenceKo: "엘리베이터가 어디예요?"
+  translations:
+    en: { label: "Elevator", meaning: "Elevator. Official signs may say 승강기.", sentence: "Where is the elevator?" }
+    zh-Hans: { label: "电梯", meaning: "电梯。正式标牌上也写作승강기。", sentence: "电梯在哪里？" }
+  images: []
+  source: curated
   reviewStatus: unreviewed

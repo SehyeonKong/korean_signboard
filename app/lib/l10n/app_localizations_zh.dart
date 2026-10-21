@@ -25,6 +25,247 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get comingSoon => '即将推出';
+
+  @override
+  String get qPlace => '这是什么地方？';
+
+  @override
+  String get qSign => '这个标志是什么意思？';
+
+  @override
+  String get tapFlip => '点击卡片翻面';
+
+  @override
+  String get spotted => '旅途中看到的 —';
+
+  @override
+  String get howSay => '怎么读';
+
+  @override
+  String said(String kw, String pr) {
+    return '写作$kw，读作[$pr]';
+  }
+
+  @override
+  String get againBtn => '再来';
+
+  @override
+  String get gotBtn => '记住了';
+
+  @override
+  String get round => '轮次';
+
+  @override
+  String toDest(String x) {
+    return '飞往 $x';
+  }
+
+  @override
+  String get say => '在这里这样说';
+
+  @override
+  String get photo => '照片';
+
+  @override
+  String get stampGot => '记住了';
+
+  @override
+  String get stampAgain => '再来';
+
+  @override
+  String get stampNext => '下一张';
+
+  @override
+  String get deviceVoice => '暂用设备语音（专业配音即将上线）';
+
+  @override
+  String get allCaught => '暂时没有新卡片';
+
+  @override
+  String get routeMap => '路线图';
+
+  @override
+  String get filter => '卡片';
+
+  @override
+  String get doneTitle => '做得好';
+
+  @override
+  String get nextFlight => '下一班航班';
+
+  @override
+  String get retry3 => '再飞一次拿★★★';
+
+  @override
+  String get flyAgain => '再飞一次';
+
+  @override
+  String get arrived => '已抵达';
+
+  @override
+  String stopNo(String n) {
+    return '第$n站';
+  }
+
+  @override
+  String nextStop(String n) {
+    return '下一站 · $n';
+  }
+
+  @override
+  String get cleared => '已到达';
+
+  @override
+  String flyTo(String x) {
+    return '飞往$x';
+  }
+
+  @override
+  String continueTo(String x) {
+    return '返回$x';
+  }
+
+  @override
+  String roundSigns(String n, int k) {
+    return '第$n轮 · $k个招牌';
+  }
+
+  @override
+  String get scopeAll => '全部';
+
+  @override
+  String get scopeFavs => '收藏';
+
+  @override
+  String get scopeStreet => '街头卡片';
+
+  @override
+  String get scopeEssentials => '旅行必备';
+
+  @override
+  String get byCategory => '按类别';
+
+  @override
+  String get apply => '应用';
+
+  @override
+  String get myRoute => '我的路线';
+
+  @override
+  String tripKick(int n) {
+    return '韩国之旅 · $n站';
+  }
+
+  @override
+  String get nextTag => '下一班';
+
+  @override
+  String get arrivedTag => '已抵达';
+
+  @override
+  String get firstTry => '一次答对';
+
+  @override
+  String get visa => '签证';
+
+  @override
+  String get undo => '撤销';
+
+  @override
+  String get favorite => '收藏';
+
+  @override
+  String get playPronunciation => '播放读音';
+
+  @override
+  String get playSentence => '播放句子';
+
+  @override
+  String get deviceVoiceShort => '设备语音';
+
+  @override
+  String get noKoreanVoice => '此设备没有韩语语音。请在 Android 设置 → 文字转语音 中添加。';
+
+  @override
+  String get tripComplete => '旅程完成';
+
+  @override
+  String tripDoneD(int n, int s) {
+    return '全部$n站 · ★ $s';
+  }
+
+  @override
+  String get freeTravel => '自由旅行';
+
+  @override
+  String get chooseNext => '选择下一站';
+
+  @override
+  String get freeHint => '点地图上的任意一站就能飞过去。';
+
+  @override
+  String get chooseStop => '选择任意一站';
+
+  @override
+  String get finishFirst => '请先完成这一轮';
+
+  @override
+  String get newBadge => '新';
+
+  @override
+  String newStops(int n) {
+    return '新增$n站';
+  }
+
+  @override
+  String get stopShort => 'STOP';
+
+  @override
+  String get lang => '语言';
+
+  @override
+  String get visitQ2 => '来韩国的次数';
+
+  @override
+  String get visitD2 => '决定先学哪些招牌';
+
+  @override
+  String get theme => '主题';
+
+  @override
+  String get themeD => '“跟随系统”会随手机的浅色/深色设置变化';
+
+  @override
+  String get th_light => '浅色';
+
+  @override
+  String get th_dark => '深色';
+
+  @override
+  String get th_system => '跟随系统';
+
+  @override
+  String get autoSpeak => '翻面时发音';
+
+  @override
+  String get autoSpeakD => '卡片翻过来时朗读韩语';
+
+  @override
+  String get vs_first => '第一次';
+
+  @override
+  String get vs_once => '来过一次';
+
+  @override
+  String get vs_repeat => '两次以上';
+
+  @override
+  String visitKnown(int n) {
+    return '已把$n个基础标志标为认识';
+  }
+
+  @override
+  String get visitSaved => '从下一轮开始生效';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -48,4 +289,245 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get comingSoon => '即将推出';
+
+  @override
+  String get qPlace => '这是什么地方？';
+
+  @override
+  String get qSign => '这个标志是什么意思？';
+
+  @override
+  String get tapFlip => '点击卡片翻面';
+
+  @override
+  String get spotted => '旅途中看到的 —';
+
+  @override
+  String get howSay => '怎么读';
+
+  @override
+  String said(String kw, String pr) {
+    return '写作$kw，读作[$pr]';
+  }
+
+  @override
+  String get againBtn => '再来';
+
+  @override
+  String get gotBtn => '记住了';
+
+  @override
+  String get round => '轮次';
+
+  @override
+  String toDest(String x) {
+    return '飞往 $x';
+  }
+
+  @override
+  String get say => '在这里这样说';
+
+  @override
+  String get photo => '照片';
+
+  @override
+  String get stampGot => '记住了';
+
+  @override
+  String get stampAgain => '再来';
+
+  @override
+  String get stampNext => '下一张';
+
+  @override
+  String get deviceVoice => '暂用设备语音（专业配音即将上线）';
+
+  @override
+  String get allCaught => '暂时没有新卡片';
+
+  @override
+  String get routeMap => '路线图';
+
+  @override
+  String get filter => '卡片';
+
+  @override
+  String get doneTitle => '做得好';
+
+  @override
+  String get nextFlight => '下一班航班';
+
+  @override
+  String get retry3 => '再飞一次拿★★★';
+
+  @override
+  String get flyAgain => '再飞一次';
+
+  @override
+  String get arrived => '已抵达';
+
+  @override
+  String stopNo(String n) {
+    return '第$n站';
+  }
+
+  @override
+  String nextStop(String n) {
+    return '下一站 · $n';
+  }
+
+  @override
+  String get cleared => '已到达';
+
+  @override
+  String flyTo(String x) {
+    return '飞往$x';
+  }
+
+  @override
+  String continueTo(String x) {
+    return '返回$x';
+  }
+
+  @override
+  String roundSigns(String n, int k) {
+    return '第$n轮 · $k个招牌';
+  }
+
+  @override
+  String get scopeAll => '全部';
+
+  @override
+  String get scopeFavs => '收藏';
+
+  @override
+  String get scopeStreet => '街头卡片';
+
+  @override
+  String get scopeEssentials => '旅行必备';
+
+  @override
+  String get byCategory => '按类别';
+
+  @override
+  String get apply => '应用';
+
+  @override
+  String get myRoute => '我的路线';
+
+  @override
+  String tripKick(int n) {
+    return '韩国之旅 · $n站';
+  }
+
+  @override
+  String get nextTag => '下一班';
+
+  @override
+  String get arrivedTag => '已抵达';
+
+  @override
+  String get firstTry => '一次答对';
+
+  @override
+  String get visa => '签证';
+
+  @override
+  String get undo => '撤销';
+
+  @override
+  String get favorite => '收藏';
+
+  @override
+  String get playPronunciation => '播放读音';
+
+  @override
+  String get playSentence => '播放句子';
+
+  @override
+  String get deviceVoiceShort => '设备语音';
+
+  @override
+  String get noKoreanVoice => '此设备没有韩语语音。请在 Android 设置 → 文字转语音 中添加。';
+
+  @override
+  String get tripComplete => '旅程完成';
+
+  @override
+  String tripDoneD(int n, int s) {
+    return '全部$n站 · ★ $s';
+  }
+
+  @override
+  String get freeTravel => '自由旅行';
+
+  @override
+  String get chooseNext => '选择下一站';
+
+  @override
+  String get freeHint => '点地图上的任意一站就能飞过去。';
+
+  @override
+  String get chooseStop => '选择任意一站';
+
+  @override
+  String get finishFirst => '请先完成这一轮';
+
+  @override
+  String get newBadge => '新';
+
+  @override
+  String newStops(int n) {
+    return '新增$n站';
+  }
+
+  @override
+  String get stopShort => 'STOP';
+
+  @override
+  String get lang => '语言';
+
+  @override
+  String get visitQ2 => '来韩国的次数';
+
+  @override
+  String get visitD2 => '决定先学哪些招牌';
+
+  @override
+  String get theme => '主题';
+
+  @override
+  String get themeD => '“跟随系统”会随手机的浅色/深色设置变化';
+
+  @override
+  String get th_light => '浅色';
+
+  @override
+  String get th_dark => '深色';
+
+  @override
+  String get th_system => '跟随系统';
+
+  @override
+  String get autoSpeak => '翻面时发音';
+
+  @override
+  String get autoSpeakD => '卡片翻过来时朗读韩语';
+
+  @override
+  String get vs_first => '第一次';
+
+  @override
+  String get vs_once => '来过一次';
+
+  @override
+  String get vs_repeat => '两次以上';
+
+  @override
+  String visitKnown(int n) {
+    return '已把$n个基础标志标为认识';
+  }
+
+  @override
+  String get visitSaved => '从下一轮开始生效';
 }

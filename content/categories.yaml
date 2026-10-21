@@ -18,13 +18,13 @@
   kind: place
   essential: false
   name: { en: Food, zh-Hans: 餐饮 }
-  color: { light: "#EF7C1C", dark: "#F59A4A" }
+  color: { light: "#E97310", dark: "#F59A4A" } # #EF7C1C는 흰 바탕 대비 2.77 → 3:1 맞춤(AC-61)
 - id: medical
   order: 400
   kind: place
   essential: true
   name: { en: Medical, zh-Hans: 医疗 }
-  color: { light: "#00A5DE", dark: "#3DC0EE" }
+  color: { light: "#009FD6", dark: "#3DC0EE" } # #00A5DE는 대비 2.82 → 3:1 맞춤(AC-61)
 - id: services
   order: 500
   kind: place
