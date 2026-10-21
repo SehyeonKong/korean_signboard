@@ -1,6 +1,7 @@
 /// Ganpan 도메인과 유스케이스 공개 API.
 library;
 
+export 'src/application/ports/review_scheduler.dart';
 export 'src/application/ports/system.dart';
 export 'src/domain/common/locale_pick.dart';
 export 'src/domain/common/rgb.dart';
@@ -12,3 +13,4 @@ export 'src/domain/matching/aho_corasick.dart';
 export 'src/domain/matching/jamo.dart';
 export 'src/domain/matching/normalizer.dart';
 export 'src/domain/matching/sign_matcher.dart';
+export 'src/domain/study/review.dart';
