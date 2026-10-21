@@ -52,3 +52,18 @@ final class CompleteOnboarding {
     if (visit != null) await applyVisit(visit);
   }
 }
+
+/// 설정 → Trips to Korea(FR-ONBOARD-03·05). 답을 저장하고 repeat이면 적용한다. 이미 쌓인 상태는 되돌리지 않는다.
+final class SetVisitExperience {
+  const SetVisitExperience({required this.study, required this.applyVisit});
+
+  final StudyRepository study;
+  final ApplyVisitExperience applyVisit;
+
+  /// '이미 앎'으로 바꾼 카드 수.
+  Future<int> call(VisitExperience visit) async {
+    final p = await study.profile();
+    await study.saveProfile(Profile(visit: visit, onboardedAt: p.onboardedAt));
+    return applyVisit(visit);
+  }
+}

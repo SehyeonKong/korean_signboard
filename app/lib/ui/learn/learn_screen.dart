@@ -12,6 +12,7 @@ import '../route/arrival_view.dart';
 import '../route/route_map_view.dart';
 import '../route/stop_view.dart';
 import 'learn_controller.dart';
+import 'scope_sheet.dart';
 import 'widgets/card_faces.dart';
 import 'widgets/round_ticket.dart';
 import 'widgets/swipe_card_stack.dart';
@@ -118,7 +119,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
         }
       },
       onLanded: controller.landed,
-      onScope: () {},
+      onScope: () => showScopeSheet(context, ref),
     );
   }
 
@@ -139,6 +140,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
             destinationKo: stop?.stop.name['ko'],
             illustration: stop?.svg,
             onRoute: controller.openRoute,
+            onScope: () => showScopeSheet(context, ref),
           );
         }),
         const SizedBox(height: 30),

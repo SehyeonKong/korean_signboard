@@ -52,6 +52,7 @@ final class _World {
   ApplyVisitExperience get applyVisit =>
       ApplyVisitExperience(study: repo, dictionary: dict, scheduler: scheduler, clock: clock);
   CompleteOnboarding get completeOnboarding => CompleteOnboarding(study: repo, applyVisit: applyVisit, clock: clock);
+  SetVisitExperience get setVisit => SetVisitExperience(study: repo, applyVisit: applyVisit);
 }
 
 List<SignEntry> _general(int n, {String prefix = 'g', bool basic = false}) =>
@@ -233,6 +234,15 @@ void main() {
       await w.completeOnboarding(VisitExperience.repeat);
       expect(await w.repo.profile(), Profile(visit: VisitExperience.repeat, onboardedAt: _t0));
       expect(await w.repo.state('b0'), isNotNull);
+    });
+
+    test('설정에서 바꾸기: 답만 바꾸고 안내 완료 시각은 그대로, repeat이면 적용 (FR-ONBOARD-03·05)', () async {
+      final w = _World(entries());
+      await w.repo.saveProfile(Profile(visit: VisitExperience.first, onboardedAt: _t0));
+      expect(await w.setVisit(VisitExperience.repeat), 3); // b0·b1·seen_b(이 테스트에서는 아직 안 봄)
+      expect(await w.repo.profile(), Profile(visit: VisitExperience.repeat, onboardedAt: _t0));
+      expect(await w.setVisit(VisitExperience.once), 0);
+      expect((await w.repo.state('b0'))!.phase, SrsPhase.review); // 되돌리지 않는다
     });
 
     test('CompleteOnboarding: 건너뛰면 답은 null(once로 동작)', () async {

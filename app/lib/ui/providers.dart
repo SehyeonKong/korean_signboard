@@ -102,6 +102,17 @@ final chooseStopProvider = Provider((ref) => ChooseStop(
       clock: ref.watch(clockProvider),
     ));
 
+final setVisitExperienceProvider = Provider((ref) => SetVisitExperience(
+      study: ref.watch(studyRepositoryProvider),
+      applyVisit: ref.watch(applyVisitExperienceProvider),
+    ));
+
+/// 첫 실행 안내 완료 시각과 방문 경험.
+final profileProvider = FutureProvider.autoDispose((ref) => ref.watch(studyRepositoryProvider).profile());
+
+/// 활성 팩의 카테고리(학습 범위 시트·덱 칩).
+final categoriesProvider = FutureProvider((ref) => ref.watch(dictionaryProvider).categories());
+
 // ---- 설정 ----
 
 /// 저장된 설정. 바꾸면 [SettingsController.save]로 저장하고 다시 읽는다.

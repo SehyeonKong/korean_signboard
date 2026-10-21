@@ -219,6 +219,53 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get stopShort => 'STOP';
+
+  @override
+  String get lang => '语言';
+
+  @override
+  String get visitQ2 => '来韩国的次数';
+
+  @override
+  String get visitD2 => '决定先学哪些招牌';
+
+  @override
+  String get theme => '主题';
+
+  @override
+  String get themeD => '“跟随系统”会随手机的浅色/深色设置变化';
+
+  @override
+  String get th_light => '浅色';
+
+  @override
+  String get th_dark => '深色';
+
+  @override
+  String get th_system => '跟随系统';
+
+  @override
+  String get autoSpeak => '翻面时发音';
+
+  @override
+  String get autoSpeakD => '卡片翻过来时朗读韩语';
+
+  @override
+  String get vs_first => '第一次';
+
+  @override
+  String get vs_once => '来过一次';
+
+  @override
+  String get vs_repeat => '两次以上';
+
+  @override
+  String visitKnown(int n) {
+    return '已把$n个基础标志标为认识';
+  }
+
+  @override
+  String get visitSaved => '从下一轮开始生效';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -436,4 +483,51 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get stopShort => 'STOP';
+
+  @override
+  String get lang => '语言';
+
+  @override
+  String get visitQ2 => '来韩国的次数';
+
+  @override
+  String get visitD2 => '决定先学哪些招牌';
+
+  @override
+  String get theme => '主题';
+
+  @override
+  String get themeD => '“跟随系统”会随手机的浅色/深色设置变化';
+
+  @override
+  String get th_light => '浅色';
+
+  @override
+  String get th_dark => '深色';
+
+  @override
+  String get th_system => '跟随系统';
+
+  @override
+  String get autoSpeak => '翻面时发音';
+
+  @override
+  String get autoSpeakD => '卡片翻过来时朗读韩语';
+
+  @override
+  String get vs_first => '第一次';
+
+  @override
+  String get vs_once => '来过一次';
+
+  @override
+  String get vs_repeat => '两次以上';
+
+  @override
+  String visitKnown(int n) {
+    return '已把$n个基础标志标为认识';
+  }
+
+  @override
+  String get visitSaved => '从下一轮开始生效';
 }

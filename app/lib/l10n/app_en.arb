@@ -145,5 +145,27 @@
       }
     }
   },
-  "stopShort": "STOP"
+  "stopShort": "STOP",
+  "lang": "Language",
+  "visitQ2": "Trips to Korea",
+  "visitD2": "Decides which signs come first",
+  "theme": "Theme",
+  "themeD": "Match device follows your phone's light or dark setting",
+  "th_light": "Light",
+  "th_dark": "Dark",
+  "th_system": "Match device",
+  "autoSpeak": "Play sound on flip",
+  "autoSpeakD": "Hear the word when a card turns over",
+  "vs_first": "First time",
+  "vs_once": "Once before",
+  "vs_repeat": "Twice or more",
+  "visitKnown": "{n} basic signs marked as known",
+  "@visitKnown": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "visitSaved": "Applies from your next round"
 }

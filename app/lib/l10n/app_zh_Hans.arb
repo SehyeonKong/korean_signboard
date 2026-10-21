@@ -63,5 +63,20 @@
   "finishFirst": "请先完成这一轮",
   "newBadge": "新",
   "newStops": "新增{n}站",
-  "stopShort": "STOP"
+  "stopShort": "STOP",
+  "lang": "语言",
+  "visitQ2": "来韩国的次数",
+  "visitD2": "决定先学哪些招牌",
+  "theme": "主题",
+  "themeD": "“跟随系统”会随手机的浅色/深色设置变化",
+  "th_light": "浅色",
+  "th_dark": "深色",
+  "th_system": "跟随系统",
+  "autoSpeak": "翻面时发音",
+  "autoSpeakD": "卡片翻过来时朗读韩语",
+  "vs_first": "第一次",
+  "vs_once": "来过一次",
+  "vs_repeat": "两次以上",
+  "visitKnown": "已把{n}个基础标志标为认识",
+  "visitSaved": "从下一轮开始生效"
 }

@@ -220,4 +220,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stopShort => 'STOP';
+
+  @override
+  String get lang => 'Language';
+
+  @override
+  String get visitQ2 => 'Trips to Korea';
+
+  @override
+  String get visitD2 => 'Decides which signs come first';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get themeD =>
+      'Match device follows your phone\'s light or dark setting';
+
+  @override
+  String get th_light => 'Light';
+
+  @override
+  String get th_dark => 'Dark';
+
+  @override
+  String get th_system => 'Match device';
+
+  @override
+  String get autoSpeak => 'Play sound on flip';
+
+  @override
+  String get autoSpeakD => 'Hear the word when a card turns over';
+
+  @override
+  String get vs_first => 'First time';
+
+  @override
+  String get vs_once => 'Once before';
+
+  @override
+  String get vs_repeat => 'Twice or more';
+
+  @override
+  String visitKnown(int n) {
+    return '$n basic signs marked as known';
+  }
+
+  @override
+  String get visitSaved => 'Applies from your next round';
 }

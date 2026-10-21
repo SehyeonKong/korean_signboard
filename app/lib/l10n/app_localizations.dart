@@ -482,6 +482,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'STOP'**
   String get stopShort;
+
+  /// No description provided for @lang.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get lang;
+
+  /// No description provided for @visitQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips to Korea'**
+  String get visitQ2;
+
+  /// No description provided for @visitD2.
+  ///
+  /// In en, this message translates to:
+  /// **'Decides which signs come first'**
+  String get visitD2;
+
+  /// No description provided for @theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// No description provided for @themeD.
+  ///
+  /// In en, this message translates to:
+  /// **'Match device follows your phone\'s light or dark setting'**
+  String get themeD;
+
+  /// No description provided for @th_light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get th_light;
+
+  /// No description provided for @th_dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get th_dark;
+
+  /// No description provided for @th_system.
+  ///
+  /// In en, this message translates to:
+  /// **'Match device'**
+  String get th_system;
+
+  /// No description provided for @autoSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Play sound on flip'**
+  String get autoSpeak;
+
+  /// No description provided for @autoSpeakD.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear the word when a card turns over'**
+  String get autoSpeakD;
+
+  /// No description provided for @vs_first.
+  ///
+  /// In en, this message translates to:
+  /// **'First time'**
+  String get vs_first;
+
+  /// No description provided for @vs_once.
+  ///
+  /// In en, this message translates to:
+  /// **'Once before'**
+  String get vs_once;
+
+  /// No description provided for @vs_repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Twice or more'**
+  String get vs_repeat;
+
+  /// No description provided for @visitKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} basic signs marked as known'**
+  String visitKnown(int n);
+
+  /// No description provided for @visitSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies from your next round'**
+  String get visitSaved;
 }
 
 class _AppLocalizationsDelegate
