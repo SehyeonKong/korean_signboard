@@ -28,6 +28,32 @@ void main() {
     expect(uprightSize(1280, 720, 270), const ImageSize(720, 1280));
   });
 
+  group('toUpright: ML Kit 꼭짓점(회전 전 프레임 좌표) → 똑바로 세운 좌표', () {
+    const raw = ImageSize(1280, 720);
+
+    test('0°는 그대로', () => expect(toUpright((100, 200), raw, 0), (100, 200)));
+
+    test('90°: (x, y) → (H − y, x). 노트8 실측: "한국" 윗변이 y 549→306이면 세운 뒤 왼→오른쪽', () {
+      expect(toUpright((232, 549), raw, 90), (171, 232));
+      expect(toUpright((241, 306), raw, 90), (414, 241));
+    });
+
+    test('180°: (W − x, H − y)', () => expect(toUpright((100, 200), raw, 180), (1180, 520)));
+
+    test('270°: (y, W − x)', () => expect(toUpright((100, 200), raw, 270), (200, 1180)));
+
+    test('네 모서리는 세운 이미지의 네 모서리로 간다', () {
+      for (final r in [0, 90, 180, 270]) {
+        final up = uprightSize(raw.width, raw.height, r);
+        for (final c in [(0, 0), (1280, 0), (1280, 720), (0, 720)]) {
+          final (x, y) = toUpright(c, raw, r);
+          expect(x == 0 || x == up.width, isTrue, reason: 'r=$r $c → x=$x');
+          expect(y == 0 || y == up.height, isTrue, reason: 'r=$r $c → y=$y');
+        }
+      }
+    });
+  });
+
   group('Quad', () {
     test('픽셀 꼭짓점을 똑바로 세운 크기로 나눠 0~1로 만든다', () {
       final q = Quad.fromPixels([(72, 128), (360, 128), (360, 256), (72, 256)], const ImageSize(720, 1280));

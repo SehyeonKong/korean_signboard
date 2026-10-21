@@ -14,3 +14,16 @@ int ocrRotation({required int sensorOrientation, required int deviceRotation, bo
 /// [rotation]만큼 돌려 세운 뒤의 크기. 90°·270°면 가로·세로가 바뀐다.
 ImageSize uprightSize(int width, int height, int rotation) =>
     rotation % 180 == 0 ? ImageSize(width, height) : ImageSize(height, width);
+
+/// ML Kit(Android)이 돌려주는 꼭짓점은 회전 전 프레임([raw]) 좌표다(노트8 실측, D27).
+/// 이를 [rotation]만큼 시계 방향으로 돌려 세운 이미지 좌표로 바꾼다.
+(num, num) toUpright((num, num) p, ImageSize raw, int rotation) {
+  final (x, y) = p;
+  return switch (rotation % 360) {
+    0 => (x, y),
+    90 => (raw.height - y, x),
+    180 => (raw.width - x, raw.height - y),
+    270 => (y, raw.width - x),
+    _ => throw ArgumentError.value(rotation, 'rotation', '90의 배수'),
+  };
+}

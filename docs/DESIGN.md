@@ -542,7 +542,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | 엔진 | `google_mlkit_text_recognition`, `TextRecognizer(script: TextRecognitionScript.korean)` |
 | 카메라 | `camera` 패키지, 후면 카메라, `ResolutionPreset.high`(약 1280×720), `imageFormatGroup: ImageFormatGroup.nv21` |
 | 출력 | `RecognizedText.blocks[].lines[]`를 펼쳐 `RecognizedLine`으로 만든다. `cornerPoints` 4개를 회전 후 크기로 나눠 `Quad`로 정규화 |
-| 회전 | `InputImageRotation`은 센서 방향(`sensorOrientation`)과 기기 방향으로 계산한다. ML Kit가 돌려주는 박스는 똑바로 세운 이미지 기준이다. 정규화할 때 회전 후 크기(90°/270°면 가로와 세로를 바꿈)로 나눈다 |
+| 회전 | `InputImageRotation`은 센서 방향(`sensorOrientation`)과 기기 방향으로 계산한다(core `ocrRotation`). **ML Kit(Android)이 돌려주는 cornerPoints는 회전 전 프레임 좌표다**(노트8 실측 D27: 세로로 든 폰에서 x 0~1280, y 0~720, 가로 글줄이 y축을 따라감). core `toUpright`로 시계 방향 회전(90°: `(x, y) → (H − y, x)`)한 뒤 회전 후 크기(90°/270°면 가로와 세로를 바꿈)로 나눈다 |
 | 백프레셔 | 처리 중 들어온 프레임은 버리고, 처리 시작 간격은 최소 150ms로 둔다(최대 약 6.6회/초). 규칙은 core `FrameGate`, 프레임 구독·인식·연속 실패 집계는 core `RecognizeFrames<F>`(끌 때 진행 중인 OCR이 끝난 뒤 인식기를 닫는다). 앱은 `CameraFeed.frames`(구독하면 이미지 스트림 시작, 끊으면 멈춤)와 `SignTextRecognizer<Object>`를 짝지어 `CameraSession`에서 돌린다 |
 | 마지막 프레임 보관 | 덱 추가 크롭용으로 마지막 처리 프레임의 NV21 바이트와 메타를 1장만 보관한다 |
 | 계측 | 디버그 빌드에서 프레임별 OCR 시간, 번역 시간, 안정→판 표시 시간을 기록한다(NFR-PERF-01·04 측정용) |

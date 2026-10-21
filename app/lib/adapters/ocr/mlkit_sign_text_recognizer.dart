@@ -28,7 +28,8 @@ final class MlKitSignTextRecognizer implements SignTextRecognizer<Object> {
     );
     final sw = Stopwatch()..start();
     final text = await _ocr.processImage(input);
-    // ML Kit 좌표는 똑바로 세운 이미지 기준이라 회전 후 크기로 나눈다.
+    // ML Kit 꼭짓점은 회전 전 프레임 좌표라(노트8 실측) 세운 좌표로 돌린 뒤 회전 후 크기로 나눈다.
+    final raw = ImageSize(image.width, image.height);
     final upright = uprightSize(image.width, image.height, rotation);
     final lines = [
       for (final block in text.blocks)
@@ -36,7 +37,7 @@ final class MlKitSignTextRecognizer implements SignTextRecognizer<Object> {
           if (line.cornerPoints.length == 4)
             RecognizedLine(
               line.text,
-              Quad.fromPixels([for (final p in line.cornerPoints) (p.x, p.y)], upright),
+              Quad.fromPixels([for (final p in line.cornerPoints) toUpright((p.x, p.y), raw, rotation)], upright),
               confidence: line.confidence,
             ),
     ];
