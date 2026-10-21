@@ -2,3 +2,9 @@
 library;
 
 export 'src/application/ports/system.dart';
+export 'src/domain/common/locale_pick.dart';
+export 'src/domain/common/rgb.dart';
+export 'src/domain/dictionary/category.dart';
+export 'src/domain/dictionary/image_asset.dart';
+export 'src/domain/dictionary/sign_entry.dart';
+export 'src/domain/dictionary/translation.dart';
