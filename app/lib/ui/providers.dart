@@ -96,6 +96,12 @@ final getRouteMapProvider = Provider((ref) => GetRouteMap(
       dictionary: ref.watch(dictionaryProvider),
     ));
 
+final chooseStopProvider = Provider((ref) => ChooseStop(
+      study: ref.watch(studyRepositoryProvider),
+      dictionary: ref.watch(dictionaryProvider),
+      clock: ref.watch(clockProvider),
+    ));
+
 // ---- 설정 ----
 
 /// 저장된 설정. 바꾸면 [SettingsController.save]로 저장하고 다시 읽는다.

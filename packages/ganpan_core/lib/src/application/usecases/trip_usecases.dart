@@ -18,6 +18,8 @@ final class FinishResult {
     required this.tripComplete,
     required this.justCompleted,
     required this.trip,
+    required this.starSum,
+    required this.stopCount,
   });
 
   final int firstGood;
@@ -34,6 +36,10 @@ final class FinishResult {
   /// 이 회차로 처음 완주했다(도착 화면 "Trip complete").
   final bool justCompleted;
   final TripProgress trip;
+
+  /// 카탈로그 기준 별 합계와 정거장 수("All 40 stops · ★ 87").
+  final int starSum;
+  final int stopCount;
 }
 
 /// 회차 끝(설계서 5장): 별 계산, 최고 별 저장, 회차 닫기. 정거장은 바꾸지 않는다.
@@ -63,6 +69,8 @@ final class FinishRound {
         tripComplete: after.isComplete,
         justCompleted: !before.isComplete && after.isComplete,
         trip: after,
+        starSum: after.starSum(stops),
+        stopCount: stops.ordered.length,
       );
     });
   }

@@ -8,6 +8,8 @@ import '../common/paper.dart';
 import '../common/tokens.dart';
 import '../common/typography.dart';
 import '../providers.dart';
+import '../route/arrival_view.dart';
+import '../route/route_map_view.dart';
 import '../route/stop_view.dart';
 import 'learn_controller.dart';
 import 'widgets/card_faces.dart';
@@ -68,7 +70,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
     final async = ref.watch(learnControllerProvider);
     return Scaffold(
       body: GroundBackground(
-        skyline: true,
+        skyline: async.value?.view == LearnView.session,
         child: SafeArea(
           bottom: false,
           child: async.when(
@@ -82,12 +84,46 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
   }
 
   Widget _body(BuildContext context, LearnState s) {
-    final t = context.tokens;
-    final l = AppLocalizations.of(context);
-    final round = s.round;
-    if (round == null) {
-      return Center(child: Text(l.allCaught, style: TextStyle(color: t.gMuted, fontSize: 16)));
-    }
+    final controller = ref.read(learnControllerProvider.notifier);
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 250),
+      child: switch (s.view) {
+        LearnView.session => KeyedSubtree(key: const ValueKey('session'), child: _session(context, s)),
+        LearnView.arrive => ArrivalView(
+            key: const ValueKey('arrive'),
+            roundNo: s.round!.no,
+            result: s.arrival!,
+            onRetry: controller.retry,
+            onNext: controller.nextFlight,
+          ),
+        LearnView.route => KeyedSubtree(key: const ValueKey('route'), child: _route(context, s)),
+      },
+    );
+  }
+
+  Widget _route(BuildContext context, LearnState s) {
+    final controller = ref.read(learnControllerProvider.notifier);
+    final map = ref.watch(routeMapProvider(s.routeVersion)).value;
+    final hasNext = ref.watch(hasNextRoundProvider(s.routeVersion)).value ?? false;
+    if (map == null) return const SizedBox.expand();
+    return RouteMapView(
+      map: map,
+      flyFrom: s.flyFrom,
+      hasNextRound: hasNext,
+      onFly: controller.fly,
+      onPick: (id) async {
+        final ok = await controller.chooseStop(id);
+        if (!ok && context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).finishFirst)));
+        }
+      },
+      onLanded: controller.landed,
+      onScope: () {},
+    );
+  }
+
+  Widget _session(BuildContext context, LearnState s) {
+    final round = s.round!;
     final controller = ref.read(learnControllerProvider.notifier);
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
@@ -102,6 +138,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
             destination: stop?.stop.nameFor(tag),
             destinationKo: stop?.stop.name['ko'],
             illustration: stop?.svg,
+            onRoute: controller.openRoute,
           );
         }),
         const SizedBox(height: 30),
@@ -112,8 +149,8 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
               constraints: const BoxConstraints(maxHeight: 452),
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 22),
-                child: s.finished
-                    ? _RoundDone(firstGood: round.firstGood, total: s.total, onNext: controller.restart)
+                child: s.displayedId == null
+                    ? const SizedBox.expand()
                     : SwipeCardStack(
                         cardKey: s.cardKey,
                         entryId: s.displayedId!,
@@ -138,13 +175,12 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
             ),
           ),
         ),
-        if (!s.finished)
-          _Controls(
-            canUndo: s.canUndo,
-            onAgain: _swipe.tapAgain,
-            onUndo: controller.undo,
-            onGood: _swipe.tapGood,
-          ),
+        _Controls(
+          canUndo: s.canUndo,
+          onAgain: _swipe.tapAgain,
+          onUndo: controller.undo,
+          onGood: _swipe.tapGood,
+        ),
       ]),
     );
   }
@@ -270,34 +306,6 @@ class _Controls extends StatelessWidget {
           ),
         ),
       ]),
-    );
-  }
-}
-
-/// 회차 끝(임시). 도착 화면은 D23.
-class _RoundDone extends StatelessWidget {
-  const _RoundDone({required this.firstGood, required this.total, required this.onNext});
-
-  final int firstGood;
-  final int total;
-  final Future<void> Function({bool replaceOpen}) onNext;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final l = AppLocalizations.of(context);
-    return Center(
-      child: Container(
-        padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(color: t.paper, borderRadius: BorderRadius.circular(20), boxShadow: paperShadow),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(l.doneTitle, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: t.ink)),
-          const SizedBox(height: 8),
-          Text('$firstGood / $total ${l.firstTry}', style: TextStyle(color: t.inkSoft)),
-          const SizedBox(height: 16),
-          FilledButton(onPressed: () => onNext(replaceOpen: true), child: Text(l.nextFlight)),
-        ]),
-      ),
     );
   }
 }

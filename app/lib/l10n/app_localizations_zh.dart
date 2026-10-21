@@ -103,12 +103,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get arrived => '已抵达';
 
   @override
-  String stopNo(int n) {
+  String stopNo(String n) {
     return '第$n站';
   }
 
   @override
-  String nextStop(int n) {
+  String nextStop(String n) {
     return '下一站 · $n';
   }
 
@@ -126,7 +126,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String roundSigns(int n, int k) {
+  String roundSigns(String n, int k) {
     return '第$n轮 · $k个招牌';
   }
 
@@ -185,6 +185,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noKoreanVoice => '此设备没有韩语语音。请在 Android 设置 → 文字转语音 中添加。';
+
+  @override
+  String get tripComplete => '旅程完成';
+
+  @override
+  String tripDoneD(int n, int s) {
+    return '全部$n站 · ★ $s';
+  }
+
+  @override
+  String get freeTravel => '自由旅行';
+
+  @override
+  String get chooseNext => '选择下一站';
+
+  @override
+  String get freeHint => '点地图上的任意一站就能飞过去。';
+
+  @override
+  String get chooseStop => '选择任意一站';
+
+  @override
+  String get finishFirst => '请先完成这一轮';
+
+  @override
+  String get newBadge => '新';
+
+  @override
+  String newStops(int n) {
+    return '新增$n站';
+  }
+
+  @override
+  String get stopShort => 'STOP';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -286,12 +320,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get arrived => '已抵达';
 
   @override
-  String stopNo(int n) {
+  String stopNo(String n) {
     return '第$n站';
   }
 
   @override
-  String nextStop(int n) {
+  String nextStop(String n) {
     return '下一站 · $n';
   }
 
@@ -309,7 +343,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
-  String roundSigns(int n, int k) {
+  String roundSigns(String n, int k) {
     return '第$n轮 · $k个招牌';
   }
 
@@ -368,4 +402,38 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get noKoreanVoice => '此设备没有韩语语音。请在 Android 设置 → 文字转语音 中添加。';
+
+  @override
+  String get tripComplete => '旅程完成';
+
+  @override
+  String tripDoneD(int n, int s) {
+    return '全部$n站 · ★ $s';
+  }
+
+  @override
+  String get freeTravel => '自由旅行';
+
+  @override
+  String get chooseNext => '选择下一站';
+
+  @override
+  String get freeHint => '点地图上的任意一站就能飞过去。';
+
+  @override
+  String get chooseStop => '选择任意一站';
+
+  @override
+  String get finishFirst => '请先完成这一轮';
+
+  @override
+  String get newBadge => '新';
+
+  @override
+  String newStops(int n) {
+    return '新增$n站';
+  }
+
+  @override
+  String get stopShort => 'STOP';
 }

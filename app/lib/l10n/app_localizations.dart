@@ -283,13 +283,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Stop {n}'**
-  String stopNo(int n);
+  String stopNo(String n);
 
   /// No description provided for @nextStop.
   ///
   /// In en, this message translates to:
   /// **'Next stop · {n}'**
-  String nextStop(int n);
+  String nextStop(String n);
 
   /// No description provided for @cleared.
   ///
@@ -313,7 +313,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Round {n} · {k} signs'**
-  String roundSigns(int n, int k);
+  String roundSigns(String n, int k);
 
   /// No description provided for @scopeAll.
   ///
@@ -422,6 +422,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Korean voice on this device. Add one in Android Settings → Text-to-speech.'**
   String get noKoreanVoice;
+
+  /// No description provided for @tripComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip complete'**
+  String get tripComplete;
+
+  /// No description provided for @tripDoneD.
+  ///
+  /// In en, this message translates to:
+  /// **'All {n} stops · ★ {s}'**
+  String tripDoneD(int n, int s);
+
+  /// No description provided for @freeTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Free travel'**
+  String get freeTravel;
+
+  /// No description provided for @chooseNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your next stop'**
+  String get chooseNext;
+
+  /// No description provided for @freeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any stop on the map to fly there.'**
+  String get freeHint;
+
+  /// No description provided for @chooseStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose any stop'**
+  String get chooseStop;
+
+  /// No description provided for @finishFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish this round first'**
+  String get finishFirst;
+
+  /// No description provided for @newBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get newBadge;
+
+  /// No description provided for @newStops.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} new stops added'**
+  String newStops(int n);
+
+  /// No description provided for @stopShort.
+  ///
+  /// In en, this message translates to:
+  /// **'STOP'**
+  String get stopShort;
 }
 
 class _AppLocalizationsDelegate

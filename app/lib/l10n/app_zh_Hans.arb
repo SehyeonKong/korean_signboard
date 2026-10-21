@@ -53,5 +53,15 @@
   "playPronunciation": "播放读音",
   "playSentence": "播放句子",
   "deviceVoiceShort": "设备语音",
-  "noKoreanVoice": "此设备没有韩语语音。请在 Android 设置 → 文字转语音 中添加。"
+  "noKoreanVoice": "此设备没有韩语语音。请在 Android 设置 → 文字转语音 中添加。",
+  "tripComplete": "旅程完成",
+  "tripDoneD": "全部{n}站 · ★ {s}",
+  "freeTravel": "自由旅行",
+  "chooseNext": "选择下一站",
+  "freeHint": "点地图上的任意一站就能飞过去。",
+  "chooseStop": "选择任意一站",
+  "finishFirst": "请先完成这一轮",
+  "newBadge": "新",
+  "newStops": "新增{n}站",
+  "stopShort": "STOP"
 }

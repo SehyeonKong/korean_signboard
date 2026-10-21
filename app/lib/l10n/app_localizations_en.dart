@@ -103,12 +103,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arrived => 'Arrived';
 
   @override
-  String stopNo(int n) {
+  String stopNo(String n) {
     return 'Stop $n';
   }
 
   @override
-  String nextStop(int n) {
+  String nextStop(String n) {
     return 'Next stop · $n';
   }
 
@@ -126,7 +126,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String roundSigns(int n, int k) {
+  String roundSigns(String n, int k) {
     return 'Round $n · $k signs';
   }
 
@@ -186,4 +186,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noKoreanVoice =>
       'No Korean voice on this device. Add one in Android Settings → Text-to-speech.';
+
+  @override
+  String get tripComplete => 'Trip complete';
+
+  @override
+  String tripDoneD(int n, int s) {
+    return 'All $n stops · ★ $s';
+  }
+
+  @override
+  String get freeTravel => 'Free travel';
+
+  @override
+  String get chooseNext => 'Choose your next stop';
+
+  @override
+  String get freeHint => 'Tap any stop on the map to fly there.';
+
+  @override
+  String get chooseStop => 'Choose any stop';
+
+  @override
+  String get finishFirst => 'Finish this round first';
+
+  @override
+  String get newBadge => 'NEW';
+
+  @override
+  String newStops(int n) {
+    return '$n new stops added';
+  }
+
+  @override
+  String get stopShort => 'STOP';
 }

@@ -54,7 +54,7 @@
   "@stopNo": {
     "placeholders": {
       "n": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -62,7 +62,7 @@
   "@nextStop": {
     "placeholders": {
       "n": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -87,7 +87,7 @@
   "@roundSigns": {
     "placeholders": {
       "n": {
-        "type": "int"
+        "type": "String"
       },
       "k": {
         "type": "int"
@@ -118,5 +118,32 @@
   "playPronunciation": "Play pronunciation",
   "playSentence": "Play sentence",
   "deviceVoiceShort": "Device voice",
-  "noKoreanVoice": "No Korean voice on this device. Add one in Android Settings → Text-to-speech."
+  "noKoreanVoice": "No Korean voice on this device. Add one in Android Settings → Text-to-speech.",
+  "tripComplete": "Trip complete",
+  "tripDoneD": "All {n} stops · ★ {s}",
+  "@tripDoneD": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "freeTravel": "Free travel",
+  "chooseNext": "Choose your next stop",
+  "freeHint": "Tap any stop on the map to fly there.",
+  "chooseStop": "Choose any stop",
+  "finishFirst": "Finish this round first",
+  "newBadge": "NEW",
+  "newStops": "{n} new stops added",
+  "@newStops": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stopShort": "STOP"
 }
