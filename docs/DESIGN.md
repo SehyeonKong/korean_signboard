@@ -2,15 +2,16 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.4 |
-| 작성일 | 2026-10-07 (v1.4: 2026-10-21) |
-| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.8 |
+| 문서 버전 | v1.5 |
+| 작성일 | 2026-10-07 (v1.5: 2026-10-21) |
+| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.9 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
 | 변경 | v1.3 (2026-10-21): 회차(`Round`, `RoundPlanner`)와 여행 노선(`Trip`, 3.10), 카테고리 6개, 실제 발음·정거장 필드, Learn 화면(회차 티켓·도착·노선도, 7.2), 디자인 E 토큰과 라이트/다크(7.7), 콘텐츠 파이프라인의 정거장 데이터 |
 | 변경 | v1.3.1 (2026-10-21): 화면 테마 설정 `Settings.themeMode`(라이트 / 다크 / 기기 설정에 맞춤) → `MaterialApp.themeMode`(7.6·7.7) |
 | 변경 | v1.3.2 (2026-10-21): 외부 검토 반영 — 카드 뒷면에서 손글씨 메모 제거(7.2), 팩 음성 640클립·약 6.4MB(15.7·15.8), 정거장별 지역 카드 수 규칙 보류(3.7) |
 | 변경 | v1.4 (2026-10-21): 첫 실행 안내와 방문 경험 — `VisitExperience`, RoundPlanner의 기본 표지 규칙(3.3), `ApplyVisitExperience`·`CompleteOnboarding`(5장), 안내 화면(7.6), `basic` 필드 |
+| 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -350,20 +351,41 @@ SimilarSigns.find({MatchResult? match, String raw, String? mtEn, List<ImageRef> 
 
 ### 3.10 여행 노선 (`Trip`, PRD FR-ROUTE, 순수)
 
+정거장은 **콘텐츠 팩 데이터**이고 진행은 **정거장 id**로 저장한다. 그래서 팩 갱신으로 정거장을 추가·삭제·재배치해도 앱 코드와 진행 기록이 깨지지 않는다(PRD FR-ROUTE-10~13).
+
 ```dart
-final class Stop { String id; String region; Map<String,String> name; Map<String,String> tag, blurb, city; String illustration; } // 콘텐츠 팩
-final class TripProgress { int currentStop; int roundNo; int lap; Map<String,int> bestStars; }
+final class Region { String id; int order; Map<String,String> name; }
+final class Stop { String id; int order; String regionId; Map<String,String> name, tag, blurb, city; String? illustration; int addedInPack; }
+final class StopCatalog {            // 활성 팩의 stops.json. 팩이 바뀔 때마다 새로 만든다
+  List<Stop> get ordered;            // order 오름차순(동점이면 id). 표시 번호 = 이 목록의 위치 + 1
+  Stop? byId(String id);
+  Stop? after(int order);            // order가 더 큰 첫 정거장
+}
+final class StopRecord { int bestStars; DateTime? clearedAt; DateTime firstSeenAt; DateTime? visitedAt; }
+final class TripProgress { String currentStopId; int roundNo; DateTime? completedAt; Map<String,StopRecord> records; }
 ```
 
 | 연산 | 규칙 |
 |---|---|
 | `StarRule.of(firstGood, total)` | firstGood == total → 3, firstGood ≥ ceil(total × 0.8) → 2, 그 밖 → 1 |
-| `finishRound(round)` | `bestStars[stopId] = max(기존, 이번 별)`. 정거장은 바꾸지 않는다 |
-| `nextFlight()` | `currentStop = (currentStop + 1) % stops.length`. 0으로 돌아가면 `lap += 1`(2바퀴째 규칙은 O-13 확정 후) |
-| `retry(round)` | 같은 `entryIds`로 새 Round를 만든다(카드 순서는 다시 섞지 않음) |
-| `clearedCount`, `starSum` | 노선도 위쪽 요약 |
+| `finishRound(round)` | `records[stopId].bestStars = max(기존, 이번 별)`, `visitedAt = now`. 정거장은 바꾸지 않는다. 카탈로그의 모든 정거장에 별이 있고 `completedAt`이 비어 있으면 `completedAt = now` |
+| `isComplete(catalog)` | `completedAt != null`. 완주 뒤 새 정거장이 추가돼도 완주는 유지한다(자유 여행 계속) |
+| `nextStop(catalog)` | 완주 전: `order`가 현재보다 큰 정거장 중 별 없는 첫 정거장 → 없으면 처음부터 별 없는 첫 정거장 → 없으면 null(완주). 완주 후: null(사용자가 고름) |
+| `nextFlight(catalog)` | `nextStop`이 있으면 `currentStopId`를 그것으로. null이면 그대로 두고 노선도에서 고르게 한다 |
+| `chooseStop(id, catalog)` | 완주 후에만 허용. 카탈로그에 있는 id면 `currentStopId = id`. 완주 전에는 거부(노선은 순서대로) |
+| `retry(round)` | 같은 `entryIds`로 새 Round(정거장 유지) |
+| `stateOf(stop)` | 화면 표시용: `current` / `cleared`(별 있음) / `open`(완주 후, 별 없음) / `locked`(완주 전, 현재보다 뒤이고 별 없음) / `isNew`(`visitedAt == null && firstSeenAt > 완주 시각 또는 첫 실행 시각`) |
+| `clearedCount`, `starSum` | **카탈로그에 있는 정거장만** 센다(빠진 정거장 기록은 보관만, PRD FR-ROUTE-13) |
 
-- 노선도 좌표(지그재그, 지역 구분선)는 UI 계층에서 계산한다. core는 정거장 순서·상태(지남/현재/잠김)만 준다.
+**`ReconcileTrip(catalog)`**(팩 교체 직후 한 번, 순수 + 저장)
+1. 카탈로그에 있는데 `records`에 없는 정거장 → `firstSeenAt = now`인 빈 기록을 만든다(NEW 표시의 근거).
+2. `currentStopId`가 카탈로그에 없으면 → 예전 order 기준 다음 정거장(`after`)으로, 그것도 없으면 첫 정거장으로 옮긴다. 빠진 정거장의 기록은 지우지 않는다.
+3. 완주 상태는 바꾸지 않는다. 결과로 `{newStops, movedCurrent}`를 돌려주고, 노선도는 `newStops`가 있으면 "N new stops added" 띠를 띄운다.
+
+**RoundPlanner와의 관계**: 자유 여행(완주 후)에서는 ②단계 "현재 정거장의 새 지역 카드"를 "현재 정거장의 지역 카드 전부(새 카드 먼저, 본 카드는 due가 가까운 순)"로 바꾼다(PRD FR-ROUTE-08a). 그 밖의 순서는 같다.
+
+- 노선도 좌표(지그재그, 지역 구분선)는 UI 계층에서 `catalog.ordered`로 계산한다. 정거장 수에 상관없이 그린다.
+- 정거장을 고르면 비행 경로는 두 정거장 사이의 경로 조각(지나는 정거장 포함)이고, 시간은 `clamp(900 + 120 × 정거장 수 차이, 900, 3000)`ms다.
 
 ---
 
@@ -461,8 +483,10 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | `CompleteOnboarding` | (visit?) → () | Study(profile), Clock | `onboarded_at` 기록, 방문 경험 저장 후 `ApplyVisitExperience`. 건너뛰면 visit = null | ONBOARD-01·02 |
 | `ApplyVisitExperience` | (visit) → 바꾼 카드 수 | Study, Dictionary, Scheduler, Clock | `repeat`일 때만: ReviewState가 없고 `stopId`가 없는 `basic` 카드에 '이미 앎' 상태를 만든다(phase review, due = now + 7일, 복습 기록은 남기지 않음). 다른 값은 저장만 한다. 이미 있는 상태는 건드리지 않는다 | ONBOARD-04·05 |
 | `FinishRound` | (round) → {stars, firstGood, stop, nextStop} | Study | StarRule로 별 계산, 최고 별 저장, 회차 닫기 | SRS-05, ROUTE-03·04 |
-| `RetryRound` / `NextFlight` | (round) → Round / () → TripProgress | Study, Clock, IdGen | Retry는 같은 entryIds로 새 회차. NextFlight는 정거장 +1(40 다음은 0) | ROUTE-05·08 |
+| `RetryRound` / `NextFlight` | (round) → Round / () → TripProgress | Study, Dictionary(stops), Clock, IdGen | Retry는 같은 entryIds로 새 회차. NextFlight는 `nextStop` 규칙(3.10), 완주 후에는 정거장을 바꾸지 않음(40 다음은 0) | ROUTE-05·08 |
 | `GetRouteMap` | () → {stops, current, bestStars, cleared, starSum, nextRound?} | Study, Dictionary | 노선도 화면용 | ROUTE-06 |
+| `ChooseStop` | (stopId) → TripProgress | Study, Dictionary(stops) | 완주 후에만. 진행 중 회차가 있으면 거부(먼저 끝내거나 그만두기) | ROUTE-08 |
+| `ReconcileTrip` | (catalog) → {newStops, movedCurrent} | Study, Dictionary(stops), Clock | 팩 교체 이벤트(`SyncContentPack` 뒤, `RematchUnknowns`와 함께)에서 실행 | ROUTE-12·13 |
 | `GradeCard` | (round, entryId, rating) → round′ | Study, Scheduler, Clock, IdGen, Random | 하나의 트랜잭션에서 로그 추가, 상태 갱신, 회차 저장. 상태가 없으면 initial부터 | SWIPE-07~09, SRS-01·06 |
 | `UndoLastGrade` | (round) → round′ | Study, Scheduler | 마지막 로그 undone=true → replay로 상태 재계산 → 회차 복원 | SWIPE-11 |
 | `ToggleFavorite` | (entryId) → bool | Study, Clock | 카드 행이 없으면 만든다(지연 생성). 학습 화면과 카메라 상세 시트에서 같은 유스케이스를 쓴다 | SWIPE-13, OVERLAY-06 |
@@ -507,7 +531,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 ### 6.3 DB: Drift
 
 - 파일: `<appDocuments>/db/ganpan.sqlite`. 백업 규칙에서 `db/` 디렉터리를 통째로 포함하기 위해 하위 폴더에 둔다.
-- 테이블: PRD 7.3의 `cards`, `review_states`, `review_logs`, `sessions`(회차), `trip`, `stop_stars`, `quiz_logs`, `unknown_signs`, `card_images`, `user_image_assets`, `settings`.
+- 테이블: PRD 7.3의 `cards`, `review_states`, `review_logs`, `sessions`(회차), `trip`, `stop_progress`, `quiz_logs`, `unknown_signs`, `card_images`, `user_image_assets`, `settings`.
 - 사전(entries)은 DB에 넣지 않는다. 활성 팩의 `entries.json`을 메모리로 올린다(수천 항목까지 충분). PRD 7.3의 `entries`, `entry_index`를 지운다(PRD v0.3).
 - 마이그레이션: `schemaVersion` + `MigrationStrategy`. 버전마다 마이그레이션 테스트를 둔다(drift_dev의 schema dump).
 - 테스트: `NativeDatabase.memory()`로 core의 `StudyRepository` 계약 테스트를 그대로 돌린다.
@@ -753,7 +777,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | SignMatcher | 정확, 별칭, 브랜드 선행(GS25), 최장 일치, 뒤쪽 우선(행복분식), 복수 업종, 퍼지(새탁소), 2음절 퍼지 금지(붐식), exact 유형 부분 매칭 금지, 매칭 없음 | 30 |
 | Round / RoundPlanner | 5단계 순서(AC-44), 10장 채우기(AC-45), 학습 범위 4종, 빈 회차, again 재삽입 3~5(남은 0/1/2/8장), undo 20회 한도, firstGood | 24 |
 | 방문 경험 | first면 기본 표지가 ④⑤보다 앞(AC-51), once는 ⑤에서 기본 표지가 뒤, repeat 적용 시 안 본 기본 표지만 '이미 앎'(만기 7일, AC-52), 이미 본 카드 불변, 답 없음 = once | 10 |
-| Trip / StarRule | 별 경계(10/9/8/7, AC-46), 최고 별 유지, Retry는 정거장 유지, NextFlight 40 → 0과 lap(AC-48), cleared·starSum | 12 |
+| Trip / StarRule / StopCatalog | 별 경계(AC-46), 최고 별 유지, Retry 정거장 유지, nextStop(뒤쪽 별 없는 정거장, 앞쪽 되돌아가기, 완주 → null), 완주 시각 기록, chooseStop(완주 전 거부), order 정렬·중간 삽입(AC-54·57), Reconcile(새 정거장 NEW, 현재 정거장 삭제 시 이동, 빠진 정거장 미집계, AC-55·56) | 22 |
 | CardInteraction | 3.4 표의 모든 행, 세로 드래그 무시, 도장 종류 | 15 |
 | ReviewScheduler 계약 | good 연속 증가, again 감소·lapses, replay 동등성, undone 무시 | 8 × 어댑터 2 |
 | StableLineTracker | 0.39s 미발생 / 0.4s 발생, 1회만 발생, IoU 0.49/0.5, 다수결이 바뀔 때만 TextChanged, 1s lost, 다중 트랙 | 15 |
@@ -834,7 +858,7 @@ server/public/
 ## 12. 콘텐츠 파이프라인
 
 ```
-content/stops.yaml(40곳) + stops/*.svg ─┐
+content/stops.yaml(정거장·지역, order 100 간격) + stops/*.svg ─┐
 content/entries/*.yaml ─┤
 content/images/images.yaml + 원본 이미지 ─┼─▶ dart run tools/bin/ganpan_content.dart build --version N
 content/eval/signs.csv ─┘          │
