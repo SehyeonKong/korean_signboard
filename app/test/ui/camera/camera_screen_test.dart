@@ -355,4 +355,38 @@ void main() {
     expect(find.text('Back'), findsNothing);
     expect(find.descendant(of: sheet, matching: find.text('약국')), findsWidgets);
   });
+
+  testWidgets('2분 동안 조작이 없으면 카메라를 닫고 "Tap to resume", 탭하면 다시 켠다(FR-CAM-08)', (t) async {
+    await _start(t, FakeCameraPermission(CameraPermissionStatus.granted), feeds);
+    await t.pump(const Duration(seconds: 119));
+    expect(_preview, findsOneWidget);
+    await t.pump(const Duration(seconds: 2));
+    await _settle(t);
+    expect(find.text('Tap to resume'), findsOneWidget);
+    expect(feeds.log, ['open', 'close']);
+
+    await t.tap(find.text('Tap to resume'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(_preview, findsOneWidget);
+  });
+
+  testWidgets('화면을 만지면 대기 타이머가 다시 시작된다', (t) async {
+    await _start(t, FakeCameraPermission(CameraPermissionStatus.granted), feeds);
+    await t.pump(const Duration(seconds: 100));
+    await t.tapAt(const Offset(200, 300));
+    await t.pump(const Duration(seconds: 100));
+    expect(_preview, findsOneWidget);
+  });
+
+  testWidgets('플래시·일시정지 버튼', (t) async {
+    await _start(t, FakeCameraPermission(CameraPermissionStatus.granted), feeds);
+    await t.tap(find.byKey(const ValueKey('cam-flash')));
+    await t.pump();
+    expect(feeds.last.torch, isTrue);
+    await t.tap(find.byKey(const ValueKey('cam-pause')));
+    await t.pump();
+    expect(feeds.last.previewPaused, isTrue);
+    expect(find.bySemanticsLabel('Resume'), findsOneWidget);
+  });
 }

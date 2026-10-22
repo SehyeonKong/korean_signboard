@@ -31,6 +31,23 @@ final class FakeCameraFeed implements CameraFeed {
   @override
   Stream<Object> get frames => _frames.stream;
 
+  bool torchSupported = true;
+  bool torch = false;
+  bool previewPaused = false;
+
+  @override
+  Future<bool> setTorch(bool on) async {
+    if (!torchSupported) return false;
+    torch = on;
+    return true;
+  }
+
+  @override
+  Future<void> pausePreview() async => previewPaused = true;
+
+  @override
+  Future<void> resumePreview() async => previewPaused = false;
+
   @override
   Future<void> close() async => log.add('close');
 }

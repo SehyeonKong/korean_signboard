@@ -38,6 +38,12 @@ final class RecognizeFrames<F> {
   StreamSubscription<F>? _sub;
   Future<void>? _inFlight;
   bool _stopped = false;
+  bool _paused = false;
+
+  /// 일시정지(FR-CAM-07): 프레임은 받되 처리하지 않는다.
+  bool get paused => _paused;
+  void pause() => _paused = true;
+  void resume() => _paused = false;
 
   Stream<FrameResult> get results => _results.stream;
 
@@ -51,7 +57,7 @@ final class RecognizeFrames<F> {
 
   void _onFrame(F frame) {
     final now = _elapsed();
-    if (_stopped || !_gate.tryEnter(now)) {
+    if (_stopped || _paused || !_gate.tryEnter(now)) {
       stats.dropped++;
       return;
     }

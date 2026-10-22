@@ -105,6 +105,24 @@ final class PluginCameraFeed implements CameraFeed {
   };
 
   @override
+  Future<bool> setTorch(bool on) async {
+    final c = _controller;
+    if (c == null) return false;
+    try {
+      await c.setFlashMode(on ? FlashMode.torch : FlashMode.off);
+      return true;
+    } on CameraException {
+      return false;
+    }
+  }
+
+  @override
+  Future<void> pausePreview() async => _controller?.pausePreview();
+
+  @override
+  Future<void> resumePreview() async => _controller?.resumePreview();
+
+  @override
   Future<void> close() async {
     final c = _controller;
     _controller = null;

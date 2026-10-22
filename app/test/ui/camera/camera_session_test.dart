@@ -291,4 +291,66 @@ void main() {
       expect(ocr.last.closed, isTrue);
     });
   });
+
+  group('플래시·일시정지·대기(D36)', () {
+    test('일시정지: 프리뷰를 멈추고 새 프레임은 처리하지 않으며, 보이던 줄은 기다리지 않고 덮는다(FR-CAM-07)', () async {
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      feeds.last.push('약국');
+      await pumpEventQueue();
+      expect(s.overlay.value!.tracks.single.stable, isFalse);
+
+      await s.togglePause();
+      await pumpEventQueue();
+      expect(s.paused.value, isTrue);
+      expect(feeds.last.previewPaused, isTrue);
+      final m = s.overlay.value!;
+      expect(m.tracks.single.stable, isTrue, reason: '0.4초를 기다리지 않음');
+      expect(m.planFor(m.tracks.single), isA<TextPlate>());
+
+      final seen = ocr.last.seen.length;
+      feeds.last.push('세탁소');
+      await pumpEventQueue();
+      expect(ocr.last.seen.length, seen, reason: '멈춘 동안은 인식하지 않음');
+
+      await s.togglePause();
+      expect(s.paused.value, isFalse);
+      expect(feeds.last.previewPaused, isFalse);
+    });
+
+    test('손전등 토글, 지원하지 않으면 꺼진 채', () async {
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      await s.toggleTorch();
+      expect((s.torch.value, feeds.last.torch), (true, true));
+      await s.toggleTorch();
+      expect(s.torch.value, isFalse);
+      feeds.last.torchSupported = false;
+      await s.toggleTorch();
+      expect(s.torch.value, isFalse);
+    });
+
+    test('대기: 카메라를 닫고 idle, 다시 activate하면 켜진다. 끌 때 일시정지·손전등은 꺼진다', () async {
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      await s.toggleTorch();
+      await s.togglePause();
+      await s.goIdle();
+      expect(s.phase, CameraPhase.idle);
+      expect(feeds.log, ['open', 'close']);
+      expect((s.paused.value, s.torch.value), (false, false));
+
+      await s.activate();
+      expect(s.phase, CameraPhase.running);
+      expect(feeds.created, 2);
+    });
+
+    test('대기 중 다른 탭으로 가면 off', () async {
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      await s.goIdle();
+      await s.deactivate();
+      expect(s.phase, CameraPhase.off);
+    });
+  });
 }

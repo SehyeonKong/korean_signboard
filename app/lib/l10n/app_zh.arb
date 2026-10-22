@@ -103,5 +103,10 @@
   "saveLater": "稍后再看",
   "saveLaterSoon": "保存功能将在下次更新中提供",
   "similar": "相似招牌",
-  "back": "返回"
+  "back": "返回",
+  "camIdleTitle": "为省电已暂停相机",
+  "camIdleTap": "点击继续",
+  "camFlash": "闪光灯",
+  "camPause": "暂停",
+  "camResume": "继续"
 }

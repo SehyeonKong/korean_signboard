@@ -89,6 +89,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
           listenable: _session,
           builder: (context, _) => switch (_session.phase) {
             CameraPhase.running => _Running(session: _session),
+            CameraPhase.idle => _IdleView(session: _session),
             CameraPhase.permissionNeeded || CameraPhase.requesting => _PermissionView(session: _session),
             CameraPhase.error => _ErrorView(session: _session),
             CameraPhase.off || CameraPhase.checking || CameraPhase.initializing => const SizedBox.expand(),
@@ -109,6 +110,21 @@ class _Running extends StatefulWidget {
 }
 
 class _RunningState extends State<_Running> {
+  /// 이만큼 조작이 없으면 카메라를 닫는다(FR-CAM-08, 배터리).
+  static const idleAfter = Duration(minutes: 2);
+  Timer? _idleTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _touch();
+  }
+
+  void _touch() {
+    _idleTimer?.cancel();
+    _idleTimer = Timer(idleAfter, widget.session.goIdle);
+  }
+
   /// 원문 보기: 누르고 있는 동안([_peek]) 또는 짧게 탭해 켠 동안([_origOn]) 판을 숨긴다(FR-OVERLAY-08).
   /// 0.25초 넘게 누르면 '누르고 있기', 그보다 짧으면 탭(토글).
   bool _peek = false;
@@ -135,6 +151,7 @@ class _RunningState extends State<_Running> {
   @override
   void dispose() {
     _holdTimer?.cancel();
+    _idleTimer?.cancel();
     super.dispose();
   }
 
@@ -158,24 +175,108 @@ class _RunningState extends State<_Running> {
   Widget build(BuildContext context) {
     final session = widget.session;
     final hidden = _peek || _origOn;
-    return Stack(fit: StackFit.expand, children: [
-      session.feed!.preview(),
-      ValueListenableBuilder(
-        valueListenable: session.overlay,
-        builder: (context, model, _) =>
-            model == null ? const SizedBox.shrink() : PlateLayer(model: model, hidden: hidden, onTap: _openSheet),
-      ),
-      Align(alignment: Alignment.topCenter, child: SafeArea(child: _ModelBanner(session: session))),
-      Align(
-        alignment: Alignment.bottomCenter,
-        child: _BottomBar(
-          session: session,
-          original: hidden,
-          onOrigDown: _origDown,
-          onOrigUp: _origUp,
+    return Listener(
+      behavior: HitTestBehavior.translucent,
+      onPointerDown: (_) => _touch(),
+      child: Stack(fit: StackFit.expand, children: [
+        session.feed!.preview(),
+        ValueListenableBuilder(
+          valueListenable: session.paused,
+          builder: (context, paused, _) => ValueListenableBuilder(
+            valueListenable: session.overlay,
+            builder: (context, model, _) => model == null
+                ? const SizedBox.shrink()
+                : PlateLayer(model: model, hidden: hidden, paused: paused, onTap: _openSheet),
+          ),
         ),
+        Align(
+          alignment: Alignment.topCenter,
+          child: SafeArea(
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              _TopBar(session: session),
+              _ModelBanner(session: session),
+            ]),
+          ),
+        ),
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: _BottomBar(
+            session: session,
+            original: hidden,
+            onOrigDown: _origDown,
+            onOrigUp: _origUp,
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+/// 위 줄 오른쪽: 손전등, 일시정지(FR-CAM-07). 퀴즈 토글은 퀴즈 단계에서.
+class _TopBar extends StatelessWidget {
+  const _TopBar({required this.session});
+
+  final CameraSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    Widget button(String key, String tip, bool on, IconData icon, VoidCallback onTap) => Semantics(
+          button: true,
+          toggled: on,
+          label: tip,
+          child: GestureDetector(
+            key: ValueKey(key),
+            onTap: onTap,
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: on ? const Color(0xFFFFC21A) : Colors.black45, shape: BoxShape.circle),
+              child: Icon(icon, size: 20, color: on ? const Color(0xFF14213D) : Colors.white),
+            ),
+          ),
+        );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
+      child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+        ValueListenableBuilder(
+          valueListenable: session.torch,
+          builder: (context, on, _) =>
+              button('cam-flash', l.camFlash, on, on ? Icons.flash_on : Icons.flash_off, session.toggleTorch),
+        ),
+        const SizedBox(width: 8),
+        ValueListenableBuilder(
+          valueListenable: session.paused,
+          builder: (context, on, _) =>
+              button('cam-pause', on ? l.camResume : l.camPause, on, on ? Icons.play_arrow : Icons.pause, session.togglePause),
+        ),
+      ]),
+    );
+  }
+}
+
+/// 2분 무조작으로 카메라를 닫은 화면. 어디든 탭하면 다시 켠다(FR-CAM-08).
+class _IdleView extends StatelessWidget {
+  const _IdleView({required this.session});
+
+  final CameraSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: session.activate,
+      child: Center(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          const Icon(Icons.pause_circle_outline, size: 56, color: Colors.white70),
+          const SizedBox(height: 12),
+          Text(l.camIdleTitle, style: const TextStyle(color: Colors.white70, fontSize: 14)),
+          const SizedBox(height: 4),
+          Text(l.camIdleTap, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
+        ]),
       ),
-    ]);
+    );
   }
 }
 

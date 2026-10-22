@@ -15,11 +15,12 @@ final class TranslateLine {
   /// 새 프레임의 번역 한도를 되돌린다.
   void newFrame() => _started = 0;
 
-  Future<String?> call(String raw, String lang) {
+  /// [force]면 프레임 한도를 무시한다(일시정지 프레임은 줄 수 제한 없음, FR-CAM-07).
+  Future<String?> call(String raw, String lang, {bool force = false}) {
     final key = (Normalizer.brandKey(raw), lang);
     final hit = _cache[key];
     if (hit != null) return hit;
-    if (_started >= perFrame) return Future.value();
+    if (!force && _started >= perFrame) return Future.value();
     _started++;
     final f = _translator.translate(raw, lang).then<String?>((v) => v, onError: (Object _) => null);
     _cache[key] = f;

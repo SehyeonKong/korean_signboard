@@ -96,6 +96,16 @@ class CameraOverlayModel extends ChangeNotifier {
 
   void close() => _closed = true;
 
+  /// 일시정지 프레임: 지금 보이는 줄을 기다리지 않고 모두 안정으로 보고, 번역 한도 없이 풀이·번역한다(FR-CAM-07).
+  void freeze() {
+    if (_closed) return;
+    for (final e in _tracker.stabilizeAll()) {
+      _interpret(e.trackId, e.text, force: true);
+    }
+    tracks = _tracker.tracks;
+    notifyListeners();
+  }
+
   /// 이번 프레임에 보인 안정 트랙 중 판 색이 없거나 1초 지난 것만 다시 뽑는다(프레임 = 인식기가 방금 처리한 것).
   void _sampleColors(Duration now, Set<int> seen) {
     final sampler = _sampler;
@@ -109,18 +119,18 @@ class CameraOverlayModel extends ChangeNotifier {
   }
 
   /// 사전 풀이 → (사전에 없거나 부분 포함이면) 기계 번역. 그사이 글자가 바뀌었거나 줄을 잃었으면 버린다.
-  Future<void> _interpret(int id, String text) async {
+  Future<void> _interpret(int id, String text, {bool force = false}) async {
     final r = await _resolve(text);
     if (!_current(id, text)) return;
     _resolutions[id] = r;
     if (kDebugMode) debugPrint('[resolve] #$id "$text" → ${r == null ? '-' : '${r.entry.id} (${r.match.kind.name})'}');
     notifyListeners();
-    if (_needsMt(r) && containsHangul(text)) await _translateTrack(id, text);
+    if (_needsMt(r) && containsHangul(text)) await _translateTrack(id, text, force: force);
   }
 
-  Future<void> _translateTrack(int id, String text) async {
+  Future<void> _translateTrack(int id, String text, {bool force = false}) async {
     if (!_modelReady()) return;
-    final mt = await _translate(text, lang);
+    final mt = await _translate(text, lang, force: force);
     if (mt == null || !_current(id, text)) return;
     _translations[id] = mt;
     if (kDebugMode) debugPrint('[mt] #$id "$text" → "$mt"');

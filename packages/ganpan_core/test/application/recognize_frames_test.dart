@@ -111,4 +111,20 @@ void main() {
     await pumpEventQueue();
     expect(results, isEmpty);
   });
+
+  test('pause 동안 들어온 프레임은 처리하지 않고, resume 뒤 다시 처리한다', () async {
+    final results = <FrameResult>[];
+    loop.results.listen(results.add);
+    loop.start();
+    loop.pause();
+    frames.add('멈춤');
+    await pumpEventQueue();
+    expect(ocr.seen, isEmpty);
+    expect(loop.paused, isTrue);
+    loop.resume();
+    now = const Duration(seconds: 1);
+    frames.add('다시');
+    await pumpEventQueue();
+    expect(ocr.seen, ['다시']);
+  });
 }

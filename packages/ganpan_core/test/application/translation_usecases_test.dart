@@ -52,6 +52,11 @@ void main() {
       expect(await translate('가게11', 'en'), isNotNull);
     });
 
+    test('force면 프레임 한도를 넘어도 번역한다(일시정지 프레임)', () async {
+      final out = await Future.wait([for (var i = 0; i < 12; i++) translate('가게$i', 'en', force: true)]);
+      expect(out.every((v) => v != null), isTrue);
+    });
+
     test('LRU 500', () async {
       for (var i = 0; i < 501; i++) {
         translate.newFrame();

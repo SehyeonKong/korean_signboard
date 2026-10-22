@@ -155,6 +155,12 @@ final class StableLineTracker {
 
   void reset() => _tracks.clear();
 
+  /// 안정 전 트랙을 모두 바로 안정으로 만든다(일시정지 프레임은 기다리지 않고 다 덮는다, FR-CAM-07).
+  List<StableReached> stabilizeAll() => [
+        for (final t in _tracks)
+          if (!t._stable) StableReached(t.id, t.text),
+      ]..forEach((e) => _tracks.firstWhere((t) => t.id == e.trackId)._stable = true);
+
   /// 거리로 맞으면 0~1 점수(가까울수록 큼), 아니면 null.
   double? _shiftScore(NormRect now, NormRect prev, ImageSize img) {
     if (maxShift <= 0) return null;

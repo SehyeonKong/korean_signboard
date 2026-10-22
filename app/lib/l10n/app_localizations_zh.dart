@@ -342,6 +342,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get back => '返回';
+
+  @override
+  String get camIdleTitle => '为省电已暂停相机';
+
+  @override
+  String get camIdleTap => '点击继续';
+
+  @override
+  String get camFlash => '闪光灯';
+
+  @override
+  String get camPause => '暂停';
+
+  @override
+  String get camResume => '继续';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -682,4 +697,19 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get back => '返回';
+
+  @override
+  String get camIdleTitle => '为省电已暂停相机';
+
+  @override
+  String get camIdleTap => '点击继续';
+
+  @override
+  String get camFlash => '闪光灯';
+
+  @override
+  String get camPause => '暂停';
+
+  @override
+  String get camResume => '继续';
 }

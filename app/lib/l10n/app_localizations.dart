@@ -722,6 +722,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get back;
+
+  /// No description provided for @camIdleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera paused to save battery'**
+  String get camIdleTitle;
+
+  /// No description provided for @camIdleTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to resume'**
+  String get camIdleTap;
+
+  /// No description provided for @camFlash.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get camFlash;
+
+  /// No description provided for @camPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get camPause;
+
+  /// No description provided for @camResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get camResume;
 }
 
 class _AppLocalizationsDelegate

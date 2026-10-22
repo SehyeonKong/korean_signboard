@@ -15,6 +15,9 @@ enum CameraPhase {
   requesting,
   initializing,
   running,
+
+  /// 2분 동안 조작이 없어 카메라를 닫아 둔 상태. 탭하면 다시 켠다(FR-CAM-08).
+  idle,
   error,
 }
 
@@ -55,6 +58,10 @@ class CameraSession extends ChangeNotifier {
   /// 번역 모델 상태(켤 때 확인, 확인 전이면 null). 카메라 단계와 따로 둔다(설계서 7.4).
   final modelState = ValueNotifier<ModelState?>(null);
 
+  /// 일시정지(프레임 고정, FR-CAM-07)와 손전등. 카메라를 닫으면 둘 다 꺼진다.
+  final paused = ValueNotifier<bool>(false);
+  final torch = ValueNotifier<bool>(false);
+
   CameraPhase _phase = CameraPhase.off;
   CameraPermissionStatus? _status;
   bool _deniedThisRun = false;
@@ -77,7 +84,7 @@ class CameraSession extends ChangeNotifier {
   /// 화면이 보이게 됐다. 이미 켜져 있으면 그대로, 권한 화면이면 설정에서 돌아온 경우를 위해 다시 확인한다.
   Future<void> activate() async {
     switch (_phase) {
-      case CameraPhase.off || CameraPhase.permissionNeeded:
+      case CameraPhase.off || CameraPhase.permissionNeeded || CameraPhase.idle:
         break;
       case CameraPhase.checking ||
             CameraPhase.requesting ||
@@ -87,7 +94,7 @@ class CameraSession extends ChangeNotifier {
         return;
     }
     final gen = ++_gen;
-    if (_phase == CameraPhase.off) _set(CameraPhase.checking);
+    if (_phase != CameraPhase.permissionNeeded) _set(CameraPhase.checking);
     final s = await _permission.status();
     if (gen != _gen) return;
     _status = s;
@@ -102,9 +109,41 @@ class CameraSession extends ChangeNotifier {
   Future<void> deactivate() async {
     if (_phase == CameraPhase.off || _phase == CameraPhase.requesting) return;
     if (_phase == CameraPhase.permissionNeeded) return;
+    if (_phase == CameraPhase.idle) return _set(CameraPhase.off);
     _gen++;
     _set(CameraPhase.off);
     await _shutdown();
+  }
+
+  /// 2분 무조작: 카메라를 닫고 '탭해서 재개' 화면(FR-CAM-08). 켜져 있을 때만.
+  Future<void> goIdle() async {
+    if (_phase != CameraPhase.running) return;
+    _gen++;
+    _set(CameraPhase.idle);
+    await _shutdown();
+  }
+
+  /// 일시정지 토글(FR-CAM-07): 프리뷰와 인식을 멈추고, 지금 보이는 줄을 제한 없이 모두 덮는다.
+  Future<void> togglePause() async {
+    final feed = _feed, loop = _loop;
+    if (_phase != CameraPhase.running || feed == null || loop == null) return;
+    final next = !paused.value;
+    paused.value = next;
+    if (next) {
+      loop.pause();
+      overlay.value?.freeze();
+      await feed.pausePreview();
+    } else {
+      await feed.resumePreview();
+      loop.resume();
+    }
+  }
+
+  Future<void> toggleTorch() async {
+    final feed = _feed;
+    if (_phase != CameraPhase.running || feed == null) return;
+    final next = !torch.value;
+    if (await feed.setTorch(next) && !_disposed) torch.value = next;
   }
 
   /// 설명 화면의 "Allow camera".
@@ -211,7 +250,11 @@ class CameraSession extends ChangeNotifier {
     _loop = null;
     _feed = null;
     model?.close();
-    if (!_disposed) overlay.value = null;
+    if (!_disposed) {
+      overlay.value = null;
+      paused.value = false;
+      torch.value = false;
+    }
     try {
       await loop?.stop();
     } catch (_) {}
@@ -242,6 +285,8 @@ class CameraSession extends ChangeNotifier {
     _shutdown().whenComplete(() {
       overlay.dispose();
       modelState.dispose();
+      paused.dispose();
+      torch.dispose();
     });
     super.dispose();
   }

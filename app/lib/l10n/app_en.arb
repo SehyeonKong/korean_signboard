@@ -195,5 +195,10 @@
   "saveLater": "Save for later",
   "saveLaterSoon": "Saving arrives in the next update",
   "similar": "Similar signs",
-  "back": "Back"
+  "back": "Back",
+  "camIdleTitle": "Camera paused to save battery",
+  "camIdleTap": "Tap to resume",
+  "camFlash": "Flash",
+  "camPause": "Pause",
+  "camResume": "Resume"
 }

@@ -213,6 +213,17 @@ void main() {
     expect(only<TrackStarted>(e), hasLength(1));
   });
 
+  test('stabilizeAll: 안정 전 트랙을 바로 안정으로(일시정지 프레임, FR-CAM-07), 이미 안정이면 이벤트 없음', () {
+    final cafe = line('카페', 0.2, 0.6, 0.3, 0.1);
+    tracker.update(frame(0, [yak]));
+    tracker.update(frame(400, [yak, cafe]));
+    final e = tracker.stabilizeAll();
+    expect(e.map((x) => x.text), ['카페']);
+    expect(tracker.tracks.every((t) => t.stable), isTrue);
+    expect(tracker.stabilizeAll(), isEmpty);
+    expect(only<StableReached>(tracker.update(frame(600, [yak, cafe]))), isEmpty, reason: '한 번만');
+  });
+
   test('reset하면 트랙을 모두 지운다(이벤트 없음)', () {
     tracker.update(frame(0, [yak]));
     tracker.reset();

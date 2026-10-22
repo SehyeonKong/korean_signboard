@@ -13,6 +13,14 @@ abstract interface class CameraFeed {
   /// (인식기 `SignTextRecognizer<Object>`가 받는다).
   Stream<Object> get frames;
 
+  /// 손전등(플래시 계속 켜기). 지원하지 않으면 false.
+  Future<bool> setTorch(bool on);
+
+  /// 일시정지(FR-CAM-07): 프리뷰를 멈춰 마지막 화면을 고정한다.
+  Future<void> pausePreview();
+
+  Future<void> resumePreview();
+
   Future<void> close();
 }
 

@@ -349,4 +349,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get back => 'Back';
+
+  @override
+  String get camIdleTitle => 'Camera paused to save battery';
+
+  @override
+  String get camIdleTap => 'Tap to resume';
+
+  @override
+  String get camFlash => 'Flash';
+
+  @override
+  String get camPause => 'Pause';
+
+  @override
+  String get camResume => 'Resume';
 }
