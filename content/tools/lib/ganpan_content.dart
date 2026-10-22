@@ -2,5 +2,7 @@
 library;
 
 export 'src/build_pack.dart';
+export 'src/evaluate.dart';
+export 'src/pack_models.dart' show parseModels;
 export 'src/schema.dart';
 export 'src/validate.dart';

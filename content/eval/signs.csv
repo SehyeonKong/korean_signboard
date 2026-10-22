@@ -1,0 +1,130 @@
+raw,expected,source
+# 평가 세트(설계서 12, PRD 9.4 FR-DICT-07). expected는 '그 간판이 실제로 무엇인지'(매처 결과가 아니라 정답). - = 어떤 항목에도 맞으면 안 됨.
+# 출처: synthetic = 사전에서 만든 상호·띄어쓰기·OCR식 오타, ocr-note8-2026-10-22 = 노트8 ML Kit이 실제로 읽은 줄(오타 그대로). D42에서 300건으로 늘린다.
+분식,bunsik,synthetic
+행복분식,bunsik,synthetic
+엄마손 분식집,bunsik,synthetic
+분식!,bunsik,synthetic
+호떡,hotteok,synthetic
+씨앗호떡,hotteok,synthetic
+김밥,gimbap,synthetic
+김밥천국,gimbap,synthetic
+바르다김밥,gimbap,synthetic
+베이커리,bakery,synthetic
+하늘 베이커리,bakery,synthetic
+수제비,sujebi,synthetic
+항아리수제비,sujebi,synthetic
+다방,dabang,synthetic
+오뎅,odeng,synthetic
+부산오뎅,odeng,synthetic
+떡볶이,tteokbokki,synthetic
+신당동 떡볶이,tteokbokki,synthetic
+국밥,gukbap,synthetic
+돼지국밥,dwaejigukbap,synthetic
+냉면,naengmyeon,synthetic
+함흥냉면,naengmyeon,synthetic
+삼겹살,samgyeopsal,synthetic
+제주 삼겹살,samgyeopsal,synthetic
+카페,kape,synthetic
+카페 봄,kape,synthetic
+커피,kape,synthetic
+빽다방 커피,kape,synthetic
+빵집,ppangjip,synthetic
+동네빵집,ppangjip,synthetic
+화장실,hwajangsil,synthetic
+공중화장실,hwajangsil,synthetic
+관광경찰,gwangwang,synthetic
+비상구,bisanggu,synthetic
+입구,ipgu,synthetic
+영업중,yeongeopjung,synthetic
+영업 중,yeongeopjung,synthetic
+당기세요,danggiseyo,synthetic
+미세요,miseyo,synthetic
+금연,geumyeon,synthetic
+금연구역,geumyeon,synthetic
+주차장,juchajang,synthetic
+공영주차장,juchajang,synthetic
+엘리베이터,elribeiteo,synthetic
+승강기,elribeiteo,synthetic
+약국,yakguk,synthetic
+온누리약국,yakguk,synthetic
+24시 약국,yakguk,synthetic
+약굮,yakguk,synthetic
+치과,chigwa,synthetic
+서울바른치과,chigwa,synthetic
+병원,byeongwon,synthetic
+제일병원,byeongwon,synthetic
+한의원,hanuiwon,synthetic
+경희한의원,hanuiwon,synthetic
+응급실,eunggeupsil,synthetic
+환전,hwanjeon,synthetic
+명동환전소,hwanjeon,synthetic
+찜질방,jjimjilbang,synthetic
+드래곤힐 찜질방,jjimjilbang,synthetic
+이용원,iyongwon,synthetic
+은행,eunhaeng,synthetic
+우리은행,eunhaeng,synthetic
+세탁소,setakso,synthetic
+크린토피아 세탁소,setakso,synthetic
+미용실,miyongsil,synthetic
+루나미용실,miyongsil,synthetic
+헤어샵,miyongsil,synthetic
+우체국,ucheguk,synthetic
+광화문우체국,ucheguk,synthetic
+입국장,ipgukjang,synthetic
+나가는 곳,naganeungot,synthetic
+나가는곳,naganeungot,synthetic
+출구,chulgu,synthetic
+3번 출구,chulgu,synthetic
+갈아타는 곳,garatanun,synthetic
+출발,chulbal,synthetic
+도착,dochak,synthetic
+타는 곳,taneungot,synthetic
+지하철,jihacheol,synthetic
+지하철역,jihacheol,synthetic
+교통카드 충전,gyotongkadeu,synthetic
+교통카드,gyotongkadeu,synthetic
+GS25,gs25,synthetic
+GS25 편의점,gs25,synthetic
+지에스25,gs25,synthetic
+한솥도시락,hansot,synthetic
+파리바게뜨,parisbaguette,synthetic
+PARIS BAGUETTE,parisbaguette,synthetic
+CU,cu,synthetic
+씨유,cu,synthetic
+다이소,daiso,synthetic
+DAISO,daiso,synthetic
+올리브영,oliveyoung,synthetic
+OLIVE YOUNG,oliveyoung,synthetic
+세탁방,-,synthetic
+국수,-,synthetic
+삼겹살식당,samgyeopsal,ocr-note8-2026-10-22
+삼겹살식당|,samgyeopsal,ocr-note8-2026-10-22
+산겹살식당,samgyeopsal,ocr-note8-2026-10-22
+삼접살식당,samgyeopsal,ocr-note8-2026-10-22
+0삼겹살식항,samgyeopsal,ocr-note8-2026-10-22
+카페,kape,ocr-note8-2026-10-22
+카페간판 Size40x40am 스카시 간판제작 디.,kape,ocr-note8-2026-10-22
+BYTE COFFEE,kape,ocr-note8-2026-10-22
+한국은행 총재,eunhaeng,ocr-note8-2026-10-22
+한국은행 종재,eunhaeng,ocr-note8-2026-10-22
+천원,-,ocr-note8-2026-10-22
+한국,-,ocr-note8-2026-10-22
+수수국수,-,ocr-note8-2026-10-22
+태해장국,-,ocr-note8-2026-10-22
+밥밥장장살,-,ocr-note8-2026-10-22
+주점,-,ocr-note8-2026-10-22
+시장 놀이,-,ocr-note8-2026-10-22
+로풍이식당,-,ocr-note8-2026-10-22
+금강대가,-,ocr-note8-2026-10-22
+한국예술학교산문,-,ocr-note8-2026-10-22
+학습관리시스템 (LMS),-,ocr-note8-2026-10-22
+간판 프로젝트,-,ocr-note8-2026-10-22
+조회수 4.8천회 2일 전,-,ocr-note8-2026-10-22
+구독,-,ocr-note8-2026-10-22
+더보기,-,ocr-note8-2026-10-22
+공유,-,ocr-note8-2026-10-22
+저장,-,ocr-note8-2026-10-22
+네이버 블로그,-,ocr-note8-2026-10-22
+그림제작소,-,ocr-note8-2026-10-22
+청춘,-,ocr-note8-2026-10-22

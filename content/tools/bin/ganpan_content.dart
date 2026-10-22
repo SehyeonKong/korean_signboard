@@ -11,6 +11,7 @@ const _usage = '''
   validate                        categories.yaml, entries/*.yaml, images/images.yaml 검사
   build --out <디렉터리> [--version N]
                                   개발용 내장 팩(entries·categories·images JSON + 사진·음성 복사)
+  evaluate [--update-baseline]    eval/signs.csv를 앱과 같은 매처로 채점, eval/baseline.json보다 낮으면 실패
 ''';
 
 Future<void> main(List<String> args) async {
@@ -30,6 +31,8 @@ Future<void> main(List<String> args) async {
     switch (args.first) {
       case 'validate':
         exit(_validate(root));
+      case 'evaluate':
+        exit(_evaluate(root, update: args.contains('--update-baseline')));
       case 'build':
         final out = opt('--out');
         if (out == null) {
@@ -115,5 +118,47 @@ int _build(Directory root, Directory out, int version) {
     File('${root.path}/$from').copySync(f.path);
   }
   stdout.writeln('✓ build: ${out.path} (JSON ${pack.json.length}개, 파일 ${pack.copies.length}개, version $version)');
+  return 0;
+}
+
+int _evaluate(Directory root, {required bool update}) {
+  final src = _load(root);
+  if (src == null) return 66;
+  final csv = File('${root.path}/eval/signs.csv');
+  if (!csv.existsSync()) {
+    stderr.writeln('${csv.path}가 없다');
+    return 66;
+  }
+  final List<EvalCase> cases;
+  try {
+    cases = parseEvalCsv(csv.readAsStringSync());
+  } on FormatException catch (e) {
+    stderr.writeln('✗ signs.csv: ${e.message}');
+    return 1;
+  }
+  final report = evaluate(parseModels(src).entries, cases);
+  final pct = (report.rate * 100).toStringAsFixed(1);
+  for (final f in report.failures) {
+    stdout.writeln('  ✗ $f');
+  }
+  final baseFile = File('${root.path}/eval/baseline.json');
+  if (update) {
+    final today = DateTime.now().toIso8601String().substring(0, 10);
+    final b = Baseline(rate: double.parse(report.rate.toStringAsFixed(4)), total: report.total, updated: today);
+    baseFile.writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(b.toJson())}\n');
+    stdout.writeln('✓ 기준선 갱신: $pct% (${report.correct}/${report.total})');
+    return 0;
+  }
+  if (!baseFile.existsSync()) {
+    stderr.writeln('${baseFile.path}가 없다(처음이면 --update-baseline)');
+    return 66;
+  }
+  final base = Baseline.fromJson(jsonDecode(baseFile.readAsStringSync()) as Map<String, Object?>);
+  final basePct = (base.rate * 100).toStringAsFixed(1);
+  if (!base.passes(report)) {
+    stderr.writeln('✗ 성공률 $pct% (${report.correct}/${report.total}) < 기준선 $basePct%');
+    return 1;
+  }
+  stdout.writeln('✓ evaluate: $pct% (${report.correct}/${report.total}), 기준선 $basePct%');
   return 0;
 }
