@@ -50,6 +50,7 @@ List<Override> testOverrides({
   FakeCameraPermission? cameraPermission,
   FakeCameraFeeds? cameraFeeds,
   FakeRecognizers? recognizers,
+  TableTranslator? translator,
 
   /// 이 항목들만 쓰는 사전(순서대로). 없으면 팩 전체.
   List<String>? only,
@@ -73,6 +74,7 @@ List<Override> testOverrides({
     cameraPermissionProvider.overrideWithValue(cameraPermission ?? FakeCameraPermission(CameraPermissionStatus.granted)),
     cameraFeedFactoryProvider.overrideWithValue((cameraFeeds ?? FakeCameraFeeds()).call),
     signTextRecognizerFactoryProvider.overrideWithValue((recognizers ?? FakeRecognizers()).call),
+    textTranslatorProvider.overrideWithValue(translator ?? TableTranslator()),
     if (themeMode != null) themeModeProvider.overrideWithValue(themeMode),
   ];
 }

@@ -138,4 +138,33 @@ void main() {
     expect(ocr.last.seen, ['약국']);
     expect(find.byKey(const ValueKey('ocr-debug-boxes')), findsOneWidget, reason: '디버그 빌드는 줄 테두리를 그린다');
   });
+
+  testWidgets('번역 모델이 없으면 배너, Download를 누르면 받고 배너가 사라진다(FR-MT-02·03)', (t) async {
+    final mt = TableTranslator();
+    await t.pumpWidget(testApp(overrides: testOverrides(cameraFeeds: feeds, translator: mt)));
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tap(_tab('CAMERA'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text('Download translation (≈30 MB)'), findsOneWidget);
+
+    await t.tap(find.text('Download'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('Download translation (≈30 MB)'), findsNothing);
+    expect(find.text('Translation ready'), findsOneWidget);
+    expect(await mt.modelState('en'), ModelState.ready);
+  });
+
+  testWidgets('모델이 이미 있으면 배너 없음', (t) async {
+    final mt = TableTranslator(models: {'en'});
+    await t.pumpWidget(testApp(overrides: testOverrides(cameraFeeds: feeds, translator: mt)));
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tap(_tab('CAMERA'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text('Download translation (≈30 MB)'), findsNothing);
+  });
 }

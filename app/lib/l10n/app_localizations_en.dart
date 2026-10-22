@@ -301,4 +301,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get camAim => 'Point at a sign';
+
+  @override
+  String get camDlTitle => 'Download translation (≈30 MB)';
+
+  @override
+  String get camDlBody =>
+      'Until then, only signs in our dictionary are translated.';
+
+  @override
+  String get camDlBtn => 'Download';
+
+  @override
+  String get camDlBusy => 'Downloading…';
+
+  @override
+  String get camDlDone => 'Translation ready';
+
+  @override
+  String get camDlFailed =>
+      'Couldn\'t download. Check your connection and try again.';
 }

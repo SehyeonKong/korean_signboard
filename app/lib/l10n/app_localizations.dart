@@ -632,6 +632,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Point at a sign'**
   String get camAim;
+
+  /// No description provided for @camDlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download translation (≈30 MB)'**
+  String get camDlTitle;
+
+  /// No description provided for @camDlBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Until then, only signs in our dictionary are translated.'**
+  String get camDlBody;
+
+  /// No description provided for @camDlBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get camDlBtn;
+
+  /// No description provided for @camDlBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get camDlBusy;
+
+  /// No description provided for @camDlDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation ready'**
+  String get camDlDone;
+
+  /// No description provided for @camDlFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t download. Check your connection and try again.'**
+  String get camDlFailed;
 }
 
 class _AppLocalizationsDelegate

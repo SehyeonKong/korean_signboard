@@ -297,6 +297,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get camAim => '对准招牌';
+
+  @override
+  String get camDlTitle => '下载翻译模型（约30 MB）';
+
+  @override
+  String get camDlBody => '下载前只翻译词典里有的招牌。';
+
+  @override
+  String get camDlBtn => '下载';
+
+  @override
+  String get camDlBusy => '正在下载…';
+
+  @override
+  String get camDlDone => '翻译已就绪';
+
+  @override
+  String get camDlFailed => '下载失败。请检查网络后重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -592,4 +610,22 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get camAim => '对准招牌';
+
+  @override
+  String get camDlTitle => '下载翻译模型（约30 MB）';
+
+  @override
+  String get camDlBody => '下载前只翻译词典里有的招牌。';
+
+  @override
+  String get camDlBtn => '下载';
+
+  @override
+  String get camDlBusy => '正在下载…';
+
+  @override
+  String get camDlDone => '翻译已就绪';
+
+  @override
+  String get camDlFailed => '下载失败。请检查网络后重试。';
 }

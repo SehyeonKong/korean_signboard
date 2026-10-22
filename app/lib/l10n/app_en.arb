@@ -180,5 +180,11 @@
   "camAim": "Point at a sign",
   "@camPermBody": {
     "description": "카메라 권한 설명 화면(FR-CAM-01). ML Kit는 기기 안에서 인식한다"
-  }
+  },
+  "camDlTitle": "Download translation (≈30 MB)",
+  "camDlBody": "Until then, only signs in our dictionary are translated.",
+  "camDlBtn": "Download",
+  "camDlBusy": "Downloading…",
+  "camDlDone": "Translation ready",
+  "camDlFailed": "Couldn't download. Check your connection and try again."
 }

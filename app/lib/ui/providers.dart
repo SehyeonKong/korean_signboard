@@ -45,6 +45,13 @@ final meaningResolverProvider = Provider<MeaningResolver>((ref) {
   return ResolverChain([local]);
 });
 
+final textTranslatorProvider = Provider<TextTranslator>((ref) => _inject('TextTranslator'));
+
+/// 기계 번역 캐시(LRU 500)를 둔 번역. 앱 전체에서 하나.
+final translateLineProvider = Provider((ref) => TranslateLine(ref.watch(textTranslatorProvider)));
+
+final ensureTranslationModelProvider = Provider((ref) => EnsureTranslationModel(ref.watch(textTranslatorProvider)));
+
 /// 카메라 세션 캐시(LRU 200)를 둔 풀이. 앱 전체에서 하나.
 final resolveSignTextProvider = Provider((ref) => ResolveSignText(ref.watch(meaningResolverProvider)));
 

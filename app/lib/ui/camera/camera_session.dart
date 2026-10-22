@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
 import 'camera_feed.dart';
+import 'camera_overlay_model.dart';
 
 /// 카메라 화면 단계(설계서 7.4). paused·idle은 D38에서 더한다.
 enum CameraPhase {
@@ -15,7 +18,7 @@ enum CameraPhase {
   error,
 }
 
-/// 권한 확인 → 카메라 열기 → 글자 인식 → 닫기를 맡는 상태 기계. 화면이 보일 때 [activate], 가려지면 [deactivate].
+/// 권한 확인 → 카메라 열기 → 글자 인식(판 상태는 [CameraOverlayModel]) → 닫기를 맡는 상태 기계. 화면이 보일 때 [activate], 가려지면 [deactivate].
 /// 켜고 끄기가 겹치면 세대 번호로 늦게 끝난 쪽 결과를 버린다.
 class CameraSession extends ChangeNotifier {
   CameraSession({
@@ -23,24 +26,34 @@ class CameraSession extends ChangeNotifier {
     required CameraFeedFactory feeds,
     required SignTextRecognizer<Object> Function() recognizers,
     required ResolveSignText resolve,
+    required TextTranslator translator,
+    required TranslateLine translate,
+    required EnsureTranslationModel ensureModel,
+    this.lang = 'en',
   })  : _permission = permission,
         _feeds = feeds,
         _recognizers = recognizers,
-        _resolve = resolve;
+        _resolve = resolve,
+        _translator = translator,
+        _translate = translate,
+        _ensureModel = ensureModel;
 
   final CameraPermission _permission;
   final CameraFeedFactory _feeds;
   final SignTextRecognizer<Object> Function() _recognizers;
   final ResolveSignText _resolve;
+  final TextTranslator _translator;
+  final TranslateLine _translate;
+  final EnsureTranslationModel _ensureModel;
 
-  /// 마지막 인식 결과(카메라를 켤 때마다 비운다).
-  final lastResult = ValueNotifier<FrameResult?>(null);
+  /// 번역 대상 언어('en', 'zh'). 다음에 켤 때부터 쓴다.
+  String lang;
 
-  /// 지금 추적 중인 줄(프레임마다 갱신).
-  final tracks = ValueNotifier<List<TrackedLine>>(const []);
+  /// 켜져 있는 동안의 판 상태(꺼지면 null).
+  final overlay = ValueNotifier<CameraOverlayModel?>(null);
 
-  /// 안정된 트랙의 사전 풀이(트랙 id → 풀이, 사전에 없으면 null). 안정 전 트랙은 키가 없다.
-  final resolutions = ValueNotifier<Map<int, Resolution?>>(const {});
+  /// 번역 모델 상태(켤 때 확인, 확인 전이면 null). 카메라 단계와 따로 둔다(설계서 7.4).
+  final modelState = ValueNotifier<ModelState?>(null);
 
   CameraPhase _phase = CameraPhase.off;
   CameraPermissionStatus? _status;
@@ -138,21 +151,42 @@ class CameraSession extends ChangeNotifier {
     _feed = feed;
     _startRecognition(feed, gen);
     _set(CameraPhase.running);
+    unawaited(_checkModel(gen));
+  }
+
+  Future<void> _checkModel(int gen) async {
+    final lang = this.lang;
+    ModelState s;
+    try {
+      s = await _translator.modelState(lang);
+    } catch (_) {
+      s = ModelState.missing;
+    }
+    if (gen == _gen && !_disposed && modelState.value != ModelState.downloading) modelState.value = s;
+  }
+
+  /// 배너의 "Download"(FR-MT-02·03). 실패해도 카메라는 계속(배너만 남음).
+  Future<void> downloadModel() async {
+    if (modelState.value == ModelState.downloading) return;
+    modelState.value = ModelState.downloading;
+    final s = await _ensureModel(lang);
+    if (_disposed) return;
+    modelState.value = s;
+    if (s == ModelState.ready) overlay.value?.onModelReady();
   }
 
   void _startRecognition(CameraFeed feed, int gen) {
-    lastResult.value = null;
-    tracks.value = const [];
-    resolutions.value = const {};
+    final model = CameraOverlayModel(
+      resolve: _resolve,
+      translate: _translate,
+      lang: lang,
+      modelReady: () => modelState.value == ModelState.ready,
+    );
+    overlay.value = model;
     final clock = Stopwatch()..start();
-    final tracker = StableLineTracker();
     final loop = RecognizeFrames<Object>(feed.frames, _recognizers(), elapsed: () => clock.elapsed);
     loop.results.listen((r) {
-      lastResult.value = r;
-      final events = tracker.update(r);
-      tracks.value = tracker.tracks;
-      if (kDebugMode) _logTrackEvents(events, r.timestamp);
-      _onTrackEvents(events, gen);
+      model.onFrame(r);
       if (kDebugMode && loop.stats.processed % 20 == 0) {
         final st = loop.stats;
         debugPrint('[ocr] stats processed=${st.processed} dropped=${st.dropped} last=${st.lastOcr.inMilliseconds}ms '
@@ -169,48 +203,22 @@ class CameraSession extends ChangeNotifier {
     _loop = loop..start();
   }
 
-  /// 안정·글자 바뀜 → 사전 풀이(FR-CAM-04). 잃은 트랙은 풀이도 지운다.
-  void _onTrackEvents(List<TrackEvent> events, int gen) {
-    for (final e in events) {
-      switch (e) {
-        case StableReached(:final trackId, :final text) || TextChanged(:final trackId, :final text):
-          _resolve(text).then((r) {
-            if (gen != _gen || _disposed) return;
-            if (!tracks.value.any((t) => t.id == trackId)) return;
-            resolutions.value = {...resolutions.value, trackId: r};
-            if (kDebugMode) debugPrint('[resolve] #$trackId "$text" → ${r == null ? '-' : '${r.entry.id} (${r.match.kind.name})'}');
-          });
-        case TrackLost(:final trackId):
-          if (resolutions.value.containsKey(trackId)) {
-            resolutions.value = {...resolutions.value}..remove(trackId);
-          }
-        case TrackStarted() || TrackMoved():
-          break;
-      }
-    }
-  }
-
-  static void _logTrackEvents(List<TrackEvent> events, Duration at) {
-    for (final e in events) {
-      final msg = switch (e) {
-        StableReached(:final text) => 'stable "$text"',
-        TextChanged(:final text) => 'changed "$text"',
-        TrackLost() => 'lost',
-        TrackStarted() || TrackMoved() => null,
-      };
-      if (msg != null) debugPrint('[track] ${at.inMilliseconds}ms #${e.trackId} $msg');
-    }
-  }
-
   /// 인식을 멈추고(진행 중인 OCR이 끝난 뒤 인식기 닫기) 카메라를 닫는다.
   Future<void> _shutdown() async {
-    final loop = _loop, feed = _feed;
+    final loop = _loop, feed = _feed, model = overlay.value;
     _loop = null;
     _feed = null;
+    model?.close();
+    if (!_disposed) overlay.value = null;
     try {
       await loop?.stop();
     } catch (_) {}
     if (feed != null) await _closeQuietly(feed);
+    // 번역기는 화면에 있는 동안만(메모리 30~150MB, 설계서 6.9). 모델은 남는다.
+    try {
+      await _translator.close();
+    } catch (_) {}
+    model?.dispose();
   }
 
   Future<void> _closeQuietly(CameraFeed feed) async {
@@ -229,10 +237,10 @@ class CameraSession extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _gen++;
-    _shutdown();
-    lastResult.dispose();
-    tracks.dispose();
-    resolutions.dispose();
+    _shutdown().whenComplete(() {
+      overlay.dispose();
+      modelState.dispose();
+    });
     super.dispose();
   }
 }

@@ -9,9 +9,10 @@ import '../common/ganpan_icons.dart';
 import '../common/paper.dart';
 import '../common/tokens.dart';
 import '../providers.dart';
+import 'camera_overlay_model.dart';
 import 'camera_session.dart';
 
-/// Camera 탭(설계서 7.4). D26: 권한 설명·거부 처리, 프리뷰, 생명주기. D27: 줄 단위 글자 인식(아직 화면에는 안 그림).
+/// Camera 탭(설계서 7.4). D26: 권한 설명·거부 처리, 프리뷰, 생명주기. D27~D31: 인식·추적·풀이·번역(판은 D33).
 /// 탭이 보이고(TickerMode) 앱이 앞에 있을 때만 카메라를 연다.
 class CameraScreen extends ConsumerStatefulWidget {
   const CameraScreen({super.key});
@@ -26,6 +27,9 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
     feeds: ref.read(cameraFeedFactoryProvider),
     recognizers: ref.read(signTextRecognizerFactoryProvider),
     resolve: ref.read(resolveSignTextProvider),
+    translator: ref.read(textTranslatorProvider),
+    translate: ref.read(translateLineProvider),
+    ensureModel: ref.read(ensureTranslationModelProvider),
   );
   ValueListenable<TickerModeData>? _tabVisible;
   bool _foreground = true;
@@ -41,6 +45,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _session.lang = Localizations.localeOf(context).languageCode == 'zh' ? 'zh' : 'en';
     final v = TickerMode.getValuesNotifier(context);
     if (!identical(v, _tabVisible)) {
       _tabVisible?.removeListener(_sync);
@@ -102,6 +107,7 @@ class _Running extends StatelessWidget {
     return Stack(fit: StackFit.expand, children: [
       session.feed!.preview(),
       if (kDebugMode) _DebugLineBoxes(session: session),
+      Align(alignment: Alignment.topCenter, child: SafeArea(child: _ModelBanner(session: session))),
       Align(
         alignment: Alignment.bottomCenter,
         child: Padding(
@@ -119,7 +125,69 @@ class _Running extends StatelessWidget {
   }
 }
 
-/// 디버그 빌드 전용: 추적 중인 줄 테두리(안정 전 하늘색, 안정 뒤 초록색, 사전에 맞으면 노란색). 판 그리기(PlateLayer)가 생기면 뺀다.
+/// 번역 모델이 없을 때 위쪽 배너(FR-MT-02·03). 받는 동안에도 카메라와 사전 판은 계속 동작한다.
+class _ModelBanner extends StatelessWidget {
+  const _ModelBanner({required this.session});
+
+  final CameraSession session;
+
+  Future<void> _download(BuildContext context) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    await session.downloadModel();
+    final ok = session.modelState.value == ModelState.ready;
+    messenger.showSnackBar(SnackBar(content: Text(ok ? l.camDlDone : l.camDlFailed)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final t = context.tokens;
+    return ValueListenableBuilder(
+      valueListenable: session.modelState,
+      builder: (context, state, _) {
+        if (state == null || state == ModelState.ready) return const SizedBox.shrink();
+        final busy = state == ModelState.downloading;
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: t.paper, borderRadius: BorderRadius.circular(14), boxShadow: paperShadowSm),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+              child: Row(children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                    Text(l.camDlTitle, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: t.ink)),
+                    const SizedBox(height: 2),
+                    Text(l.camDlBody, style: TextStyle(fontSize: 12.5, color: t.inkSoft)),
+                  ]),
+                ),
+                const SizedBox(width: 8),
+                busy
+                    ? Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: t.navy)),
+                          const SizedBox(width: 8),
+                          Text(l.camDlBusy, style: TextStyle(fontSize: 13, color: t.inkSoft)),
+                        ]),
+                      )
+                    : FilledButton(
+                        onPressed: () => _download(context),
+                        style: FilledButton.styleFrom(backgroundColor: t.cta, foregroundColor: t.ctaInk, shape: const StadiumBorder()),
+                        child: Text(l.camDlBtn, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      ),
+              ]),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// 디버그 빌드 전용: 추적 중인 줄 테두리(안정 전 하늘색, 안정 뒤 초록색, 판이 생기면 노란색 + 판 글).
+/// 판 그리기(PlateLayer, D33)가 생기면 뺀다.
 class _DebugLineBoxes extends StatelessWidget {
   const _DebugLineBoxes({required this.session});
 
@@ -128,32 +196,32 @@ class _DebugLineBoxes extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IgnorePointer(
         child: ValueListenableBuilder(
-          valueListenable: session.tracks,
-          builder: (context, tracks, _) {
-            final image = session.lastResult.value?.imageSize;
-            return CustomPaint(
-              key: const ValueKey('ocr-debug-boxes'),
-              painter: image == null ? null : _TrackBoxPainter(tracks, image, session.resolutions.value),
-              size: Size.infinite,
-            );
-          },
+          valueListenable: session.overlay,
+          builder: (context, model, _) => model == null
+              ? const SizedBox.shrink()
+              : ListenableBuilder(
+                  listenable: model,
+                  builder: (context, _) => CustomPaint(
+                    key: const ValueKey('ocr-debug-boxes'),
+                    painter: model.imageSize == null ? null : _TrackBoxPainter(model),
+                    size: Size.infinite,
+                  ),
+                ),
         ),
       );
 }
 
 class _TrackBoxPainter extends CustomPainter {
-  _TrackBoxPainter(this.tracks, this.image, this.resolutions);
+  _TrackBoxPainter(this.model);
 
-  final List<TrackedLine> tracks;
-  final ImageSize image;
-  final Map<int, Resolution?> resolutions;
+  final CameraOverlayModel model;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final m = ViewMapping.cover(image, size.width, size.height);
-    for (final t in tracks) {
-      final hit = resolutions[t.id];
-      final color = hit != null
+    final m = ViewMapping.cover(model.imageSize!, size.width, size.height);
+    for (final t in model.tracks) {
+      final plan = model.planFor(t);
+      final color = plan is TextPlate
           ? const Color(0xFFFFD600)
           : t.stable
               ? const Color(0xFF00E676)
@@ -166,11 +234,12 @@ class _TrackBoxPainter extends CustomPainter {
           ..strokeWidth = t.stable ? 3 : 1.5
           ..color = color,
       );
+      final label = switch (plan) {
+        TextPlate(:final text, :final source) => '#${t.id} ${t.text} → $text${source == PlateSource.machine ? ' (MT)' : ''}',
+        _ => '#${t.id} ${t.text}',
+      };
       final tp = TextPainter(
-        text: TextSpan(
-          text: '#${t.id} ${t.text}${hit == null ? '' : ' → ${hit.entry.id}'}',
-          style: TextStyle(color: color, fontSize: 11),
-        ),
+        text: TextSpan(text: label, style: TextStyle(color: color, fontSize: 11, backgroundColor: const Color(0x99000000))),
         textDirection: TextDirection.ltr,
       )..layout(maxWidth: size.width);
       tp.paint(canvas, pts.first - Offset(0, tp.height + 1));

@@ -43,6 +43,7 @@ dependencies:
     path: ../packages/ganpan_core
   go_router: ^17.5.0
   google_mlkit_text_recognition: ^0.16.0
+  google_mlkit_translation: ^0.14.0
   intl: ^0.20.2
   just_audio: ^0.10.6
   path_provider: ^2.1.6

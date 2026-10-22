@@ -11,18 +11,39 @@ import '../../support/camera_fakes.dart';
 void main() {
   late FakeCameraFeeds feeds;
   late FakeRecognizers ocr;
+  late TableTranslator mt;
   setUp(() {
     feeds = FakeCameraFeeds();
     ocr = FakeRecognizers();
+    mt = TableTranslator(table: {('세탁소', 'en'): 'Laundry'});
   });
 
   CameraSession session(FakeCameraPermission p) => CameraSession(
         permission: p,
         feeds: feeds.call,
         recognizers: ocr.call,
-        resolve: ResolveSignText(LocalDictionaryResolver(
-            InMemoryDictionary(entries: [SignEntryBuilder().id('yakguk').keyword('약국').category('medical').build()]))),
+        resolve: ResolveSignText(LocalDictionaryResolver(InMemoryDictionary(entries: [
+          SignEntryBuilder()
+              .id('yakguk')
+              .keyword('약국')
+              .category('medical')
+              .translations(const {'en': Translation(label: 'Pharmacy', meaning: '-', sentence: '-')})
+              .build(),
+        ]))),
+        translator: mt,
+        translate: TranslateLine(mt),
+        ensureModel: EnsureTranslationModel(mt),
       );
+
+  /// 같은 글자를 0.42초 간격으로 [n]번 보여준다(안정까지).
+  Future<void> show(String text, {int n = 2}) async {
+    for (var i = 0; i < n; i++) {
+      feeds.last.push(text);
+      await pumpEventQueue();
+      if (i < n - 1) await Future<void>.delayed(const Duration(milliseconds: 420));
+    }
+    await pumpEventQueue();
+  }
 
   test('권한이 있으면 activate 한 번으로 카메라가 켜진다', () async {
     final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
@@ -138,16 +159,17 @@ void main() {
   });
 
   group('글자 인식(D27)', () {
-    test('켜지면 프레임을 인식해 lastResult에 둔다', () async {
+    test('켜지면 프레임을 인식해 판 상태(overlay)에 넣는다', () async {
       final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
       await s.activate();
       expect(feeds.last.streaming, isTrue);
       feeds.last.push('약국');
       await pumpEventQueue();
-      expect(s.lastResult.value!.lines.single.text, '약국');
+      expect(s.overlay.value!.tracks.single.text, '약국');
+      expect(s.overlay.value!.imageSize, const ImageSize(100, 100));
     });
 
-    test('끄면 프레임 구독을 끊고 인식기와 카메라를 닫는다. 다시 켜면 새 인식기, 결과는 비운다', () async {
+    test('끄면 프레임 구독을 끊고 인식기·번역기·카메라를 닫는다. 다시 켜면 새 인식기와 빈 판 상태', () async {
       final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
       await s.activate();
       feeds.last.push('약국');
@@ -156,11 +178,13 @@ void main() {
       await s.deactivate();
       expect(first.streaming, isFalse);
       expect(ocr.last.closed, isTrue);
+      expect(mt.closed, 1);
       expect(feeds.log, ['open', 'close']);
+      expect(s.overlay.value, isNull);
 
       await s.activate();
       expect(ocr.made, hasLength(2));
-      expect(s.lastResult.value, isNull);
+      expect(s.overlay.value!.tracks, isEmpty);
     });
 
     test('같은 줄이 0.4초 이어지면 추적 중인 줄이 안정으로 바뀐다(D29)', () async {
@@ -168,30 +192,80 @@ void main() {
       await s.activate();
       feeds.last.push('약국');
       await pumpEventQueue();
-      expect(s.tracks.value.single.text, '약국');
-      expect(s.tracks.value.single.stable, isFalse);
+      expect(s.overlay.value!.tracks.single.stable, isFalse);
       await Future<void>.delayed(const Duration(milliseconds: 420));
       feeds.last.push('약국');
       await pumpEventQueue();
-      expect(s.tracks.value.single.stable, isTrue);
+      expect(s.overlay.value!.tracks.single.stable, isTrue);
     });
 
-    test('안정되면 사전으로 풀이하고, 잃으면 지운다(D30)', () async {
+    test('안정되면 사전으로 풀이해 판을 정하고, 잃으면 지운다(D30)', () async {
       final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
       await s.activate();
-      for (final text in ['약국', '약국', '세탁소']) {
-        feeds.last.push(text);
-        await Future<void>.delayed(const Duration(milliseconds: 420));
-      }
-      await pumpEventQueue();
-      final yak = s.tracks.value.firstWhere((t) => t.text == '약국');
-      expect(s.resolutions.value[yak.id]!.entry.id, 'yakguk');
-      expect(s.resolutions.value.length, 1, reason: '세탁소는 아직 안정 전');
+      await show('약국');
+      final m = s.overlay.value!;
+      final yak = m.tracks.single;
+      expect(m.resolutions[yak.id]!.entry.id, 'yakguk');
+      expect(m.planFor(yak), isA<TextPlate>().having((p) => p.text, 'text', 'Pharmacy'));
 
       await Future<void>.delayed(const Duration(milliseconds: 1100));
       feeds.last.push('세탁소');
       await pumpEventQueue();
-      expect(s.resolutions.value.containsKey(yak.id), isFalse);
+      expect(m.resolutions.containsKey(yak.id), isFalse);
+    });
+
+    test('모델 없음 → 배너 상태 missing, 사전에 없는 줄은 덮지 않음(FR-MT-03)', () async {
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      await pumpEventQueue();
+      expect(s.modelState.value, ModelState.missing);
+      await show('세탁소');
+      final m = s.overlay.value!;
+      expect(m.planFor(m.tracks.single), isA<NoPlate>());
+      expect(mt.calls, isEmpty, reason: '모델이 없으면 번역을 부르지 않는다');
+    });
+
+    test('모델을 받으면 이미 안정된 줄도 번역해 판을 만든다(D31)', () async {
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      await show('세탁소');
+      await s.downloadModel();
+      await pumpEventQueue();
+      expect(s.modelState.value, ModelState.ready);
+      final m = s.overlay.value!;
+      expect(m.planFor(m.tracks.single), isA<TextPlate>().having((p) => p.text, 'text', 'Laundry'));
+    });
+
+    test('모델이 있으면 안정 때 바로 번역, 사전 정확 일치는 번역하지 않는다', () async {
+      await mt.download('en');
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      await pumpEventQueue();
+      expect(s.modelState.value, ModelState.ready);
+      await show('약국');
+      expect(mt.calls, isEmpty);
+      await Future<void>.delayed(const Duration(milliseconds: 1100));
+      await show('세탁소');
+      expect(mt.calls, ['세탁소']);
+    });
+
+    test('다운로드 실패면 missing으로 돌아온다(카메라는 계속)', () async {
+      mt.failDownload = true;
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      await s.downloadModel();
+      expect(s.modelState.value, ModelState.missing);
+      expect(s.phase, CameraPhase.running);
+    });
+
+    test('lang이 zh면 zh로 번역한다', () async {
+      await mt.download('zh');
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted))..lang = 'zh';
+      await s.activate();
+      await pumpEventQueue();
+      await show('세탁소');
+      final m = s.overlay.value!;
+      expect(m.planFor(m.tracks.single), isA<TextPlate>().having((p) => p.text, 'text', '[zh] 세탁소'));
     });
 
     test('OCR이 연속 10회 실패하면 error, 카메라를 닫는다(설계서 8장)', () async {
