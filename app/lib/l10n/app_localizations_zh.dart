@@ -336,6 +336,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get saveLaterSoon => '保存功能将在下次更新中提供';
+
+  @override
+  String get similar => '相似招牌';
+
+  @override
+  String get back => '返回';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -670,4 +676,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get saveLaterSoon => '保存功能将在下次更新中提供';
+
+  @override
+  String get similar => '相似招牌';
+
+  @override
+  String get back => '返回';
 }

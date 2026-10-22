@@ -14,7 +14,7 @@
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
-| 변경 | v1.7.1 (2026-10-22): D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
+| 변경 | v1.7.1 (2026-10-22): D35 — SimilarSigns·FindSimilarSigns 구현 세부, 시트 안 이동(3.9). D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -369,6 +369,7 @@ SimilarSigns.find({MatchResult? match, String raw, String? mtEn, List<ImageRef> 
 - 같은 entry는 가장 높은 점수 하나만 남긴다. 동점은 entryId 사전순(FR-SIMILAR-03).
 - ④는 앱 언어와 상관없이 **영어 번역**으로 대조한다. zh 사용자이면 `TextTranslator`로 ko → en을 한 번 더 부른다(캐시됨). 모델이 없으면 ④를 건너뛴다.
 - 항목마다 대표 사진 1장(사용자 사진 우선 → 팩 첫 사진)을 붙인다.
+- 구현(D35): ①은 사진마다 항목 하나(매칭 항목 자신, 사용자 사진 → 팩 사진 순), 나머지 단계는 매칭 항목을 빼고 항목당 최고 점수 하나. 단어 대조는 소문자 라틴 단어, 끝 s를 떼되 ss·ies는 그대로, label은 3글자 이상·meaning은 4글자 이상. `FindSimilarSigns`는 색인을 처음 쓸 때 만들고 팩 교체 때 버린다. 시트 안 이동은 페이지 스택(`DetailPage`·`MachinePage`, 비슷한 간판에서 연 상세는 키워드를 원문·정확 일치로 본다)과 Back 버튼.
 
 ### 3.10 여행 노선 (`Trip`, PRD FR-ROUTE, 순수)
 

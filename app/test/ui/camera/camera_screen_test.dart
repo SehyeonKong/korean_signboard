@@ -312,4 +312,47 @@ void main() {
       expect(find.descendant(of: sheet, matching: find.text('Save for later')), findsOneWidget);
     });
   });
+  testWidgets('상세 시트의 비슷한 간판을 누르면 그 항목 상세로 바뀌고 Back으로 돌아온다(D35, FR-SIMILAR-04)', (t) async {
+    final ocr = FakeRecognizers();
+    await t.pumpWidget(testApp(overrides: testOverrides(cameraFeeds: feeds, recognizers: ocr)));
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tap(_tab('CAMERA'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 600));
+    for (var i = 0; i < 2; i++) {
+      await t.runAsync(() async {
+        feeds.last.push('약국');
+        await Future<void>.delayed(i == 0 ? const Duration(milliseconds: 420) : const Duration(milliseconds: 50));
+      });
+      await t.pump();
+    }
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await t.pump(const Duration(milliseconds: 400));
+    await t.tap(find.text('Pharmacy'));
+    for (var i = 0; i < 3; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+      await t.pump(const Duration(milliseconds: 200));
+    }
+    final sheet = find.byType(BottomSheet);
+    expect(find.descendant(of: sheet, matching: find.text('SIMILAR SIGNS')), findsOneWidget);
+    final chigwa = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('similar-chigwa'));
+    expect(chigwa, findsOneWidget, reason: '약국의 related = 치과');
+
+    await t.ensureVisible(chigwa);
+    await t.tap(chigwa);
+    for (var i = 0; i < 3; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+      await t.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.descendant(of: sheet, matching: find.text('치과')), findsWidgets);
+    expect(find.text('Back'), findsOneWidget);
+    await t.tap(find.text('Back'));
+    for (var i = 0; i < 2; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+      await t.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.text('Back'), findsNothing);
+    expect(find.descendant(of: sheet, matching: find.text('약국')), findsWidgets);
+  });
 }

@@ -710,6 +710,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saving arrives in the next update'**
   String get saveLaterSoon;
+
+  /// No description provided for @similar.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar signs'**
+  String get similar;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
 }
 
 class _AppLocalizationsDelegate

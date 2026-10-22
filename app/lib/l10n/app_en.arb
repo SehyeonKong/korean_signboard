@@ -193,5 +193,7 @@
   "notIn": "Not in our dictionary yet",
   "unknownDesc": "We can't explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.",
   "saveLater": "Save for later",
-  "saveLaterSoon": "Saving arrives in the next update"
+  "saveLaterSoon": "Saving arrives in the next update",
+  "similar": "Similar signs",
+  "back": "Back"
 }

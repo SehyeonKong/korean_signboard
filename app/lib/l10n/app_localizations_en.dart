@@ -343,4 +343,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveLaterSoon => 'Saving arrives in the next update';
+
+  @override
+  String get similar => 'Similar signs';
+
+  @override
+  String get back => 'Back';
 }

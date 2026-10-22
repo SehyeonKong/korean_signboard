@@ -17,8 +17,8 @@ class PlateLayer extends ConsumerStatefulWidget {
 
   final CameraOverlayModel model;
 
-  /// 판을 탭했다(원문, 그 판의 계획). 탭 영역은 판보다 위아래 8dp 넓다(설계서 7.4).
-  final void Function(String raw, PlatePlan plan)? onTap;
+  /// 판을 탭했다(트랙 id, 원문, 그 판의 계획). 탭 영역은 판보다 위아래 8dp 넓다(설계서 7.4).
+  final void Function(int trackId, String raw, PlatePlan plan)? onTap;
 
   /// 원문 보기(FR-OVERLAY-08): 판을 숨긴다(120ms).
   final bool hidden;
@@ -223,7 +223,7 @@ class _PlateLayerState extends ConsumerState<PlateLayer> with SingleTickerProvid
           angle: angle,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: widget.onTap == null || l.gone ? null : () => widget.onTap!(l.raw, l.plan),
+            onTap: widget.onTap == null || l.gone ? null : () => widget.onTap!(id, l.raw, l.plan),
             child: Padding(padding: const EdgeInsets.symmetric(vertical: slop), child: body),
           ),
         ),

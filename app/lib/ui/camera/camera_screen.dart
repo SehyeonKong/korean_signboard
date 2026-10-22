@@ -139,12 +139,16 @@ class _RunningState extends State<_Running> {
   }
 
   /// 판 탭 → 학습 간판은 상세 시트, 기계 번역은 간단 시트(FR-OVERLAY-06).
-  void _openSheet(String raw, PlatePlan plan) {
+  void _openSheet(int trackId, String raw, PlatePlan plan) {
+    final model = widget.session.overlay.value;
+    final match = model?.resolutions[trackId]?.match;
+    final mt = model?.translations[trackId];
+    final lang = widget.session.lang;
     switch (plan) {
       case TextPlate(:final entry?, tap: PlateTap.detail):
-        showSignSheet(context, SignDetailSheet(entryId: entry.id, raw: raw));
+        showSignSheet(context, DetailPage(entryId: entry.id, raw: raw, match: match, translation: mt), lang: lang);
       case TextPlate(:final text, tap: PlateTap.simple):
-        showSignSheet(context, MachineSheet(raw: raw, translation: text));
+        showSignSheet(context, MachinePage(raw: raw, translation: text), lang: lang);
       case TextPlate() || QuizMarker() || NoPlate():
         break;
     }

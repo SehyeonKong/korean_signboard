@@ -52,6 +52,13 @@ final translateLineProvider = Provider((ref) => TranslateLine(ref.watch(textTran
 
 final ensureTranslationModelProvider = Provider((ref) => EnsureTranslationModel(ref.watch(textTranslatorProvider)));
 
+/// 시트의 비슷한 간판(색인은 팩이 바뀌면 다시 만든다).
+final findSimilarSignsProvider = Provider((ref) {
+  final f = FindSimilarSigns(ref.watch(dictionaryProvider), ref.watch(translateLineProvider));
+  ref.onDispose(f.dispose);
+  return f;
+});
+
 /// 카메라 세션 캐시(LRU 200)를 둔 풀이. 앱 전체에서 하나.
 final resolveSignTextProvider = Provider((ref) => ResolveSignText(ref.watch(meaningResolverProvider)));
 

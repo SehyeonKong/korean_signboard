@@ -101,5 +101,7 @@
   "notIn": "词典里还没有",
   "unknownDesc": "暂时无法解释这个招牌。保存后，词典更新收录它时会自动匹配。",
   "saveLater": "稍后再看",
-  "saveLaterSoon": "保存功能将在下次更新中提供"
+  "saveLaterSoon": "保存功能将在下次更新中提供",
+  "similar": "相似招牌",
+  "back": "返回"
 }
