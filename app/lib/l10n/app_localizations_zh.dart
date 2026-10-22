@@ -315,6 +315,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get camDlFailed => '下载失败。请检查网络后重试。';
+
+  @override
+  String get camOriginal => '原文';
+
+  @override
+  String get readAs => '识别为';
+
+  @override
+  String get mtLabel => '机器翻译';
+
+  @override
+  String get notIn => '词典里还没有';
+
+  @override
+  String get unknownDesc => '暂时无法解释这个招牌。保存后，词典更新收录它时会自动匹配。';
+
+  @override
+  String get saveLater => '稍后再看';
+
+  @override
+  String get saveLaterSoon => '保存功能将在下次更新中提供';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -628,4 +649,25 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get camDlFailed => '下载失败。请检查网络后重试。';
+
+  @override
+  String get camOriginal => '原文';
+
+  @override
+  String get readAs => '识别为';
+
+  @override
+  String get mtLabel => '机器翻译';
+
+  @override
+  String get notIn => '词典里还没有';
+
+  @override
+  String get unknownDesc => '暂时无法解释这个招牌。保存后，词典更新收录它时会自动匹配。';
+
+  @override
+  String get saveLater => '稍后再看';
+
+  @override
+  String get saveLaterSoon => '保存功能将在下次更新中提供';
 }

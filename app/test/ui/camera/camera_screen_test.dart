@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/ui/learn/widgets/card_faces.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
 import '../../../../packages/ganpan_core/test/fakes/fakes.dart';
@@ -136,7 +137,6 @@ void main() {
     feeds.last.push('약국');
     await t.pump();
     expect(ocr.last.seen, ['약국']);
-    expect(find.byKey(const ValueKey('ocr-debug-boxes')), findsOneWidget, reason: '디버그 빌드는 줄 테두리를 그린다');
   });
 
   testWidgets('번역 모델이 없으면 배너, Download를 누르면 받고 배너가 사라진다(FR-MT-02·03)', (t) async {
@@ -166,5 +166,150 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 600));
     expect(find.text('Download translation (≈50 MB)'), findsNothing);
+  });
+
+  group('판 레이어(D33)', () {
+    /// 카메라 탭까지 열고, [text]를 0.42초 간격 두 번 보여 안정시킨다.
+    Future<FakeRecognizers> openAndShow(WidgetTester t, String text, {TableTranslator? mt}) async {
+      final ocr = FakeRecognizers();
+      await t.pumpWidget(testApp(overrides: testOverrides(cameraFeeds: feeds, recognizers: ocr, translator: mt)));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.tap(_tab('CAMERA'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 600));
+      for (var i = 0; i < 2; i++) {
+        await t.runAsync(() async {
+          feeds.last.push(text);
+          await Future<void>.delayed(i == 0 ? const Duration(milliseconds: 420) : const Duration(milliseconds: 50));
+        });
+        await t.pump();
+      }
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await t.pump(const Duration(milliseconds: 400));
+      return ocr;
+    }
+
+    testWidgets('모델 없이도 사전 줄은 덮고(label, 📖) 배너가 보인다(AC-37·39)', (t) async {
+      await openAndShow(t, '약국');
+      expect(find.text('Pharmacy'), findsOneWidget);
+      expect(find.byKey(const ValueKey('plate-book')), findsOneWidget);
+      expect(find.text('Download translation (≈50 MB)'), findsOneWidget);
+      expect(find.text('powered by Google Translate').hitTestable(), findsNothing, reason: '기계 번역 판이 없으면 숨김');
+    });
+
+    testWidgets('사전에 없는 줄은 모델이 있으면 기계 번역 판 + 출처 표기(AC-37·43)', (t) async {
+      await openAndShow(t, '루나헤어', mt: TableTranslator(table: {('루나헤어', 'en'): 'Luna Hair'}, models: {'en'}));
+      expect(find.text('Luna Hair'), findsOneWidget);
+      expect(find.byKey(const ValueKey('plate-book')), findsNothing);
+      expect(find.text('powered by Google Translate'), findsOneWidget);
+      final vis = t.widget<Visibility>(find.ancestor(of: find.text('powered by Google Translate'), matching: find.byType(Visibility)).first);
+      expect(vis.visible, isTrue);
+    });
+
+    testWidgets('원문 버튼: 누르고 있는 동안 판을 숨기고, 떼면 다시 보인다(AC-41). 짧게 탭하면 토글', (t) async {
+      await openAndShow(t, '약국');
+      double opacity() => t.widget<AnimatedOpacity>(find.byKey(const ValueKey('plate-layer'))).opacity;
+      expect(opacity(), 1);
+
+      final g = await t.startGesture(t.getCenter(find.text('Original')));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(opacity(), 0);
+      await g.up();
+      await t.pump(const Duration(milliseconds: 200));
+      expect(opacity(), 1, reason: '길게 누르다 떼면 다시 보임');
+
+      await t.tap(find.text('Original'));
+      await t.pump(const Duration(milliseconds: 200));
+      expect(opacity(), 0, reason: '짧게 탭하면 켜진 채로');
+      await t.tap(find.text('Original'));
+      await t.pump(const Duration(milliseconds: 200));
+      expect(opacity(), 1);
+    });
+
+    testWidgets('판 색은 줄 바깥 고리에서, 글자 색은 대비가 큰 쪽', (t) async {
+      await openAndShow(t, '약국');
+      final text = t.widget<Text>(find.text('Pharmacy'));
+      expect(text.style!.color, const Color(0xFFFFFFFF), reason: '빨간 판(200,30,30)에는 흰 글자');
+    });
+
+    testWidgets('줄을 잃으면 판이 사라진다(AC-17 뒷부분)', (t) async {
+      await openAndShow(t, '약국');
+      expect(find.text('Pharmacy'), findsOneWidget);
+      await t.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 1100));
+        feeds.last.push('세탁소');
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      });
+      for (var i = 0; i < 3; i++) {
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      expect(find.text('Pharmacy'), findsNothing, reason: '잃은 판은 0.3초 동안 사라진다');
+    });
+  });
+  group('시트(D34)', () {
+    Future<void> openAndShow(WidgetTester t, String text, {TableTranslator? mt, InMemoryStudyRepository? study}) async {
+      await t.pumpWidget(testApp(
+          overrides: testOverrides(cameraFeeds: feeds, recognizers: FakeRecognizers(), translator: mt, study: study)));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.tap(_tab('CAMERA'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 600));
+      for (var i = 0; i < 2; i++) {
+        await t.runAsync(() async {
+          feeds.last.push(text);
+          await Future<void>.delayed(i == 0 ? const Duration(milliseconds: 420) : const Duration(milliseconds: 50));
+        });
+        await t.pump();
+      }
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await t.pump(const Duration(milliseconds: 400));
+    }
+
+    Future<void> settleSheet(WidgetTester t) async {
+      await t.pump();
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+      await t.pump(const Duration(milliseconds: 400));
+    }
+
+    testWidgets('학습 간판 판을 탭하면 상세 시트(키워드·label·발음·문장, 원문이 같으면 Read as 없음)', (t) async {
+      await openAndShow(t, '약국');
+      await t.tap(find.text('Pharmacy'));
+      await settleSheet(t);
+      expect(find.byType(BottomSheet), findsOneWidget);
+      expect(find.descendant(of: find.byType(BottomSheet), matching: find.text('약국')), findsOneWidget);
+      expect(find.byKey(const ValueKey('read-as')), findsNothing);
+      expect(find.bySemanticsLabel('Play pronunciation'), findsOneWidget);
+    });
+
+    testWidgets('부분 포함 줄은 Read as: 원문 → 키워드', (t) async {
+      await openAndShow(t, '온누리약국');
+      await t.tap(find.textContaining('Pharmacy'));
+      await settleSheet(t);
+      expect(find.byKey(const ValueKey('read-as')), findsOneWidget);
+      expect(find.textContaining('온누리약국', findRichText: true), findsWidgets);
+    });
+
+    testWidgets('상세 시트 ☆를 누르면 즐겨찾기로 저장된다', (t) async {
+      final study = InMemoryStudyRepository();
+      await openAndShow(t, '약국', study: study);
+      await t.tap(find.text('Pharmacy'));
+      await settleSheet(t);
+      await t.tap(find.descendant(of: find.byType(BottomSheet), matching: find.byType(StarButton)));
+      await settleSheet(t);
+      expect((await t.runAsync(() => study.card('yakguk')))?.favorite, isTrue);
+    });
+
+    testWidgets('기계 번역 판을 탭하면 간단 시트: 원문·번역·Machine translation 표기(AC-43)', (t) async {
+      await openAndShow(t, '루나헤어', mt: TableTranslator(table: {('루나헤어', 'en'): 'Luna Hair'}, models: {'en'}));
+      await t.tap(find.text('Luna Hair'));
+      await settleSheet(t);
+      final sheet = find.byType(BottomSheet);
+      expect(find.descendant(of: sheet, matching: find.text('루나헤어')), findsOneWidget);
+      expect(find.descendant(of: sheet, matching: find.text('Luna Hair')), findsOneWidget);
+      expect(find.descendant(of: sheet, matching: find.text('Machine translation · powered by Google Translate')), findsOneWidget);
+      expect(find.descendant(of: sheet, matching: find.text('Save for later')), findsOneWidget);
+    });
   });
 }

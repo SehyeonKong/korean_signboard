@@ -166,7 +166,7 @@ void main() {
       feeds.last.push('약국');
       await pumpEventQueue();
       expect(s.overlay.value!.tracks.single.text, '약국');
-      expect(s.overlay.value!.imageSize, const ImageSize(100, 100));
+      expect(s.overlay.value!.imageSize, const ImageSize(720, 1280));
     });
 
     test('끄면 프레임 구독을 끊고 인식기·번역기·카메라를 닫는다. 다시 켜면 새 인식기와 빈 판 상태', () async {

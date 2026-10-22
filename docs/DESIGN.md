@@ -14,7 +14,7 @@
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
-| 변경 | v1.7.1 (2026-10-22): D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
+| 변경 | v1.7.1 (2026-10-22): D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -471,8 +471,8 @@ abstract interface class CameraPermission {
   Future<bool> openSettings();
 }
 abstract interface class SignTextRecognizer<F> { Future<FrameResult> recognize(F frame, Duration timestamp); Future<void> close(); }  // timestamp = 카메라를 켠 뒤 지난 시간
-abstract interface class FrameColorSampler<F> {          // 판 색용 고리 표본(6.10)
-  List<Rgb> ring(F frame, Quad quad, {int maxSamples = 64});
+abstract interface class PlateColorSampler {             // 판 색용 고리 표본(6.10). 마지막 프레임을 든 인식기 어댑터가 함께 구현(D33)
+  List<List<Rgb>> ringsAt(Quad quad);                    // 고리 3개 × 최대 64색
 }
 abstract interface class TextTranslator {
   Future<ModelState> modelState(String targetLang);    // ready | missing | downloading(progress)
@@ -703,9 +703,11 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 - **상세 시트**(학습 간판, `DraggableScrollableSheet`): 원문 → 키워드("행복**분식** → 분식"), 뒷면 정보, 🔊, ☆, "+ Add to deck"(또는 "In deck ✓ · Add photo"), **Similar signs** 가로 목록(썸네일 72dp, 키워드, label).
 - **간단 시트**(기계 번역): 원문, 기계 번역, "Machine translation · powered by Google Translate", 🔊(기기 음성), "Not in our dictionary yet", Similar signs(있으면), "Save for later".
 - **비슷한 간판 탭**: 같은 시트 안에서 그 항목의 상세로 바뀐다(뒤로 버튼으로 돌아옴).
+- **시트 구현(D34)**: `showModalBottomSheet`(화면 82%). 상세 시트는 학습 카드 뒷면 `VisaBack`을 번호 없이(`visaNo: null`) 그대로 쓰고, 원문과 키워드가 정규화해서 다르면 위에 "Read as: 원문 → 키워드". ☆는 `ToggleFavorite`, 🔊는 `SpeakText`(키워드·문장, 팩 음성 → 기기). 간단 시트는 원문 + 🔊(`SpeechKind.raw`, 기기 음성), 기계 번역, "Machine translation · powered by Google Translate", "Not in our dictionary yet" 설명, "Save for later"(저장은 M3 `SaveUnknownSign`, 지금은 다음 업데이트 안내). "+ Add to deck"·Similar signs는 D35 이후.
 - **퀴즈 시트**: 보기 4개 버튼 → 고르면 정답(✓ 초록)과 오답(✕ 빨강) 표시 → 뜻과 한 문장 공개 → "+ Add to deck"(틀렸으면 "Study first"라는 문구로).
 - **생명주기**: 탭을 떠나거나 앱이 백그라운드로 가면 카메라 컨트롤러와 번역기를 dispose하고, 돌아오면 다시 초기화한다.
 - **구현(D26)**: 프리뷰는 위젯이라 core가 아닌 `app/lib/ui/camera/camera_feed.dart`의 `CameraFeed{open, preview, close}`를 포트로 두고, `cameraFeedFactoryProvider`가 켤 때마다 새 피드를 만든다(어댑터 `PluginCameraFeed`). `CameraSession`(ChangeNotifier)이 `off → checking → permissionNeeded ⇄ requesting → initializing → running | error`를 맡는다. 화면이 보이는지는 go_router 탭의 `TickerMode`로, 앱이 앞에 있는지는 `AppLifecycleState.resumed`로 판단해 `activate/deactivate`한다. 권한 창이 떠 있는 동안(requesting)과 설명 화면(permissionNeeded)에서는 생명주기 변화로 상태를 바꾸지 않고, 설명 화면에서 앱으로 돌아오면 권한을 다시 확인한다(설정에서 켠 경우). 여는 도중 꺼지면 세대 번호로 늦게 끝난 결과를 버리고 피드를 닫는다.
+- **판 레이어 구현(D33)**: `PlateLayer`가 모델이 바뀔 때마다(프레임·풀이·번역) 안정 트랙의 `planFor` → `LinePicker`(사전 줄 먼저, 10개) → `TextFit`(`TextPainter`로 폭 측정, IBM Plex Sans KR Bold)로 판을 정하고, 화면 프레임마다 꼭짓점을 지수 이동 평균(α 0.35)으로 목표에 붙인다. 판은 `Positioned` + `Transform.rotate` 위젯(D34 시트 탭을 위해 CustomPaint 대신 위젯). 새 판은 0.22초 페이드인, 고르지 않게 된 판(추적 잃음·10개 밖)은 0.3초 페이드아웃(프로토타입 `.gone`). 판 색은 인식기 어댑터가 마지막 프레임을 들고 `PlateColorSampler.ringsAt(quad)`로 내주고, `CameraOverlayModel`이 안정된 트랙에 대해 처음과 이후 1초마다 `PlateStyle`을 다시 뽑는다(그전에는 반투명 검정). 원문 버튼은 0.25초 넘게 누르면 '누르고 있는 동안 숨김', 짧게 탭하면 토글. 출처 표기는 기계 번역 판이 하나라도 있을 때 아래 줄 왼쪽에 보인다(자리는 늘 차지해 원문 버튼이 움직이지 않게)
 - **권한 화면(FR-CAM-01, AC-13)**: 처음 = 설명 + "Allow camera". 이번 실행에서 거부 = "Camera access is off" + "Allow camera" + "Open settings". 영구 거부 = "Open settings"만. Android는 한 번도 안 물은 상태도 `denied`라 거부 이력은 세션이 기억한다. `permission_handler`는 12.x(13.x는 AGP 9 필요)
 - **매니페스트**: CAMERA만 선언하고 camera 플러그인이 넣는 RECORD_AUDIO·WRITE_EXTERNAL_STORAGE는 `tools:node="remove"`. `android.hardware.camera.any`는 required=false(카메라 없어도 학습 가능)
 

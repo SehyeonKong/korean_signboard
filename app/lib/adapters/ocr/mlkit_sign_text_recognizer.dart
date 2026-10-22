@@ -6,10 +6,18 @@ import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart
 import '../camera/camera_adapters.dart';
 
 /// ML Kit 한국어 글자 인식(설계서 6.1). 블록이 아닌 줄(TextLine) 단위로 내보낸다.
-final class MlKitSignTextRecognizer implements SignTextRecognizer<Object> {
+/// 마지막으로 처리한 프레임 1장을 들고 있다가 판 색 표본을 내준다(6.10).
+final class MlKitSignTextRecognizer implements SignTextRecognizer<Object>, PlateColorSampler {
   MlKitSignTextRecognizer() : _ocr = TextRecognizer(script: TextRecognitionScript.korean);
 
   final TextRecognizer _ocr;
+  (Nv21Image, int)? _last;
+
+  @override
+  List<List<Rgb>> ringsAt(Quad quad) {
+    final last = _last;
+    return last == null ? const [] : RingSampler.sample(last.$1, quad, rotation: last.$2);
+  }
 
   @override
   Future<FrameResult> recognize(Object frame, Duration timestamp) async {
@@ -28,6 +36,7 @@ final class MlKitSignTextRecognizer implements SignTextRecognizer<Object> {
     );
     final sw = Stopwatch()..start();
     final text = await _ocr.processImage(input);
+    _last = (Nv21Image(plane.bytes, image.width, image.height), rotation);
     // ML Kit 꼭짓점은 회전 전 프레임 좌표라(노트8 실측) 세운 좌표로 돌린 뒤 회전 후 크기로 나눈다.
     final raw = ImageSize(image.width, image.height);
     final upright = uprightSize(image.width, image.height, rotation);

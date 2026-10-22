@@ -176,15 +176,17 @@ class CameraSession extends ChangeNotifier {
   }
 
   void _startRecognition(CameraFeed feed, int gen) {
+    final recognizer = _recognizers();
     final model = CameraOverlayModel(
       resolve: _resolve,
       translate: _translate,
       lang: lang,
       modelReady: () => modelState.value == ModelState.ready,
+      sampler: recognizer is PlateColorSampler ? recognizer as PlateColorSampler : null,
     );
     overlay.value = model;
     final clock = Stopwatch()..start();
-    final loop = RecognizeFrames<Object>(feed.frames, _recognizers(), elapsed: () => clock.elapsed);
+    final loop = RecognizeFrames<Object>(feed.frames, recognizer, elapsed: () => clock.elapsed);
     loop.results.listen((r) {
       model.onFrame(r);
       if (kDebugMode && loop.stats.processed % 20 == 0) {

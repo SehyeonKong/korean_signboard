@@ -54,9 +54,14 @@ final class FakeCameraFeeds {
   }
 }
 
-/// 프레임(문자열)을 그 글자 한 줄로 읽는 가짜 인식기. [failing]이면 예외.
-final class FakeRecognizer implements SignTextRecognizer<Object> {
+/// 프레임(문자열)을 그 글자 한 줄로 읽는 가짜 인식기. [failing]이면 예외. 판 색은 늘 [ring] 한 색.
+final class FakeRecognizer implements SignTextRecognizer<Object>, PlateColorSampler {
   bool failing = false;
+  Rgb ring = const Rgb(200, 30, 30);
+
+  @override
+  List<List<Rgb>> ringsAt(Quad quad) => [List.filled(20, ring), List.filled(20, ring), List.filled(20, ring)];
+
   bool closed = false;
   final seen = <Object>[];
 
@@ -64,9 +69,10 @@ final class FakeRecognizer implements SignTextRecognizer<Object> {
   Future<FrameResult> recognize(Object frame, Duration timestamp) async {
     seen.add(frame);
     if (failing) throw StateError('ocr');
+    // 세운 이미지 720×1280 가운데쯤 한 줄(화면 높이 2.5%보다 크게).
     return FrameResult(timestamp, [
-      RecognizedLine('$frame', Quad.fromPixels([(10, 10), (90, 10), (90, 30), (10, 30)], const ImageSize(100, 100))),
-    ], const ImageSize(100, 100));
+      RecognizedLine('$frame', Quad.fromPixels([(160, 560), (560, 560), (560, 680), (160, 680)], const ImageSize(720, 1280))),
+    ], const ImageSize(720, 1280));
   }
 
   @override

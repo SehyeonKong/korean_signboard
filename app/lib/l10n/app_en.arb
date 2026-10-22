@@ -186,5 +186,12 @@
   "camDlBtn": "Download",
   "camDlBusy": "Downloading…",
   "camDlDone": "Translation ready",
-  "camDlFailed": "Couldn't download. Check your connection and try again."
+  "camDlFailed": "Couldn't download. Check your connection and try again.",
+  "camOriginal": "Original",
+  "readAs": "Read as",
+  "mtLabel": "Machine translation",
+  "notIn": "Not in our dictionary yet",
+  "unknownDesc": "We can't explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.",
+  "saveLater": "Save for later",
+  "saveLaterSoon": "Saving arrives in the next update"
 }

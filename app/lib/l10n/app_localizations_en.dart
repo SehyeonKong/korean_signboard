@@ -321,4 +321,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get camDlFailed =>
       'Couldn\'t download. Check your connection and try again.';
+
+  @override
+  String get camOriginal => 'Original';
+
+  @override
+  String get readAs => 'Read as';
+
+  @override
+  String get mtLabel => 'Machine translation';
+
+  @override
+  String get notIn => 'Not in our dictionary yet';
+
+  @override
+  String get unknownDesc =>
+      'We can\'t explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.';
+
+  @override
+  String get saveLater => 'Save for later';
+
+  @override
+  String get saveLaterSoon => 'Saving arrives in the next update';
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -9,10 +11,11 @@ import '../common/ganpan_icons.dart';
 import '../common/paper.dart';
 import '../common/tokens.dart';
 import '../providers.dart';
-import 'camera_overlay_model.dart';
 import 'camera_session.dart';
+import 'plate_layer.dart';
+import 'sign_sheets.dart';
 
-/// Camera 탭(설계서 7.4). D26: 권한 설명·거부 처리, 프리뷰, 생명주기. D27~D31: 인식·추적·풀이·번역(판은 D33).
+/// Camera 탭(설계서 7.4): 권한 설명·거부 처리, 프리뷰, 생명주기, 번역 판, 원문 버튼, 모델 배너.
 /// 탭이 보이고(TickerMode) 앱이 앞에 있을 때만 카메라를 연다.
 class CameraScreen extends ConsumerStatefulWidget {
   const CameraScreen({super.key});
@@ -96,32 +99,165 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
   }
 }
 
-class _Running extends StatelessWidget {
+class _Running extends StatefulWidget {
   const _Running({required this.session});
 
   final CameraSession session;
 
   @override
+  State<_Running> createState() => _RunningState();
+}
+
+class _RunningState extends State<_Running> {
+  /// 원문 보기: 누르고 있는 동안([_peek]) 또는 짧게 탭해 켠 동안([_origOn]) 판을 숨긴다(FR-OVERLAY-08).
+  /// 0.25초 넘게 누르면 '누르고 있기', 그보다 짧으면 탭(토글).
+  bool _peek = false;
+  bool _origOn = false;
+  bool _held = false;
+  Timer? _holdTimer;
+
+  void _origDown() {
+    _holdTimer?.cancel();
+    _held = false;
+    _holdTimer = Timer(const Duration(milliseconds: 250), () => _held = true);
+    setState(() => _peek = true);
+  }
+
+  void _origUp() {
+    if (!_peek) return;
+    _holdTimer?.cancel();
+    setState(() {
+      _peek = false;
+      if (!_held) _origOn = !_origOn;
+    });
+  }
+
+  @override
+  void dispose() {
+    _holdTimer?.cancel();
+    super.dispose();
+  }
+
+  /// 판 탭 → 학습 간판은 상세 시트, 기계 번역은 간단 시트(FR-OVERLAY-06).
+  void _openSheet(String raw, PlatePlan plan) {
+    switch (plan) {
+      case TextPlate(:final entry?, tap: PlateTap.detail):
+        showSignSheet(context, SignDetailSheet(entryId: entry.id, raw: raw));
+      case TextPlate(:final text, tap: PlateTap.simple):
+        showSignSheet(context, MachineSheet(raw: raw, translation: text));
+      case TextPlate() || QuizMarker() || NoPlate():
+        break;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
+    final session = widget.session;
+    final hidden = _peek || _origOn;
     return Stack(fit: StackFit.expand, children: [
       session.feed!.preview(),
-      if (kDebugMode) _DebugLineBoxes(session: session),
+      ValueListenableBuilder(
+        valueListenable: session.overlay,
+        builder: (context, model, _) =>
+            model == null ? const SizedBox.shrink() : PlateLayer(model: model, hidden: hidden, onTap: _openSheet),
+      ),
       Align(alignment: Alignment.topCenter, child: SafeArea(child: _ModelBanner(session: session))),
       Align(
         alignment: Alignment.bottomCenter,
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 20),
-          child: DecoratedBox(
-            decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(20)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-              child: Text(l.camAim, style: const TextStyle(color: Colors.white, fontSize: 14)),
-            ),
-          ),
+        child: _BottomBar(
+          session: session,
+          original: hidden,
+          onOrigDown: _origDown,
+          onOrigUp: _origUp,
         ),
       ),
     ]);
+  }
+}
+
+/// 아래 줄: 안내, Google 번역 출처(기계 번역 판이 있을 때, FR-OVERLAY-09·MT-07), 원문 버튼.
+class _BottomBar extends StatelessWidget {
+  const _BottomBar({required this.session, required this.original, required this.onOrigDown, required this.onOrigUp});
+
+  final CameraSession session;
+  final bool original;
+  final VoidCallback onOrigDown;
+  final VoidCallback onOrigUp;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Color(0xB3000000)]),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 24, 14, 14),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          DecoratedBox(
+            decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(14)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Text(l.camAim, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(children: [
+            Expanded(
+              child: ValueListenableBuilder(
+                valueListenable: session.overlay,
+                builder: (context, model, _) => model == null
+                    ? const SizedBox.shrink()
+                    : ListenableBuilder(
+                        listenable: model,
+                        builder: (context, _) => Visibility(
+                          visible: model.hasMachinePlate,
+                          maintainSize: true,
+                          maintainAnimation: true,
+                          maintainState: true,
+                          child: const Text(
+                            'powered by Google Translate',
+                            style: TextStyle(color: Color(0xD9FFFFFF), fontSize: 10.5),
+                            maxLines: 1,
+                          ),
+                        ),
+                      ),
+              ),
+            ),
+            Listener(
+              onPointerDown: (_) => onOrigDown(),
+              onPointerUp: (_) => onOrigUp(),
+              onPointerCancel: (_) => onOrigUp(),
+              child: Semantics(
+                button: true,
+                toggled: original,
+                label: l.camOriginal,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 120),
+                  height: 34,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: original ? Colors.white : Colors.black54,
+                    borderRadius: BorderRadius.circular(17),
+                    border: Border.all(color: const Color(0x99FFFFFF), width: 1.5),
+                  ),
+                  child: Text(
+                    l.camOriginal,
+                    style: TextStyle(
+                      color: original ? const Color(0xFF0B1220) : Colors.white,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const Expanded(child: SizedBox()),
+          ]),
+        ]),
+      ),
+    );
   }
 }
 
@@ -184,70 +320,6 @@ class _ModelBanner extends StatelessWidget {
       },
     );
   }
-}
-
-/// 디버그 빌드 전용: 추적 중인 줄 테두리(안정 전 하늘색, 안정 뒤 초록색, 판이 생기면 노란색 + 판 글).
-/// 판 그리기(PlateLayer, D33)가 생기면 뺀다.
-class _DebugLineBoxes extends StatelessWidget {
-  const _DebugLineBoxes({required this.session});
-
-  final CameraSession session;
-
-  @override
-  Widget build(BuildContext context) => IgnorePointer(
-        child: ValueListenableBuilder(
-          valueListenable: session.overlay,
-          builder: (context, model, _) => model == null
-              ? const SizedBox.shrink()
-              : ListenableBuilder(
-                  listenable: model,
-                  builder: (context, _) => CustomPaint(
-                    key: const ValueKey('ocr-debug-boxes'),
-                    painter: model.imageSize == null ? null : _TrackBoxPainter(model),
-                    size: Size.infinite,
-                  ),
-                ),
-        ),
-      );
-}
-
-class _TrackBoxPainter extends CustomPainter {
-  _TrackBoxPainter(this.model);
-
-  final CameraOverlayModel model;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final m = ViewMapping.cover(model.imageSize!, size.width, size.height);
-    for (final t in model.tracks) {
-      final plan = model.planFor(t);
-      final color = plan is TextPlate
-          ? const Color(0xFFFFD600)
-          : t.stable
-              ? const Color(0xFF00E676)
-              : const Color(0xFF00E5FF);
-      final pts = [for (final (x, y) in m.mapQuad(t.quad)) Offset(x, y)];
-      canvas.drawPath(
-        Path()..addPolygon(pts, true),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = t.stable ? 3 : 1.5
-          ..color = color,
-      );
-      final label = switch (plan) {
-        TextPlate(:final text, :final source) => '#${t.id} ${t.text} → $text${source == PlateSource.machine ? ' (MT)' : ''}',
-        _ => '#${t.id} ${t.text}',
-      };
-      final tp = TextPainter(
-        text: TextSpan(text: label, style: TextStyle(color: color, fontSize: 11, backgroundColor: const Color(0x99000000))),
-        textDirection: TextDirection.ltr,
-      )..layout(maxWidth: size.width);
-      tp.paint(canvas, pts.first - Offset(0, tp.height + 1));
-    }
-  }
-
-  @override
-  bool shouldRepaint(_TrackBoxPainter old) => true;
 }
 
 /// 권한 설명(FR-CAM-01). 거부 뒤에는 설정으로 가는 버튼을 앞에 둔다(AC-13).

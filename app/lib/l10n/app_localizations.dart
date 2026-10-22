@@ -668,6 +668,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t download. Check your connection and try again.'**
   String get camDlFailed;
+
+  /// No description provided for @camOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get camOriginal;
+
+  /// No description provided for @readAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Read as'**
+  String get readAs;
+
+  /// No description provided for @mtLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine translation'**
+  String get mtLabel;
+
+  /// No description provided for @notIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in our dictionary yet'**
+  String get notIn;
+
+  /// No description provided for @unknownDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'We can\'t explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.'**
+  String get unknownDesc;
+
+  /// No description provided for @saveLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Save for later'**
+  String get saveLater;
+
+  /// No description provided for @saveLaterSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving arrives in the next update'**
+  String get saveLaterSoon;
 }
 
 class _AppLocalizationsDelegate

@@ -9,13 +9,19 @@ class CameraOverlayModel extends ChangeNotifier {
     required TranslateLine translate,
     required this.lang,
     required bool Function() modelReady,
+    PlateColorSampler? sampler,
   })  : _resolve = resolve,
         _translate = translate,
-        _modelReady = modelReady;
+        _modelReady = modelReady,
+        _sampler = sampler;
 
   final ResolveSignText _resolve;
   final TranslateLine _translate;
   final bool Function() _modelReady;
+  final PlateColorSampler? _sampler;
+
+  /// 판 색을 다시 뽑는 간격(설계서 6.10: 안정될 때와 이후 1초마다).
+  static const resampleEvery = Duration(seconds: 1);
 
   /// 번역·label 언어('en', 'zh').
   final String lang;
@@ -23,7 +29,10 @@ class CameraOverlayModel extends ChangeNotifier {
   final _tracker = StableLineTracker();
   final _resolutions = <int, Resolution?>{};
   final _translations = <int, String>{};
+  final _styles = <int, (PlateStyle, Duration)>{};
   bool _closed = false;
+
+  static final _noSample = PlateStyle.from(const []);
 
   /// 똑바로 세운 프레임 크기(첫 프레임 전에는 null).
   ImageSize? imageSize;
@@ -32,6 +41,13 @@ class CameraOverlayModel extends ChangeNotifier {
   /// 안정된 트랙의 사전 풀이(없으면 null). 안정 전 트랙은 키가 없다.
   Map<int, Resolution?> get resolutions => Map.unmodifiable(_resolutions);
   Map<int, String> get translations => Map.unmodifiable(_translations);
+
+  /// 기계 번역 판이 하나라도 있는지(출처 표기, AC-43).
+  bool get hasMachinePlate =>
+      tracks.any((t) => switch (planFor(t)) { TextPlate(source: PlateSource.machine) => true, _ => false });
+
+  /// 판 색(아직 못 뽑았으면 반투명 검정).
+  PlateStyle styleFor(int trackId) => _styles[trackId]?.$1 ?? _noSample;
 
   /// 트랙 하나에 그릴 판(설계서 3.5 OverlayPlanner). 안정 전이거나 풀이 전이면 덮지 않는다.
   PlatePlan planFor(TrackedLine t, {bool quiz = false}) {
@@ -60,10 +76,12 @@ class CameraOverlayModel extends ChangeNotifier {
         case TrackLost(:final trackId):
           _resolutions.remove(trackId);
           _translations.remove(trackId);
+          _styles.remove(trackId);
         case TrackStarted() || TrackMoved():
           break;
       }
     }
+    _sampleColors(r.timestamp, {for (final e in events) if (e is TrackMoved) e.trackId});
     notifyListeners();
   }
 
@@ -77,6 +95,18 @@ class CameraOverlayModel extends ChangeNotifier {
   }
 
   void close() => _closed = true;
+
+  /// 이번 프레임에 보인 안정 트랙 중 판 색이 없거나 1초 지난 것만 다시 뽑는다(프레임 = 인식기가 방금 처리한 것).
+  void _sampleColors(Duration now, Set<int> seen) {
+    final sampler = _sampler;
+    if (sampler == null) return;
+    for (final t in tracks) {
+      if (!t.stable || !seen.contains(t.id)) continue;
+      final prev = _styles[t.id];
+      if (prev != null && now - prev.$2 < resampleEvery) continue;
+      _styles[t.id] = (PlateStyle.from(sampler.ringsAt(t.quad)), now);
+    }
+  }
 
   /// 사전 풀이 → (사전에 없거나 부분 포함이면) 기계 번역. 그사이 글자가 바뀌었거나 줄을 잃었으면 버린다.
   Future<void> _interpret(int id, String text) async {
