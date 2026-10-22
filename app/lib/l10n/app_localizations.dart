@@ -636,7 +636,7 @@ abstract class AppLocalizations {
   /// No description provided for @camDlTitle.
   ///
   /// In en, this message translates to:
-  /// **'Download translation (≈30 MB)'**
+  /// **'Download translation (≈50 MB)'**
   String get camDlTitle;
 
   /// No description provided for @camDlBody.

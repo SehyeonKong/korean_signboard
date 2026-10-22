@@ -147,12 +147,12 @@ void main() {
     await t.tap(_tab('CAMERA'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 600));
-    expect(find.text('Download translation (≈30 MB)'), findsOneWidget);
+    expect(find.text('Download translation (≈50 MB)'), findsOneWidget);
 
     await t.tap(find.text('Download'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 300));
-    expect(find.text('Download translation (≈30 MB)'), findsNothing);
+    expect(find.text('Download translation (≈50 MB)'), findsNothing);
     expect(find.text('Translation ready'), findsOneWidget);
     expect(await mt.modelState('en'), ModelState.ready);
   });
@@ -165,6 +165,6 @@ void main() {
     await t.tap(_tab('CAMERA'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 600));
-    expect(find.text('Download translation (≈30 MB)'), findsNothing);
+    expect(find.text('Download translation (≈50 MB)'), findsNothing);
   });
 }

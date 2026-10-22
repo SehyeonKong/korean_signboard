@@ -299,7 +299,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get camAim => '对准招牌';
 
   @override
-  String get camDlTitle => '下载翻译模型（约30 MB）';
+  String get camDlTitle => '下载翻译模型（约50 MB）';
 
   @override
   String get camDlBody => '下载前只翻译词典里有的招牌。';
@@ -612,7 +612,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get camAim => '对准招牌';
 
   @override
-  String get camDlTitle => '下载翻译模型（约30 MB）';
+  String get camDlTitle => '下载翻译模型（约50 MB）';
 
   @override
   String get camDlBody => '下载前只翻译词典里有的招牌。';

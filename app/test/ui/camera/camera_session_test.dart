@@ -249,6 +249,15 @@ void main() {
       expect(mt.calls, ['세탁소']);
     });
 
+    test('한글 없는 줄은 번역하지 않는다', () async {
+      await mt.download('en');
+      final s = session(FakeCameraPermission(CameraPermissionStatus.granted));
+      await s.activate();
+      await pumpEventQueue();
+      await show('Shell');
+      expect(mt.calls, isEmpty);
+    });
+
     test('다운로드 실패면 missing으로 돌아온다(카메라는 계속)', () async {
       mt.failDownload = true;
       final s = session(FakeCameraPermission(CameraPermissionStatus.granted));

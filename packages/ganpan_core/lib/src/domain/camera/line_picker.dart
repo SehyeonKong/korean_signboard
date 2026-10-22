@@ -3,6 +3,9 @@ import 'dart:math' as math;
 import 'recognized_line.dart';
 import 'view_mapping.dart';
 
+/// 완성형 한글 음절이 하나라도 있는지(한글 없는 줄은 덮지도 번역하지도 않는다, FR-CAM-06).
+bool containsHangul(String s) => s.runes.any((r) => r >= 0xAC00 && r <= 0xD7A3);
+
 /// 덮을 줄 후보(트랙 하나).
 final class PickCandidate {
   const PickCandidate(this.id, this.text, this.quad, {this.matched = false});
@@ -25,7 +28,7 @@ abstract final class LinePicker {
   static List<PickCandidate> pick(List<PickCandidate> lines, ViewMapping view, {int? maxLines = 10}) {
     final scored = <(PickCandidate, double)>[];
     for (final c in lines) {
-      if (!_hasHangul(c.text) || !view.isVisible(c.quad.bounds)) continue;
+      if (!containsHangul(c.text) || !view.isVisible(c.quad.bounds)) continue;
       final pts = view.mapQuad(c.quad);
       if (_textHeight(pts) < view.viewHeight * minTextHeight) continue;
       scored.add((c, _score(pts, view)));
@@ -37,8 +40,6 @@ abstract final class LinePicker {
     final picked = [for (final (c, _) in scored) c];
     return maxLines == null || picked.length <= maxLines ? picked : picked.sublist(0, maxLines);
   }
-
-  static bool _hasHangul(String s) => s.runes.any((r) => r >= 0xAC00 && r <= 0xD7A3);
 
   static double _len((double, double) a, (double, double) b) => math.sqrt(math.pow(a.$1 - b.$1, 2) + math.pow(a.$2 - b.$2, 2));
 

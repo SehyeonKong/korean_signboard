@@ -4,7 +4,7 @@
 |---|---|
 | 문서 버전 | v1.7.1 |
 | 작성일 | 2026-10-07 (v1.7.1: 2026-10-22) |
-| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10.2 |
+| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10.3 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
 | 변경 | v1.3 (2026-10-21): 회차(`Round`, `RoundPlanner`)와 여행 노선(`Trip`, 3.10), 카테고리 6개, 실제 발음·정거장 필드, Learn 화면(회차 티켓·도착·노선도, 7.2), 디자인 E 토큰과 라이트/다크(7.7), 콘텐츠 파이프라인의 정거장 데이터 |
@@ -636,7 +636,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | 항목 | 설계 |
 |---|---|
 | 패키지 | `google_mlkit_translation`. `OnDeviceTranslator(sourceLanguage: korean, targetLanguage: english/chinese)` |
-| 모델 | `OnDeviceTranslatorModelManager`로 `isModelDownloaded`, `downloadModel(isWifiRequired)`, `deleteModel`. ko와 대상 언어 모델이 둘 다 있어야 ready. 크기는 언어당 약 30MB(공식 문서 기준, M2에서 실측) |
+| 모델 | `OnDeviceTranslatorModelManager`로 `isModelDownloaded`, `downloadModel(isWifiRequired)`, `deleteModel`. ko와 대상 언어 모델이 둘 다 있어야 ready. 크기는 언어당 약 30MB(공식 문서 기준). **실측(D31, 노트8): ko+en 약 50MB(no_backup/com.google.mlkit.translate.models/en_ko, 양방향+음역), Wi-Fi 19초**. zh 미측정 |
 | 번역기 수명 | 언어별 번역기 1개를 Camera 화면에 있는 동안만 유지하고 떠나면 `close()`(메모리 30~150MB를 차지할 수 있음) |
 | 동시성 | 번역 요청은 직렬 큐 하나로 처리한다. 새 프레임이 오면 아직 시작 안 한 오래된 요청은 버린다(백프레셔) |
 | 경유 | ML Kit는 영어를 거쳐 번역한다. ko → zh는 품질이 떨어질 수 있다(PRD O-11) |

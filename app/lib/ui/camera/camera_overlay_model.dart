@@ -70,7 +70,9 @@ class CameraOverlayModel extends ChangeNotifier {
   /// 모델을 막 받았다: 이미 안정된 줄 중 번역이 필요한 줄을 번역한다.
   void onModelReady() {
     for (final t in tracks) {
-      if (t.stable && _resolutions.containsKey(t.id) && _needsMt(_resolutions[t.id])) _translateTrack(t.id, t.text);
+      if (t.stable && _resolutions.containsKey(t.id) && _needsMt(_resolutions[t.id]) && containsHangul(t.text)) {
+        _translateTrack(t.id, t.text);
+      }
     }
   }
 
@@ -83,7 +85,7 @@ class CameraOverlayModel extends ChangeNotifier {
     _resolutions[id] = r;
     if (kDebugMode) debugPrint('[resolve] #$id "$text" → ${r == null ? '-' : '${r.entry.id} (${r.match.kind.name})'}');
     notifyListeners();
-    if (_needsMt(r)) await _translateTrack(id, text);
+    if (_needsMt(r) && containsHangul(text)) await _translateTrack(id, text);
   }
 
   Future<void> _translateTrack(int id, String text) async {

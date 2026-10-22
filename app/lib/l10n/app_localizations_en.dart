@@ -303,7 +303,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get camAim => 'Point at a sign';
 
   @override
-  String get camDlTitle => 'Download translation (≈30 MB)';
+  String get camDlTitle => 'Download translation (≈50 MB)';
 
   @override
   String get camDlBody =>
