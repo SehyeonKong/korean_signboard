@@ -11,6 +11,7 @@ final class SignEntryBuilder {
   bool _basic = false;
   List<String> _imageIds = const [];
   List<String> _related = const [];
+  String? _speechText;
   Map<String, Translation> _translations = const {
     'en': Translation(label: 'Snack bar', meaning: 'Snack bar.', sentence: 'One to go, please.'),
   };
@@ -24,6 +25,7 @@ final class SignEntryBuilder {
   SignEntryBuilder basic([bool v = true]) => this.._basic = v;
   SignEntryBuilder images(List<String> v) => this.._imageIds = v;
   SignEntryBuilder related(List<String> v) => this.._related = v;
+  SignEntryBuilder speechText(String? v) => this.._speechText = v;
   SignEntryBuilder translations(Map<String, Translation> v) => this.._translations = v;
 
   SignEntry build() => SignEntry(
@@ -39,5 +41,6 @@ final class SignEntryBuilder {
         translations: _translations,
         imageIds: _imageIds,
         related: _related,
+        speechText: _speechText,
       );
 }
