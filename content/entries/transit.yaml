@@ -141,6 +141,7 @@
     en: { label: "Taxi", meaning: "Taxi stand. Show the address on your phone to the driver.", sentence: "Please take me to this address." }
     zh-Hans: { label: "出租车", meaning: "出租车站，把手机上的地址给司机看。", sentence: "请去这个地址。" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: gonghangbeoseu
@@ -155,6 +156,7 @@
     en: { label: "Airport bus", meaning: "Airport limousine bus. Buy tickets at the booth or pay by card.", sentence: "Where do I catch the bus to Incheon Airport?" }
     zh-Hans: { label: "机场巴士", meaning: "机场大巴，在售票亭买票或刷卡。", sentence: "去仁川机场的巴士在哪里坐？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: gosokbeoseu
@@ -209,6 +211,7 @@
     en: { label: "Platform", meaning: "Platform or boarding bay. The number shows where to wait.", sentence: "Which platform is it?" }
     zh-Hans: { label: "站台", meaning: "站台或上车处，号码表示在哪里等。", sentence: "是几号站台？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: hwanseung
@@ -223,6 +226,7 @@
     zh-Hans: { label: "换乘", meaning: "换乘。用同一张交通卡刷卡可免费或优惠换乘。", sentence: "这里可以换乘吗？" }
   images: []
   related: [garatanun]
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: geuphaeng
@@ -250,6 +254,7 @@
     en: { label: "Last train", meaning: "Last train or bus of the day, usually around midnight.", sentence: "What time is the last train?" }
     zh-Hans: { label: "末班车", meaning: "当天的末班车，一般在午夜前后。", sentence: "末班车几点？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: cheotcha
@@ -278,6 +283,7 @@
     en: { label: "Priority seats", meaning: "Seats for elderly, pregnant or disabled passengers. Leave them free.", sentence: "Please take this seat." }
     zh-Hans: { label: "爱心座", meaning: "老弱病孕专座，请空着让给需要的人。", sentence: "请坐这里。" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: annaeso
@@ -291,6 +297,7 @@
     en: { label: "Information", meaning: "Information desk. Tourist ones (관광안내소) have English maps.", sentence: "Do you have a map?" }
     zh-Hans: { label: "咨询处", meaning: "咨询处。旅游咨询处有英文地图。", sentence: "有地图吗？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: yusilmulsenteo
@@ -305,6 +312,7 @@
     en: { label: "Lost and found", meaning: "Lost and found office.", sentence: "I lost my bag." }
     zh-Hans: { label: "失物招领", meaning: "失物招领处。", sentence: "我的包丢了。" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: jajeongeo

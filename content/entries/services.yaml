@@ -50,6 +50,7 @@
     en: { label: "Bank", meaning: "Bank. ATMs marked Global or 외국 카드 accept foreign cards.", sentence: "Where is the ATM?" }
     zh-Hans: { label: "银行", meaning: "银行。标着Global或외국 카드的ATM可以用外国卡。", sentence: "ATM在哪里？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: setakso
@@ -396,6 +397,7 @@
     en: { label: "Luggage storage", meaning: "Luggage storage, found near big stations and tourist areas.", sentence: "Can I leave my bags here?" }
     zh-Hans: { label: "行李寄存", meaning: "行李寄存，大车站和景点附近有。", sentence: "可以寄存行李吗？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: budongsan
@@ -449,6 +451,7 @@
     en: { label: "Hotel", meaning: "Hotel.", sentence: "I would like to check in." }
     zh-Hans: { label: "酒店", meaning: "酒店。", sentence: "我要办理入住。" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: motel
@@ -569,6 +572,100 @@
   translations:
     en: { label: "ATM", meaning: "Cash machine. Look for 해외 카드 or Global ATM for foreign cards.", sentence: "Does it take foreign cards?" }
     zh-Hans: { label: "取款机", meaning: "自动取款机。外国卡找写着해외 카드或Global ATM的机器。", sentence: "外国卡能用吗？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+# D41 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 나머지 업종
+- id: hagwon
+  keyword: "학원"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "hagwon"
+  sentenceKo: "수업 상담 받고 싶어요."
+  translations:
+    en: { label: "Academy", meaning: "Private after-school academy: English, math, art or music.", sentence: "I would like to ask about classes." }
+    zh-Hans: { label: "补习班", meaning: "私立补习班：英语、数学、美术或音乐。", sentence: "我想咨询一下课程。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: helseujang
+  keyword: "헬스장"
+  aliases: ["헬스", "휘트니스"]
+  matchType: category
+  category: services
+  romanization: "helseujang"
+  sentenceKo: "하루 이용권 있어요?"
+  translations:
+    en: { label: "Gym", meaning: "Gym.", sentence: "Do you have a day pass?" }
+    zh-Hans: { label: "健身房", meaning: "健身房。", sentence: "有一日票吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: danggujang
+  keyword: "당구장"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "danggujang"
+  sentenceKo: "한 시간 얼마예요?"
+  translations:
+    en: { label: "Billiards", meaning: "Billiards hall.", sentence: "How much is one hour?" }
+    zh-Hans: { label: "台球厅", meaning: "台球厅。", sentence: "一个小时多少钱？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: cheolmuljeom
+  keyword: "철물점"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "cheolmuljeom"
+  pronunciation: "철물쩜"
+  sentenceKo: "건전지 있어요?"
+  translations:
+    en: { label: "Hardware store", meaning: "Hardware store: tools, batteries and small repairs.", sentence: "Do you have batteries?" }
+    zh-Hans: { label: "五金店", meaning: "五金店：工具、电池、小修理。", sentence: "有电池吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: saju
+  keyword: "사주"
+  aliases: ["사주카페", "타로"]
+  matchType: category
+  category: services
+  romanization: "saju"
+  sentenceKo: "사주 봐 주세요."
+  translations:
+    en: { label: "Fortune telling", meaning: "Fortune telling by your birth date and time. 사주카페 does readings over tea.", sentence: "Please read my fortune." }
+    zh-Hans: { label: "算命", meaning: "根据生辰八字算命。사주카페可以边喝茶边算。", sentence: "请帮我算一下命。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: gongbang
+  keyword: "공방"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "gongbang"
+  sentenceKo: "체험 수업 있어요?"
+  translations:
+    en: { label: "Craft workshop", meaning: "Craft studio. Many offer one-day classes (원데이 클래스).", sentence: "Do you have a trial class?" }
+    zh-Hans: { label: "手工坊", meaning: "手工工作室，很多有一日体验课（원데이 클래스）。", sentence: "有体验课吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: seuteodikape
+  keyword: "스터디카페"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "seuteodi kape"
+  sentenceKo: "하루 이용권 있어요?"
+  translations:
+    en: { label: "Study cafe", meaning: "Quiet paid study room open long hours. Not a place to chat.", sentence: "Do you have a day pass?" }
+    zh-Hans: { label: "自习咖啡厅", meaning: "安静的付费自习室，营业时间长，不适合聊天。", sentence: "有一日票吗？" }
   images: []
   source: curated
   reviewStatus: unreviewed

@@ -42,7 +42,8 @@ void main() {
       final r = LocalDictionaryResolver(repo);
       expect((await r.resolve('OO약국'))!.entry.id, 'yakguk');
       expect((await r.resolve('GS25 편의점'))!.entry.id, 'gs25');
-      expect((await r.resolve('김밥천국'))!.entry.id, 'gimbap');
+      expect((await r.resolve('김밥천국'))!.entry.id, 'gimbapcheonguk', reason: 'D41 프랜차이즈 브랜드 항목');
+      expect((await r.resolve('엄마김밥'))!.entry.id, 'gimbap');
     });
   });
 

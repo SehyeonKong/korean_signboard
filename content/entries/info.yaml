@@ -67,6 +67,7 @@
     en: { label: "Open", meaning: "Shown on doors when a shop is open. 준비중 means getting ready, not open yet.", sentence: "Are you open now?" }
     zh-Hans: { label: "营业中", meaning: "挂在门上表示正在营业。준비중表示还在准备，没开门。", sentence: "现在营业吗？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: danggiseyo
@@ -109,6 +110,7 @@
     en: { label: "No smoking", meaning: "No smoking. Smoking is banned in most indoor places and many streets; look for a 흡연구역 (smoking area).", sentence: "Can I smoke here?" }
     zh-Hans: { label: "禁烟", meaning: "禁止吸烟。大部分室内和很多街道都禁烟，请找흡연구역（吸烟区）。", sentence: "这里可以抽烟吗？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: juchajang
@@ -135,6 +137,7 @@
     en: { label: "Elevator", meaning: "Elevator. Official signs may say 승강기.", sentence: "Where is the elevator?" }
     zh-Hans: { label: "电梯", meaning: "电梯。正式标牌上也写作승강기。", sentence: "电梯在哪里？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 # D39 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 쇼핑 표지
@@ -192,6 +195,7 @@
     en: { label: "Police box", meaning: "Small neighborhood police office (지구대 is the same).", sentence: "I lost my wallet." }
     zh-Hans: { label: "派出所", meaning: "社区派出所（지구대也一样）。", sentence: "我的钱包丢了。" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: sobangseo
@@ -273,6 +277,7 @@
     zh-Hans: { label: "吸烟区", meaning: "吸烟区。在其他街道上吸烟可能被罚款。", sentence: "在哪里可以抽烟？" }
   images: []
   related: [geumyeon]
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: waipai
@@ -286,6 +291,7 @@
     en: { label: "Wi-Fi", meaning: "Wi-Fi. 무료 = free.", sentence: "What is the Wi-Fi password?" }
     zh-Hans: { label: "无线网", meaning: "无线网络。무료是免费。", sentence: "Wi-Fi密码是多少？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: chungjeon
@@ -338,6 +344,7 @@
     en: { label: "Self-service", meaning: "Self-service. 물은 셀프 means water is self-service.", sentence: "Where is the water?" }
     zh-Hans: { label: "自助", meaning: "自助。물은 셀프是水请自取。", sentence: "水在哪里？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: hyeongeum
@@ -351,6 +358,7 @@
     en: { label: "Cash", meaning: "Cash. 현금만 means cash only.", sentence: "You do not take cards?" }
     zh-Hans: { label: "现金", meaning: "现金。현금만是只收现金。", sentence: "不能刷卡吗？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: yeyak
@@ -377,6 +385,7 @@
     en: { label: "Break time", meaning: "Afternoon break when the restaurant closes, often 3 to 5 p.m.", sentence: "What time do you reopen?" }
     zh-Hans: { label: "休息时间", meaning: "餐厅下午的休息时间，常在三点到五点。", sentence: "几点重新开门？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: hyumu
@@ -389,6 +398,34 @@
   translations:
     en: { label: "Closed day", meaning: "Closed. 정기휴무 is the regular day off, e.g. every Monday.", sentence: "Are you open tomorrow?" }
     zh-Hans: { label: "休息日", meaning: "休息日。정기휴무是固定休息日，比如每周一。", sentence: "明天开门吗？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+# D41 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 나머지 업종
+- id: gyohoe
+  keyword: "교회"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "gyohoe"
+  sentenceKo: "예배 몇 시예요?"
+  translations:
+    en: { label: "Church", meaning: "Protestant church. The red neon crosses at night are churches.", sentence: "What time is the service?" }
+    zh-Hans: { label: "教会", meaning: "基督教教会，晚上的红色霓虹十字架就是教会。", sentence: "礼拜几点？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: seongdang
+  keyword: "성당"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "seongdang"
+  sentenceKo: "미사 몇 시예요?"
+  translations:
+    en: { label: "Catholic church", meaning: "Catholic church or cathedral.", sentence: "What time is Mass?" }
+    zh-Hans: { label: "天主教堂", meaning: "天主教堂。", sentence: "弥撒几点？" }
   images: []
   source: curated
   reviewStatus: unreviewed

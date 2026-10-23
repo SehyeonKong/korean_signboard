@@ -8,7 +8,7 @@ raw,expected,source
 호떡,hotteok,synthetic
 씨앗호떡,hotteok,synthetic
 김밥,gimbap,synthetic
-김밥천국,gimbap,synthetic
+김밥천국,gimbapcheonguk,synthetic
 바르다김밥,gimbap,synthetic
 베이커리,bakery,synthetic
 하늘 베이커리,bakery,synthetic
@@ -28,7 +28,7 @@ raw,expected,source
 카페,kape,synthetic
 카페 봄,kape,synthetic
 커피,kape,synthetic
-빽다방 커피,kape,synthetic
+빽다방 커피,ppaekdabang,synthetic
 빵집,ppangjip,synthetic
 동네빵집,ppangjip,synthetic
 화장실,hwajangsil,synthetic
@@ -97,7 +97,8 @@ DAISO,daiso,synthetic
 올리브영,oliveyoung,synthetic
 OLIVE YOUNG,oliveyoung,synthetic
 세탁방,-,synthetic
-빽다방,dabang,synthetic
+빽다방,ppaekdabang,synthetic
+다방,dabang,synthetic
 국수,guksu,synthetic
 스마트폰 수리,suri,synthetic
 할매식당,sikdang,synthetic
@@ -163,6 +164,46 @@ ATM,atm,synthetic
 브레이크타임,beureikeutaim,synthetic
 정기휴무,hyumu,synthetic
 지역 축제,-,synthetic
+이마트,imateu,synthetic
+emart,imateu,synthetic
+롯데마트,lottemateu,synthetic
+LOTTE MART,lottemateu,synthetic
+홈플러스 익스프레스,homeupeulleoseu,synthetic
+7-ELEVEN,sebeunillebeun,synthetic
+세븐일레븐,sebeunillebeun,synthetic
+emart24,imateu24,synthetic
+STARBUCKS COFFEE,seutabeokseu,synthetic
+스타벅스,seutabeokseu,synthetic
+EDIYA COFFEE,idiya,synthetic
+A TWOSOME PLACE,tusseompeulleiseu,synthetic
+MEGA COFFEE,megakeopi,synthetic
+메가MGC커피,megakeopi,synthetic
+COMPOSE COFFEE,keompojeukeopi,synthetic
+TOUS les JOURS,ttureujureu,synthetic
+뚜레쥬르,ttureujureu,synthetic
+BASKIN ROBBINS,baeseukinrabinseu,synthetic
+DUNKIN',deonkin,synthetic
+McDonald's,maekdonaldeu,synthetic
+맥도날드,maekdonaldeu,synthetic
+롯데리아,lotteria,synthetic
+BURGER KING,beogeoking,synthetic
+MOM'S TOUCH,mamseuteochi,synthetic
+교촌치킨,gyochonchikin,synthetic
+BBQ치킨,bibikyu,synthetic
+bhc치킨,bieichissi,synthetic
+본죽,bonjuk,synthetic
+ISAAC TOAST,isaktoseuteu,synthetic
+영어학원,hagwon,synthetic
+사랑의교회,gyohoe,synthetic
+명동성당,seongdang,synthetic
+24시 헬스,helseujang,synthetic
+당구장,danggujang,synthetic
+철물점,cheolmuljeom,synthetic
+사주카페,saju,synthetic
+가죽공방,gongbang,synthetic
+스터디카페,seuteodikape,synthetic
+# 알려진 오탐: 별칭 헬스(거리의 "OO헬스" 체육관이 훨씬 흔해 유지)
+헬스케어 센터,-,synthetic
 삼겹살식당,samgyeopsal,ocr-note8-2026-10-22
 삼겹살식당|,samgyeopsal,ocr-note8-2026-10-22
 산겹살식당,samgyeopsal,ocr-note8-2026-10-22

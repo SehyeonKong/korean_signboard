@@ -85,6 +85,7 @@
     zh-Hans: { label: "诊所", meaning: "小诊所，前面的词说明科室，比如내과（内科）。", sentence: "可以看病吗？" }
   images: []
   related: [byeongwon]
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: naegwa
@@ -99,6 +100,7 @@
     en: { label: "Internal medicine", meaning: "Internal medicine: colds, fever and stomach problems. A good first stop.", sentence: "I am here for a cold." }
     zh-Hans: { label: "内科", meaning: "内科：感冒、发烧、肠胃问题，生病先来这里。", sentence: "我感冒了来看病。" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: oegwa
@@ -292,6 +294,7 @@
     en: { label: "Closed today", meaning: "The clinic is closed (no consultations). The sign usually says until when.", sentence: "When do you open?" }
     zh-Hans: { label: "停诊", meaning: "停诊，招牌上一般写着停到什么时候。", sentence: "什么时候开门？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: sunap

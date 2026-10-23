@@ -234,6 +234,7 @@
     en: { label: "Restaurant", meaning: "Restaurant. Usually follows the owner's or dish name, like 할매식당.", sentence: "Do you have a table for two?" }
     zh-Hans: { label: "餐馆", meaning: "餐馆。前面常是店主或菜名，比如“할매식당”。", sentence: "有两个人的位子吗？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: gogitjip
