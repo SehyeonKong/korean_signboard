@@ -97,7 +97,23 @@ DAISO,daiso,synthetic
 올리브영,oliveyoung,synthetic
 OLIVE YOUNG,oliveyoung,synthetic
 세탁방,-,synthetic
-국수,-,synthetic
+국수,guksu,synthetic
+스마트폰 수리,-,synthetic
+할매식당,sikdang,synthetic
+산부인과 의원,sanbuingwa,synthetic
+연세내과의원,naegwa,synthetic
+정형외과,jeonghyeongoegwa,synthetic
+이비인후과,ibiinhugwa,synthetic
+야간진료,yaganjillyo,synthetic
+오늘 휴진,hyujin,synthetic
+무한리필 고깃집,muhanripil,synthetic
+명동칼국수,kalguksu,synthetic
+할머니보쌈,bossam,synthetic
+원조족발,jokbal,synthetic
+중국집,jungsik,synthetic
+전통시장,sijang,synthetic
+마트,mateu,synthetic
+치과의원,chigwa,synthetic
 삼겹살식당,samgyeopsal,ocr-note8-2026-10-22
 삼겹살식당|,samgyeopsal,ocr-note8-2026-10-22
 산겹살식당,samgyeopsal,ocr-note8-2026-10-22
@@ -110,12 +126,12 @@ BYTE COFFEE,kape,ocr-note8-2026-10-22
 한국은행 종재,eunhaeng,ocr-note8-2026-10-22
 천원,-,ocr-note8-2026-10-22
 한국,-,ocr-note8-2026-10-22
-수수국수,-,ocr-note8-2026-10-22
-태해장국,-,ocr-note8-2026-10-22
+수수국수,guksu,ocr-note8-2026-10-22
+태해장국,haejangguk,ocr-note8-2026-10-22
 밥밥장장살,-,ocr-note8-2026-10-22
 주점,-,ocr-note8-2026-10-22
-시장 놀이,-,ocr-note8-2026-10-22
-로풍이식당,-,ocr-note8-2026-10-22
+시장 놀이,sijang,ocr-note8-2026-10-22
+로풍이식당,sikdang,ocr-note8-2026-10-22
 금강대가,-,ocr-note8-2026-10-22
 한국예술학교산문,-,ocr-note8-2026-10-22
 학습관리시스템 (LMS),-,ocr-note8-2026-10-22

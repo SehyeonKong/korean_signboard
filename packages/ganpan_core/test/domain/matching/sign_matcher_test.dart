@@ -131,6 +131,14 @@ void main() {
     });
 
     test('나가는곳 오타(나가는곧) → naganeungot', () => expect(_id('나가는곧'), 'naganeungot'));
+
+    test('부분 포함 키워드보다 긴 키워드가 퍼지로 맞으면 퍼지(D39: 산겹살식당 → 삼겹살, 식당 아님)', () {
+      final m = SignMatcher.build([_e('samgyeopsal', '삼겹살'), _e('sikdang', '식당')]);
+      final r = m.match('산겹살식당')!;
+      expect((r.entry.id, r.kind, r.matchedText), ('samgyeopsal', MatchKind.fuzzy, '산겹살'));
+      expect(m.match('삼겹살식당')!.entry.id, 'samgyeopsal', reason: '바른 글자는 부분 포함(최장)');
+      expect(m.match('할매식당')!.entry.id, 'sikdang');
+    });
   });
 
   test('항목이 없으면 항상 null', () => expect(SignMatcher.build(const []).match('분식'), isNull));

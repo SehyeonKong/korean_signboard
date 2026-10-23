@@ -92,3 +92,163 @@
   images: []
   source: curated
   reviewStatus: unreviewed
+# D39 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 쇼핑
+- id: mateu
+  keyword: "마트"
+  aliases: []
+  matchType: exact # "스마트폰" 안의 마트 오탐 방지. 체인(이마트 등)은 브랜드 항목으로(D41)
+  category: services
+  romanization: "mateu"
+  sentenceKo: "봉투 하나 주세요."
+  translations:
+    en: { label: "Supermarket", meaning: "Supermarket. Bags cost extra, so bring your own or ask for one.", sentence: "One bag, please." }
+    zh-Hans: { label: "超市", meaning: "超市。购物袋要另外付钱，可以自带或向店员要。", sentence: "请给我一个袋子。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: syupeo
+  keyword: "슈퍼"
+  aliases: ["슈퍼마켓"]
+  matchType: category
+  category: services
+  romanization: "syupeo"
+  sentenceKo: "생수 어디 있어요?"
+  translations:
+    en: { label: "Corner store", meaning: "Small neighborhood grocery store.", sentence: "Where is the bottled water?" }
+    zh-Hans: { label: "小超市", meaning: "社区小超市。", sentence: "矿泉水在哪里？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: sijang
+  keyword: "시장"
+  aliases: ["전통시장"]
+  matchType: category
+  category: services
+  romanization: "sijang"
+  sentenceKo: "이거 얼마예요?"
+  translations:
+    en: { label: "Market", meaning: "Traditional market with food stalls. Some stalls take cash only.", sentence: "How much is this?" }
+    zh-Hans: { label: "市场", meaning: "传统市场，有很多小吃摊，有些摊位只收现金。", sentence: "这个多少钱？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: otgage
+  keyword: "옷가게"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "otgage"
+  pronunciation: "옫까게"
+  sentenceKo: "입어 봐도 돼요?"
+  translations:
+    en: { label: "Clothing store", meaning: "Clothing store.", sentence: "Can I try this on?" }
+    zh-Hans: { label: "服装店", meaning: "服装店。", sentence: "可以试穿吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: sinbal
+  keyword: "신발"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "sinbal"
+  sentenceKo: "더 큰 사이즈 있어요?"
+  translations:
+    en: { label: "Shoes", meaning: "Shoe store. Sizes are in millimeters, like 250.", sentence: "Do you have a bigger size?" }
+    zh-Hans: { label: "鞋", meaning: "鞋店。尺码按毫米算，比如250。", sentence: "有大一号的吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: angyeong
+  keyword: "안경"
+  aliases: ["안경점"]
+  matchType: category
+  category: services
+  romanization: "an-gyeong"
+  sentenceKo: "안경 수리돼요?"
+  translations:
+    en: { label: "Glasses", meaning: "Optician. Glasses are often made the same day.", sentence: "Can you fix my glasses?" }
+    zh-Hans: { label: "眼镜", meaning: "眼镜店，常常当天就能配好。", sentence: "眼镜能修吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: seojeom
+  keyword: "서점"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "seojeom"
+  sentenceKo: "여행 책 어디 있어요?"
+  translations:
+    en: { label: "Bookstore", meaning: "Bookstore.", sentence: "Where are the travel books?" }
+    zh-Hans: { label: "书店", meaning: "书店。", sentence: "旅游书在哪里？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: mungu
+  keyword: "문구"
+  aliases: ["문방구"]
+  matchType: category
+  category: services
+  romanization: "mungu"
+  sentenceKo: "볼펜 어디 있어요?"
+  translations:
+    en: { label: "Stationery", meaning: "Stationery shop: pens, notebooks and small gifts.", sentence: "Where are the pens?" }
+    zh-Hans: { label: "文具", meaning: "文具店：笔、本子和小礼物。", sentence: "圆珠笔在哪里？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: hyudaepon
+  keyword: "휴대폰"
+  aliases: ["핸드폰"]
+  matchType: category
+  category: services
+  romanization: "hyudaepon"
+  sentenceKo: "유심 살 수 있어요?"
+  translations:
+    en: { label: "Phone shop", meaning: "Mobile phone shop. Some sell SIM cards (유심) for visitors.", sentence: "Can I buy a SIM card here?" }
+    zh-Hans: { label: "手机店", meaning: "手机店，有的卖给游客用的SIM卡（유심）。", sentence: "这里能买SIM卡吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: gwail
+  keyword: "과일"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "gwail"
+  sentenceKo: "한 개도 팔아요?"
+  translations:
+    en: { label: "Fruit", meaning: "Fruit shop or stall. Prices are often per basket.", sentence: "Do you sell just one?" }
+    zh-Hans: { label: "水果", meaning: "水果店或水果摊，常按一筐标价。", sentence: "可以只买一个吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: jeongyukjeom
+  keyword: "정육점"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "jeongyukjeom"
+  pronunciation: "정육쩜"
+  sentenceKo: "구이용으로 주세요."
+  translations:
+    en: { label: "Butcher", meaning: "Butcher shop. Some let you grill the meat you buy at a restaurant next door.", sentence: "For grilling, please." }
+    zh-Hans: { label: "肉铺", meaning: "肉铺。有的可以把买的肉拿到旁边的餐厅烤。", sentence: "请给我烤肉用的。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: kkotjip
+  keyword: "꽃집"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "kkotjip"
+  pronunciation: "꼳찝"
+  sentenceKo: "꽃다발 만들어 주세요."
+  translations:
+    en: { label: "Flower shop", meaning: "Florist.", sentence: "Could you make a bouquet?" }
+    zh-Hans: { label: "花店", meaning: "花店。", sentence: "请帮我包一束花。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed

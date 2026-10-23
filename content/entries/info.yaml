@@ -137,3 +137,31 @@
   images: []
   source: curated
   reviewStatus: unreviewed
+# D39 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 쇼핑 표지
+- id: seil
+  keyword: "세일"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "seil"
+  sentenceKo: "이것도 세일이에요?"
+  translations:
+    en: { label: "Sale", meaning: "Sale. Look for the % and the crossed-out price.", sentence: "Is this on sale too?" }
+    zh-Hans: { label: "打折", meaning: "打折促销，看百分比和划掉的原价。", sentence: "这个也打折吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: harin
+  keyword: "할인"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "harin"
+  pronunciation: "하린"
+  sentenceKo: "할인돼요?"
+  translations:
+    en: { label: "Discount", meaning: "Discount. 학생 할인 = student discount.", sentence: "Is there a discount?" }
+    zh-Hans: { label: "折扣", meaning: "折扣。학생 할인是学生折扣。", sentence: "可以打折吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed

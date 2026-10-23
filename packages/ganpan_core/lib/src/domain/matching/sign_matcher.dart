@@ -120,14 +120,19 @@ final class SignMatcher {
         best = hit;
       }
     }
+    // 5. 자모 퍼지: 3음절 이상 키워드, 길이 k 창을 뒤에서부터, 편집거리 ≤ 1인 첫 후보.
+    //    부분 포함이 있으면 그보다 긴 키워드만 본다(오타 난 긴 키워드가 짧은 업종 단어에 지지 않게: "산겹살식당").
+    final fuzzy = _fuzzyHit(h, longerThan: best == null ? 0 : best.end - best.start);
+    if (fuzzy != null) return _result(raw, m, fuzzy.$1, fuzzy.$2, fuzzy.$3, MatchKind.fuzzy);
     if (best != null) return _result(raw, m, best.start, best.end, best.value.entry, MatchKind.partial);
+    return null;
+  }
 
-    // 5. 자모 퍼지: 3음절 이상 키워드, 길이 k 창을 뒤에서부터, 편집거리 ≤ 1인 첫 후보
+  (int, int, SignEntry)? _fuzzyHit(String h, {required int longerThan}) {
     for (final (jamo, k, e) in _fuzzy) {
+      if (k <= longerThan) continue;
       for (var i = h.length - k; i >= 0; i--) {
-        if (Jamo.withinOne(Jamo.decompose(h.substring(i, i + k)), jamo)) {
-          return _result(raw, m, i, i + k, e, MatchKind.fuzzy);
-        }
+        if (Jamo.withinOne(Jamo.decompose(h.substring(i, i + k)), jamo)) return (i, i + k, e);
       }
     }
     return null;

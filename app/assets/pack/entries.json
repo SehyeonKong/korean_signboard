@@ -686,6 +686,1032 @@
    "updatedInPack": 0
   },
   {
+   "id": "hansik",
+   "keyword": "한식",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "hansik",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "여기 뭐가 맛있어요?",
+   "translations": {
+    "en": {
+     "label": "Korean food",
+     "meaning": "Korean restaurant: rice, soup and side dishes. Many places offer a set meal (정식).",
+     "sentence": "What is good here?"
+    },
+    "zh-Hans": {
+     "label": "韩餐",
+     "meaning": "韩式餐厅：米饭、汤和小菜。很多店有套餐（정식）。",
+     "sentence": "这里什么好吃？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jungsik",
+   "keyword": "중식",
+   "aliases": [
+    "중국집"
+   ],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "jungsik",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "짬뽕 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Chinese food",
+     "meaning": "Korean-style Chinese restaurant: jajangmyeon, jjamppong and sweet-and-sour pork. Most deliver.",
+     "sentence": "One jjamppong, please."
+    },
+    "zh-Hans": {
+     "label": "中餐",
+     "meaning": "韩式中餐馆：炸酱面、炒码面、糖醋肉，大多可以外卖。",
+     "sentence": "请给我一份炒码面。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "ilsik",
+   "keyword": "일식",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "ilsik",
+   "pronunciation": "일씩",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "초밥 세트 있어요?",
+   "translations": {
+    "en": {
+     "label": "Japanese food",
+     "meaning": "Japanese restaurant: sushi, ramen, tonkatsu or udon.",
+     "sentence": "Do you have a sushi set?"
+    },
+    "zh-Hans": {
+     "label": "日料",
+     "meaning": "日式餐厅：寿司、拉面、炸猪排、乌冬面。",
+     "sentence": "有寿司套餐吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "yangsik",
+   "keyword": "양식",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "yangsik",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "파스타 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Western food",
+     "meaning": "Western-style restaurant: pasta, steak or cutlet.",
+     "sentence": "One pasta, please."
+    },
+    "zh-Hans": {
+     "label": "西餐",
+     "meaning": "西式餐厅：意面、牛排、炸猪排。",
+     "sentence": "请给我一份意面。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sikdang",
+   "keyword": "식당",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "sikdang",
+   "pronunciation": "식땅",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "두 명 자리 있어요?",
+   "translations": {
+    "en": {
+     "label": "Restaurant",
+     "meaning": "Restaurant. Usually follows the owner's or dish name, like 할매식당.",
+     "sentence": "Do you have a table for two?"
+    },
+    "zh-Hans": {
+     "label": "餐馆",
+     "meaning": "餐馆。前面常是店主或菜名，比如“할매식당”。",
+     "sentence": "有两个人的位子吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gogitjip",
+   "keyword": "고깃집",
+   "aliases": [
+    "고기집"
+   ],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "gogitjip",
+   "pronunciation": "고기찝",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "돼지갈비 2인분 주세요.",
+   "translations": {
+    "en": {
+     "label": "Korean BBQ",
+     "meaning": "Korean barbecue: you grill meat at your table. Orders are usually for two or more (2인분).",
+     "sentence": "Two servings of pork ribs, please."
+    },
+    "zh-Hans": {
+     "label": "烤肉店",
+     "meaning": "韩式烤肉店，在桌上自己烤。通常至少点两人份（2인분）。",
+     "sentence": "请给我两人份猪排骨。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "galbi",
+   "keyword": "갈비",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "galbi",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "갈비 2인분 주세요.",
+   "translations": {
+    "en": {
+     "label": "Ribs",
+     "meaning": "Marinated beef or pork ribs grilled at the table. 돼지 = pork, 소 = beef.",
+     "sentence": "Two servings of ribs, please."
+    },
+    "zh-Hans": {
+     "label": "排骨",
+     "meaning": "烤牛排骨或猪排骨。돼지是猪，소是牛。",
+     "sentence": "请给我两人份排骨。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "bulgogi",
+   "keyword": "불고기",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "bulgogi",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "불고기 정식 주세요.",
+   "translations": {
+    "en": {
+     "label": "Bulgogi",
+     "meaning": "Thin slices of sweet soy-marinated beef. Not spicy.",
+     "sentence": "A bulgogi set meal, please."
+    },
+    "zh-Hans": {
+     "label": "烤肉",
+     "meaning": "甜酱油腌的薄牛肉片，不辣。",
+     "sentence": "请给我一份烤肉套餐。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jjigae",
+   "keyword": "찌개",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "jjigae",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "김치찌개 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Stew",
+     "meaning": "Hearty stew served bubbling with rice. 김치찌개 and 된장찌개 are the classics.",
+     "sentence": "One kimchi stew, please."
+    },
+    "zh-Hans": {
+     "label": "炖汤",
+     "meaning": "热腾腾的炖菜配米饭，泡菜汤和大酱汤最常见。",
+     "sentence": "请给我一份泡菜汤。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "guksu",
+   "keyword": "국수",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "guksu",
+   "pronunciation": "국쑤",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "잔치국수 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Noodles",
+     "meaning": "Noodle shop. 잔치국수 is a light anchovy-broth noodle soup.",
+     "sentence": "One banquet noodle soup, please."
+    },
+    "zh-Hans": {
+     "label": "面条",
+     "meaning": "面馆。잔치국수是清淡的鳀鱼汤面。",
+     "sentence": "请给我一份喜面。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "kalguksu",
+   "keyword": "칼국수",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "kalguksu",
+   "pronunciation": "칼국쑤",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "칼국수 두 그릇 주세요.",
+   "translations": {
+    "en": {
+     "label": "Knife noodles",
+     "meaning": "Hand-cut wheat noodles in a warm broth, often with clams.",
+     "sentence": "Two bowls of knife-cut noodles, please."
+    },
+    "zh-Hans": {
+     "label": "刀削面",
+     "meaning": "手切面条配热汤，常放蛤蜊。",
+     "sentence": "请给我两碗刀切面。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "mandu",
+   "keyword": "만두",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "mandu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "만두 포장돼요?",
+   "translations": {
+    "en": {
+     "label": "Dumplings",
+     "meaning": "Dumplings, steamed or fried. Often sold by the box to take away.",
+     "sentence": "Can I get dumplings to go?"
+    },
+    "zh-Hans": {
+     "label": "饺子",
+     "meaning": "蒸饺或煎饺，常整盒外带。",
+     "sentence": "饺子可以打包吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jokbal",
+   "keyword": "족발",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "jokbal",
+   "pronunciation": "족빨",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "족발 작은 거 주세요.",
+   "translations": {
+    "en": {
+     "label": "Pig trotters",
+     "meaning": "Braised pig trotters, sliced and eaten wrapped in lettuce. A popular late-night order.",
+     "sentence": "A small pig trotters, please."
+    },
+    "zh-Hans": {
+     "label": "猪蹄",
+     "meaning": "酱猪蹄切片，用生菜包着吃，常当夜宵。",
+     "sentence": "请给我小份猪蹄。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "bossam",
+   "keyword": "보쌈",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "bossam",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "보쌈 소자 주세요.",
+   "translations": {
+    "en": {
+     "label": "Boiled pork",
+     "meaning": "Boiled pork belly wrapped with kimchi and lettuce.",
+     "sentence": "A small boiled pork, please."
+    },
+    "zh-Hans": {
+     "label": "白切肉",
+     "meaning": "白煮五花肉，配泡菜和生菜包着吃。",
+     "sentence": "请给我小份白切肉。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sundae",
+   "keyword": "순대",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "sundae",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "순대 1인분 주세요.",
+   "translations": {
+    "en": {
+     "label": "Blood sausage",
+     "meaning": "Korean sausage of noodles and pig blood. Often sold with tteokbokki.",
+     "sentence": "One serving of sundae, please."
+    },
+    "zh-Hans": {
+     "label": "血肠",
+     "meaning": "韩式血肠，里面是粉条和猪血，常和炒年糕一起卖。",
+     "sentence": "请给我一份血肠。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "haejangguk",
+   "keyword": "해장국",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "haejangguk",
+   "pronunciation": "해장꾹",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "해장국 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Hangover soup",
+     "meaning": "Hearty beef-bone soup eaten the morning after drinking. Many places open early or 24 hours.",
+     "sentence": "One hangover soup, please."
+    },
+    "zh-Hans": {
+     "label": "解酒汤",
+     "meaning": "浓郁的骨头汤，常在喝酒后的早上吃，很多店很早开门或24小时营业。",
+     "sentence": "请给我一份解酒汤。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "seolleongtang",
+   "keyword": "설렁탕",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "seolleongtang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "설렁탕 두 그릇이요.",
+   "translations": {
+    "en": {
+     "label": "Ox bone soup",
+     "meaning": "Milky ox-bone soup. Add salt and green onion yourself at the table.",
+     "sentence": "Two ox bone soups, please."
+    },
+    "zh-Hans": {
+     "label": "牛骨汤",
+     "meaning": "奶白色的牛骨汤，盐和葱在桌上自己加。",
+     "sentence": "两碗牛骨汤。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "samgyetang",
+   "keyword": "삼계탕",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "samgyetang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "삼계탕 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Ginseng chicken",
+     "meaning": "A whole young chicken stuffed with rice and ginseng, served in broth.",
+     "sentence": "One ginseng chicken soup, please."
+    },
+    "zh-Hans": {
+     "label": "参鸡汤",
+     "meaning": "整只小鸡塞糯米和人参炖的汤。",
+     "sentence": "请给我一份参鸡汤。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "pija",
+   "keyword": "피자",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "pija",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "한 조각도 팔아요?",
+   "translations": {
+    "en": {
+     "label": "Pizza",
+     "meaning": "Pizza place. Korean pizzas often have sweet potato or bulgogi toppings.",
+     "sentence": "Do you sell it by the slice?"
+    },
+    "zh-Hans": {
+     "label": "披萨",
+     "meaning": "披萨店。韩式披萨常有红薯或烤肉口味。",
+     "sentence": "可以按块卖吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "haembeogeo",
+   "keyword": "햄버거",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "haembeogeo",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "세트로 주세요.",
+   "translations": {
+    "en": {
+     "label": "Burgers",
+     "meaning": "Burger shop. 세트 means a meal with fries and a drink.",
+     "sentence": "Make it a set, please."
+    },
+    "zh-Hans": {
+     "label": "汉堡",
+     "meaning": "汉堡店。세트是配薯条和饮料的套餐。",
+     "sentence": "请给我套餐。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "dosirak",
+   "keyword": "도시락",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "dosirak",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "데워 주세요.",
+   "translations": {
+    "en": {
+     "label": "Lunch box",
+     "meaning": "Packed meal in a box. Shops and convenience stores will microwave it for you.",
+     "sentence": "Please heat it up."
+    },
+    "zh-Hans": {
+     "label": "便当",
+     "meaning": "盒饭。店里或便利店可以帮你加热。",
+     "sentence": "请帮我加热。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hopeu",
+   "keyword": "호프",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "hopeu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "생맥주 두 잔 주세요.",
+   "translations": {
+    "en": {
+     "label": "Beer pub",
+     "meaning": "Beer pub, usually with fried chicken. 생맥주 is draft beer.",
+     "sentence": "Two draft beers, please."
+    },
+    "zh-Hans": {
+     "label": "啤酒屋",
+     "meaning": "啤酒屋，通常配炸鸡。생맥주是生啤。",
+     "sentence": "请给我两杯生啤。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "suljip",
+   "keyword": "술집",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "suljip",
+   "pronunciation": "술찝",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "안주 추천해 주세요.",
+   "translations": {
+    "en": {
+     "label": "Bar",
+     "meaning": "Bar or pub. You are expected to order food (안주) with your drinks.",
+     "sentence": "Can you recommend a dish to go with drinks?"
+    },
+    "zh-Hans": {
+     "label": "酒馆",
+     "meaning": "酒馆。点酒时一般也要点下酒菜（안주）。",
+     "sentence": "请推荐一个下酒菜。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "pocha",
+   "keyword": "포차",
+   "aliases": [
+    "포장마차"
+   ],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "pocha",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "소주 한 병 주세요.",
+   "translations": {
+    "en": {
+     "label": "Street pub",
+     "meaning": "Casual pub, from the old street-tent bars. Cheap soju and late-night snacks.",
+     "sentence": "One bottle of soju, please."
+    },
+    "zh-Hans": {
+     "label": "大排档",
+     "meaning": "平价小酒馆，源自路边帐篷酒摊，烧酒便宜，适合夜宵。",
+     "sentence": "请给我一瓶烧酒。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "bingsu",
+   "keyword": "빙수",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "bingsu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "팥빙수 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Shaved ice",
+     "meaning": "Shaved ice dessert with sweet red beans, fruit or mango. Big enough to share.",
+     "sentence": "One red bean shaved ice, please."
+    },
+    "zh-Hans": {
+     "label": "刨冰",
+     "meaning": "刨冰甜品，配红豆、水果或芒果，分量够分着吃。",
+     "sentence": "请给我一份红豆刨冰。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "tteokjip",
+   "keyword": "떡집",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "tteokjip",
+   "pronunciation": "떡찝",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "이 떡 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Rice cake shop",
+     "meaning": "Shop selling fresh Korean rice cakes (떡), best early in the day.",
+     "sentence": "One of these rice cakes, please."
+    },
+    "zh-Hans": {
+     "label": "年糕店",
+     "meaning": "卖新鲜韩式年糕的店，早上最新鲜。",
+     "sentence": "请给我一个这个年糕。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "banchan",
+   "keyword": "반찬",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "banchan",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "이거 조금만 주세요.",
+   "translations": {
+    "en": {
+     "label": "Side dishes",
+     "meaning": "Side dish shop: kimchi and small dishes sold by weight or by the box.",
+     "sentence": "Just a little of this, please."
+    },
+    "zh-Hans": {
+     "label": "小菜",
+     "meaning": "小菜店：泡菜和各种小菜按斤或按盒卖。",
+     "sentence": "这个请给我一点点。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "muhanripil",
+   "keyword": "무한리필",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "muhan ripil",
+   "pronunciation": "무할리필",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "시간 제한 있어요?",
+   "translations": {
+    "en": {
+     "label": "All-you-can-eat",
+     "meaning": "All-you-can-eat refills for one price, often with a time limit.",
+     "sentence": "Is there a time limit?"
+    },
+    "zh-Hans": {
+     "label": "无限续",
+     "meaning": "一个价格无限续吃，常有时间限制。",
+     "sentence": "有时间限制吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jeomsimteukseon",
+   "keyword": "점심특선",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "jeomsim teukseon",
+   "pronunciation": "점심특썬",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "점심특선 몇 시까지예요?",
+   "translations": {
+    "en": {
+     "label": "Lunch special",
+     "meaning": "Cheaper lunch menu on weekdays, usually until about 2 or 3 p.m.",
+     "sentence": "Until what time is the lunch special?"
+    },
+    "zh-Hans": {
+     "label": "午餐特价",
+     "meaning": "工作日午餐特价，一般到下午两三点。",
+     "sentence": "午餐特价到几点？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "baedal",
+   "keyword": "배달",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "baedal",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "여기로 배달돼요?",
+   "translations": {
+    "en": {
+     "label": "Delivery",
+     "meaning": "Delivery. 배달 가능 means they deliver.",
+     "sentence": "Can you deliver here?"
+    },
+    "zh-Hans": {
+     "label": "外卖",
+     "meaning": "外卖。배달 가능就是可以送餐。",
+     "sentence": "可以送到这里吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
    "id": "hwajangsil",
    "keyword": "화장실",
    "aliases": [],
@@ -1020,6 +2046,74 @@
      "label": "电梯",
      "meaning": "电梯。正式标牌上也写作승강기。",
      "sentence": "电梯在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "seil",
+   "keyword": "세일",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "seil",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "이것도 세일이에요?",
+   "translations": {
+    "en": {
+     "label": "Sale",
+     "meaning": "Sale. Look for the % and the crossed-out price.",
+     "sentence": "Is this on sale too?"
+    },
+    "zh-Hans": {
+     "label": "打折",
+     "meaning": "打折促销，看百分比和划掉的原价。",
+     "sentence": "这个也打折吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "harin",
+   "keyword": "할인",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "harin",
+   "pronunciation": "하린",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "할인돼요?",
+   "translations": {
+    "en": {
+     "label": "Discount",
+     "meaning": "Discount. 학생 할인 = student discount.",
+     "sentence": "Is there a discount?"
+    },
+    "zh-Hans": {
+     "label": "折扣",
+     "meaning": "折扣。학생 할인是学生折扣。",
+     "sentence": "可以打折吗？"
     }
    },
    "imageIds": [],
@@ -5155,7 +6249,9 @@
   {
    "id": "chigwa",
    "keyword": "치과",
-   "aliases": [],
+   "aliases": [
+    "치과의원"
+   ],
    "matchType": "category",
    "category": "medical",
    "romanization": "chigwa",
@@ -5277,6 +6373,639 @@
      "label": "急诊室",
      "meaning": "医院的急诊室。叫救护车请打119。",
      "sentence": "急诊室在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "uiwon",
+   "keyword": "의원",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "uiwon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "진료 받을 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Clinic",
+     "meaning": "Small doctor's clinic. The word before it tells you the specialty, like 내과.",
+     "sentence": "Can I see a doctor?"
+    },
+    "zh-Hans": {
+     "label": "诊所",
+     "meaning": "小诊所，前面的词说明科室，比如내과（内科）。",
+     "sentence": "可以看病吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [
+    "byeongwon"
+   ],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "naegwa",
+   "keyword": "내과",
+   "aliases": [
+    "내과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "naegwa",
+   "pronunciation": "내꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "감기 때문에 왔어요.",
+   "translations": {
+    "en": {
+     "label": "Internal medicine",
+     "meaning": "Internal medicine: colds, fever and stomach problems. A good first stop.",
+     "sentence": "I am here for a cold."
+    },
+    "zh-Hans": {
+     "label": "内科",
+     "meaning": "内科：感冒、发烧、肠胃问题，生病先来这里。",
+     "sentence": "我感冒了来看病。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "oegwa",
+   "keyword": "외과",
+   "aliases": [
+    "외과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "oegwa",
+   "pronunciation": "외꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "다쳐서 왔어요.",
+   "translations": {
+    "en": {
+     "label": "Surgery",
+     "meaning": "Surgery clinic for cuts and injuries.",
+     "sentence": "I got hurt."
+    },
+    "zh-Hans": {
+     "label": "外科",
+     "meaning": "外科，处理伤口和外伤。",
+     "sentence": "我受伤了。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "soagwa",
+   "keyword": "소아과",
+   "aliases": [
+    "소아청소년과",
+    "소아과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "soagwa",
+   "pronunciation": "소아꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "아이가 열이 나요.",
+   "translations": {
+    "en": {
+     "label": "Pediatrics",
+     "meaning": "Children's doctor. Newer signs say 소아청소년과.",
+     "sentence": "My child has a fever."
+    },
+    "zh-Hans": {
+     "label": "儿科",
+     "meaning": "儿科，新招牌写作소아청소년과。",
+     "sentence": "孩子发烧了。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "ibiinhugwa",
+   "keyword": "이비인후과",
+   "aliases": [
+    "이비인후과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "ibiinhugwa",
+   "pronunciation": "이비인후꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "목이 아파요.",
+   "translations": {
+    "en": {
+     "label": "ENT doctor",
+     "meaning": "Ear, nose and throat clinic. Also treats colds and sore throats.",
+     "sentence": "I have a sore throat."
+    },
+    "zh-Hans": {
+     "label": "耳鼻喉科",
+     "meaning": "耳鼻喉科，也看感冒和嗓子疼。",
+     "sentence": "我嗓子疼。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "angwa",
+   "keyword": "안과",
+   "aliases": [
+    "안과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "angwa",
+   "pronunciation": "안꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "눈이 아파요.",
+   "translations": {
+    "en": {
+     "label": "Eye doctor",
+     "meaning": "Eye clinic.",
+     "sentence": "My eye hurts."
+    },
+    "zh-Hans": {
+     "label": "眼科",
+     "meaning": "眼科。",
+     "sentence": "我眼睛疼。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "pibugwa",
+   "keyword": "피부과",
+   "aliases": [
+    "피부과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "pibugwa",
+   "pronunciation": "피부꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "피부에 뭐가 났어요.",
+   "translations": {
+    "en": {
+     "label": "Dermatology",
+     "meaning": "Skin clinic. Many also offer cosmetic care.",
+     "sentence": "I have a rash."
+    },
+    "zh-Hans": {
+     "label": "皮肤科",
+     "meaning": "皮肤科，很多也做美容护理。",
+     "sentence": "皮肤上长东西了。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jeonghyeongoegwa",
+   "keyword": "정형외과",
+   "aliases": [
+    "정형외과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "jeonghyeong oegwa",
+   "pronunciation": "정형외꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "발목을 삐었어요.",
+   "translations": {
+    "en": {
+     "label": "Orthopedics",
+     "meaning": "Bone and joint clinic: sprains, back pain, fractures.",
+     "sentence": "I sprained my ankle."
+    },
+    "zh-Hans": {
+     "label": "骨科",
+     "meaning": "骨科：扭伤、腰疼、骨折。",
+     "sentence": "我脚踝扭了。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sanbuingwa",
+   "keyword": "산부인과",
+   "aliases": [
+    "산부인과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "sanbuingwa",
+   "pronunciation": "산부인꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "진료 예약하고 싶어요.",
+   "translations": {
+    "en": {
+     "label": "Women's clinic",
+     "meaning": "Obstetrics and gynecology.",
+     "sentence": "I would like to book an appointment."
+    },
+    "zh-Hans": {
+     "label": "妇产科",
+     "meaning": "妇产科。",
+     "sentence": "我想预约看诊。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "seonghyeongoegwa",
+   "keyword": "성형외과",
+   "aliases": [
+    "성형외과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "seonghyeong oegwa",
+   "pronunciation": "성형외꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "상담 받고 싶어요.",
+   "translations": {
+    "en": {
+     "label": "Plastic surgery",
+     "meaning": "Plastic surgery clinic. Common around Gangnam.",
+     "sentence": "I would like a consultation."
+    },
+    "zh-Hans": {
+     "label": "整形外科",
+     "meaning": "整形外科，江南一带很多。",
+     "sentence": "我想咨询一下。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "bogeonso",
+   "keyword": "보건소",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "bogeonso",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "예방접종 할 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Health center",
+     "meaning": "Public health center run by the district. Cheap basic care and vaccinations.",
+     "sentence": "Can I get a vaccination here?"
+    },
+    "zh-Hans": {
+     "label": "保健所",
+     "meaning": "区政府的公共卫生中心，基本诊疗和疫苗接种很便宜。",
+     "sentence": "这里能打疫苗吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "yaganjillyo",
+   "keyword": "야간진료",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "yagan jillyo",
+   "pronunciation": "야간질료",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "지금 진료돼요?",
+   "translations": {
+    "en": {
+     "label": "Night clinic",
+     "meaning": "Open in the evening after normal hours. Check the hours below the sign.",
+     "sentence": "Are you seeing patients now?"
+    },
+    "zh-Hans": {
+     "label": "夜间门诊",
+     "meaning": "晚上也看诊，营业时间写在招牌下面。",
+     "sentence": "现在可以看病吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jillyosigan",
+   "keyword": "진료시간",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "jillyo sigan",
+   "pronunciation": "질료시간",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "몇 시까지 진료해요?",
+   "translations": {
+    "en": {
+     "label": "Opening hours",
+     "meaning": "Clinic hours. 점심시간 is the lunch break when they are closed.",
+     "sentence": "Until what time are you open?"
+    },
+    "zh-Hans": {
+     "label": "门诊时间",
+     "meaning": "门诊时间。점심시간是午休，不看诊。",
+     "sentence": "看诊到几点？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "cheobangjeon",
+   "keyword": "처방전",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "cheobangjeon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "처방전 여기 있어요.",
+   "translations": {
+    "en": {
+     "label": "Prescription",
+     "meaning": "Prescription. Clinics give you one to take to a pharmacy nearby.",
+     "sentence": "Here is my prescription."
+    },
+    "zh-Hans": {
+     "label": "处方",
+     "meaning": "处方。诊所开好后拿到附近药店取药。",
+     "sentence": "这是我的处方。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jeopsu",
+   "keyword": "접수",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "jeopsu",
+   "pronunciation": "접쑤",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "처음 왔어요.",
+   "translations": {
+    "en": {
+     "label": "Reception",
+     "meaning": "Reception or check-in desk. Bring your passport.",
+     "sentence": "It is my first visit."
+    },
+    "zh-Hans": {
+     "label": "挂号",
+     "meaning": "挂号处，带上护照。",
+     "sentence": "我是第一次来。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hyujin",
+   "keyword": "휴진",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "hyujin",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "언제 문 열어요?",
+   "translations": {
+    "en": {
+     "label": "Closed today",
+     "meaning": "The clinic is closed (no consultations). The sign usually says until when.",
+     "sentence": "When do you open?"
+    },
+    "zh-Hans": {
+     "label": "停诊",
+     "meaning": "停诊，招牌上一般写着停到什么时候。",
+     "sentence": "什么时候开门？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sunap",
+   "keyword": "수납",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "sunap",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "카드로 계산할게요.",
+   "translations": {
+    "en": {
+     "label": "Payment desk",
+     "meaning": "Payment desk at a hospital or clinic.",
+     "sentence": "I will pay by card."
+    },
+    "zh-Hans": {
+     "label": "收费处",
+     "meaning": "医院或诊所的收费处。",
+     "sentence": "我刷卡付款。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "dongmulbyeongwon",
+   "keyword": "동물병원",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "dongmul byeongwon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "강아지가 아파요.",
+   "translations": {
+    "en": {
+     "label": "Vet",
+     "meaning": "Animal hospital (veterinarian).",
+     "sentence": "My dog is sick."
+    },
+    "zh-Hans": {
+     "label": "动物医院",
+     "meaning": "宠物医院。",
+     "sentence": "我的狗生病了。"
     }
    },
    "imageIds": [],
@@ -5523,6 +7252,424 @@
      "label": "邮局",
      "meaning": "邮局，可以寄国际包裹。",
      "sentence": "我想把这个寄到国外。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "mateu",
+   "keyword": "마트",
+   "aliases": [],
+   "matchType": "exact",
+   "category": "services",
+   "romanization": "mateu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "봉투 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Supermarket",
+     "meaning": "Supermarket. Bags cost extra, so bring your own or ask for one.",
+     "sentence": "One bag, please."
+    },
+    "zh-Hans": {
+     "label": "超市",
+     "meaning": "超市。购物袋要另外付钱，可以自带或向店员要。",
+     "sentence": "请给我一个袋子。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "syupeo",
+   "keyword": "슈퍼",
+   "aliases": [
+    "슈퍼마켓"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "syupeo",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "생수 어디 있어요?",
+   "translations": {
+    "en": {
+     "label": "Corner store",
+     "meaning": "Small neighborhood grocery store.",
+     "sentence": "Where is the bottled water?"
+    },
+    "zh-Hans": {
+     "label": "小超市",
+     "meaning": "社区小超市。",
+     "sentence": "矿泉水在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sijang",
+   "keyword": "시장",
+   "aliases": [
+    "전통시장"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "sijang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "이거 얼마예요?",
+   "translations": {
+    "en": {
+     "label": "Market",
+     "meaning": "Traditional market with food stalls. Some stalls take cash only.",
+     "sentence": "How much is this?"
+    },
+    "zh-Hans": {
+     "label": "市场",
+     "meaning": "传统市场，有很多小吃摊，有些摊位只收现金。",
+     "sentence": "这个多少钱？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "otgage",
+   "keyword": "옷가게",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "otgage",
+   "pronunciation": "옫까게",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "입어 봐도 돼요?",
+   "translations": {
+    "en": {
+     "label": "Clothing store",
+     "meaning": "Clothing store.",
+     "sentence": "Can I try this on?"
+    },
+    "zh-Hans": {
+     "label": "服装店",
+     "meaning": "服装店。",
+     "sentence": "可以试穿吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sinbal",
+   "keyword": "신발",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "sinbal",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "더 큰 사이즈 있어요?",
+   "translations": {
+    "en": {
+     "label": "Shoes",
+     "meaning": "Shoe store. Sizes are in millimeters, like 250.",
+     "sentence": "Do you have a bigger size?"
+    },
+    "zh-Hans": {
+     "label": "鞋",
+     "meaning": "鞋店。尺码按毫米算，比如250。",
+     "sentence": "有大一号的吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "angyeong",
+   "keyword": "안경",
+   "aliases": [
+    "안경점"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "an-gyeong",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "안경 수리돼요?",
+   "translations": {
+    "en": {
+     "label": "Glasses",
+     "meaning": "Optician. Glasses are often made the same day.",
+     "sentence": "Can you fix my glasses?"
+    },
+    "zh-Hans": {
+     "label": "眼镜",
+     "meaning": "眼镜店，常常当天就能配好。",
+     "sentence": "眼镜能修吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "seojeom",
+   "keyword": "서점",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "seojeom",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "여행 책 어디 있어요?",
+   "translations": {
+    "en": {
+     "label": "Bookstore",
+     "meaning": "Bookstore.",
+     "sentence": "Where are the travel books?"
+    },
+    "zh-Hans": {
+     "label": "书店",
+     "meaning": "书店。",
+     "sentence": "旅游书在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "mungu",
+   "keyword": "문구",
+   "aliases": [
+    "문방구"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "mungu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "볼펜 어디 있어요?",
+   "translations": {
+    "en": {
+     "label": "Stationery",
+     "meaning": "Stationery shop: pens, notebooks and small gifts.",
+     "sentence": "Where are the pens?"
+    },
+    "zh-Hans": {
+     "label": "文具",
+     "meaning": "文具店：笔、本子和小礼物。",
+     "sentence": "圆珠笔在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hyudaepon",
+   "keyword": "휴대폰",
+   "aliases": [
+    "핸드폰"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "hyudaepon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "유심 살 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Phone shop",
+     "meaning": "Mobile phone shop. Some sell SIM cards (유심) for visitors.",
+     "sentence": "Can I buy a SIM card here?"
+    },
+    "zh-Hans": {
+     "label": "手机店",
+     "meaning": "手机店，有的卖给游客用的SIM卡（유심）。",
+     "sentence": "这里能买SIM卡吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gwail",
+   "keyword": "과일",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "gwail",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "한 개도 팔아요?",
+   "translations": {
+    "en": {
+     "label": "Fruit",
+     "meaning": "Fruit shop or stall. Prices are often per basket.",
+     "sentence": "Do you sell just one?"
+    },
+    "zh-Hans": {
+     "label": "水果",
+     "meaning": "水果店或水果摊，常按一筐标价。",
+     "sentence": "可以只买一个吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jeongyukjeom",
+   "keyword": "정육점",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "jeongyukjeom",
+   "pronunciation": "정육쩜",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "구이용으로 주세요.",
+   "translations": {
+    "en": {
+     "label": "Butcher",
+     "meaning": "Butcher shop. Some let you grill the meat you buy at a restaurant next door.",
+     "sentence": "For grilling, please."
+    },
+    "zh-Hans": {
+     "label": "肉铺",
+     "meaning": "肉铺。有的可以把买的肉拿到旁边的餐厅烤。",
+     "sentence": "请给我烤肉用的。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": null,
+    "sentence": null
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "kkotjip",
+   "keyword": "꽃집",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "kkotjip",
+   "pronunciation": "꼳찝",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "꽃다발 만들어 주세요.",
+   "translations": {
+    "en": {
+     "label": "Flower shop",
+     "meaning": "Florist.",
+     "sentence": "Could you make a bouquet?"
+    },
+    "zh-Hans": {
+     "label": "花店",
+     "meaning": "花店。",
+     "sentence": "请帮我包一束花。"
     }
    },
    "imageIds": [],

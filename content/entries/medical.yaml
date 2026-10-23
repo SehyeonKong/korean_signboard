@@ -16,7 +16,7 @@
   reviewStatus: unreviewed
 - id: chigwa
   keyword: "치과"
-  aliases: []
+  aliases: ["치과의원"]
   matchType: category
   category: medical
   romanization: "chigwa"
@@ -69,5 +69,254 @@
     zh-Hans: { label: "急诊室", meaning: "医院的急诊室。叫救护车请打119。", sentence: "急诊室在哪里？" }
   images: []
   basic: true
+  source: curated
+  reviewStatus: unreviewed
+# D39 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전
+# 전문과는 'X의원' 별칭을 둔다: 같은 길이면 뒤쪽을 고르는 규칙 때문에 "연세내과의원"이 의원으로 잡히지 않게
+- id: uiwon
+  keyword: "의원"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "uiwon"
+  sentenceKo: "진료 받을 수 있어요?"
+  translations:
+    en: { label: "Clinic", meaning: "Small doctor's clinic. The word before it tells you the specialty, like 내과.", sentence: "Can I see a doctor?" }
+    zh-Hans: { label: "诊所", meaning: "小诊所，前面的词说明科室，比如내과（内科）。", sentence: "可以看病吗？" }
+  images: []
+  related: [byeongwon]
+  source: curated
+  reviewStatus: unreviewed
+- id: naegwa
+  keyword: "내과"
+  aliases: ["내과의원"]
+  matchType: category
+  category: medical
+  romanization: "naegwa"
+  pronunciation: "내꽈"
+  sentenceKo: "감기 때문에 왔어요."
+  translations:
+    en: { label: "Internal medicine", meaning: "Internal medicine: colds, fever and stomach problems. A good first stop.", sentence: "I am here for a cold." }
+    zh-Hans: { label: "内科", meaning: "内科：感冒、发烧、肠胃问题，生病先来这里。", sentence: "我感冒了来看病。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: oegwa
+  keyword: "외과"
+  aliases: ["외과의원"]
+  matchType: category
+  category: medical
+  romanization: "oegwa"
+  pronunciation: "외꽈"
+  sentenceKo: "다쳐서 왔어요."
+  translations:
+    en: { label: "Surgery", meaning: "Surgery clinic for cuts and injuries.", sentence: "I got hurt." }
+    zh-Hans: { label: "外科", meaning: "外科，处理伤口和外伤。", sentence: "我受伤了。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: soagwa
+  keyword: "소아과"
+  aliases: ["소아청소년과", "소아과의원"]
+  matchType: category
+  category: medical
+  romanization: "soagwa"
+  pronunciation: "소아꽈"
+  sentenceKo: "아이가 열이 나요."
+  translations:
+    en: { label: "Pediatrics", meaning: "Children's doctor. Newer signs say 소아청소년과.", sentence: "My child has a fever." }
+    zh-Hans: { label: "儿科", meaning: "儿科，新招牌写作소아청소년과。", sentence: "孩子发烧了。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: ibiinhugwa
+  keyword: "이비인후과"
+  aliases: ["이비인후과의원"]
+  matchType: category
+  category: medical
+  romanization: "ibiinhugwa"
+  pronunciation: "이비인후꽈"
+  sentenceKo: "목이 아파요."
+  translations:
+    en: { label: "ENT doctor", meaning: "Ear, nose and throat clinic. Also treats colds and sore throats.", sentence: "I have a sore throat." }
+    zh-Hans: { label: "耳鼻喉科", meaning: "耳鼻喉科，也看感冒和嗓子疼。", sentence: "我嗓子疼。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: angwa
+  keyword: "안과"
+  aliases: ["안과의원"]
+  matchType: category
+  category: medical
+  romanization: "angwa"
+  pronunciation: "안꽈"
+  sentenceKo: "눈이 아파요."
+  translations:
+    en: { label: "Eye doctor", meaning: "Eye clinic.", sentence: "My eye hurts." }
+    zh-Hans: { label: "眼科", meaning: "眼科。", sentence: "我眼睛疼。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: pibugwa
+  keyword: "피부과"
+  aliases: ["피부과의원"]
+  matchType: category
+  category: medical
+  romanization: "pibugwa"
+  pronunciation: "피부꽈"
+  sentenceKo: "피부에 뭐가 났어요."
+  translations:
+    en: { label: "Dermatology", meaning: "Skin clinic. Many also offer cosmetic care.", sentence: "I have a rash." }
+    zh-Hans: { label: "皮肤科", meaning: "皮肤科，很多也做美容护理。", sentence: "皮肤上长东西了。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: jeonghyeongoegwa
+  keyword: "정형외과"
+  aliases: ["정형외과의원"]
+  matchType: category
+  category: medical
+  romanization: "jeonghyeong oegwa"
+  pronunciation: "정형외꽈"
+  sentenceKo: "발목을 삐었어요."
+  translations:
+    en: { label: "Orthopedics", meaning: "Bone and joint clinic: sprains, back pain, fractures.", sentence: "I sprained my ankle." }
+    zh-Hans: { label: "骨科", meaning: "骨科：扭伤、腰疼、骨折。", sentence: "我脚踝扭了。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: sanbuingwa
+  keyword: "산부인과"
+  aliases: ["산부인과의원"]
+  matchType: category
+  category: medical
+  romanization: "sanbuingwa"
+  pronunciation: "산부인꽈"
+  sentenceKo: "진료 예약하고 싶어요."
+  translations:
+    en: { label: "Women's clinic", meaning: "Obstetrics and gynecology.", sentence: "I would like to book an appointment." }
+    zh-Hans: { label: "妇产科", meaning: "妇产科。", sentence: "我想预约看诊。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: seonghyeongoegwa
+  keyword: "성형외과"
+  aliases: ["성형외과의원"]
+  matchType: category
+  category: medical
+  romanization: "seonghyeong oegwa"
+  pronunciation: "성형외꽈"
+  sentenceKo: "상담 받고 싶어요."
+  translations:
+    en: { label: "Plastic surgery", meaning: "Plastic surgery clinic. Common around Gangnam.", sentence: "I would like a consultation." }
+    zh-Hans: { label: "整形外科", meaning: "整形外科，江南一带很多。", sentence: "我想咨询一下。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: bogeonso
+  keyword: "보건소"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "bogeonso"
+  sentenceKo: "예방접종 할 수 있어요?"
+  translations:
+    en: { label: "Health center", meaning: "Public health center run by the district. Cheap basic care and vaccinations.", sentence: "Can I get a vaccination here?" }
+    zh-Hans: { label: "保健所", meaning: "区政府的公共卫生中心，基本诊疗和疫苗接种很便宜。", sentence: "这里能打疫苗吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: yaganjillyo
+  keyword: "야간진료"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "yagan jillyo"
+  pronunciation: "야간질료"
+  sentenceKo: "지금 진료돼요?"
+  translations:
+    en: { label: "Night clinic", meaning: "Open in the evening after normal hours. Check the hours below the sign.", sentence: "Are you seeing patients now?" }
+    zh-Hans: { label: "夜间门诊", meaning: "晚上也看诊，营业时间写在招牌下面。", sentence: "现在可以看病吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: jillyosigan
+  keyword: "진료시간"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "jillyo sigan"
+  pronunciation: "질료시간"
+  sentenceKo: "몇 시까지 진료해요?"
+  translations:
+    en: { label: "Opening hours", meaning: "Clinic hours. 점심시간 is the lunch break when they are closed.", sentence: "Until what time are you open?" }
+    zh-Hans: { label: "门诊时间", meaning: "门诊时间。점심시간是午休，不看诊。", sentence: "看诊到几点？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: cheobangjeon
+  keyword: "처방전"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "cheobangjeon"
+  sentenceKo: "처방전 여기 있어요."
+  translations:
+    en: { label: "Prescription", meaning: "Prescription. Clinics give you one to take to a pharmacy nearby.", sentence: "Here is my prescription." }
+    zh-Hans: { label: "处方", meaning: "处方。诊所开好后拿到附近药店取药。", sentence: "这是我的处方。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: jeopsu
+  keyword: "접수"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "jeopsu"
+  pronunciation: "접쑤"
+  sentenceKo: "처음 왔어요."
+  translations:
+    en: { label: "Reception", meaning: "Reception or check-in desk. Bring your passport.", sentence: "It is my first visit." }
+    zh-Hans: { label: "挂号", meaning: "挂号处，带上护照。", sentence: "我是第一次来。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: hyujin
+  keyword: "휴진"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "hyujin"
+  sentenceKo: "언제 문 열어요?"
+  translations:
+    en: { label: "Closed today", meaning: "The clinic is closed (no consultations). The sign usually says until when.", sentence: "When do you open?" }
+    zh-Hans: { label: "停诊", meaning: "停诊，招牌上一般写着停到什么时候。", sentence: "什么时候开门？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: sunap
+  keyword: "수납"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "sunap"
+  sentenceKo: "카드로 계산할게요."
+  translations:
+    en: { label: "Payment desk", meaning: "Payment desk at a hospital or clinic.", sentence: "I will pay by card." }
+    zh-Hans: { label: "收费处", meaning: "医院或诊所的收费处。", sentence: "我刷卡付款。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: dongmulbyeongwon
+  keyword: "동물병원"
+  aliases: []
+  matchType: category
+  category: medical
+  romanization: "dongmul byeongwon"
+  sentenceKo: "강아지가 아파요."
+  translations:
+    en: { label: "Vet", meaning: "Animal hospital (veterinarian).", sentence: "My dog is sick." }
+    zh-Hans: { label: "动物医院", meaning: "宠物医院。", sentence: "我的狗生病了。" }
+  images: []
   source: curated
   reviewStatus: unreviewed
