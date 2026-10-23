@@ -141,5 +141,18 @@ void main() {
     });
   });
 
+  test('라틴·숫자가 섞인 단어는 한글 조각으로 색인하지 않는다(D40: PC방의 "방"이 다방·세탁방에 걸림)', () {
+    final m = SignMatcher.build([
+      _e('pisibang', 'PC방', aliases: ['피시방'], type: MatchType.brand),
+      _e('gs25', 'GS25', aliases: ['지에스25'], type: MatchType.brand),
+      _e('dabang', '다방'),
+    ]);
+    expect(m.match('빽다방')!.entry.id, 'dabang');
+    expect(m.match('세탁방'), isNull);
+    expect(m.match('레전드 PC방')!.entry.id, 'pisibang');
+    expect(m.match('피시방')!.entry.id, 'pisibang');
+    expect(m.match('지에스25 편의점')!.entry.id, 'gs25');
+  });
+
   test('항목이 없으면 항상 null', () => expect(SignMatcher.build(const []).match('분식'), isNull));
 }

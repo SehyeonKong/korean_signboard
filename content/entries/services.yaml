@@ -252,3 +252,323 @@
   images: []
   source: curated
   reviewStatus: unreviewed
+# D40 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 생활 서비스
+- id: ppallaebang
+  keyword: "빨래방"
+  aliases: ["코인빨래방"]
+  matchType: category
+  category: services
+  romanization: "ppallaebang"
+  sentenceKo: "세제는 어디서 사요?"
+  translations:
+    en: { label: "Laundromat", meaning: "Self-service coin laundry. Detergent is sold from a machine inside.", sentence: "Where can I buy detergent?" }
+    zh-Hans: { label: "洗衣房", meaning: "自助投币洗衣房，洗衣液在店里的机器上买。", sentence: "洗衣液在哪里买？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: sajingwan
+  keyword: "사진관"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "sajingwan"
+  sentenceKo: "증명사진 찍을 수 있어요?"
+  translations:
+    en: { label: "Photo studio", meaning: "Photo studio. They take passport and ID photos, often ready in minutes.", sentence: "Can I get ID photos taken?" }
+    zh-Hans: { label: "照相馆", meaning: "照相馆，可以拍护照和证件照，几分钟就能取。", sentence: "可以拍证件照吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: neil
+  keyword: "네일"
+  aliases: ["네일샵"]
+  matchType: category
+  category: services
+  romanization: "neil"
+  sentenceKo: "예약 안 했는데 돼요?"
+  translations:
+    en: { label: "Nail salon", meaning: "Nail salon.", sentence: "I have no booking. Is that okay?" }
+    zh-Hans: { label: "美甲", meaning: "美甲店。", sentence: "没预约可以吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: masaji
+  keyword: "마사지"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "masaji"
+  sentenceKo: "한 시간 코스 얼마예요?"
+  translations:
+    en: { label: "Massage", meaning: "Massage shop. Prices are usually by course length.", sentence: "How much is the one-hour course?" }
+    zh-Hans: { label: "按摩", meaning: "按摩店，一般按时长定价。", sentence: "一小时的多少钱？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: sauna
+  keyword: "사우나"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "sauna"
+  sentenceKo: "수건 주세요."
+  translations:
+    en: { label: "Sauna", meaning: "Sauna and bathhouse, often in the same building as a 찜질방.", sentence: "A towel, please." }
+    zh-Hans: { label: "桑拿", meaning: "桑拿浴室，常和汗蒸房在同一栋楼。", sentence: "请给我毛巾。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: mogyoktang
+  keyword: "목욕탕"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "mogyoktang"
+  sentenceKo: "입장료 얼마예요?"
+  translations:
+    en: { label: "Bathhouse", meaning: "Public bathhouse. Bathing is nude and separated by gender.", sentence: "How much is entry?" }
+    zh-Hans: { label: "澡堂", meaning: "公共澡堂，男女分开，需要裸浴。", sentence: "门票多少钱？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: suseon
+  keyword: "수선"
+  aliases: ["옷수선"]
+  matchType: category
+  category: services
+  romanization: "suseon"
+  sentenceKo: "바지 길이 줄여 주세요."
+  translations:
+    en: { label: "Alterations", meaning: "Clothing alterations and repairs.", sentence: "Please shorten these trousers." }
+    zh-Hans: { label: "改衣", meaning: "改衣服、修补衣物。", sentence: "请帮我把裤子改短。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: yeolsoe
+  keyword: "열쇠"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "yeolsoe"
+  sentenceKo: "열쇠 복사돼요?"
+  translations:
+    en: { label: "Locksmith", meaning: "Key cutting and lock service.", sentence: "Can you copy this key?" }
+    zh-Hans: { label: "配钥匙", meaning: "配钥匙、开锁服务。", sentence: "可以配钥匙吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: boksa
+  keyword: "복사"
+  aliases: ["출력"]
+  matchType: category
+  category: services
+  romanization: "boksa"
+  pronunciation: "복싸"
+  sentenceKo: "한 장 출력해 주세요."
+  translations:
+    en: { label: "Copy and print", meaning: "Copy and print shop.", sentence: "Please print one page." }
+    zh-Hans: { label: "复印", meaning: "复印打印店。", sentence: "请帮我打印一张。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: pisibang
+  keyword: "PC방"
+  aliases: ["피시방"]
+  matchType: brand
+  category: services
+  romanization: "pisibang"
+  speechText: "피시방"
+  sentenceKo: "한 시간 얼마예요?"
+  translations:
+    en: { label: "Internet cafe", meaning: "Gaming internet cafe, open late or 24 hours. You pay by the hour.", sentence: "How much is one hour?" }
+    zh-Hans: { label: "网吧", meaning: "网吧，营业到很晚或24小时，按小时收费。", sentence: "一个小时多少钱？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: jimbogwan
+  keyword: "짐보관"
+  aliases: ["짐 보관"]
+  matchType: category
+  category: services
+  romanization: "jim bogwan"
+  sentenceKo: "짐 맡길 수 있어요?"
+  translations:
+    en: { label: "Luggage storage", meaning: "Luggage storage, found near big stations and tourist areas.", sentence: "Can I leave my bags here?" }
+    zh-Hans: { label: "行李寄存", meaning: "行李寄存，大车站和景点附近有。", sentence: "可以寄存行李吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: budongsan
+  keyword: "부동산"
+  aliases: ["공인중개사"]
+  matchType: category
+  category: services
+  romanization: "budongsan"
+  sentenceKo: "이 근처 방 있어요?"
+  translations:
+    en: { label: "Real estate", meaning: "Real estate agent. Listings are posted on the window.", sentence: "Are there rooms for rent nearby?" }
+    zh-Hans: { label: "房产中介", meaning: "房产中介，房源贴在橱窗上。", sentence: "这附近有房子出租吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: taekbae
+  keyword: "택배"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "taekbae"
+  sentenceKo: "해외로 보낼 수 있어요?"
+  translations:
+    en: { label: "Parcel service", meaning: "Parcel delivery. Convenience stores also take parcels.", sentence: "Can I send this abroad?" }
+    zh-Hans: { label: "快递", meaning: "快递，便利店也可以寄。", sentence: "可以寄到国外吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: suri
+  keyword: "수리"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "suri"
+  sentenceKo: "오늘 고칠 수 있어요?"
+  translations:
+    en: { label: "Repairs", meaning: "Repair shop. The word before it says what they fix, like 휴대폰 수리.", sentence: "Can you fix it today?" }
+    zh-Hans: { label: "维修", meaning: "维修店，前面的词说明修什么，比如휴대폰 수리（修手机）。", sentence: "今天能修好吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+# D40 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 숙박
+- id: hotel
+  keyword: "호텔"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "hotel"
+  sentenceKo: "체크인하려고요."
+  translations:
+    en: { label: "Hotel", meaning: "Hotel.", sentence: "I would like to check in." }
+    zh-Hans: { label: "酒店", meaning: "酒店。", sentence: "我要办理入住。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: motel
+  keyword: "모텔"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "motel"
+  sentenceKo: "하룻밤 얼마예요?"
+  translations:
+    en: { label: "Motel", meaning: "Budget motel, often with neon signs. Fine for a cheap night.", sentence: "How much for one night?" }
+    zh-Hans: { label: "汽车旅馆", meaning: "经济型旅馆，常有霓虹招牌，适合便宜住一晚。", sentence: "住一晚多少钱？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: geseuteuhauseu
+  keyword: "게스트하우스"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "geseuteu hauseu"
+  sentenceKo: "아침 식사 포함이에요?"
+  translations:
+    en: { label: "Guesthouse", meaning: "Guesthouse with dorms or small rooms, popular with backpackers.", sentence: "Is breakfast included?" }
+    zh-Hans: { label: "民宿", meaning: "青年旅舍式民宿，有多人间或小房间，背包客常住。", sentence: "含早餐吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: sukbak
+  keyword: "숙박"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "sukbak"
+  pronunciation: "숙빡"
+  sentenceKo: "오늘 빈방 있어요?"
+  translations:
+    en: { label: "Lodging", meaning: "Lodging. Signs may add 대실 for short daytime stays.", sentence: "Do you have a room tonight?" }
+    zh-Hans: { label: "住宿", meaning: "住宿。招牌上的대실是白天短时间休息。", sentence: "今天有空房吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: penseon
+  keyword: "펜션"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "penseon"
+  sentenceKo: "바비큐 할 수 있어요?"
+  translations:
+    en: { label: "Holiday cottage", meaning: "Countryside rental cottage, often with a barbecue area.", sentence: "Can we have a barbecue?" }
+    zh-Hans: { label: "度假屋", meaning: "郊外的度假小屋，常有烧烤区。", sentence: "可以烧烤吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: peureonteu
+  keyword: "프런트"
+  aliases: ["프론트"]
+  matchType: category
+  category: services
+  romanization: "peureonteu"
+  sentenceKo: "수건 더 주세요."
+  translations:
+    en: { label: "Front desk", meaning: "Front desk or reception at a hotel.", sentence: "More towels, please." }
+    zh-Hans: { label: "前台", meaning: "酒店前台。", sentence: "请再给我几条毛巾。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: chekeuin
+  keyword: "체크인"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "chekeuin"
+  sentenceKo: "몇 시부터 체크인돼요?"
+  translations:
+    en: { label: "Check-in", meaning: "Check-in.", sentence: "What time is check-in?" }
+    zh-Hans: { label: "入住", meaning: "办理入住。", sentence: "几点可以入住？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: chekeuaut
+  keyword: "체크아웃"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "chekeuaut"
+  sentenceKo: "체크아웃 후에 짐 맡겨도 돼요?"
+  translations:
+    en: { label: "Check-out", meaning: "Check-out.", sentence: "Can I leave my bags after check-out?" }
+    zh-Hans: { label: "退房", meaning: "退房。", sentence: "退房后可以寄存行李吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: gaeksil
+  keyword: "객실"
+  aliases: []
+  matchType: category
+  category: services
+  romanization: "gaeksil"
+  pronunciation: "객씰"
+  sentenceKo: "방 바꿀 수 있어요?"
+  translations:
+    en: { label: "Guest rooms", meaning: "Guest rooms. Signs point to floors or room numbers.", sentence: "Can I change rooms?" }
+    zh-Hans: { label: "客房", meaning: "客房，指示牌标出楼层或房号。", sentence: "可以换房间吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+# D40 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 금융
+- id: atm
+  keyword: "ATM"
+  aliases: ["현금인출기"]
+  matchType: brand
+  category: services
+  romanization: "ei-ti-em"
+  speechText: "에이티엠"
+  sentenceKo: "외국 카드 돼요?"
+  translations:
+    en: { label: "ATM", meaning: "Cash machine. Look for 해외 카드 or Global ATM for foreign cards.", sentence: "Does it take foreign cards?" }
+    zh-Hans: { label: "取款机", meaning: "自动取款机。外国卡找写着해외 카드或Global ATM的机器。", sentence: "外国卡能用吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed

@@ -40,6 +40,9 @@ final class SignMatcher {
         }
         final h = Normalizer.hangul(w);
         if (h.isEmpty) continue;
+        // 라틴·숫자가 섞인 단어(PC방, 지에스25)의 한글 조각은 색인하지 않는다: '방'처럼 짧은 조각이 아무 데나 걸린다.
+        // 그런 단어는 brand 유형의 브랜드 대조로만 찾는다.
+        if (h.length != Normalizer.brandKey(w).length) continue;
         (exact[h] ??= []).add(e);
         if (e.matchType == MatchType.exact) continue; // exact 유형은 정확 일치로만
         (partial[h] ??= []).add(_Pattern(e, h.length));

@@ -97,8 +97,9 @@ DAISO,daiso,synthetic
 올리브영,oliveyoung,synthetic
 OLIVE YOUNG,oliveyoung,synthetic
 세탁방,-,synthetic
+빽다방,dabang,synthetic
 국수,guksu,synthetic
-스마트폰 수리,-,synthetic
+스마트폰 수리,suri,synthetic
 할매식당,sikdang,synthetic
 산부인과 의원,sanbuingwa,synthetic
 연세내과의원,naegwa,synthetic
@@ -114,6 +115,54 @@ OLIVE YOUNG,oliveyoung,synthetic
 전통시장,sijang,synthetic
 마트,mateu,synthetic
 치과의원,chigwa,synthetic
+코인빨래방,ppallaebang,synthetic
+24시 코인빨래방,ppallaebang,synthetic
+하나사진관,sajingwan,synthetic
+네일샵,neil,synthetic
+발마사지,masaji,synthetic
+불가마사우나,sauna,synthetic
+목욕탕,mogyoktang,synthetic
+옷수선,suseon,synthetic
+열쇠,yeolsoe,synthetic
+복사 출력,boksa,synthetic
+PC방,pisibang,synthetic
+레전드 PC방,pisibang,synthetic
+짐보관,jimbogwan,synthetic
+행복부동산,budongsan,synthetic
+공인중개사사무소,budongsan,synthetic
+택배,taekbae,synthetic
+휴대폰 수리,hyudaepon,synthetic
+택시 타는 곳,taeksi,synthetic
+공항버스,gonghangbeoseu,synthetic
+고속버스터미널,gosokbeoseu,synthetic
+시외버스,sioebeoseu,synthetic
+3번 승강장,seunggangjang,synthetic
+환승,hwanseung,synthetic
+급행,geuphaeng,synthetic
+막차,makcha,synthetic
+노약자석,noyakjaseok,synthetic
+관광안내소,annaeso,synthetic
+유실물센터,yusilmulsenteo,synthetic
+주유소,juyuso,synthetic
+제주렌터카,renteoka,synthetic
+신라호텔,hotel,synthetic
+모텔,motel,synthetic
+게스트하우스,geseuteuhauseu,synthetic
+펜션,penseon,synthetic
+프론트,peureonteu,synthetic
+체크인,chekeuin,synthetic
+ATM,atm,synthetic
+현금인출기,atm,synthetic
+종로경찰서,gyeongchalseo,synthetic
+명동지구대,pachulso,synthetic
+강남구청,gucheong,synthetic
+흡연구역,heubyeonguyeok,synthetic
+무료 와이파이,waipai,synthetic
+물은 셀프,selpeu,synthetic
+현금만 가능,hyeongeum,synthetic
+브레이크타임,beureikeutaim,synthetic
+정기휴무,hyumu,synthetic
+지역 축제,-,synthetic
 삼겹살식당,samgyeopsal,ocr-note8-2026-10-22
 삼겹살식당|,samgyeopsal,ocr-note8-2026-10-22
 산겹살식당,samgyeopsal,ocr-note8-2026-10-22
