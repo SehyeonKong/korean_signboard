@@ -62,4 +62,16 @@ void main() {
     final lines = [for (var i = 0; i < 14; i++) cand(i, '가게$i', 0.1, 0.02 + i * 0.07, 0.3, 0.05)];
     expect(LinePicker.pick(lines, _m, maxLines: null), hasLength(14));
   });
+
+  test('imagePriority: 작은 글자는 null, 크고 가운데일수록 높다', () {
+    const img = ImageSize(720, 1280);
+    Quad q(double x, double y, double w, double h) =>
+        Quad(NormPoint(x, y), NormPoint(x + w, y), NormPoint(x + w, y + h), NormPoint(x, y + h));
+    expect(LinePicker.imagePriority(q(0.3, 0.4, 0.3, 0.02), img), isNull);
+    final center = LinePicker.imagePriority(q(0.35, 0.45, 0.3, 0.05), img)!;
+    final corner = LinePicker.imagePriority(q(0, 0, 0.3, 0.05), img)!;
+    final bigCenter = LinePicker.imagePriority(q(0.25, 0.45, 0.5, 0.08), img)!;
+    expect(bigCenter, greaterThan(center));
+    expect(center, greaterThan(corner));
+  });
 }

@@ -41,6 +41,18 @@ abstract final class LinePicker {
     return maxLines == null || picked.length <= maxLines ? picked : picked.sublist(0, maxLines);
   }
 
+  /// 화면 크기를 모를 때(번역 순서 정하기) 이미지 기준으로 같은 규칙을 쓴다: 글자 높이가 이미지 높이의
+  /// [minTextHeight] 미만이면 null(덮지 않을 줄), 아니면 점수(넓이 × 이미지 중앙과의 가까움).
+  static double? imagePriority(Quad quad, ImageSize image) {
+    final pts = [for (final p in quad.points) (p.x * image.width, p.y * image.height)];
+    if (_textHeight(pts) < image.height * minTextHeight) return null;
+    final xs = pts.map((e) => e.$1), ys = pts.map((e) => e.$2);
+    final l = xs.reduce(math.min), r = xs.reduce(math.max), t = ys.reduce(math.min), b = ys.reduce(math.max);
+    final dx = (l + r) / 2 - image.width / 2, dy = (t + b) / 2 - image.height / 2;
+    final half = math.sqrt(image.width * image.width + image.height * image.height) / 2;
+    return (r - l) * (b - t) * (1 - math.min(1.0, math.sqrt(dx * dx + dy * dy) / half));
+  }
+
   static double _len((double, double) a, (double, double) b) => math.sqrt(math.pow(a.$1 - b.$1, 2) + math.pow(a.$2 - b.$2, 2));
 
   /// 판의 두 변(윗·아랫변 평균, 왼·오른변 평균) 중 짧은 쪽. 세로 간판이면 글자 폭이 된다.

@@ -320,10 +320,15 @@ class _BottomBar extends StatelessWidget {
                           maintainSize: true,
                           maintainAnimation: true,
                           maintainState: true,
-                          child: const Text(
-                            'powered by Google Translate',
-                            style: TextStyle(color: Color(0xD9FFFFFF), fontSize: 10.5),
-                            maxLines: 1,
+                          // 표기 규정상 다 보여야 해서 폭이 모자라면 글자를 줄인다(노트8에서 잘림, AC-43).
+                          child: const FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              'powered by Google Translate',
+                              style: TextStyle(color: Color(0xD9FFFFFF), fontSize: 10.5),
+                              maxLines: 1,
+                            ),
                           ),
                         ),
                       ),

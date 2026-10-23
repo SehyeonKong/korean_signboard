@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
+import '../common/perf_log.dart';
 import 'camera_feed.dart';
 import 'camera_overlay_model.dart';
 
@@ -228,7 +229,7 @@ class CameraSession extends ChangeNotifier {
     final loop = RecognizeFrames<Object>(feed.frames, recognizer, elapsed: () => clock.elapsed);
     loop.results.listen((r) {
       model.onFrame(r);
-      if (kDebugMode && loop.stats.processed % 20 == 0) {
+      if (kPerfLog && loop.stats.processed % 20 == 0) {
         final st = loop.stats;
         debugPrint('[ocr] stats processed=${st.processed} dropped=${st.dropped} last=${st.lastOcr.inMilliseconds}ms '
             '(${(st.processed / clock.elapsed.inMilliseconds * 1000).toStringAsFixed(1)}/s)');

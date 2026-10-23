@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 
+import '../../ui/common/perf_log.dart';
+
 /// ML Kit 온디바이스 번역(설계서 6.9). 원문은 한국어, ko와 대상 언어 모델이 둘 다 있어야 ready.
 /// 번역은 직렬 큐 하나로 처리하고, 번역기는 [close]까지만 둔다(모델은 남는다).
 final class MlKitTextTranslator implements TextTranslator {
@@ -38,7 +40,7 @@ final class MlKitTextTranslator implements TextTranslator {
           return ModelState.missing;
         }
       }
-      if (kDebugMode) debugPrint('[mt] model ko+$targetLang ready in ${sw.elapsed.inSeconds}s');
+      perfLog('[mt] model ko+$targetLang ready in ${sw.elapsed.inSeconds}s');
       _ready.add(targetLang);
       return ModelState.ready;
     } catch (e) {

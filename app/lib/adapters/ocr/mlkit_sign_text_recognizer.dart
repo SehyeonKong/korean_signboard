@@ -3,6 +3,7 @@ import 'package:flutter/painting.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 
+import '../../ui/common/perf_log.dart';
 import '../camera/camera_adapters.dart';
 
 /// ML Kit 한국어 글자 인식(설계서 6.1). 블록이 아닌 줄(TextLine) 단위로 내보낸다.
@@ -50,7 +51,7 @@ final class MlKitSignTextRecognizer implements SignTextRecognizer<Object>, Plate
               confidence: line.confidence,
             ),
     ];
-    if (kDebugMode) {
+    if (kPerfLog) {
       debugPrint('[ocr] ${sw.elapsedMilliseconds}ms ${image.width}x${image.height} rot$rotation '
           '${lines.length} lines${lines.isEmpty ? '' : ': ${lines.map((l) => '"${l.text}"@${_fmt(l.box)}').join(', ')}'}');
     }

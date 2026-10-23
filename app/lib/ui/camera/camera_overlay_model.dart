@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
+import '../common/perf_log.dart';
+
 /// 카메라를 한 번 켠 동안의 판 상태(설계서 3.5·7.4): 줄 추적 → 사전 풀이 → 기계 번역 → 판 계획.
 /// 프레임마다 [onFrame], 번역 모델이 준비되면 [onModelReady]. 끄면 [close]하고 버린다.
 class CameraOverlayModel extends ChangeNotifier {
@@ -30,6 +32,22 @@ class CameraOverlayModel extends ChangeNotifier {
   final _resolutions = <int, Resolution?>{};
   final _translations = <int, String>{};
   final _styles = <int, (PlateStyle, Duration)>{};
+
+  /// 계측: 안정된 때부터 첫 판이 정해질 때까지(NFR-PERF-01 '안정→판 표시').
+  final _stableClock = <int, Stopwatch>{};
+
+  /// 동시에 번역기에 넣는 줄 수. 번역기는 직렬 큐라 화면의 줄을 다 넣으면 작은 줄·이미 사라진 줄이
+  /// 중요한 줄 앞을 막는다(D37 노트8: 46줄 화면에서 안정→판 p90 1.7초). 화면에 남은 줄 중 크고 가운데에
+  /// 가까운 줄부터 넣는다.
+  static const maxInFlight = 2;
+  final _inFlight = <int>{};
+
+  /// 사전 풀이 중인 줄. 다 끝난 뒤에 번역 순서를 정한다(먼저 풀린 줄이 새치기하지 않게).
+  final _resolving = <int>{};
+
+  /// 이번 프레임에 번역이 null로 끝난 줄(한도·모델 없음·예외). 다음 프레임에 다시 시도한다.
+  final _retryNextFrame = <int>{};
+  bool _frozen = false;
   bool _closed = false;
 
   static final _noSample = PlateStyle.from(const []);
@@ -64,43 +82,43 @@ class CameraOverlayModel extends ChangeNotifier {
   void onFrame(FrameResult r) {
     if (_closed) return;
     _translate.newFrame();
+    _retryNextFrame.clear();
+    _frozen = false;
     imageSize = r.imageSize;
     final events = _tracker.update(r);
     tracks = _tracker.tracks;
-    if (kDebugMode) _log(events, r.timestamp);
+    if (kPerfLog) _log(events, r.timestamp);
     for (final e in events) {
       switch (e) {
         case StableReached(:final trackId, :final text) || TextChanged(:final trackId, :final text):
+          if (kPerfLog && e is StableReached) _stableClock[trackId] = Stopwatch()..start();
           _translations.remove(trackId);
           _interpret(trackId, text);
         case TrackLost(:final trackId):
           _resolutions.remove(trackId);
           _translations.remove(trackId);
           _styles.remove(trackId);
+          _stableClock.remove(trackId);
         case TrackStarted() || TrackMoved():
           break;
       }
     }
     _sampleColors(r.timestamp, {for (final e in events) if (e is TrackMoved) e.trackId});
+    _pumpTranslations();
     notifyListeners();
   }
 
   /// 모델을 막 받았다: 이미 안정된 줄 중 번역이 필요한 줄을 번역한다.
-  void onModelReady() {
-    for (final t in tracks) {
-      if (t.stable && _resolutions.containsKey(t.id) && _needsMt(_resolutions[t.id]) && containsHangul(t.text)) {
-        _translateTrack(t.id, t.text);
-      }
-    }
-  }
+  void onModelReady() => _pumpTranslations();
 
   void close() => _closed = true;
 
   /// 일시정지 프레임: 지금 보이는 줄을 기다리지 않고 모두 안정으로 보고, 번역 한도 없이 풀이·번역한다(FR-CAM-07).
   void freeze() {
     if (_closed) return;
+    _frozen = true;
     for (final e in _tracker.stabilizeAll()) {
-      _interpret(e.trackId, e.text, force: true);
+      _interpret(e.trackId, e.text);
     }
     tracks = _tracker.tracks;
     notifyListeners();
@@ -119,22 +137,69 @@ class CameraOverlayModel extends ChangeNotifier {
   }
 
   /// 사전 풀이 → (사전에 없거나 부분 포함이면) 기계 번역. 그사이 글자가 바뀌었거나 줄을 잃었으면 버린다.
-  Future<void> _interpret(int id, String text, {bool force = false}) async {
-    final r = await _resolve(text);
-    if (!_current(id, text)) return;
+  Future<void> _interpret(int id, String text) async {
+    _resolving.add(id);
+    final Resolution? r;
+    try {
+      r = await _resolve(text);
+    } finally {
+      _resolving.remove(id);
+    }
+    if (!_current(id, text)) return _pumpTranslations();
     _resolutions[id] = r;
-    if (kDebugMode) debugPrint('[resolve] #$id "$text" → ${r == null ? '-' : '${r.entry.id} (${r.match.kind.name})'}');
+    perfLog('[resolve] #$id "$text" → ${r == null ? '-' : '${r.entry.id} (${r.match.kind.name})'}');
+    _platedYet(id);
     notifyListeners();
-    if (_needsMt(r) && containsHangul(text)) await _translateTrack(id, text, force: force);
+    _pumpTranslations();
   }
 
-  Future<void> _translateTrack(int id, String text, {bool force = false}) async {
-    if (!_modelReady()) return;
-    final mt = await _translate(text, lang, force: force);
-    if (mt == null || !_current(id, text)) return;
-    _translations[id] = mt;
-    if (kDebugMode) debugPrint('[mt] #$id "$text" → "$mt"');
-    notifyListeners();
+  /// 번역이 필요한 안정 줄(사전에 없거나 부분 포함, 한글 있음, 덮을 만한 크기) 중 우선순위가 높은 줄부터
+  /// [maxInFlight]개까지 번역기에 넣는다.
+  void _pumpTranslations() {
+    final image = imageSize;
+    if (_closed || image == null || !_modelReady() || _inFlight.length >= maxInFlight) return;
+    if (_resolving.isNotEmpty) return; // 마지막 풀이가 끝나면 다시 부른다
+    final candidates = <(double, TrackedLine)>[];
+    for (final t in tracks) {
+      if (!t.stable || _inFlight.contains(t.id) || _retryNextFrame.contains(t.id)) continue;
+      if (_translations.containsKey(t.id) || !_resolutions.containsKey(t.id)) continue;
+      if (!_needsMt(_resolutions[t.id]) || !containsHangul(t.text)) continue;
+      final p = LinePicker.imagePriority(t.quad, image);
+      if (p != null) candidates.add((p, t));
+    }
+    candidates.sort((a, b) => b.$1.compareTo(a.$1));
+    for (final (_, t) in candidates.take(maxInFlight - _inFlight.length)) {
+      _translateTrack(t.id, t.text);
+    }
+  }
+
+  Future<void> _translateTrack(int id, String text) async {
+    _inFlight.add(id);
+    final sw = Stopwatch()..start();
+    final mt = await _translate(text, lang, force: _frozen);
+    _inFlight.remove(id);
+    if (_closed) return;
+    if (mt == null) {
+      _retryNextFrame.add(id);
+    } else if (_current(id, text)) {
+      _translations[id] = mt;
+      perfLog('[mt] #$id ${sw.elapsedMilliseconds}ms "$text" → "$mt"');
+      _platedYet(id);
+      notifyListeners();
+    }
+    _pumpTranslations();
+  }
+
+  void _platedYet(int id) {
+    if (!kPerfLog) return;
+    final clock = _stableClock[id];
+    if (clock == null) return;
+    final t = tracks.where((t) => t.id == id).firstOrNull;
+    if (t == null) return;
+    if (planFor(t) case TextPlate(:final source)) {
+      _stableClock.remove(id);
+      perfLog('[perf] plate #$id ${clock.elapsedMilliseconds}ms ${source.name}');
+    }
   }
 
   static bool _needsMt(Resolution? r) => r == null || r.match.kind == MatchKind.partial;
