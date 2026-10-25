@@ -273,7 +273,7 @@
   sentenceKo: "불고기 정식 주세요."
   translations:
     en: { label: "Bulgogi", meaning: "Thin slices of sweet soy-marinated beef. Not spicy.", sentence: "A bulgogi set meal, please." }
-    zh-Hans: { label: "烤肉", meaning: "甜酱油腌的薄牛肉片，不辣。", sentence: "请给我一份烤肉套餐。" }
+    zh-Hans: { label: "韩式烤牛肉", meaning: "甜酱油腌的薄牛肉片，不辣。", sentence: "请给我一份烤牛肉套餐。" }
   images: []
   source: curated
   reviewStatus: unreviewed
@@ -526,7 +526,7 @@
   sentenceKo: "이거 조금만 주세요."
   translations:
     en: { label: "Side dishes", meaning: "Side dish shop: kimchi and small dishes sold by weight or by the box.", sentence: "Just a little of this, please." }
-    zh-Hans: { label: "小菜", meaning: "小菜店：泡菜和各种小菜按斤或按盒卖。", sentence: "这个请给我一点点。" }
+    zh-Hans: { label: "小菜", meaning: "小菜店：泡菜和各种小菜按重量或按盒卖。", sentence: "这个请给我一点点。" }
   images: []
   source: curated
   reviewStatus: unreviewed

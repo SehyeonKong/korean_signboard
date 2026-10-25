@@ -412,7 +412,7 @@
   sentenceKo: "예배 몇 시예요?"
   translations:
     en: { label: "Church", meaning: "Protestant church. The red neon crosses at night are churches.", sentence: "What time is the service?" }
-    zh-Hans: { label: "教会", meaning: "基督教教会，晚上的红色霓虹十字架就是教会。", sentence: "礼拜几点？" }
+    zh-Hans: { label: "基督教堂", meaning: "基督教（新教）教堂，晚上看到的红色霓虹十字架就是教堂。", sentence: "礼拜几点？" }
   images: []
   source: curated
   reviewStatus: unreviewed

@@ -80,7 +80,7 @@
   sentenceKo: "몇 시에 도착해요?"
   translations:
     en: { label: "Arrivals", meaning: "Arrivals. Boards marked 도착 list incoming flights; the word also means \"to arrive\".", sentence: "What time does it arrive?" }
-    zh-Hans: { label: "到达", meaning: "到达。写着도착的屏幕显示到达航班，这个词也是“到达”的意思。", sentence: "几点到？" }
+    zh-Hans: { label: "到达", meaning: "到达。机场屏幕上写着도착的是到达航班。", sentence: "几点到？" }
   images: [img_dochak_1]
   related: [chulbal, ipgukjang]
   basic: true

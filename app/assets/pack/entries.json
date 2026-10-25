@@ -1823,9 +1823,9 @@
      "sentence": "A bulgogi set meal, please."
     },
     "zh-Hans": {
-     "label": "烤肉",
+     "label": "韩式烤牛肉",
      "meaning": "甜酱油腌的薄牛肉片，不辣。",
-     "sentence": "请给我一份烤肉套餐。"
+     "sentence": "请给我一份烤牛肉套餐。"
     }
    },
    "imageIds": [],
@@ -2474,7 +2474,7 @@
     },
     "zh-Hans": {
      "label": "小菜",
-     "meaning": "小菜店：泡菜和各种小菜按斤或按盒卖。",
+     "meaning": "小菜店：泡菜和各种小菜按重量或按盒卖。",
      "sentence": "这个请给我一点点。"
     }
    },
@@ -3617,8 +3617,8 @@
      "sentence": "What time is the service?"
     },
     "zh-Hans": {
-     "label": "教会",
-     "meaning": "基督教教会，晚上的红色霓虹十字架就是教会。",
+     "label": "基督教堂",
+     "meaning": "基督教（新教）教堂，晚上看到的红色霓虹十字架就是教堂。",
      "sentence": "礼拜几点？"
     }
    },
@@ -3992,7 +3992,7 @@
     },
     "zh-Hans": {
      "label": "崇礼门",
-     "meaning": "首尔的南大门，也叫南大门。",
+     "meaning": "首尔的南大门，崇礼门是它的正式名称。",
      "sentence": "崇礼门在哪里？"
     }
    },
@@ -4161,9 +4161,9 @@
      "sentence": "What time is the guard ceremony?"
     },
     "zh-Hans": {
-     "label": "守门将交接仪式",
+     "label": "守门将换岗仪式",
      "meaning": "宫门前的王宫守卫换岗仪式。",
-     "sentence": "交接仪式几点开始？"
+     "sentence": "换岗仪式几点开始？"
     }
    },
    "imageIds": [],
@@ -5929,7 +5929,7 @@
      "sentence": "Can't I go in from here?"
     },
     "zh-Hans": {
-     "label": "禁止出入",
+     "label": "出入管制",
      "meaning": "军事区域，出入受管制。",
      "sentence": "从这里开始不能进吗？"
     }
@@ -7357,7 +7357,7 @@
      "sentence": "One haemul samhap, please."
     },
     "zh-Hans": {
-     "label": "浪漫布帐马车",
+     "label": "浪漫大排档",
      "meaning": "夜里港口边的海鲜大排档。",
      "sentence": "请给我一份海鲜三合。"
     }
@@ -8577,7 +8577,7 @@
      "sentence": "Please change dollars into won."
     },
     "zh-Hans": {
-     "label": "换钱",
+     "label": "换汇",
      "meaning": "货币兑换。机场方便，但市区的汇率通常更好。",
      "sentence": "请把美元换成韩元。"
     }
@@ -9799,7 +9799,7 @@
      "sentence": "Is breakfast included?"
     },
     "zh-Hans": {
-     "label": "民宿",
+     "label": "旅舍",
      "meaning": "青年旅舍式民宿，有多人间或小房间，背包客常住。",
      "sentence": "含早餐吗？"
     }
@@ -10511,7 +10511,7 @@
     },
     "zh-Hans": {
      "label": "到达",
-     "meaning": "到达。写着도착的屏幕显示到达航班，这个词也是“到达”的意思。",
+     "meaning": "到达。机场屏幕上写着도착的是到达航班。",
      "sentence": "几点到？"
     }
    },

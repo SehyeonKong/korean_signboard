@@ -8,7 +8,7 @@
   sentenceKo: "달러를 원으로 바꿔 주세요."
   translations:
     en: { label: "Currency exchange", meaning: "Money exchange. Airport counters are convenient, but rates in the city are usually better.", sentence: "Please change dollars into won." }
-    zh-Hans: { label: "换钱", meaning: "货币兑换。机场方便，但市区的汇率通常更好。", sentence: "请把美元换成韩元。" }
+    zh-Hans: { label: "换汇", meaning: "货币兑换。机场方便，但市区的汇率通常更好。", sentence: "请把美元换成韩元。" }
   images: [img_hwanjeon_1]
   basic: true
   reviewStatus: unreviewed
@@ -476,7 +476,7 @@
   sentenceKo: "아침 식사 포함이에요?"
   translations:
     en: { label: "Guesthouse", meaning: "Guesthouse with dorms or small rooms, popular with backpackers.", sentence: "Is breakfast included?" }
-    zh-Hans: { label: "民宿", meaning: "青年旅舍式民宿，有多人间或小房间，背包客常住。", sentence: "含早餐吗？" }
+    zh-Hans: { label: "旅舍", meaning: "青年旅舍式民宿，有多人间或小房间，背包客常住。", sentence: "含早餐吗？" }
   images: []
   source: curated
   reviewStatus: unreviewed
