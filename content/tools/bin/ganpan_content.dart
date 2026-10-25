@@ -82,6 +82,10 @@ ContentSource? _load(Directory root) {
   );
 }
 
+List<File> _files(Directory d, List<String> exts) => d.existsSync()
+    ? d.listSync().whereType<File>().where((f) => exts.any(f.path.toLowerCase().endsWith)).toList()
+    : const [];
+
 Set<String> _names(Directory d) =>
     d.existsSync() ? {for (final f in d.listSync().whereType<File>()) f.uri.pathSegments.last} : const {};
 
@@ -96,6 +100,15 @@ int _validate(Directory root) {
   final voiceIndex = readVoiceIndex(File('${root.path}/audio/index.json'));
   final unreviewed = voiceIndex.values.where((r) => !r.reviewed).length;
   if (unreviewed > 0) stdout.writeln('! 청취 검수 전 음성 $unreviewed개(voice --mark-reviewed, 출시 빌드 전에 0이어야 한다)');
+  final audio = _files(Directory('${root.path}/audio'), const ['.m4a']);
+  final images = _files(Directory('${root.path}/images'), const ['.jpg', '.jpeg', '.png', '.webp']);
+  for (final w in sizeBudgetWarnings(
+    audioBytes: audio.fold(0, (n, f) => n + f.lengthSync()),
+    imageBytes: images.fold(0, (n, f) => n + f.lengthSync()),
+    imageCount: images.length,
+  )) {
+    stdout.writeln('! 크기 예산 초과: $w');
+  }
   if (errors.isEmpty) {
     stdout.writeln('✓ validate 통과: 항목 $count개, 파일 ${src.entryFiles.length}개');
     return 0;

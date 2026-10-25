@@ -2,8 +2,8 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.7.1 |
-| 작성일 | 2026-10-07 (v1.7.1: 2026-10-22) |
+| 문서 버전 | v1.7.2 |
+| 작성일 | 2026-10-07 (v1.7.2: 2026-10-26) |
 | 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10.3 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
@@ -14,7 +14,7 @@
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
-| 변경 | v1.7.1 (2026-10-23): D41 — 음성 생성 도구 구현(15.7). D40 — 라틴 섞인 단어의 한글 조각 색인 제외, 별칭으로 우선순위 막기(3.2). D39 — 부분 포함보다 긴 퍼지 우선(3.2). D37 — 노트8 성능·앱 크기 실측과 번역 우선순위·동시 2줄, 모델 번들 결정(6.1). D38 — 평가 러너·signs.csv 형식·기준선(12). D36 — 플래시·일시정지·대기(7.4). D35 — SimilarSigns·FindSimilarSigns 구현 세부, 시트 안 이동(3.9). D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
+| 변경 | v1.7.2 (2026-10-26): D42 — 앱 크기 목표 80MB와 항목별 예산, validate 예산 경고(6.1). v1.7.1 (2026-10-23): D41 — 음성 생성 도구 구현(15.7). D40 — 라틴 섞인 단어의 한글 조각 색인 제외, 별칭으로 우선순위 막기(3.2). D39 — 부분 포함보다 긴 퍼지 우선(3.2). D37 — 노트8 성능·앱 크기 실측과 번역 우선순위·동시 2줄, 모델 번들 결정(6.1). D38 — 평가 러너·signs.csv 형식·기준선(12). D36 — 플래시·일시정지·대기(7.4). D35 — SimilarSigns·FindSimilarSigns 구현 세부, 시트 안 이동(3.9). D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -560,7 +560,8 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | 노트8 실측(D27, 디버그 빌드) | 1280×720 NV21, 회전 90°, OCR 약 100~240ms, 처리 약 3.6회/초 |
 | 노트8 실측(D37, profile 빌드, 글자 많은 화면 1분) | OCR: 글자 있는 프레임 p50 692ms·p90 935ms(최대 46줄), 빈 프레임 약 150ms, 처리 2.2회/초(목표 5회/초는 기준 기기 2022 A5x급 기준, 노트8은 2017년 기기라 측정만). 안정→판 p90: 사전 105ms, 기계 번역 1.7초(46줄을 전부 직렬 큐에 넣어 작은 줄·사라진 줄이 앞을 막음) → 번역을 **동시 2줄, 이미지 기준 우선순위(`LinePicker.imagePriority`: 넓이 × 가운데 가까움, 글자 높이 2.5% 미만은 번역 안 함), 사전 풀이가 다 끝난 뒤 순서 결정**으로 바꿈(재측정 대기). 해상도는 그대로(high) |
 | 계측 로그 | `kPerfLog` = 디버그 빌드 또는 `--dart-define=GANPAN_PERF=true`(profile 실측용). `[ocr]` 프레임별, `[perf] plate #id Nms dictionary/machine`(안정→첫 판), `[mt] #id Nms`(대기 포함), `[ocr] stats`. 출시 빌드에는 넣지 않는다 |
-| 앱 크기(D37, 릴리스 arm64 APK) | **58.4MB**(목표 60MB 이하): 번역 네이티브 `libtranslate_jni.so` 16.4MB(모델과 별개로 늘 포함), 인식 엔진 `libmlkit_google_ocr_pipeline.so` 11.1MB + 모델 2.4MB(한국어 모델 자체는 약 1MB), Flutter 엔진 11.3MB, 앱 7.8MB, 글꼴 6.0MB, 팩 사진 2.8MB·음성 0.4MB. **결정: 한국어 인식 모델은 번들 유지** — 플러그인이 기본 라틴 인식(번들)을 늘 넣어 엔진 11MB가 그대로 남으므로 Play 서비스 방식으로 바꿔도 약 1MB만 줄고, 오프라인 첫 실행(AC-25)을 잃는다. 여유가 1.6MB뿐이라 실사진·음성 640클립이 들어가면 넘친다 → 출시 준비(D57~)에서 글꼴 부분집합(약 4MB 절약 예상)과 사진 크기 재검토. 릴리스 R8은 플러그인이 참조하는 다른 문자 체계 옵션 클래스를 `-dontwarn`(app/android/app/proguard-rules.pro) |
+| 앱 크기(D37, 릴리스 arm64 APK) | **58.4MB**(당시 목표 60MB 이하 → D42에 80MB로, 아래 예산): 번역 네이티브 `libtranslate_jni.so` 16.4MB(모델과 별개로 늘 포함), 인식 엔진 `libmlkit_google_ocr_pipeline.so` 11.1MB + 모델 2.4MB(한국어 모델 자체는 약 1MB), Flutter 엔진 11.3MB, 앱 7.8MB, 글꼴 6.0MB, 팩 사진 2.8MB·음성 0.4MB. **결정: 한국어 인식 모델은 번들 유지** — 플러그인이 기본 라틴 인식(번들)을 늘 넣어 엔진 11MB가 그대로 남으므로 Play 서비스 방식으로 바꿔도 약 1MB만 줄고, 오프라인 첫 실행(AC-25)을 잃는다. 여유가 1.6MB뿐이라 실사진·음성 640클립이 들어가면 넘친다 → 출시 준비(D57~)에서 글꼴 부분집합(약 4MB 절약 예상)과 사진 크기 재검토. 릴리스 R8은 플러그인이 참조하는 다른 문자 체계 옵션 클래스를 `-dontwarn`(app/android/app/proguard-rules.pro) |
+| 크기 예산(D42, 목표 80MB) | 실측 68.3MB(음성 644클립 포함). 단위는 `flutter build` 출력과 같은 10진 MB, APK 안 압축 크기. 네이티브 엔진(번역·인식·Flutter·기타 .so) 현재 42.5 / 예산 43 · 앱 코드(libapp·dex·기타) 10.4 / 11.5 · **음성 10.1 / 11** · **사진 2.7 / 12** · 글꼴 2.2 / 1.5(D63 부분집합) · 팩 데이터 0.1 / 0.5 · 여유 0.5. **사진이 제일 큰 변수**: 지금 800px JPG 평균 128KB라 322장이면 41MB → 내장 팩 사진은 항목당 1장, 800px WebP로 평균 37KB 이하(D52·D53). 음성·사진 예산은 `validate`가 넘으면 경고(`content/tools/lib/src/size_budget.dart`), 전체는 D63 릴리스 빌드에서 확인 |
 
 ### 6.2 이미지 크롭: `Cropper`
 
