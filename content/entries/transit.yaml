@@ -150,7 +150,6 @@
   matchType: category
   category: transit
   romanization: "gonghang beoseu"
-  pronunciation: "공항뻐스"
   sentenceKo: "인천공항 가는 버스 어디서 타요?"
   translations:
     en: { label: "Airport bus", meaning: "Airport limousine bus. Buy tickets at the booth or pay by card.", sentence: "Where do I catch the bus to Incheon Airport?" }
@@ -179,7 +178,6 @@
   matchType: category
   category: transit
   romanization: "sioe beoseu"
-  pronunciation: "시외뻐스"
   sentenceKo: "이 버스 춘천 가요?"
   translations:
     en: { label: "Intercity bus", meaning: "Intercity bus to nearby towns, slower than the express bus.", sentence: "Does this bus go to Chuncheon?" }
@@ -306,7 +304,6 @@
   matchType: category
   category: transit
   romanization: "yusilmul senteo"
-  pronunciation: "유실물쎈터"
   sentenceKo: "가방을 잃어버렸어요."
   translations:
     en: { label: "Lost and found", meaning: "Lost and found office.", sentence: "I lost my bag." }

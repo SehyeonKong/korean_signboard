@@ -4,7 +4,7 @@
   aliases: ["지에스25"]
   matchType: brand
   category: chain
-  romanization: "ji-eseu iship-o"
+  romanization: "jieseu isibo"
   speechText: "지에스 이십오"
   sentenceKo: "봉투 하나 주세요."
   translations:
@@ -107,12 +107,12 @@
   images: []
   source: curated
   reviewStatus: unreviewed
-- id: homeupeulleoseu
+- id: hompeulleoseu
   keyword: "홈플러스"
   aliases: ["Homeplus"]
   matchType: brand
   category: chain
-  romanization: "homeupeulleoseu"
+  romanization: "hompeulleoseu"
   sentenceKo: "계산대 어디예요?"
   translations:
     en: { label: "Homeplus", meaning: "Large supermarket chain.", sentence: "Where is the checkout?" }
@@ -131,6 +131,7 @@
     en: { label: "7-Eleven", meaning: "Convenience store chain, open 24 hours.", sentence: "One bag, please." }
     zh-Hans: { label: "7-11", meaning: "24小时连锁便利店。", sentence: "请给我一个袋子。" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: imateu24
@@ -145,6 +146,7 @@
     en: { label: "Emart24", meaning: "Convenience store chain.", sentence: "Can I use the microwave?" }
     zh-Hans: { label: "emart24", meaning: "连锁便利店。", sentence: "可以用微波炉吗？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: seutabeokseu
@@ -155,8 +157,8 @@
   romanization: "seutabeokseu"
   sentenceKo: "아이스 아메리카노 한 잔이요."
   translations:
-    en: { label: "Starbucks", meaning: "Starbucks coffee.", sentence: "One iced Americano, please." }
-    zh-Hans: { label: "星巴克", meaning: "星巴克咖啡。", sentence: "一杯冰美式。" }
+    en: { label: "Starbucks", meaning: "Coffee chain. Order by size: tall, grande, venti.", sentence: "One iced Americano, please." }
+    zh-Hans: { label: "星巴克", meaning: "连锁咖啡店，按杯型点：中杯、大杯、超大杯。", sentence: "一杯冰美式。" }
   images: []
   source: curated
   reviewStatus: unreviewed

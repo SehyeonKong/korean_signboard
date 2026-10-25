@@ -314,7 +314,7 @@
   sentenceKo: "칼국수 두 그릇 주세요."
   translations:
     en: { label: "Knife noodles", meaning: "Hand-cut wheat noodles in a warm broth, often with clams.", sentence: "Two bowls of knife-cut noodles, please." }
-    zh-Hans: { label: "刀削面", meaning: "手切面条配热汤，常放蛤蜊。", sentence: "请给我两碗刀切面。" }
+    zh-Hans: { label: "刀切面", meaning: "手切面条配热汤，常放蛤蜊。", sentence: "请给我两碗刀切面。" }
   images: []
   source: curated
   reviewStatus: unreviewed
@@ -540,7 +540,7 @@
   sentenceKo: "시간 제한 있어요?"
   translations:
     en: { label: "All-you-can-eat", meaning: "All-you-can-eat refills for one price, often with a time limit.", sentence: "Is there a time limit?" }
-    zh-Hans: { label: "无限续", meaning: "一个价格无限续吃，常有时间限制。", sentence: "有时间限制吗？" }
+    zh-Hans: { label: "无限续吃", meaning: "一个价格无限续吃，常有时间限制。", sentence: "有时间限制吗？" }
   images: []
   source: curated
   reviewStatus: unreviewed

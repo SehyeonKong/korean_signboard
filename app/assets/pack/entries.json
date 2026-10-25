@@ -9,7 +9,7 @@
    ],
    "matchType": "brand",
    "category": "chain",
-   "romanization": "ji-eseu iship-o",
+   "romanization": "jieseu isibo",
    "pronunciation": null,
    "stop": null,
    "basic": true,
@@ -297,14 +297,14 @@
    "updatedInPack": 0
   },
   {
-   "id": "homeupeulleoseu",
+   "id": "hompeulleoseu",
    "keyword": "홈플러스",
    "aliases": [
     "Homeplus"
    ],
    "matchType": "brand",
    "category": "chain",
-   "romanization": "homeupeulleoseu",
+   "romanization": "hompeulleoseu",
    "pronunciation": null,
    "stop": null,
    "basic": false,
@@ -344,7 +344,7 @@
    "romanization": "sebeun illebeun",
    "pronunciation": null,
    "stop": null,
-   "basic": false,
+   "basic": true,
    "sentenceKo": "봉투 하나 주세요.",
    "translations": {
     "en": {
@@ -380,7 +380,7 @@
    "romanization": "imateu isipsa",
    "pronunciation": null,
    "stop": null,
-   "basic": false,
+   "basic": true,
    "sentenceKo": "전자레인지 써도 돼요?",
    "translations": {
     "en": {
@@ -421,12 +421,12 @@
    "translations": {
     "en": {
      "label": "Starbucks",
-     "meaning": "Starbucks coffee.",
+     "meaning": "Coffee chain. Order by size: tall, grande, venti.",
      "sentence": "One iced Americano, please."
     },
     "zh-Hans": {
      "label": "星巴克",
-     "meaning": "星巴克咖啡。",
+     "meaning": "连锁咖啡店，按杯型点：中杯、大杯、超大杯。",
      "sentence": "一杯冰美式。"
     }
    },
@@ -1923,7 +1923,7 @@
      "sentence": "Two bowls of knife-cut noodles, please."
     },
     "zh-Hans": {
-     "label": "刀削面",
+     "label": "刀切面",
      "meaning": "手切面条配热汤，常放蛤蜊。",
      "sentence": "请给我两碗刀切面。"
     }
@@ -2503,7 +2503,7 @@
      "sentence": "Is there a time limit?"
     },
     "zh-Hans": {
-     "label": "无限续",
+     "label": "无限续吃",
      "meaning": "一个价格无限续吃，常有时间限制。",
      "sentence": "有时间限制吗？"
     }
@@ -4361,9 +4361,9 @@
      "sentence": "Where is Ssamziegil?"
     },
     "zh-Hans": {
-     "label": "Ssamziegil",
-     "meaning": "螺旋形的小店购物街。",
-     "sentence": "Ssamziegil在哪里？"
+     "label": "人人广场",
+     "meaning": "螺旋形的小店购物街，入口的ㅆ像“人人”，所以叫人人广场。",
+     "sentence": "人人广场在哪里？"
     }
    },
    "imageIds": [],
@@ -5302,7 +5302,7 @@
    "matchType": "category",
    "category": "services",
    "romanization": "pabeop seutoeo",
-   "pronunciation": "파법쓰토어",
+   "pronunciation": "파법스토어",
    "stop": "seongsu",
    "basic": false,
    "sentenceKo": "예약해야 들어갈 수 있어요?",
@@ -8677,12 +8677,12 @@
    "translations": {
     "en": {
      "label": "Bank",
-     "meaning": "Bank. ATMs marked Global or 외국 카드 accept foreign cards.",
+     "meaning": "Bank. ATMs marked Global or 해외 카드 accept foreign cards.",
      "sentence": "Where is the ATM?"
     },
     "zh-Hans": {
      "label": "银行",
-     "meaning": "银行。标着Global或외국 카드的ATM可以用外国卡。",
+     "meaning": "银行。标着Global或해외 카드的ATM可以用外国卡。",
      "sentence": "ATM在哪里？"
     }
    },
@@ -10677,7 +10677,7 @@
    "matchType": "category",
    "category": "transit",
    "romanization": "gonghang beoseu",
-   "pronunciation": "공항뻐스",
+   "pronunciation": null,
    "stop": null,
    "basic": true,
    "sentenceKo": "인천공항 가는 버스 어디서 타요?",
@@ -10745,7 +10745,7 @@
    "matchType": "category",
    "category": "transit",
    "romanization": "sioe beoseu",
-   "pronunciation": "시외뻐스",
+   "pronunciation": null,
    "stop": null,
    "basic": false,
    "sentenceKo": "이 버스 춘천 가요?",
@@ -11059,7 +11059,7 @@
    "matchType": "category",
    "category": "transit",
    "romanization": "yusilmul senteo",
-   "pronunciation": "유실물쎈터",
+   "pronunciation": null,
    "stop": null,
    "basic": true,
    "sentenceKo": "가방을 잃어버렸어요.",

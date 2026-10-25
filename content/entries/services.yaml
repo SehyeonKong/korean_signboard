@@ -47,8 +47,8 @@
   pronunciation: "으냉"
   sentenceKo: "ATM이 어디예요?"
   translations:
-    en: { label: "Bank", meaning: "Bank. ATMs marked Global or 외국 카드 accept foreign cards.", sentence: "Where is the ATM?" }
-    zh-Hans: { label: "银行", meaning: "银行。标着Global或외국 카드的ATM可以用外国卡。", sentence: "ATM在哪里？" }
+    en: { label: "Bank", meaning: "Bank. ATMs marked Global or 해외 카드 accept foreign cards.", sentence: "Where is the ATM?" }
+    zh-Hans: { label: "银行", meaning: "银行。标着Global或해외 카드的ATM可以用外国卡。", sentence: "ATM在哪里？" }
   images: []
   basic: true
   source: curated

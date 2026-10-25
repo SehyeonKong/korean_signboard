@@ -297,7 +297,7 @@
   sentenceKo: "쌈지길이 어디예요?"
   translations:
     en: { label: "Ssamziegil", meaning: "A spiral shopping lane of small craft shops.", sentence: "Where is Ssamziegil?" }
-    zh-Hans: { label: "Ssamziegil", meaning: "螺旋形的小店购物街。", sentence: "Ssamziegil在哪里？" }
+    zh-Hans: { label: "人人广场", meaning: "螺旋形的小店购物街，入口的ㅆ像“人人”，所以叫人人广场。", sentence: "人人广场在哪里？" }
   images: []
   reviewStatus: unreviewed
 
@@ -688,7 +688,7 @@
   matchType: category
   category: services
   romanization: "pabeop seutoeo"
-  pronunciation: "파법쓰토어"
+  pronunciation: "파법스토어"
   stop: seongsu
   sentenceKo: "예약해야 들어갈 수 있어요?"
   translations:
