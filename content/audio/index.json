@@ -1,4 +1,112 @@
 {
+  "akuarium_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|아쿠아리움 입구가 어디예요?",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:21:33.298143Z",
+    "reviewed": false
+  },
+  "akuarium_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|아쿠아리움",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:21:31.235791Z",
+    "reviewed": false
+  },
+  "angwa_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|눈이 아파요.",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:26:29.885437Z",
+    "reviewed": false
+  },
+  "angwa_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|안과",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:26:27.948711Z",
+    "reviewed": false
+  },
+  "angyeong_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|안경 수리돼요?",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:28:04.990553Z",
+    "reviewed": false
+  },
+  "angyeong_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|안경",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:28:03.070141Z",
+    "reviewed": false
+  },
+  "annaeso_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|지도 있어요?",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:31:50.180191Z",
+    "reviewed": false
+  },
+  "annaeso_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|안내소",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:31:48.252566Z",
+    "reviewed": false
+  },
+  "arex_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|서울역 가는 공항철도 어디서 타요?",
+    "chars": 19,
+    "generatedAt": "2026-10-25T01:18:10.379420Z",
+    "reviewed": false
+  },
+  "arex_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|공항철도",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:18:08.255802Z",
+    "reviewed": false
+  },
+  "atm_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|외국 카드 돼요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:30:00.910716Z",
+    "reviewed": false
+  },
+  "atm_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|에이티엠",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:29:58.910778Z",
+    "reviewed": false
+  },
+  "baedal_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여기로 배달돼요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:15:55.742218Z",
+    "reviewed": false
+  },
+  "baedal_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|배달",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:15:53.794714Z",
+    "reviewed": false
+  },
+  "baekpalgyedan_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|계단 내려가면 바로 절이에요?",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:25:00.219275Z",
+    "reviewed": false
+  },
+  "baekpalgyedan_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|108계단",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:24:58.110823Z",
+    "reviewed": false
+  },
+  "baeseukinrabinseu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|싱글 레귤러 컵으로 주세요.",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:12:32.051914Z",
+    "reviewed": false
+  },
+  "baeseukinrabinseu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|배스킨라빈스",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:12:30.034978Z",
+    "reviewed": false
+  },
   "bakery_ko.m4a": {
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이 빵 하나 포장해 주세요.",
     "chars": 15,
@@ -9,6 +117,318 @@
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|베이커리",
     "chars": 4,
     "generatedAt": "adopted",
+    "reviewed": false
+  },
+  "ballyeogyeon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|강아지 데리고 들어가도 돼요?",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:20:57.596717Z",
+    "reviewed": false
+  },
+  "ballyeogyeon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|반려견 동반",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:20:55.613386Z",
+    "reviewed": false
+  },
+  "banchan_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이거 조금만 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:15:44.062738Z",
+    "reviewed": false
+  },
+  "banchan_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|반찬",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:15:42.146295Z",
+    "reviewed": false
+  },
+  "beogeoking_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|와퍼 세트 하나요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:12:49.960019Z",
+    "reviewed": false
+  },
+  "beogeoking_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|버거킹",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:12:48.060521Z",
+    "reviewed": false
+  },
+  "beoseuking_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|공연 몇 시에 해요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:20:37.791985Z",
+    "reviewed": false
+  },
+  "beoseuking_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|버스킹",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:20:35.692029Z",
+    "reviewed": false
+  },
+  "beureikeutaim_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|몇 시에 다시 열어요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:17:45.178438Z",
+    "reviewed": false
+  },
+  "beureikeutaim_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|브레이크타임",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:17:43.222520Z",
+    "reviewed": false
+  },
+  "beureonchi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|브런치 메뉴 몇 시까지예요?",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:20:33.690422Z",
+    "reviewed": false
+  },
+  "beureonchi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|브런치",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:20:31.681386Z",
+    "reviewed": false
+  },
+  "bibikyu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|황금올리브 한 마리 주세요.",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:13:01.690516Z",
+    "reviewed": false
+  },
+  "bibikyu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|비비큐",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:12:59.611274Z",
+    "reviewed": false
+  },
+  "bibimbap_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|비빔밥 하나 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:23:24.879870Z",
+    "reviewed": false
+  },
+  "bibimbap_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|비빔밥",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:23:22.897478Z",
+    "reviewed": false
+  },
+  "bieichissi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|뿌링클 한 마리 주세요.",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:13:05.617007Z",
+    "reviewed": false
+  },
+  "bieichissi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|비에이치씨",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:13:03.645282Z",
+    "reviewed": false
+  },
+  "bindaetteok_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|빈대떡 하나 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:19:36.816553Z",
+    "reviewed": false
+  },
+  "bindaetteok_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|빈대떡",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:19:34.879474Z",
+    "reviewed": false
+  },
+  "bingsu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|팥빙수 하나 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:15:36.336113Z",
+    "reviewed": false
+  },
+  "bingsu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|빙수",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:15:33.337659Z",
+    "reviewed": false
+  },
+  "bisanggu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|비상구가 어디예요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:16:07.274125Z",
+    "reviewed": false
+  },
+  "bisanggu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|비상구",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:16:05.328283Z",
+    "reviewed": false
+  },
+  "bogeonso_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|예방접종 할 수 있어요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:26:51.436380Z",
+    "reviewed": false
+  },
+  "bogeonso_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|보건소",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:26:49.425673Z",
+    "reviewed": false
+  },
+  "boksa_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|한 장 출력해 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:29:02.985917Z",
+    "reviewed": false
+  },
+  "boksa_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|복사",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:29:01.029715Z",
+    "reviewed": false
+  },
+  "bonjuk_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|전복죽 하나 포장해 주세요.",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:13:13.813997Z",
+    "reviewed": false
+  },
+  "bonjuk_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|본죽",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:13:11.505812Z",
+    "reviewed": false
+  },
+  "bossam_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|보쌈 소자 주세요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:14:39.930294Z",
+    "reviewed": false
+  },
+  "bossam_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|보쌈",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:14:37.938905Z",
+    "reviewed": false
+  },
+  "budongsan_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이 근처 방 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:29:14.439923Z",
+    "reviewed": false
+  },
+  "budongsan_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|부동산",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:29:12.494912Z",
+    "reviewed": false
+  },
+  "bulgogi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|불고기 정식 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:14:16.668623Z",
+    "reviewed": false
+  },
+  "bulgogi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|불고기",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:14:14.607567Z",
+    "reviewed": false
+  },
+  "bunsik_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|떡볶이 1인분 포장해 주세요.",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:13:21.774376Z",
+    "reviewed": false
+  },
+  "bunsik_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|분식",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:13:19.711363Z",
+    "reviewed": false
+  },
+  "byeongwon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|병원에 가야 해요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:25:59.002013Z",
+    "reviewed": false
+  },
+  "byeongwon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|병원",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:25:57.038995Z",
+    "reviewed": false
+  },
+  "chatjip_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|대추차 한 잔 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:19:13.075607Z",
+    "reviewed": false
+  },
+  "chatjip_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|전통찻집",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:19:11.167450Z",
+    "reviewed": false
+  },
+  "chekeuaut_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|체크아웃 후에 짐 맡겨도 돼요?",
+    "chars": 17,
+    "generatedAt": "2026-10-25T01:29:53.241293Z",
+    "reviewed": false
+  },
+  "chekeuaut_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|체크아웃",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:29:51.195557Z",
+    "reviewed": false
+  },
+  "chekeuin_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|몇 시부터 체크인돼요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:29:49.207542Z",
+    "reviewed": false
+  },
+  "chekeuin_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|체크인",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:29:47.214876Z",
+    "reviewed": false
+  },
+  "cheobangjeon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|처방전 여기 있어요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:27:03.139431Z",
+    "reviewed": false
+  },
+  "cheobangjeon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|처방전",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:27:01.193497Z",
+    "reviewed": false
+  },
+  "cheolmuljeom_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|건전지 있어요?",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:30:16.272727Z",
+    "reviewed": false
+  },
+  "cheolmuljeom_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|철물점",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:30:14.353883Z",
+    "reviewed": false
+  },
+  "cheotcha_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|첫차 몇 시예요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:31:42.140108Z",
+    "reviewed": false
+  },
+  "cheotcha_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|첫차",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:31:40.244830Z",
     "reviewed": false
   },
   "chigwa_ko.m4a": {
@@ -23,6 +443,114 @@
     "generatedAt": "adopted",
     "reviewed": false
   },
+  "chikin_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|치킨 배달 돼요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:21:01.584302Z",
+    "reviewed": false
+  },
+  "chikin_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|치킨",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:20:59.565057Z",
+    "reviewed": false
+  },
+  "chojangjip_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|초장집 자릿세 얼마예요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:24:52.186152Z",
+    "reviewed": false
+  },
+  "chojangjip_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|초장집",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:24:50.184061Z",
+    "reviewed": false
+  },
+  "chulbal_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|출발 층이 몇 층이에요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:30:47.272228Z",
+    "reviewed": false
+  },
+  "chulbal_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|출발",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:30:45.198786Z",
+    "reviewed": false
+  },
+  "chulgu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|3번 출구가 어디예요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:30:39.356873Z",
+    "reviewed": false
+  },
+  "chulgu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|출구",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:30:37.383314Z",
+    "reviewed": false
+  },
+  "chungjeon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|휴대폰 충전돼요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:17:21.961042Z",
+    "reviewed": false
+  },
+  "chungjeon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|충전",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:17:20.025866Z",
+    "reviewed": false
+  },
+  "churipgeumji_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여기 들어가면 안 돼요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:19:05.208224Z",
+    "reviewed": false
+  },
+  "churipgeumji_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|출입금지",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:19:03.247836Z",
+    "reviewed": false
+  },
+  "churipguk_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|비자 연장하러 왔어요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:17:02.700899Z",
+    "reviewed": false
+  },
+  "churipguk_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|출입국",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:17:00.748489Z",
+    "reviewed": false
+  },
+  "churiptongje_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여기서부터 못 들어가요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:22:25.182878Z",
+    "reviewed": false
+  },
+  "churiptongje_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|출입통제",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:22:23.174788Z",
+    "reviewed": false
+  },
+  "cu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|봉투 하나 주세요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:11:26.403395Z",
+    "reviewed": false
+  },
+  "cu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|씨유",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:11:24.289278Z",
+    "reviewed": false
+  },
   "dabang_ko.m4a": {
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|커피 한 잔 주세요.",
     "chars": 11,
@@ -33,6 +561,438 @@
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|다방",
     "chars": 2,
     "generatedAt": "adopted",
+    "reviewed": false
+  },
+  "dabotap_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|다보탑 앞에서 사진 찍어 주세요.",
+    "chars": 18,
+    "generatedAt": "2026-10-25T01:23:40.486997Z",
+    "reviewed": false
+  },
+  "dabotap_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|다보탑",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:23:38.400849Z",
+    "reviewed": false
+  },
+  "daegisigan_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|대기시간이 얼마나 돼요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:21:41.251837Z",
+    "reviewed": false
+  },
+  "daegisigan_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|대기시간",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:21:39.246147Z",
+    "reviewed": false
+  },
+  "daereungwon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|대릉원 입구가 어디예요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:23:56.021546Z",
+    "reviewed": false
+  },
+  "daereungwon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|대릉원",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:23:54.003477Z",
+    "reviewed": false
+  },
+  "daesagwan_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여권을 잃어버렸어요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:17:06.626417Z",
+    "reviewed": false
+  },
+  "daesagwan_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|대사관",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:17:04.659697Z",
+    "reviewed": false
+  },
+  "daiso_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이거 얼마예요?",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:11:36.090636Z",
+    "reviewed": false
+  },
+  "daiso_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|다이소",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:11:28.317564Z",
+    "reviewed": false
+  },
+  "dakgalbi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|닭갈비 2인분이랑 볶음밥 주세요.",
+    "chars": 18,
+    "generatedAt": "2026-10-25T01:22:44.930053Z",
+    "reviewed": false
+  },
+  "dakgalbi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|닭갈비",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:22:42.822832Z",
+    "reviewed": false
+  },
+  "dakgangjeong_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|닭강정 하나 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:22:56.567539Z",
+    "reviewed": false
+  },
+  "dakgangjeong_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|닭강정",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:22:54.569270Z",
+    "reviewed": false
+  },
+  "danggiseyo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|문을 당기세요.",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:16:19.339987Z",
+    "reviewed": false
+  },
+  "danggiseyo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|당기세요",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:16:17.116482Z",
+    "reviewed": false
+  },
+  "danggujang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|한 시간 얼마예요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:30:12.494660Z",
+    "reviewed": false
+  },
+  "danggujang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|당구장",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:30:10.529193Z",
+    "reviewed": false
+  },
+  "ddpchulgu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|DDP는 몇 번 출구예요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:19:49.055648Z",
+    "reviewed": false
+  },
+  "ddpchulgu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|DDP",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:19:46.989852Z",
+    "reviewed": false
+  },
+  "deonkin_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|도넛 여섯 개 담아 주세요.",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:12:35.889972Z",
+    "reviewed": false
+  },
+  "deonkin_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|던킨",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:12:33.895605Z",
+    "reviewed": false
+  },
+  "deungsanno_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이 등산로 얼마나 걸려요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:22:48.817481Z",
+    "reviewed": false
+  },
+  "deungsanno_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|등산로",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:22:46.770825Z",
+    "reviewed": false
+  },
+  "deuronsyo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|드론쇼 오늘 해요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:24:16.964991Z",
+    "reviewed": false
+  },
+  "deuronsyo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|드론쇼",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:24:15.024725Z",
+    "reviewed": false
+  },
+  "dochak_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|몇 시에 도착해요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:30:51.094514Z",
+    "reviewed": false
+  },
+  "dochak_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|도착",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:30:49.148226Z",
+    "reviewed": false
+  },
+  "dohangseon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|마지막 배가 몇 시예요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:25:43.235714Z",
+    "reviewed": false
+  },
+  "dohangseon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|도항선",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:25:41.224645Z",
+    "reviewed": false
+  },
+  "domae_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|낱개로도 팔아요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:18:45.419950Z",
+    "reviewed": false
+  },
+  "domae_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|도매",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:18:43.521683Z",
+    "reviewed": false
+  },
+  "dongmulbyeongwon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|강아지가 아파요.",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:27:18.477166Z",
+    "reviewed": false
+  },
+  "dongmulbyeongwon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|동물병원",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:27:16.560015Z",
+    "reviewed": false
+  },
+  "dorajeonmangdae_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|도라전망대 가는 투어 있어요?",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:22:29.160583Z",
+    "reviewed": false
+  },
+  "dorajeonmangdae_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|도라전망대",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:22:27.107918Z",
+    "reviewed": false
+  },
+  "doseogwan_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|책 읽어도 돼요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:21:25.257179Z",
+    "reviewed": false
+  },
+  "doseogwan_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|도서관",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:21:23.245611Z",
+    "reviewed": false
+  },
+  "dosirak_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|데워 주세요.",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:15:06.989686Z",
+    "reviewed": false
+  },
+  "dosirak_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|도시락",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:15:05.045652Z",
+    "reviewed": false
+  },
+  "dwaejigukbap_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|돼지국밥 하나 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:24:24.864512Z",
+    "reviewed": false
+  },
+  "dwaejigukbap_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|돼지국밥",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:24:22.809543Z",
+    "reviewed": false
+  },
+  "elribeiteo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|엘리베이터가 어디예요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:16:35.309821Z",
+    "reviewed": false
+  },
+  "elribeiteo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|엘리베이터",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:16:33.352056Z",
+    "reviewed": false
+  },
+  "eorinwangja_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|어린왕자 동상 어디 있어요?",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:24:36.500695Z",
+    "reviewed": false
+  },
+  "eorinwangja_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|어린왕자",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:24:34.452683Z",
+    "reviewed": false
+  },
+  "eseukeolleiteo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|에스컬레이터 어디 있어요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:17:25.933161Z",
+    "reviewed": false
+  },
+  "eseukeolleiteo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|에스컬레이터",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:17:23.880574Z",
+    "reviewed": false
+  },
+  "eunggeupsil_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|응급실이 어디예요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:26:06.754708Z",
+    "reviewed": false
+  },
+  "eunggeupsil_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|응급실",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:26:04.766727Z",
+    "reviewed": false
+  },
+  "eunhaeng_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|ATM이 어디예요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:27:30.172967Z",
+    "reviewed": false
+  },
+  "eunhaeng_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|은행",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:27:28.214509Z",
+    "reviewed": false
+  },
+  "gaeksil_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|방 바꿀 수 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:29:57.014713Z",
+    "reviewed": false
+  },
+  "gaeksil_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|객실",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:29:55.085814Z",
+    "reviewed": false
+  },
+  "galbi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|갈비 2인분 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:14:12.714345Z",
+    "reviewed": false
+  },
+  "galbi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|갈비",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:14:10.688043Z",
+    "reviewed": false
+  },
+  "galchijorim_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|갈치조림 2인분 주세요.",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:18:41.660974Z",
+    "reviewed": false
+  },
+  "galchijorim_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|갈치조림",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:18:39.697122Z",
+    "reviewed": false
+  },
+  "gamgyul_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|감귤 한 박스 택배 돼요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:25:55.100342Z",
+    "reviewed": false
+  },
+  "gamgyul_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|감귤",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:25:53.131334Z",
+    "reviewed": false
+  },
+  "garatanun_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|2호선 갈아타는 곳이 어디예요?",
+    "chars": 17,
+    "generatedAt": "2026-10-25T01:30:43.345176Z",
+    "reviewed": false
+  },
+  "garatanun_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|갈아타는 곳",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:30:41.265932Z",
+    "reviewed": false
+  },
+  "gatkimchi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|택배로 보내 주실 수 있어요?",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:25:19.769656Z",
+    "reviewed": false
+  },
+  "gatkimchi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|돌산 갓김치",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:25:17.746788Z",
+    "reviewed": false
+  },
+  "geseuteuhauseu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|아침 식사 포함이에요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:29:33.807728Z",
+    "reviewed": false
+  },
+  "geseuteuhauseu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|게스트하우스",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:29:31.853823Z",
+    "reviewed": false
+  },
+  "geumyeon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여기서 담배 피워도 돼요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:16:27.360876Z",
+    "reviewed": false
+  },
+  "geumyeon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|금연",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:16:25.287726Z",
+    "reviewed": false
+  },
+  "geuphaeng_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이거 급행이에요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:31:34.578652Z",
+    "reviewed": false
+  },
+  "geuphaeng_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|급행",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:31:32.623705Z",
+    "reviewed": false
+  },
+  "gilgeori_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이거 얼마예요?",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:18:33.935950Z",
+    "reviewed": false
+  },
+  "gilgeori_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|길거리 음식",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:18:31.977139Z",
     "reviewed": false
   },
   "gimbap_ko.m4a": {
@@ -47,6 +1007,90 @@
     "generatedAt": "adopted",
     "reviewed": false
   },
+  "gimbapcheonguk_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|라면이랑 김밥 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:13:09.630414Z",
+    "reviewed": false
+  },
+  "gimbapcheonguk_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|김밥천국",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:13:07.523689Z",
+    "reviewed": false
+  },
+  "gogitjip_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|돼지갈비 2인분 주세요.",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:14:08.847796Z",
+    "reviewed": false
+  },
+  "gogitjip_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|고깃집",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:14:06.862112Z",
+    "reviewed": false
+  },
+  "gongbang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|체험 수업 있어요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:30:23.801626Z",
+    "reviewed": false
+  },
+  "gongbang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|공방",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:30:21.859901Z",
+    "reviewed": false
+  },
+  "gonghangbeoseu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|인천공항 가는 버스 어디서 타요?",
+    "chars": 18,
+    "generatedAt": "2026-10-25T01:31:10.702886Z",
+    "reviewed": false
+  },
+  "gonghangbeoseu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|공항버스",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:31:08.640547Z",
+    "reviewed": false
+  },
+  "gongwon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|화장실 어디 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:17:10.457899Z",
+    "reviewed": false
+  },
+  "gongwon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|공원",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:17:08.475835Z",
+    "reviewed": false
+  },
+  "gongyepum_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|선물 포장해 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:19:17.082229Z",
+    "reviewed": false
+  },
+  "gongyepum_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|공예품",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:19:14.961324Z",
+    "reviewed": false
+  },
+  "gosokbeoseu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|부산 가는 표 한 장 주세요.",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:31:14.539257Z",
+    "reviewed": false
+  },
+  "gosokbeoseu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|고속버스",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:31:12.582941Z",
+    "reviewed": false
+  },
   "gs25_ko.m4a": {
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|봉투 하나 주세요.",
     "chars": 10,
@@ -57,6 +1101,366 @@
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|지에스 이십오",
     "chars": 7,
     "generatedAt": "adopted",
+    "reviewed": false
+  },
+  "gucheong_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|민원실은 어디예요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:16:58.760435Z",
+    "reviewed": false
+  },
+  "gucheong_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|구청",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:16:56.776540Z",
+    "reviewed": false
+  },
+  "gukbap_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|국밥 하나 주세요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:13:29.654639Z",
+    "reviewed": false
+  },
+  "gukbap_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|국밥",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:13:27.736656Z",
+    "reviewed": false
+  },
+  "guksu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|잔치국수 하나 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:14:24.308420Z",
+    "reviewed": false
+  },
+  "guksu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|국수",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:14:22.295487Z",
+    "reviewed": false
+  },
+  "gwail_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|한 개도 팔아요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:28:20.307451Z",
+    "reviewed": false
+  },
+  "gwail_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|과일",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:28:18.417753Z",
+    "reviewed": false
+  },
+  "gwallamsigan_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|몇 시까지 관람할 수 있어요?",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:19:29.125698Z",
+    "reviewed": false
+  },
+  "gwallamsigan_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|관람 시간",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:19:27.029378Z",
+    "reviewed": false
+  },
+  "gwangandaegyo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|다리 불은 몇 시에 켜져요?",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:24:13.139871Z",
+    "reviewed": false
+  },
+  "gwangandaegyo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|광안대교",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:24:11.067575Z",
+    "reviewed": false
+  },
+  "gwangwang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|길을 잃었어요. 도와주세요.",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:16:03.486757Z",
+    "reviewed": false
+  },
+  "gwangwang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|관광경찰",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:16:01.378362Z",
+    "reviewed": false
+  },
+  "gyedan_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|계단 조심하세요.",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:17:29.795757Z",
+    "reviewed": false
+  },
+  "gyedan_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|계단",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:17:27.825510Z",
+    "reviewed": false
+  },
+  "gyeongchalseo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|도와주세요.",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:16:46.805087Z",
+    "reviewed": false
+  },
+  "gyeongchalseo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|경찰서",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:16:44.852019Z",
+    "reviewed": false
+  },
+  "gyeonggijeon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|경기전 입장료가 얼마예요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:23:28.731020Z",
+    "reviewed": false
+  },
+  "gyeonggijeon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|경기전",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:23:26.740902Z",
+    "reviewed": false
+  },
+  "gyeongjuppang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|경주빵 한 상자 주세요.",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:23:52.211831Z",
+    "reviewed": false
+  },
+  "gyeongjuppang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|경주빵",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:23:50.235380Z",
+    "reviewed": false
+  },
+  "gyochonchikin_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|반반으로 주세요.",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:12:57.722328Z",
+    "reviewed": false
+  },
+  "gyochonchikin_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|교촌치킨",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:12:55.810630Z",
+    "reviewed": false
+  },
+  "gyodaesik_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|교대식은 몇 시에 해요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:18:57.148876Z",
+    "reviewed": false
+  },
+  "gyodaesik_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|수문장 교대식",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:18:55.119699Z",
+    "reviewed": false
+  },
+  "gyohoe_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|예배 몇 시예요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:17:54.243008Z",
+    "reviewed": false
+  },
+  "gyohoe_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|교회",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:17:51.099012Z",
+    "reviewed": false
+  },
+  "gyotongkadeu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|교통카드 충전하고 싶어요.",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:31:02.807177Z",
+    "reviewed": false
+  },
+  "gyotongkadeu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|교통카드 충전",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:31:00.768054Z",
+    "reviewed": false
+  },
+  "haejangguk_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|해장국 하나 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:14:47.614535Z",
+    "reviewed": false
+  },
+  "haejangguk_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|해장국",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:14:45.703158Z",
+    "reviewed": false
+  },
+  "haembeogeo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|세트로 주세요.",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:15:03.099783Z",
+    "reviewed": false
+  },
+  "haembeogeo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|햄버거",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:15:01.205675Z",
+    "reviewed": false
+  },
+  "haenggung_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|행궁 입장료가 얼마예요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:22:01.410607Z",
+    "reviewed": false
+  },
+  "haenggung_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|화성행궁",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:21:59.389888Z",
+    "reviewed": false
+  },
+  "haenyeo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|해녀 공연 언제 해요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:25:27.493602Z",
+    "reviewed": false
+  },
+  "haenyeo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|해녀",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:25:25.463247Z",
+    "reviewed": false
+  },
+  "haesangkeibeulka_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|크리스탈 캐빈 두 장 주세요.",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:25:15.786469Z",
+    "reviewed": false
+  },
+  "haesangkeibeulka_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|해상케이블카",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:25:13.709887Z",
+    "reviewed": false
+  },
+  "haeseol_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|영어 해설 있어요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:19:32.993564Z",
+    "reviewed": false
+  },
+  "haeseol_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|해설",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:19:31.095301Z",
+    "reviewed": false
+  },
+  "haesuyokjang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여기서 수영해도 돼요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:23:05.191392Z",
+    "reviewed": false
+  },
+  "haesuyokjang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|해수욕장",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:23:03.213945Z",
+    "reviewed": false
+  },
+  "haeundaeyeok_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|해운대역에서 바다까지 걸어가요?",
+    "chars": 17,
+    "generatedAt": "2026-10-25T01:24:04.188118Z",
+    "reviewed": false
+  },
+  "haeundaeyeok_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|해운대역",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:24:02.045638Z",
+    "reviewed": false
+  },
+  "hagwon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|수업 상담 받고 싶어요.",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:30:04.815097Z",
+    "reviewed": false
+  },
+  "hagwon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|학원",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:30:02.766794Z",
+    "reviewed": false
+  },
+  "hahoetal_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|탈춤 공연은 언제 해요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:23:12.929773Z",
+    "reviewed": false
+  },
+  "hahoetal_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|하회탈",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:23:10.941972Z",
+    "reviewed": false
+  },
+  "hallal_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|할랄 음식점 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:20:24.353089Z",
+    "reviewed": false
+  },
+  "hallal_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|할랄",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:20:22.348048Z",
+    "reviewed": false
+  },
+  "hanbokdaeyeo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|한복 대여 얼마예요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:18:53.176913Z",
+    "reviewed": false
+  },
+  "hanbokdaeyeo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|한복 대여",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:18:51.238730Z",
+    "reviewed": false
+  },
+  "hanokkape_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|자리 있어요?",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:20:00.600751Z",
+    "reviewed": false
+  },
+  "hanokkape_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|한옥 카페",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:19:58.669725Z",
+    "reviewed": false
+  },
+  "hanokstay_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|한옥에서 하룻밤 잘 수 있어요?",
+    "chars": 17,
+    "generatedAt": "2026-10-25T01:19:09.213894Z",
+    "reviewed": false
+  },
+  "hanokstay_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|한옥 체험",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:19:07.088445Z",
+    "reviewed": false
+  },
+  "hansik_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여기 뭐가 맛있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:13:49.381169Z",
+    "reviewed": false
+  },
+  "hansik_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|한식",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:13:47.293294Z",
     "reviewed": false
   },
   "hansot_ko.m4a": {
@@ -71,6 +1475,114 @@
     "generatedAt": "adopted",
     "reviewed": false
   },
+  "hanuiwon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|침 맞을 수 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:26:02.872888Z",
+    "reviewed": false
+  },
+  "hanuiwon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|한의원",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:26:00.881961Z",
+    "reviewed": false
+  },
+  "harin_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|할인돼요?",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:16:42.998524Z",
+    "reviewed": false
+  },
+  "harin_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|할인",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:16:41.128612Z",
+    "reviewed": false
+  },
+  "helseujang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|하루 이용권 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:30:08.668260Z",
+    "reviewed": false
+  },
+  "helseujang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|헬스장",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:30:06.720935Z",
+    "reviewed": false
+  },
+  "heubyeonguyeok_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|담배 어디서 피워요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:17:14.255398Z",
+    "reviewed": false
+  },
+  "heubyeonguyeok_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|흡연구역",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:17:12.304816Z",
+    "reviewed": false
+  },
+  "hoetjip_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|광어회 작은 거 주세요.",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:24:20.930342Z",
+    "reviewed": false
+  },
+  "hoetjip_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|횟집",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:24:18.887739Z",
+    "reviewed": false
+  },
+  "hompeulleoseu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|계산대 어디예요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:11:51.837735Z",
+    "reviewed": false
+  },
+  "hompeulleoseu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|홈플러스",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:11:49.872024Z",
+    "reviewed": false
+  },
+  "hongdaeyeok_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|공항철도 갈아타는 곳이 어디예요?",
+    "chars": 18,
+    "generatedAt": "2026-10-25T01:20:45.672208Z",
+    "reviewed": false
+  },
+  "hongdaeyeok_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|홍대입구",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:20:43.615093Z",
+    "reviewed": false
+  },
+  "hopeu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|생맥주 두 잔 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:15:11.058079Z",
+    "reviewed": false
+  },
+  "hopeu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|호프",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:15:08.949377Z",
+    "reviewed": false
+  },
+  "hotel_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|체크인하려고요.",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:29:25.925341Z",
+    "reviewed": false
+  },
+  "hotel_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|호텔",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:29:23.932972Z",
+    "reviewed": false
+  },
   "hotteok_ko.m4a": {
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|호떡 두 개 주세요.",
     "chars": 11,
@@ -81,6 +1593,306 @@
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|호떡",
     "chars": 2,
     "generatedAt": "adopted",
+    "reviewed": false
+  },
+  "huwon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|후원 관람 예약했어요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:19:24.925007Z",
+    "reviewed": false
+  },
+  "huwon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|후원",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:19:22.869780Z",
+    "reviewed": false
+  },
+  "hwajangpum_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|샘플 있어요?",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:18:30.057925Z",
+    "reviewed": false
+  },
+  "hwajangpum_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|화장품",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:18:28.172408Z",
+    "reviewed": false
+  },
+  "hwajangsil_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|화장실이 어디예요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:15:59.518344Z",
+    "reviewed": false
+  },
+  "hwajangsil_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|화장실",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:15:57.584161Z",
+    "reviewed": false
+  },
+  "hwangnidangil_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|황리단길까지 걸어갈 수 있어요?",
+    "chars": 17,
+    "generatedAt": "2026-10-25T01:23:48.322142Z",
+    "reviewed": false
+  },
+  "hwangnidangil_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|황리단길",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:23:46.288617Z",
+    "reviewed": false
+  },
+  "hwanjeon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|달러를 원으로 바꿔 주세요.",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:27:22.373962Z",
+    "reviewed": false
+  },
+  "hwanjeon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|환전",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:27:20.362616Z",
+    "reviewed": false
+  },
+  "hwanseung_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여기서 환승돼요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:31:30.750109Z",
+    "reviewed": false
+  },
+  "hwanseung_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|환승",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:31:27.965167Z",
+    "reviewed": false
+  },
+  "hwareo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이 생선 1킬로에 얼마예요?",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:24:48.310693Z",
+    "reviewed": false
+  },
+  "hwareo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|활어",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:24:46.296092Z",
+    "reviewed": false
+  },
+  "hyeongeum_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|카드 안 돼요?",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:17:37.451100Z",
+    "reviewed": false
+  },
+  "hyeongeum_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|현금",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:17:35.526454Z",
+    "reviewed": false
+  },
+  "hyudaepon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|유심 살 수 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:28:16.591743Z",
+    "reviewed": false
+  },
+  "hyudaepon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|휴대폰",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:28:14.645904Z",
+    "reviewed": false
+  },
+  "hyujin_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|언제 문 열어요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:27:10.762368Z",
+    "reviewed": false
+  },
+  "hyujin_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|휴진",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:27:08.813265Z",
+    "reviewed": false
+  },
+  "hyumu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|내일은 문 열어요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:17:49.144060Z",
+    "reviewed": false
+  },
+  "hyumu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|휴무",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:17:47.032164Z",
+    "reviewed": false
+  },
+  "ibiinhugwa_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|목이 아파요.",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:26:26.045545Z",
+    "reviewed": false
+  },
+  "ibiinhugwa_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|이비인후과",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:26:24.082187Z",
+    "reviewed": false
+  },
+  "idiya_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|따뜻한 라테 한 잔 주세요.",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:12:07.543982Z",
+    "reviewed": false
+  },
+  "idiya_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|이디야",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:12:05.476959Z",
+    "reviewed": false
+  },
+  "ilchul_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|일출은 몇 시예요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:25:23.598098Z",
+    "reviewed": false
+  },
+  "ilchul_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|일출",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:25:21.640244Z",
+    "reviewed": false
+  },
+  "iljumun_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|불국사 입구가 어디예요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:23:36.557498Z",
+    "reviewed": false
+  },
+  "iljumun_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|일주문",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:23:34.534084Z",
+    "reviewed": false
+  },
+  "ilsik_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|초밥 세트 있어요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:13:57.107652Z",
+    "reviewed": false
+  },
+  "ilsik_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|일식",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:13:55.168161Z",
+    "reviewed": false
+  },
+  "imateu24_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|전자레인지 써도 돼요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:11:59.542728Z",
+    "reviewed": false
+  },
+  "imateu24_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|이마트 이십사",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:11:57.567808Z",
+    "reviewed": false
+  },
+  "imateu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|카트 어디 있어요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:11:43.615548Z",
+    "reviewed": false
+  },
+  "imateu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|이마트",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:11:41.602974Z",
+    "reviewed": false
+  },
+  "imjingak_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|임진각 가는 버스 어디서 타요?",
+    "chars": 17,
+    "generatedAt": "2026-10-25T01:22:33.063780Z",
+    "reviewed": false
+  },
+  "imjingak_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|임진각",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:22:31.051972Z",
+    "reviewed": false
+  },
+  "incheonyeok_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|인천역에서 내려요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:18:22.246170Z",
+    "reviewed": false
+  },
+  "incheonyeok_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|인천역",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:18:20.298609Z",
+    "reviewed": false
+  },
+  "ipgu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|입구가 어디예요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:16:11.128604Z",
+    "reviewed": false
+  },
+  "ipgu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|입구",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:16:09.154776Z",
+    "reviewed": false
+  },
+  "ipgukjang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|입국장에서 만나요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:30:31.655214Z",
+    "reviewed": false
+  },
+  "ipgukjang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|입국장",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:30:29.552306Z",
+    "reviewed": false
+  },
+  "ipguksimsa_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|입국심사는 어디서 해요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:18:02.196931Z",
+    "reviewed": false
+  },
+  "ipguksimsa_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|입국심사",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:18:00.197981Z",
+    "reviewed": false
+  },
+  "isaktoseuteu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|햄치즈 토스트 하나요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:13:17.817302Z",
+    "reviewed": false
+  },
+  "isaktoseuteu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|이삭토스트",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:13:15.827957Z",
+    "reviewed": false
+  },
+  "iyonggwon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|1일 이용권 두 장 주세요.",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:21:37.259498Z",
+    "reviewed": false
+  },
+  "iyonggwon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|이용권",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:21:35.194147Z",
     "reviewed": false
   },
   "iyongwon_ko.m4a": {
@@ -95,6 +1907,750 @@
     "generatedAt": "adopted",
     "reviewed": false
   },
+  "jajeongeo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|자전거 빌릴 수 있어요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:31:57.952720Z",
+    "reviewed": false
+  },
+  "jajeongeo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|자전거",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:31:55.962757Z",
+    "reviewed": false
+  },
+  "jamsilyeok_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|잠실역 몇 번 출구로 나가요?",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:21:57.490129Z",
+    "reviewed": false
+  },
+  "jamsilyeok_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|잠실",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:21:55.431044Z",
+    "reviewed": false
+  },
+  "jamulsoe_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|자물쇠 어디서 사요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:20:16.289995Z",
+    "reviewed": false
+  },
+  "jamulsoe_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|자물쇠",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:20:14.260804Z",
+    "reviewed": false
+  },
+  "jeomsimteukseon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|점심특선 몇 시까지예요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:15:51.927876Z",
+    "reviewed": false
+  },
+  "jeomsimteukseon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|점심특선",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:15:49.851364Z",
+    "reviewed": false
+  },
+  "jeonghyeongoegwa_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|발목을 삐었어요.",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:26:37.543015Z",
+    "reviewed": false
+  },
+  "jeonghyeongoegwa_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|정형외과",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:26:35.602115Z",
+    "reviewed": false
+  },
+  "jeongijajeongeo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|전기자전거 두 대 빌려 주세요.",
+    "chars": 17,
+    "generatedAt": "2026-10-25T01:25:39.302805Z",
+    "reviewed": false
+  },
+  "jeongijajeongeo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|전기자전거",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:25:37.282794Z",
+    "reviewed": false
+  },
+  "jeongnyujang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|버스 정류장이 어디예요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:25:07.932642Z",
+    "reviewed": false
+  },
+  "jeongnyujang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|버스 정류장",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:25:05.948184Z",
+    "reviewed": false
+  },
+  "jeongyukjeom_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|구이용으로 주세요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:28:24.144345Z",
+    "reviewed": false
+  },
+  "jeongyukjeom_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|정육점",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:28:22.211754Z",
+    "reviewed": false
+  },
+  "jeonmangdae_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|전망대 표는 어디서 사요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:21:49.351273Z",
+    "reviewed": false
+  },
+  "jeonmangdae_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|전망대",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:21:47.021234Z",
+    "reviewed": false
+  },
+  "jeopsu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|처음 왔어요.",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:27:06.938475Z",
+    "reviewed": false
+  },
+  "jeopsu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|접수",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:27:05.040619Z",
+    "reviewed": false
+  },
+  "jihacheol_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|지하철역이 어디예요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:30:58.803861Z",
+    "reviewed": false
+  },
+  "jihacheol_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|지하철",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:30:56.815249Z",
+    "reviewed": false
+  },
+  "jihasangga_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|지하상가로 가면 돼요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:24:28.724754Z",
+    "reviewed": false
+  },
+  "jihasangga_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|지하상가",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:24:26.756751Z",
+    "reviewed": false
+  },
+  "jillyosigan_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|몇 시까지 진료해요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:26:59.298861Z",
+    "reviewed": false
+  },
+  "jillyosigan_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|진료시간",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:26:57.311129Z",
+    "reviewed": false
+  },
+  "jimbogwan_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|짐 맡길 수 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:29:10.644246Z",
+    "reviewed": false
+  },
+  "jimbogwan_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|짐보관",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:29:08.712167Z",
+    "reviewed": false
+  },
+  "jipwaieo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|짚와이어 예약할 수 있어요?",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:22:40.924534Z",
+    "reviewed": false
+  },
+  "jipwaieo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|짚와이어",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:22:38.857707Z",
+    "reviewed": false
+  },
+  "jjajangmyeon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|짜장면 하나 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:18:14.439928Z",
+    "reviewed": false
+  },
+  "jjajangmyeon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|짜장면",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:18:12.417400Z",
+    "reviewed": false
+  },
+  "jjigae_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|김치찌개 하나 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:14:20.421243Z",
+    "reviewed": false
+  },
+  "jjigae_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|찌개",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:14:18.449843Z",
+    "reviewed": false
+  },
+  "jjimdak_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|찜닭 반 마리 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:23:17.080374Z",
+    "reviewed": false
+  },
+  "jjimdak_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|안동찜닭",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:23:15.059872Z",
+    "reviewed": false
+  },
+  "jjimjilbang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|한 명에 얼마예요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:27:26.292050Z",
+    "reviewed": false
+  },
+  "jjimjilbang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|찜질방",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:27:24.370062Z",
+    "reviewed": false
+  },
+  "jokbal_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|족발 작은 거 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:14:36.075394Z",
+    "reviewed": false
+  },
+  "jokbal_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|족발",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:14:33.984223Z",
+    "reviewed": false
+  },
+  "joyonghi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여기 사진 찍어도 돼요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:19:01.348028Z",
+    "reviewed": false
+  },
+  "joyonghi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|조용히",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:18:59.248865Z",
+    "reviewed": false
+  },
+  "juchajang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|주차장이 어디예요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:16:31.395323Z",
+    "reviewed": false
+  },
+  "juchajang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|주차장",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:16:29.438072Z",
+    "reviewed": false
+  },
+  "jungsik_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|짬뽕 하나 주세요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:13:53.153884Z",
+    "reviewed": false
+  },
+  "jungsik_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|중식",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:13:51.229787Z",
+    "reviewed": false
+  },
+  "juyuso_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|가득 넣어 주세요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:32:01.714417Z",
+    "reviewed": false
+  },
+  "juyuso_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|주유소",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:31:59.799759Z",
+    "reviewed": false
+  },
+  "kalguksu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|칼국수 두 그릇 주세요.",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:14:28.270997Z",
+    "reviewed": false
+  },
+  "kalguksu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|칼국수",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:14:26.271863Z",
+    "reviewed": false
+  },
+  "kape_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|아이스 아메리카노 하나 주세요.",
+    "chars": 17,
+    "generatedAt": "2026-10-25T01:13:41.576935Z",
+    "reviewed": false
+  },
+  "kape_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|카페",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:13:39.517158Z",
+    "reviewed": false
+  },
+  "kapegeori_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여기 시그니처 메뉴가 뭐예요?",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:21:21.188130Z",
+    "reviewed": false
+  },
+  "kapegeori_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|카페거리",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:21:19.151443Z",
+    "reviewed": false
+  },
+  "keibeulka_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|왕복 두 장 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:20:12.371216Z",
+    "reviewed": false
+  },
+  "keibeulka_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|케이블카",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:20:10.338024Z",
+    "reviewed": false
+  },
+  "keompojeukeopi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|얼음 적게 주세요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:12:20.265433Z",
+    "reviewed": false
+  },
+  "keompojeukeopi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|컴포즈커피",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:12:18.179661Z",
+    "reviewed": false
+  },
+  "keopigeori_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|아이스 아메리카노 한 잔 주세요.",
+    "chars": 18,
+    "generatedAt": "2026-10-25T01:23:01.285644Z",
+    "reviewed": false
+  },
+  "keopigeori_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|커피거리",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:22:58.449176Z",
+    "reviewed": false
+  },
+  "kijehan_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|아이도 탈 수 있어요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:21:45.142641Z",
+    "reviewed": false
+  },
+  "kijehan_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|키 제한",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:21:43.165772Z",
+    "reviewed": false
+  },
+  "kkotjip_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|꽃다발 만들어 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:28:27.933047Z",
+    "reviewed": false
+  },
+  "kkotjip_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|꽃집",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:28:25.966438Z",
+    "reviewed": false
+  },
+  "koekseu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|코엑스 가는 출구가 어디예요?",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:21:29.311689Z",
+    "reviewed": false
+  },
+  "koekseu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|코엑스",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:21:27.258659Z",
+    "reviewed": false
+  },
+  "kongnamulgukbap_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|콩나물국밥 하나 주세요.",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:23:32.653176Z",
+    "reviewed": false
+  },
+  "kongnamulgukbap_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|콩나물국밥",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:23:30.663578Z",
+    "reviewed": false
+  },
+  "lottemateu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|택스리펀드 돼요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:11:47.822716Z",
+    "reviewed": false
+  },
+  "lottemateu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|롯데마트",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:11:45.903167Z",
+    "reviewed": false
+  },
+  "lotteria_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|불고기버거 세트 주세요.",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:12:43.618373Z",
+    "reviewed": false
+  },
+  "lotteria_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|롯데리아",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:12:41.639821Z",
+    "reviewed": false
+  },
+  "maekdonaldeu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|키오스크로 주문해요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:12:39.717965Z",
+    "reviewed": false
+  },
+  "maekdonaldeu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|맥도날드",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:12:37.782463Z",
+    "reviewed": false
+  },
+  "maepyoso_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|어른 표 두 장 주세요.",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:18:49.333683Z",
+    "reviewed": false
+  },
+  "maepyoso_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|매표소",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:18:47.401942Z",
+    "reviewed": false
+  },
+  "maeulbeoseu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|감천문화마을 가는 마을버스 맞아요?",
+    "chars": 19,
+    "generatedAt": "2026-10-25T01:24:44.455934Z",
+    "reviewed": false
+  },
+  "maeulbeoseu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|마을버스",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:24:42.334101Z",
+    "reviewed": false
+  },
+  "makcha_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|막차 몇 시예요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:31:38.349990Z",
+    "reviewed": false
+  },
+  "makcha_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|막차",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:31:36.421685Z",
+    "reviewed": false
+  },
+  "mamseuteochi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|싸이버거 하나 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:12:53.927855Z",
+    "reviewed": false
+  },
+  "mamseuteochi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|맘스터치",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:12:51.929655Z",
+    "reviewed": false
+  },
+  "mandu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|만두 포장돼요?",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:14:32.077219Z",
+    "reviewed": false
+  },
+  "mandu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|만두",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:14:30.156851Z",
+    "reviewed": false
+  },
+  "masaji_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|한 시간 코스 얼마예요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:28:43.959349Z",
+    "reviewed": false
+  },
+  "masaji_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|마사지",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:28:41.985743Z",
+    "reviewed": false
+  },
+  "mateu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|봉투 하나 주세요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:27:45.618693Z",
+    "reviewed": false
+  },
+  "mateu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|마트",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:27:43.703054Z",
+    "reviewed": false
+  },
+  "mayakgimbap_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|마약김밥 한 접시 주세요.",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:19:45.077814Z",
+    "reviewed": false
+  },
+  "mayakgimbap_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|마약김밥",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:19:42.611371Z",
+    "reviewed": false
+  },
+  "megakeopi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|제일 큰 사이즈로 주세요.",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:12:16.197811Z",
+    "reviewed": false
+  },
+  "megakeopi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|메가커피",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:12:14.193935Z",
+    "reviewed": false
+  },
+  "minbak_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|오늘 방 있어요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:23:20.829770Z",
+    "reviewed": false
+  },
+  "minbak_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|민박",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:23:18.906774Z",
+    "reviewed": false
+  },
+  "miseyo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|문을 미세요.",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:16:23.396832Z",
+    "reviewed": false
+  },
+  "miseyo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|미세요",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:16:21.303828Z",
+    "reviewed": false
+  },
+  "miyongsil_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|머리 자르고 싶어요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:27:37.930514Z",
+    "reviewed": false
+  },
+  "miyongsil_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|미용실",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:27:35.918830Z",
+    "reviewed": false
+  },
+  "mogyoktang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|입장료 얼마예요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:28:51.536288Z",
+    "reviewed": false
+  },
+  "mogyoktang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|목욕탕",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:28:49.615291Z",
+    "reviewed": false
+  },
+  "motel_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|하룻밤 얼마예요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:29:29.933998Z",
+    "reviewed": false
+  },
+  "motel_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|모텔",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:29:27.798909Z",
+    "reviewed": false
+  },
+  "muhanripil_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|시간 제한 있어요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:15:47.894863Z",
+    "reviewed": false
+  },
+  "muhanripil_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|무한리필",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:15:45.935584Z",
+    "reviewed": false
+  },
+  "mungu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|볼펜 어디 있어요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:28:12.765175Z",
+    "reviewed": false
+  },
+  "mungu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|문구",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:28:10.844804Z",
+    "reviewed": false
+  },
+  "myeonsejeom_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여권 필요해요?",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:18:26.226254Z",
+    "reviewed": false
+  },
+  "myeonsejeom_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|면세점",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:18:24.194775Z",
+    "reviewed": false
+  },
+  "naegwa_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|감기 때문에 왔어요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:26:14.429032Z",
+    "reviewed": false
+  },
+  "naegwa_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|내과",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:26:12.473660Z",
+    "reviewed": false
+  },
+  "naengmyeon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|물냉면 하나 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:13:33.696632Z",
+    "reviewed": false
+  },
+  "naengmyeon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|냉면",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:13:31.581436Z",
+    "reviewed": false
+  },
+  "naganeungot_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|나가는 곳이 어디예요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:30:35.507319Z",
+    "reviewed": false
+  },
+  "naganeungot_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|나가는 곳",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:30:33.551351Z",
+    "reviewed": false
+  },
+  "nampodong_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|남포동까지 걸어가면 돼요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:24:56.178296Z",
+    "reviewed": false
+  },
+  "nampodong_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|남포동",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:24:54.170009Z",
+    "reviewed": false
+  },
+  "nangmanpocha_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|해물삼합 하나 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:25:11.803804Z",
+    "reviewed": false
+  },
+  "nangmanpocha_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|낭만포차",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:25:09.837024Z",
+    "reviewed": false
+  },
+  "neil_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|예약 안 했는데 돼요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:28:40.096124Z",
+    "reviewed": false
+  },
+  "neil_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|네일",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:28:38.137633Z",
+    "reviewed": false
+  },
+  "noraebang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|한 시간에 얼마예요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:20:41.664475Z",
+    "reviewed": false
+  },
+  "noraebang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|노래방",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:20:39.689286Z",
+    "reviewed": false
+  },
+  "noyakjaseok_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여기 앉으세요.",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:31:46.363897Z",
+    "reviewed": false
+  },
+  "noyakjaseok_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|노약자석",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:31:44.372977Z",
+    "reviewed": false
+  },
   "odeng_ko.m4a": {
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|오뎅 하나 주세요.",
     "chars": 10,
@@ -105,6 +2661,90 @@
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|오뎅",
     "chars": 2,
     "generatedAt": "adopted",
+    "reviewed": false
+  },
+  "oegwa_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|다쳐서 왔어요.",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:26:18.261694Z",
+    "reviewed": false
+  },
+  "oegwa_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|외과",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:26:16.333312Z",
+    "reviewed": false
+  },
+  "oliveyoung_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|선크림 어디 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:11:39.877206Z",
+    "reviewed": false
+  },
+  "oliveyoung_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|올리브영",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:11:37.947585Z",
+    "reviewed": false
+  },
+  "otgage_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|입어 봐도 돼요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:27:57.201009Z",
+    "reviewed": false
+  },
+  "otgage_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|옷가게",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:27:55.344087Z",
+    "reviewed": false
+  },
+  "pachulso_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|지갑을 잃어버렸어요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:16:50.674636Z",
+    "reviewed": false
+  },
+  "pachulso_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|파출소",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:16:48.690532Z",
+    "reviewed": false
+  },
+  "pandawoldeu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|판다 보려면 어디로 가요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:22:13.199016Z",
+    "reviewed": false
+  },
+  "pandawoldeu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|판다월드",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:22:11.233634Z",
+    "reviewed": false
+  },
+  "papeop_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|예약해야 들어갈 수 있어요?",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:21:13.341091Z",
+    "reviewed": false
+  },
+  "papeop_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|팝업스토어",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:21:11.346188Z",
+    "reviewed": false
+  },
+  "parasol_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|파라솔 하루에 얼마예요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:24:00.136761Z",
+    "reviewed": false
+  },
+  "parasol_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|파라솔 대여",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:23:57.925083Z",
     "reviewed": false
   },
   "parisbaguette_ko.m4a": {
@@ -119,6 +2759,594 @@
     "generatedAt": "adopted",
     "reviewed": false
   },
+  "penseon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|바비큐 할 수 있어요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:29:41.577180Z",
+    "reviewed": false
+  },
+  "penseon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|펜션",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:29:39.574102Z",
+    "reviewed": false
+  },
+  "pereideu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|퍼레이드 몇 시에 시작해요?",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:22:21.341591Z",
+    "reviewed": false
+  },
+  "pereideu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|퍼레이드",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:22:19.192324Z",
+    "reviewed": false
+  },
+  "peureonteu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|수건 더 주세요.",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:29:45.322954Z",
+    "reviewed": false
+  },
+  "peureonteu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|프런트",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:29:43.405253Z",
+    "reviewed": false
+  },
+  "pibugwa_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|피부에 뭐가 났어요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:26:33.711247Z",
+    "reviewed": false
+  },
+  "pibugwa_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|피부과",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:26:31.741980Z",
+    "reviewed": false
+  },
+  "pija_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|한 조각도 팔아요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:14:59.235872Z",
+    "reviewed": false
+  },
+  "pija_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|피자",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:14:57.294376Z",
+    "reviewed": false
+  },
+  "pisibang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|한 시간 얼마예요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:29:06.822916Z",
+    "reviewed": false
+  },
+  "pisibang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|피시방",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:29:04.872577Z",
+    "reviewed": false
+  },
+  "pittingrum_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|입어 봐도 돼요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:19:56.749448Z",
+    "reviewed": false
+  },
+  "pittingrum_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|피팅룸",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:19:54.888579Z",
+    "reviewed": false
+  },
+  "pocha_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|소주 한 병 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:15:18.902471Z",
+    "reviewed": false
+  },
+  "pocha_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|포차",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:15:16.711478Z",
+    "reviewed": false
+  },
+  "pojang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|포장돼요?",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:20:08.441529Z",
+    "reviewed": false
+  },
+  "pojang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|포장",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:20:06.555281Z",
+    "reviewed": false
+  },
+  "ppaekdabang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|달달한 거 추천해 주세요.",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:12:24.215711Z",
+    "reviewed": false
+  },
+  "ppaekdabang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|빽다방",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:12:22.219363Z",
+    "reviewed": false
+  },
+  "ppallaebang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|세제는 어디서 사요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:28:31.745698Z",
+    "reviewed": false
+  },
+  "ppallaebang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|빨래방",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:28:29.778202Z",
+    "reviewed": false
+  },
+  "ppangjip_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이 빵 하나 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:13:45.432205Z",
+    "reviewed": false
+  },
+  "ppangjip_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|빵집",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:13:43.414287Z",
+    "reviewed": false
+  },
+  "pyeonuijeom_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|라면 끓이는 기계 어디 있어요?",
+    "chars": 17,
+    "generatedAt": "2026-10-25T01:21:09.436348Z",
+    "reviewed": false
+  },
+  "pyeonuijeom_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|편의점",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:21:07.355926Z",
+    "reviewed": false
+  },
+  "renteoka_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|내일 차 빌릴 수 있어요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:32:05.592952Z",
+    "reviewed": false
+  },
+  "renteoka_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|렌터카",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:32:03.607238Z",
+    "reviewed": false
+  },
+  "rupeutap_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|루프탑 자리 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:20:29.792994Z",
+    "reviewed": false
+  },
+  "rupeutap_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|루프탑",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:20:27.843623Z",
+    "reviewed": false
+  },
+  "sajingwan_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|증명사진 찍을 수 있어요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:28:35.563468Z",
+    "reviewed": false
+  },
+  "sajingwan_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|사진관",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:28:33.591424Z",
+    "reviewed": false
+  },
+  "saju_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|사주 봐 주세요.",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:30:19.980019Z",
+    "reviewed": false
+  },
+  "saju_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|사주",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:30:18.100112Z",
+    "reviewed": false
+  },
+  "samgyeopsal_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|삼겹살 2인분 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:13:37.607179Z",
+    "reviewed": false
+  },
+  "samgyeopsal_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|삼겹살",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:13:35.633110Z",
+    "reviewed": false
+  },
+  "samgyetang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|삼계탕 하나 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:14:55.456597Z",
+    "reviewed": false
+  },
+  "samgyetang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|삼계탕",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:14:53.391038Z",
+    "reviewed": false
+  },
+  "sanbuingwa_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|진료 예약하고 싶어요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:26:43.665199Z",
+    "reviewed": false
+  },
+  "sanbuingwa_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|산부인과",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:26:41.651330Z",
+    "reviewed": false
+  },
+  "sauna_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|수건 주세요.",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:28:47.742228Z",
+    "reviewed": false
+  },
+  "sauna_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|사우나",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:28:45.831740Z",
+    "reviewed": false
+  },
+  "sebeunillebeun_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|봉투 하나 주세요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:11:55.695510Z",
+    "reviewed": false
+  },
+  "sebeunillebeun_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|세븐일레븐",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:11:53.751221Z",
+    "reviewed": false
+  },
+  "seil_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이것도 세일이에요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:16:39.160007Z",
+    "reviewed": false
+  },
+  "seil_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|세일",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:16:37.141595Z",
+    "reviewed": false
+  },
+  "selpeu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|물은 어디 있어요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:17:33.655947Z",
+    "reviewed": false
+  },
+  "selpeu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|셀프",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:17:31.763661Z",
+    "reviewed": false
+  },
+  "seojeom_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|여행 책 어디 있어요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:28:08.892737Z",
+    "reviewed": false
+  },
+  "seojeom_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|서점",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:28:06.908581Z",
+    "reviewed": false
+  },
+  "seokchonhosu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|호수 한 바퀴 걷는 데 얼마나 걸려요?",
+    "chars": 21,
+    "generatedAt": "2026-10-25T01:21:53.548667Z",
+    "reviewed": false
+  },
+  "seokchonhosu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|석촌호수",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:21:51.349990Z",
+    "reviewed": false
+  },
+  "seolleongtang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|설렁탕 두 그릇이요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:14:51.476957Z",
+    "reviewed": false
+  },
+  "seolleongtang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|설렁탕",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:14:49.501858Z",
+    "reviewed": false
+  },
+  "seomyeonyeok_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|1호선 갈아타는 곳이 어디예요?",
+    "chars": 17,
+    "generatedAt": "2026-10-25T01:24:32.577475Z",
+    "reviewed": false
+  },
+  "seomyeonyeok_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|서면",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:24:30.560373Z",
+    "reviewed": false
+  },
+  "seonchakjang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|배는 몇 분마다 있어요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:22:36.961680Z",
+    "reviewed": false
+  },
+  "seonchakjang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|선착장",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:22:34.967914Z",
+    "reviewed": false
+  },
+  "seongdang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|미사 몇 시예요?",
+    "chars": 9,
+    "generatedAt": "2026-10-25T01:17:58.289179Z",
+    "reviewed": false
+  },
+  "seongdang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|성당",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:17:56.344051Z",
+    "reviewed": false
+  },
+  "seonggwakgil_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|성곽길 한 바퀴 몇 시간 걸려요?",
+    "chars": 18,
+    "generatedAt": "2026-10-25T01:22:05.370361Z",
+    "reviewed": false
+  },
+  "seonggwakgil_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|성곽길",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:22:03.287437Z",
+    "reviewed": false
+  },
+  "seonghyeongoegwa_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|상담 받고 싶어요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:26:47.536140Z",
+    "reviewed": false
+  },
+  "seonghyeongoegwa_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|성형외과",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:26:45.593847Z",
+    "reviewed": false
+  },
+  "seongpanak_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|성판악 가는 버스 어디서 타요?",
+    "chars": 17,
+    "generatedAt": "2026-10-25T01:25:47.369421Z",
+    "reviewed": false
+  },
+  "seongpanak_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|성판악",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:25:45.289510Z",
+    "reviewed": false
+  },
+  "setakso_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이거 세탁해 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:27:34.016506Z",
+    "reviewed": false
+  },
+  "setakso_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|세탁소",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:27:32.030837Z",
+    "reviewed": false
+  },
+  "seukaikaepsul_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|스카이캡슐 예약했어요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:24:09.123782Z",
+    "reviewed": false
+  },
+  "seukaikaepsul_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|스카이캡슐",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:24:07.102704Z",
+    "reviewed": false
+  },
+  "seunggangjang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|몇 번 승강장이에요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:31:26.047416Z",
+    "reviewed": false
+  },
+  "seunggangjang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|승강장",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:31:24.085209Z",
+    "reviewed": false
+  },
+  "seutabeokseu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|아이스 아메리카노 한 잔이요.",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:12:03.513143Z",
+    "reviewed": false
+  },
+  "seutabeokseu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|스타벅스",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:12:01.446882Z",
+    "reviewed": false
+  },
+  "seutaempeu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|스탬프 지도 어디서 사요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:24:40.421615Z",
+    "reviewed": false
+  },
+  "seutaempeu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|스탬프 투어",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:24:38.419644Z",
+    "reviewed": false
+  },
+  "seuteodikape_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|하루 이용권 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:30:27.643818Z",
+    "reviewed": false
+  },
+  "seuteodikape_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|스터디카페",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:30:25.695686Z",
+    "reviewed": false
+  },
+  "sijang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이거 얼마예요?",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:27:53.436792Z",
+    "reviewed": false
+  },
+  "sijang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|시장",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:27:51.453580Z",
+    "reviewed": false
+  },
+  "sikdang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|두 명 자리 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:14:04.996767Z",
+    "reviewed": false
+  },
+  "sikdang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|식당",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:14:03.044713Z",
+    "reviewed": false
+  },
+  "sinbal_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|더 큰 사이즈 있어요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:28:01.044940Z",
+    "reviewed": false
+  },
+  "sinbal_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|신발",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:27:59.090570Z",
+    "reviewed": false
+  },
+  "sioebeoseu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이 버스 춘천 가요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:31:18.436600Z",
+    "reviewed": false
+  },
+  "sioebeoseu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|시외버스",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:31:16.468517Z",
+    "reviewed": false
+  },
+  "soagwa_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|아이가 열이 나요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:26:22.152402Z",
+    "reviewed": false
+  },
+  "soagwa_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|소아과",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:26:20.201652Z",
+    "reviewed": false
+  },
+  "sobangseo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|불이 났어요!",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:16:54.492681Z",
+    "reviewed": false
+  },
+  "sobangseo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|소방서",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:16:52.552725Z",
+    "reviewed": false
+  },
+  "sopumsyap_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|구경만 해도 돼요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:20:53.597760Z",
+    "reviewed": false
+  },
+  "sopumsyap_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|소품샵",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:20:51.649760Z",
+    "reviewed": false
+  },
+  "sowon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|소원 빌어도 돼요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:25:04.036172Z",
+    "reviewed": false
+  },
+  "sowon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|소원",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:25:02.093289Z",
+    "reviewed": false
+  },
+  "ssamzigil_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|쌈지길이 어디예요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:19:20.991690Z",
+    "reviewed": false
+  },
+  "ssamzigil_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|쌈지길",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:19:19.007885Z",
+    "reviewed": false
+  },
+  "suhamul_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|수하물 찾는 곳이 어디예요?",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:18:06.301699Z",
+    "reviewed": false
+  },
+  "suhamul_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|수하물 찾는 곳",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:18:04.194149Z",
+    "reviewed": false
+  },
   "sujebi_ko.m4a": {
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|수제비 2인분 주세요.",
     "chars": 12,
@@ -131,6 +3359,414 @@
     "generatedAt": "adopted",
     "reviewed": false
   },
+  "sujehwa_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이 신발 다른 사이즈 있어요?",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:21:17.220112Z",
+    "reviewed": false
+  },
+  "sujehwa_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|수제화",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:21:15.224890Z",
+    "reviewed": false
+  },
+  "sukbak_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|오늘 빈방 있어요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:29:37.692965Z",
+    "reviewed": false
+  },
+  "sukbak_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|숙박",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:29:35.644127Z",
+    "reviewed": false
+  },
+  "suljip_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|안주 추천해 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:15:14.894513Z",
+    "reviewed": false
+  },
+  "suljip_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|술집",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:15:12.885516Z",
+    "reviewed": false
+  },
+  "sunap_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|카드로 계산할게요.",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:27:14.642244Z",
+    "reviewed": false
+  },
+  "sunap_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|수납",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:27:12.620476Z",
+    "reviewed": false
+  },
+  "sundae_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|순대 1인분 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:14:43.799411Z",
+    "reviewed": false
+  },
+  "sundae_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|순대",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:14:41.823865Z",
+    "reviewed": false
+  },
+  "sundubu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|순두부 하나 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:23:09.032882Z",
+    "reviewed": false
+  },
+  "sundubu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|초당순두부",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:23:07.081068Z",
+    "reviewed": false
+  },
+  "sungnyemun_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|숭례문이 어디예요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:18:37.809899Z",
+    "reviewed": false
+  },
+  "sungnyemun_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|숭례문",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:18:35.854429Z",
+    "reviewed": false
+  },
+  "sunhwanbeoseu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이 버스 남산타워 가요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:20:20.384749Z",
+    "reviewed": false
+  },
+  "sunhwanbeoseu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|순환버스",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:20:18.261742Z",
+    "reviewed": false
+  },
+  "supgil_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|숲길 따라 걸어가면 돼요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:20:49.714475Z",
+    "reviewed": false
+  },
+  "supgil_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|경의선숲길",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:20:47.629704Z",
+    "reviewed": false
+  },
+  "suri_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|오늘 고칠 수 있어요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:29:22.080261Z",
+    "reviewed": false
+  },
+  "suri_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|수리",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:29:20.168134Z",
+    "reviewed": false
+  },
+  "suseon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|바지 길이 줄여 주세요.",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:28:55.399021Z",
+    "reviewed": false
+  },
+  "suseon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|수선",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:28:53.368072Z",
+    "reviewed": false
+  },
+  "syeoteul_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|에버랜드 가는 셔틀버스 어디서 타요?",
+    "chars": 20,
+    "generatedAt": "2026-10-25T01:22:17.174119Z",
+    "reviewed": false
+  },
+  "syeoteul_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|셔틀버스",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:22:15.079197Z",
+    "reviewed": false
+  },
+  "syupeo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|생수 어디 있어요?",
+    "chars": 10,
+    "generatedAt": "2026-10-25T01:27:49.580017Z",
+    "reviewed": false
+  },
+  "syupeo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|슈퍼",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:27:47.604687Z",
+    "reviewed": false
+  },
+  "taekbae_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|해외로 보낼 수 있어요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:29:18.322867Z",
+    "reviewed": false
+  },
+  "taekbae_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|택배",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:29:16.289701Z",
+    "reviewed": false
+  },
+  "taeksi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이 주소로 가 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:31:06.693829Z",
+    "reviewed": false
+  },
+  "taeksi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|택시",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:31:04.735697Z",
+    "reviewed": false
+  },
+  "tambangannaeso_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|지도 있어요?",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:22:52.683620Z",
+    "reviewed": false
+  },
+  "tambangannaeso_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|탐방안내소",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:22:50.739951Z",
+    "reviewed": false
+  },
+  "tambangno_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|정상까지 얼마나 걸려요?",
+    "chars": 13,
+    "generatedAt": "2026-10-25T01:25:31.393704Z",
+    "reviewed": false
+  },
+  "tambangno_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|탐방로",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:25:29.422645Z",
+    "reviewed": false
+  },
+  "tambangyeyak_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|탐방 예약 확인해 주세요.",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:25:51.267020Z",
+    "reviewed": false
+  },
+  "tambangyeyak_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|탐방 예약",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:25:49.318434Z",
+    "reviewed": false
+  },
+  "taneungot_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|2호선 타는 곳이 어디예요?",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:30:54.923709Z",
+    "reviewed": false
+  },
+  "taneungot_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|타는 곳",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:30:52.934523Z",
+    "reviewed": false
+  },
+  "tangsuyuk_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|탕수육 작은 거 하나 주세요.",
+    "chars": 16,
+    "generatedAt": "2026-10-25T01:18:18.401930Z",
+    "reviewed": false
+  },
+  "tangsuyuk_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|탕수육",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:18:16.330811Z",
+    "reviewed": false
+  },
+  "tempeulseutei_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|템플스테이 하루 해 볼 수 있어요?",
+    "chars": 19,
+    "generatedAt": "2026-10-25T01:23:44.382450Z",
+    "reviewed": false
+  },
+  "tempeulseutei_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|템플스테이",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:23:42.392728Z",
+    "reviewed": false
+  },
+  "teomineol_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|터미널 어떻게 가요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:31:22.193320Z",
+    "reviewed": false
+  },
+  "teomineol_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|터미널",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:31:20.275829Z",
+    "reviewed": false
+  },
+  "ttangkong_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|땅콩아이스크림 하나 주세요.",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:25:35.372823Z",
+    "reviewed": false
+  },
+  "ttangkong_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|땅콩아이스크림",
+    "chars": 7,
+    "generatedAt": "2026-10-25T01:25:33.341561Z",
+    "reviewed": false
+  },
+  "ttareungi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|따릉이 어떻게 빌려요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:21:05.452629Z",
+    "reviewed": false
+  },
+  "ttareungi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|따릉이",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:21:03.479047Z",
+    "reviewed": false
+  },
+  "tteokbokki_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|떡볶이 1인분 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:13:25.824019Z",
+    "reviewed": false
+  },
+  "tteokbokki_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|떡볶이",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:13:23.707961Z",
+    "reviewed": false
+  },
+  "tteokjip_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이 떡 하나 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:15:40.258086Z",
+    "reviewed": false
+  },
+  "tteokjip_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|떡집",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:15:38.295120Z",
+    "reviewed": false
+  },
+  "ttureujureu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이 빵 오늘 만든 거예요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:12:28.129811Z",
+    "reviewed": false
+  },
+  "ttureujureu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|뚜레쥬르",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:12:26.072288Z",
+    "reviewed": false
+  },
+  "tusseompeulleiseu_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|케이크 한 조각 포장해 주세요.",
+    "chars": 17,
+    "generatedAt": "2026-10-25T01:12:11.477958Z",
+    "reviewed": false
+  },
+  "tusseompeulleiseu_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|투썸플레이스",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:12:09.499635Z",
+    "reviewed": false
+  },
+  "ucheguk_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|이거 해외로 보내고 싶어요.",
+    "chars": 15,
+    "generatedAt": "2026-10-25T01:27:41.828593Z",
+    "reviewed": false
+  },
+  "ucheguk_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|우체국",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:27:39.833657Z",
+    "reviewed": false
+  },
+  "uiwon_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|진료 받을 수 있어요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:26:10.575963Z",
+    "reviewed": false
+  },
+  "uiwon_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|의원",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:26:08.595105Z",
+    "reviewed": false
+  },
+  "waipai_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|와이파이 비밀번호 뭐예요?",
+    "chars": 14,
+    "generatedAt": "2026-10-25T01:17:18.117919Z",
+    "reviewed": false
+  },
+  "waipai_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|와이파이",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:17:16.162652Z",
+    "reviewed": false
+  },
+  "wanggalbi_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|왕갈비 2인분 주세요.",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:22:09.291593Z",
+    "reviewed": false
+  },
+  "wanggalbi_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|수원 왕갈비",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:22:07.310552Z",
+    "reviewed": false
+  },
+  "weiting_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|얼마나 기다려야 해요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:20:04.478731Z",
+    "reviewed": false
+  },
+  "weiting_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|웨이팅",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:20:02.531972Z",
+    "reviewed": false
+  },
+  "yaganjillyo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|지금 진료돼요?",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:26:55.384597Z",
+    "reviewed": false
+  },
+  "yaganjillyo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|야간진료",
+    "chars": 4,
+    "generatedAt": "2026-10-25T01:26:53.457097Z",
+    "reviewed": false
+  },
   "yakguk_ko.m4a": {
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|두통약 있어요?",
     "chars": 8,
@@ -141,6 +3777,90 @@
     "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|약국",
     "chars": 2,
     "generatedAt": "adopted",
+    "reviewed": false
+  },
+  "yangsik_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|파스타 하나 주세요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:14:00.939353Z",
+    "reviewed": false
+  },
+  "yangsik_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|양식",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:13:59.017094Z",
+    "reviewed": false
+  },
+  "yasijang_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|야시장은 언제 열어요?",
+    "chars": 12,
+    "generatedAt": "2026-10-25T01:19:52.963673Z",
+    "reviewed": false
+  },
+  "yasijang_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|야시장",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:19:51.005379Z",
+    "reviewed": false
+  },
+  "yeolsoe_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|열쇠 복사돼요?",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:28:59.180688Z",
+    "reviewed": false
+  },
+  "yeolsoe_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|열쇠",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:28:57.287170Z",
+    "reviewed": false
+  },
+  "yeongeopjung_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|지금 영업해요?",
+    "chars": 8,
+    "generatedAt": "2026-10-25T01:16:15.139036Z",
+    "reviewed": false
+  },
+  "yeongeopjung_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|영업중",
+    "chars": 3,
+    "generatedAt": "2026-10-25T01:16:13.129228Z",
+    "reviewed": false
+  },
+  "yeyak_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|예약했어요.",
+    "chars": 6,
+    "generatedAt": "2026-10-25T01:17:41.277160Z",
+    "reviewed": false
+  },
+  "yeyak_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|예약",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:17:39.329483Z",
+    "reviewed": false
+  },
+  "yukhoe_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|육회 비빔밥 있어요?",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:19:40.654338Z",
+    "reviewed": false
+  },
+  "yukhoe_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|육회",
+    "chars": 2,
+    "generatedAt": "2026-10-25T01:19:38.693591Z",
+    "reviewed": false
+  },
+  "yusilmulsenteo_ko.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|sentence|가방을 잃어버렸어요.",
+    "chars": 11,
+    "generatedAt": "2026-10-25T01:31:54.076526Z",
+    "reviewed": false
+  },
+  "yusilmulsenteo_kw.m4a": {
+    "key": "typecast|tc_6568164fe05ddffee8b0e271|ssfm-v30|0.9|-16.0|keyword|유실물센터",
+    "chars": 5,
+    "generatedAt": "2026-10-25T01:31:52.164683Z",
     "reviewed": false
   }
 }
