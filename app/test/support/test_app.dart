@@ -52,6 +52,9 @@ List<Override> testOverrides({
   FakeRecognizers? recognizers,
   TableTranslator? translator,
 
+  /// 팩 음성 대신 쓸 것(예: 음성이 없는 팩). 없으면 내장 팩 음성.
+  SpeechSource? packAudio,
+
   /// 이 항목들만 쓰는 사전(순서대로). 없으면 팩 전체.
   List<String>? only,
   List<int> randoms = const [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -68,7 +71,7 @@ List<Override> testOverrides({
     reviewSchedulerProvider.overrideWithValue(FixedIntervalScheduler()),
     packLocatorProvider.overrideWithValue(pack.locate),
     packTextProvider.overrideWithValue(pack.readText),
-    speechSourceProvider.overrideWithValue(PackAudioSource(dict, pack.locate)),
+    speechSourceProvider.overrideWithValue(packAudio ?? PackAudioSource(dict, pack.locate)),
     audioPlayerProvider.overrideWithValue(player ?? RecordingPlayer()),
     deviceTtsProvider.overrideWithValue(tts ?? RecordingTts()),
     cameraPermissionProvider.overrideWithValue(cameraPermission ?? FakeCameraPermission(CameraPermissionStatus.granted)),

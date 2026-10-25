@@ -35,7 +35,7 @@ void main() {
           clips++;
         }
       }
-      expect(clips, 24);
+      expect(clips, 644, reason: 'D42: 팩 322항목 × 키워드·문장');
     });
 
     test('LocalDictionaryResolver로 실제 간판 문자열을 푼다', () async {
