@@ -1,6 +1,6 @@
 raw,expected,source
 # 평가 세트(설계서 12, PRD 9.4 FR-DICT-07). expected는 '그 간판이 실제로 무엇인지'(매처 결과가 아니라 정답). - = 어떤 항목에도 맞으면 안 됨.
-# 출처: synthetic = 사전에서 만든 상호·띄어쓰기·OCR식 오타, ocr-note8-2026-10-22 = 노트8 ML Kit이 실제로 읽은 줄(오타 그대로). D42에서 300건으로 늘린다.
+# 출처: synthetic = 사전에서 만든 상호·띄어쓰기·OCR식 오타, ocr-note8-2026-10-22 = 노트8 ML Kit이 실제로 읽은 줄(오타 그대로). D42에서 300건으로 늘렸다(사전 202항목 모두 1건 이상, 걸리면 안 되는 문구 28건).
 분식,bunsik,synthetic
 행복분식,bunsik,synthetic
 엄마손 분식집,bunsik,synthetic
@@ -234,3 +234,72 @@ BYTE COFFEE,kape,ocr-note8-2026-10-22
 네이버 블로그,-,ocr-note8-2026-10-22
 그림제작소,-,ocr-note8-2026-10-22
 청춘,-,ocr-note8-2026-10-22
+# D42 추가(synthetic): 평가 케이스가 없던 사전 59항목 + 걸리면 안 되는 문구
+한식뷔페,hansik,synthetic
+정통일식 스시,ilsik,synthetic
+경양식 돈까스,yangsik,synthetic
+원조 고기집,gogitjip,synthetic
+돼지갈비,galbi,synthetic
+불고기 브라더스,bulgogi,synthetic
+김치찌개 전문,jjigae,synthetic
+손만두,mandu,synthetic
+병천순대,sundae,synthetic
+신선설농탕,seolleongtang,synthetic
+고려삼계탕,samgyetang,synthetic
+피자스쿨,pija,synthetic
+수제햄버거,haembeogeo,synthetic
+도시락 전문점,dosirak,synthetic
+생맥주 호프,hopeu,synthetic
+청춘 술집,suljip,synthetic
+실내포차,pocha,synthetic
+팥빙수,bingsu,synthetic
+방앗간 떡집,tteokjip,synthetic
+반찬가게,banchan,synthetic
+점심특선 7000원,jeomsimteukseon,synthetic
+배달 가능,baedal,synthetic
+SALE 세일 50%,seil,synthetic
+전품목 30% 할인,harin,synthetic
+119안전센터,sobangseo,synthetic
+서울출입국외국인청,churipguk,synthetic
+주한미국대사관,daesagwan,synthetic
+어린이공원,gongwon,synthetic
+전기차 충전소,chungjeon,synthetic
+에스컬래이터,eseukeolleiteo,synthetic
+계단 이용,gyedan,synthetic
+예약 필수,yeyak,synthetic
+연세의원,uiwon,synthetic
+서울외과,oegwa,synthetic
+우리소아청소년과,soagwa,synthetic
+밝은안과,angwa,synthetic
+피부과의원,pibugwa,synthetic
+청담성형외과,seonghyeongoegwa,synthetic
+종로구보건소,bogeonso,synthetic
+진료시간 안내,jillyosigan,synthetic
+처방전 받는 곳,cheobangjeon,synthetic
+외래 접수,jeopsu,synthetic
+수납 창구,sunap,synthetic
+24시 동물병원,dongmulbyeongwon,synthetic
+행복슈퍼,syupeo,synthetic
+보세 옷가게,otgage,synthetic
+명품 신발,sinbal,synthetic
+다비치안경,angyeong,synthetic
+동네서점,seojeom,synthetic
+알파문구,mungu,synthetic
+과일가게,gwail,synthetic
+한우 정육점,jeongyukjeom,synthetic
+플라워 꽃집,kkotjip,synthetic
+숙박 대실,sukbak,synthetic
+체크아웃 11:00,chekeuaut,synthetic
+객실 안내,gaeksil,synthetic
+종합터미널,teomineol,synthetic
+첫차 05:30,cheotcha,synthetic
+자전거 대여,jajeongeo,synthetic
+OPEN,-,synthetic
+010-1234-5678,-,synthetic
+영업시간 10:00~22:00,-,synthetic
+주차금지,-,synthetic
+사랑해요 대한민국,-,synthetic
+WELCOME,-,synthetic
+임대 문의,-,synthetic
+공사중,-,synthetic
+CCTV 녹화중,-,synthetic

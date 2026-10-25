@@ -1495,7 +1495,9 @@
    "id": "kape",
    "keyword": "카페",
    "aliases": [
-    "커피"
+    "커피",
+    "CAFE",
+    "COFFEE"
    ],
    "matchType": "category",
    "category": "food",
@@ -2112,7 +2114,9 @@
   {
    "id": "seolleongtang",
    "keyword": "설렁탕",
-   "aliases": [],
+   "aliases": [
+    "설농탕"
+   ],
    "matchType": "category",
    "category": "food",
    "romanization": "seolleongtang",

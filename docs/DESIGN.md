@@ -2,8 +2,8 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.7.2 |
-| 작성일 | 2026-10-07 (v1.7.2: 2026-10-26) |
+| 문서 버전 | v1.7.3 |
+| 작성일 | 2026-10-07 (v1.7.3: 2026-10-26) |
 | 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10.3 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
@@ -14,7 +14,7 @@
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
-| 변경 | v1.7.2 (2026-10-26): D42 — 앱 크기 목표 80MB와 항목별 예산, validate 예산 경고(6.1). v1.7.1 (2026-10-23): D41 — 음성 생성 도구 구현(15.7). D40 — 라틴 섞인 단어의 한글 조각 색인 제외, 별칭으로 우선순위 막기(3.2). D39 — 부분 포함보다 긴 퍼지 우선(3.2). D37 — 노트8 성능·앱 크기 실측과 번역 우선순위·동시 2줄, 모델 번들 결정(6.1). D38 — 평가 러너·signs.csv 형식·기준선(12). D36 — 플래시·일시정지·대기(7.4). D35 — SimilarSigns·FindSimilarSigns 구현 세부, 시트 안 이동(3.9). D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
+| 변경 | v1.7.3 (2026-10-26): D42 — 매칭: brand가 아닌 항목의 라틴·숫자 단어 대조, OCR 오타 비용(비슷한 자모 짝 반값, 2음절도 짝 1개), 부분 포함과 겹치는 퍼지 창 제외(3.2). 평가 세트 300건 99.7%. v1.7.2: 앱 크기 목표 80MB와 항목별 예산, validate 예산 경고(6.1). v1.7.1 (2026-10-23): D41 — 음성 생성 도구 구현(15.7). D40 — 라틴 섞인 단어의 한글 조각 색인 제외, 별칭으로 우선순위 막기(3.2). D39 — 부분 포함보다 긴 퍼지 우선(3.2). D37 — 노트8 성능·앱 크기 실측과 번역 우선순위·동시 2줄, 모델 번들 결정(6.1). D38 — 평가 러너·signs.csv 형식·기준선(12). D36 — 플래시·일시정지·대기(7.4). D35 — SimilarSigns·FindSimilarSigns 구현 세부, 시트 안 이동(3.9). D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -164,10 +164,11 @@ SignMatcher.match(String raw) → MatchResult?   // (entry, kind, matchedText, s
 ```
 
 1. **브랜드 선행 대조**: `raw`를 대소문자 무시, 공백 제거한 형태로 바꾸고 brand 항목의 별칭(라틴 포함)과 부분 포함 대조한다. 예: "GS25 편의점"이면 GS25가 걸린다.
+   - **낱말 대조(D42)**: brand가 아닌 항목의 라틴·숫자가 섞인 단어(`119안전센터`, `108계단`, `COFFEE`)도 같은 방식으로 통째로 대조한다. 브랜드가 하나라도 걸리면 브랜드가 먼저다("EDIYA COFFEE" → 이디야). 이런 단어의 한글 조각('안전센터', '계단')은 색인하지 않으므로(D40), 이 단계가 없으면 '119안전센터'가 아무것도 못 찾고 '108계단'이 '계단'으로 잡혔다. 결과 종류는 전체가 그 단어면 exact, 아니면 partial.
 2. **정규화**(`Normalizer`): NFC, 공백·기호 제거, 라틴·숫자 제거 → 한글 문자열 `h`.
 3. **정확 일치**: `h == keyword` 또는 `h == alias`.
 4. **부분 포함 최장 일치**: 모든 키워드와 한글 별칭으로 Aho-Corasick 오토마톤을 만든다. `h`에서 걸린 후보 중 다음 순서로 고른다. ① matchType 우선순위(brand > category > exact), ② 길이가 긴 것, ③ 뒤쪽에 나온 것(한국 간판은 업종이 상호 뒤에 붙는 경우가 많다. 예: "행복분식").
-5. **자모 퍼지**: 3음절 이상 키워드만 대상이다. `h`의 길이 k 슬라이딩 창(k = 키워드 음절 수)을 자모 열로 분해하고, 편집거리 ≤ 1인 첫 후보를 고른다. 편집거리는 밴드 1의 Levenshtein으로 계산한다. **4단계에서 후보가 있어도, 그보다 긴 키워드가 퍼지로 맞으면 퍼지를 고른다**(D39: '식당'을 넣자 OCR 오타 '산겹살식당'이 Restaurant로 바뀐 회귀 방지).
+5. **자모 퍼지**: `h`의 길이 k 슬라이딩 창(k = 키워드 음절 수)을 자모 열로 분해하고, **OCR 오타 비용**(`Jamo.ocrCost`, 반 단위 정수)이 한도 안인 첫 후보를 고른다. 비용은 Levenshtein에서 치환만 차등: 획 하나 차이로 OCR이 헷갈리는 짝(ㄱ/ㄲ·ㄷ/ㄸ·ㅂ/ㅃ·ㅅ/ㅆ·ㅈ/ㅉ·ㄱ/ㅋ·ㄷ/ㅌ·ㅈ/ㅊ·ㅇ/ㅎ, ㅏ/ㅑ·ㅓ/ㅕ·ㅗ/ㅛ·ㅜ/ㅠ·ㅐ/ㅒ·ㅔ/ㅖ·ㅐ/ㅔ, 같은 자리끼리)은 1, 나머지 치환·삽입·삭제는 2. 한도는 **3음절 이상 3**(자모 1개 + 비슷한 짝 1개: 실제 OCR '삼접살' → 삼겹살), **2음절 1**(비슷한 짝 1개만: '약굮' → 약국, '붐식'·'식단'은 아님). ㅂ/ㅍ은 갈비/갈피처럼 낱말이 갈려 짝에서 뺀다. DP 전에 다른 음절이 3음절 이상은 2개, 2음절은 1개를 넘는 창은 버린다(D42 실측: 평가 300건 평균 0.29ms/줄, 최악 1.9ms — 퍼지를 넓히기 전 0.27ms·2.5ms). **4단계에서 후보가 있어도, 그보다 긴 키워드가 퍼지로 맞으면 퍼지를 고른다**(D39: '식당'을 넣자 OCR 오타 '산겹살식당'이 Restaurant로 바뀐 회귀 방지). 단, **4단계 후보의 글자와 겹치는 창은 보지 않는다**(D42: '어린이공원'의 '이공원'이 이용원으로 잡힘 — 바르게 읽힌 '공원'을 오타로 다시 읽지 않는다).
 6. 아무것도 없으면 `null`.
 
 - `Jamo.decompose`: 가(U+AC00)~힣(U+D7A3)을 초성 = (c − 0xAC00) ÷ 588, 중성 = (c − 0xAC00) % 588 ÷ 28, 종성 = (c − 0xAC00) % 28로 나눈다. 종성이 0이면 생략한다.
