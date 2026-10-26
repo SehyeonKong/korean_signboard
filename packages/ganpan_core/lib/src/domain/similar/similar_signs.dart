@@ -58,9 +58,12 @@ final class SimilarSigns {
     }
 
     if (self != null) {
-      // ① 매칭 항목의 다른 사진(사용자 사진 먼저)
-      for (final (i, img) in [...userImages, ...self.imageIds].indexed) {
-        items.add(SimilarItem(self, 1000 - i, SimilarReason.samePhoto, imageId: img));
+      // ① 매칭 항목의 다른 사진(사용자 사진 먼저). 1장뿐이면 지금 본 카드와 같아 보여 뺀다
+      final photos = [...userImages, ...self.imageIds];
+      if (photos.length >= 2) {
+        for (final (i, img) in photos.indexed) {
+          items.add(SimilarItem(self, 1000 - i, SimilarReason.samePhoto, imageId: img));
+        }
       }
       // ② related
       final byId = {for (final e in _entries) e.id: e};
