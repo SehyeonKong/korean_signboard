@@ -15,8 +15,6 @@
 import argparse, glob, json, os, re, shutil, subprocess, sys, tempfile, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.append(os.path.expanduser('~/Library/Python/3.9/lib/python/site-packages'))
-from PIL import Image, ImageOps  # noqa: E402
 
 LICENSES = {'own', 'CC0-1.0', 'PD', 'CC-BY-2.0', 'CC-BY-3.0', 'CC-BY-4.0', 'CC-BY-SA-2.0', 'CC-BY-SA-3.0', 'CC-BY-SA-4.0'}
 OCR_SRC = os.path.join(ROOT, 'tool/ocr.swift')
@@ -78,6 +76,8 @@ def replace(eid, photo, author, license, source_url, box_arg):
     if photo.lower().endswith('.heic'):
         subprocess.run(['sips', '-s', 'format', 'jpeg', photo, '--out', src], check=True, capture_output=True)
         photo = src
+    sys.path.append(os.path.expanduser('~/Library/Python/3.9/lib/python/site-packages'))
+    from PIL import Image, ImageOps  # 사진 교체 때만(find_box·norm만 쓰는 도구는 PIL 없이 불러 쓴다)
     im = ImageOps.exif_transpose(Image.open(photo)).convert('RGB')
     im.save(src, quality=95)
     box = None

@@ -812,33 +812,33 @@
   },
   {
    "id": "img_bunsik_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_164454_things_places_in_south_korea_IMG_9607.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.372,
+    "y": 0.254,
+    "w": 0.257,
+    "h": 0.191
    },
-   "path": "images/bunsik_drawn.webp"
+   "path": "images/bunsik_ed.webp"
   },
   {
    "id": "img_akuarium_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ansan_Park_(beind_the_city_hall)_012.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.239,
-    "y": 0.243,
-    "w": 0.572,
-    "h": 0.169
+    "x": 0.356,
+    "y": 0.353,
+    "w": 0.32,
+    "h": 0.089
    },
-   "path": "images/akuarium_drawn.webp"
+   "path": "images/akuarium_ed.webp"
   },
   {
    "id": "img_daiso_1",
@@ -1202,1128 +1202,1128 @@
   },
   {
    "id": "img_tteokbokki_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_164454_things_places_in_south_korea_IMG_9607.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.351,
+    "y": 0.207,
+    "w": 0.32,
+    "h": 0.155
    },
-   "path": "images/tteokbokki_drawn.webp"
+   "path": "images/tteokbokki_ed.webp"
   },
   {
    "id": "img_ppangjip_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165316_things_places_in_south_korea_IMG_9630.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.276,
+    "y": 0.253,
+    "w": 0.345,
+    "h": 0.254
    },
-   "path": "images/ppangjip_drawn.webp"
+   "path": "images/ppangjip_ed.webp"
   },
   {
    "id": "img_hansik_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171122_things_places_in_south_korea_IMG_9680.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.443,
+    "y": 0.279,
+    "w": 0.275,
+    "h": 0.203
    },
-   "path": "images/hansik_drawn.webp"
+   "path": "images/hansik_ed.webp"
   },
   {
    "id": "img_jungsik_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "HaeYoon",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beautiful_Store.jpg",
+   "attribution": "Photo by HaeYoon, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.373,
+    "y": 0.26,
+    "w": 0.257,
+    "h": 0.191
    },
-   "path": "images/jungsik_drawn.webp"
+   "path": "images/jungsik_ed.webp"
   },
   {
    "id": "img_ilsik_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-3.0",
+   "author": "米田賢一",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%8B%91%E6%B4%9E%E3%82%AB%E3%83%AB%E3%83%94_-_panoramio.jpg",
+   "attribution": "Photo by 米田賢一, CC-BY-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.374,
+    "y": 0.287,
+    "w": 0.254,
+    "h": 0.191
    },
-   "path": "images/ilsik_drawn.webp"
+   "path": "images/ilsik_ed.webp"
   },
   {
    "id": "img_yangsik_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Seefooddiet",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naeho_Naengmyeon_01.jpg",
+   "attribution": "Photo by Seefooddiet, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.372,
+    "y": 0.286,
+    "w": 0.257,
+    "h": 0.191
    },
-   "path": "images/yangsik_drawn.webp"
+   "path": "images/yangsik_ed.webp"
   },
   {
    "id": "img_gogitjip_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165316_things_places_in_south_korea_IMG_9630.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.199,
+    "y": 0.259,
+    "w": 0.498,
+    "h": 0.242
    },
-   "path": "images/gogitjip_drawn.webp"
+   "path": "images/gogitjip_ed.webp"
   },
   {
    "id": "img_jjigae_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gunpo_Credit_Union_Sanbon_Station_Branch_20240722_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.368,
+    "y": 0.286,
+    "w": 0.265,
+    "h": 0.191
    },
-   "path": "images/jjigae_drawn.webp"
+   "path": "images/jjigae_ed.webp"
   },
   {
    "id": "img_guksu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kookmin_Bank_Sanbon_Intersection_Branch_20240722.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.362,
+    "y": 0.286,
+    "w": 0.276,
+    "h": 0.19
    },
-   "path": "images/guksu_drawn.webp"
+   "path": "images/guksu_ed.webp"
   },
   {
    "id": "img_kalguksu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171122_things_places_in_south_korea_IMG_9680.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.221,
+    "y": 0.289,
+    "w": 0.394,
+    "h": 0.184
    },
-   "path": "images/kalguksu_drawn.webp"
+   "path": "images/kalguksu_ed.webp"
   },
   {
    "id": "img_mandu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "lumoplank",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hongdae,_Seoul-_Part_II_-_Hongdae2237.jpg",
+   "attribution": "Photo by lumoplank, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.367,
+    "y": 0.288,
+    "w": 0.266,
+    "h": 0.191
    },
-   "path": "images/mandu_drawn.webp"
+   "path": "images/mandu_ed.webp"
   },
   {
    "id": "img_jokbal_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165044_things_places_in_south_korea_IMG_9623.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.365,
+    "y": 0.286,
+    "w": 0.271,
+    "h": 0.19
    },
-   "path": "images/jokbal_drawn.webp"
+   "path": "images/jokbal_ed.webp"
   },
   {
    "id": "img_bossam_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_164454_things_places_in_south_korea_IMG_9607.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.364,
+    "y": 0.254,
+    "w": 0.272,
+    "h": 0.191
    },
-   "path": "images/bossam_drawn.webp"
+   "path": "images/bossam_ed.webp"
   },
   {
    "id": "img_seolleongtang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165044_things_places_in_south_korea_IMG_9623.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.341,
+    "y": 0.308,
+    "w": 0.32,
+    "h": 0.148
    },
-   "path": "images/seolleongtang_drawn.webp"
+   "path": "images/seolleongtang_ed.webp"
   },
   {
    "id": "img_samgyetang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165504_things_places_in_south_korea_IMG_9634.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.397,
+    "y": 0.18,
+    "w": 0.326,
+    "h": 0.151
    },
-   "path": "images/samgyetang_drawn.webp"
+   "path": "images/samgyetang_ed.webp"
   },
   {
    "id": "img_pija_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165316_things_places_in_south_korea_IMG_9630.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.267,
+    "y": 0.253,
+    "w": 0.362,
+    "h": 0.254
    },
-   "path": "images/pija_drawn.webp"
+   "path": "images/pija_ed.webp"
   },
   {
    "id": "img_haembeogeo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170636_things_places_in_south_korea_IMG_9666.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.372,
+    "y": 0.19,
+    "w": 0.346,
+    "h": 0.166
    },
-   "path": "images/haembeogeo_drawn.webp"
+   "path": "images/haembeogeo_ed.webp"
   },
   {
    "id": "img_dosirak_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170638_things_places_in_south_korea_IMG_9667.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.341,
+    "y": 0.307,
+    "w": 0.32,
+    "h": 0.149
    },
-   "path": "images/dosirak_drawn.webp"
+   "path": "images/dosirak_ed.webp"
   },
   {
    "id": "img_suljip_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165504_things_places_in_south_korea_IMG_9634.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.371,
+    "y": 0.227,
+    "w": 0.257,
+    "h": 0.191
    },
-   "path": "images/suljip_drawn.webp"
+   "path": "images/suljip_ed.webp"
   },
   {
    "id": "img_bingsu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170636_things_places_in_south_korea_IMG_9666.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.369,
+    "y": 0.218,
+    "w": 0.261,
+    "h": 0.191
    },
-   "path": "images/bingsu_drawn.webp"
+   "path": "images/bingsu_ed.webp"
   },
   {
    "id": "img_tteokjip_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170638_things_places_in_south_korea_IMG_9667.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.372,
+    "y": 0.287,
+    "w": 0.256,
+    "h": 0.191
    },
-   "path": "images/tteokjip_drawn.webp"
+   "path": "images/tteokjip_ed.webp"
   },
   {
    "id": "img_banchan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9693.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.364,
+    "y": 0.268,
+    "w": 0.273,
+    "h": 0.191
    },
-   "path": "images/banchan_drawn.webp"
+   "path": "images/banchan_ed.webp"
   },
   {
    "id": "img_jeomsimteukseon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165316_things_places_in_south_korea_IMG_9630.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.184,
-    "y": 0.142,
-    "w": 0.633,
-    "h": 0.23
+    "x": 0.199,
+    "y": 0.292,
+    "w": 0.498,
+    "h": 0.177
    },
-   "path": "images/jeomsimteukseon_drawn.webp"
+   "path": "images/jeomsimteukseon_ed.webp"
   },
   {
    "id": "img_baedal_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9694.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.367,
+    "y": 0.358,
+    "w": 0.267,
+    "h": 0.191
    },
-   "path": "images/baedal_drawn.webp"
+   "path": "images/baedal_ed.webp"
   },
   {
    "id": "img_bisanggu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ansan_Park_(beind_the_city_hall)_012.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.34,
+    "y": 0.304,
+    "w": 0.32,
+    "h": 0.153
    },
-   "path": "images/bisanggu_drawn.webp"
+   "path": "images/bisanggu_ed.webp"
   },
   {
    "id": "img_yeongeopjung_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jirisan_(summer_2013)_03.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.21,
+    "y": 0.286,
+    "w": 0.403,
+    "h": 0.189
    },
-   "path": "images/yeongeopjung_drawn.webp"
+   "path": "images/yeongeopjung_ed.webp"
   },
   {
    "id": "img_danggiseyo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_sign,_Store_and_Busstop_in_Front_of_the_ROKA_306th_Replacement_Battalion.jpg",
+   "attribution": "Photo by Comiritaries, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.21,
-    "y": 0.368,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.14,
+    "w": 0.32,
+    "h": 0.111
    },
-   "path": "images/danggiseyo_drawn.webp"
+   "path": "images/danggiseyo_ed.webp"
   },
   {
    "id": "img_miseyo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "Dalgial",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naedong_Anglican_Church_7.JPG",
+   "attribution": "Photo by Dalgial, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.342,
+    "w": 0.32,
+    "h": 0.153
    },
-   "path": "images/miseyo_drawn.webp"
+   "path": "images/miseyo_ed.webp"
   },
   {
    "id": "img_geumyeon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-2.0",
+   "author": "oatsy40",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Take_Care._Floor_Slippery_in_Korean_(15410333237).jpg",
+   "attribution": "Photo by oatsy40, CC-BY-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.301,
+    "y": 0.109,
+    "w": 0.262,
+    "h": 0.19
    },
-   "path": "images/geumyeon_drawn.webp"
+   "path": "images/geumyeon_ed.webp"
   },
   {
    "id": "img_juchajang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Lesmilitaribulsse",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ROKA_1st_Infantry_Division_HQ_-_Warning_sign.jpg",
+   "attribution": "Photo by Lesmilitaribulsse, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.34,
+    "y": 0.306,
+    "w": 0.32,
+    "h": 0.149
    },
-   "path": "images/juchajang_drawn.webp"
+   "path": "images/juchajang_ed.webp"
   },
   {
    "id": "img_seil_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ansan_Park_(beind_the_city_hall)_012.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.368,
+    "y": 0.286,
+    "w": 0.265,
+    "h": 0.191
    },
-   "path": "images/seil_drawn.webp"
+   "path": "images/seil_ed.webp"
   },
   {
    "id": "img_harin_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_sign,_Store_and_Busstop_in_Front_of_the_ROKA_306th_Replacement_Battalion.jpg",
+   "attribution": "Photo by Comiritaries, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.371,
+    "y": 0.139,
+    "w": 0.26,
+    "h": 0.191
    },
-   "path": "images/harin_drawn.webp"
+   "path": "images/harin_ed.webp"
   },
   {
    "id": "img_gyeongchalseo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "김지섭",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%BD%A9%EB%B0%AD%ED%98%84%EC%88%98%EB%A7%89.jpg",
+   "attribution": "Photo by 김지섭, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.27,
+    "w": 0.32,
+    "h": 0.153
    },
-   "path": "images/gyeongchalseo_drawn.webp"
+   "path": "images/gyeongchalseo_ed.webp"
   },
   {
    "id": "img_pachulso_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Christian Bolz (크리스티안 볼츠)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gyeonguiseon_Forest_Trail_Park_and_Ttaeng-ttaeng_Street_in_Seoul_(near_Hongdae,_4).jpg",
+   "attribution": "Photo by Christian Bolz (크리스티안 볼츠), CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.342,
+    "y": 0.306,
+    "w": 0.32,
+    "h": 0.15
    },
-   "path": "images/pachulso_drawn.webp"
+   "path": "images/pachulso_ed.webp"
   },
   {
    "id": "img_sobangseo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "슐라",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itaewon_history_park_01.jpg",
+   "attribution": "Photo by 슐라, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.304,
+    "w": 0.32,
+    "h": 0.154
    },
-   "path": "images/sobangseo_drawn.webp"
+   "path": "images/sobangseo_ed.webp"
   },
   {
    "id": "img_gucheong_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanyang_University_-_ERICA_campus_in_Ansan_(spring_2013)_2_01.jpg",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.372,
+    "y": 0.285,
+    "w": 0.258,
+    "h": 0.191
    },
-   "path": "images/gucheong_drawn.webp"
+   "path": "images/gucheong_ed.webp"
   },
   {
    "id": "img_churipguk_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "슐라",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itaewon_history_park_02.jpg",
+   "attribution": "Photo by 슐라, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.624,
+    "w": 0.32,
+    "h": 0.15
    },
-   "path": "images/churipguk_drawn.webp"
+   "path": "images/churipguk_ed.webp"
   },
   {
    "id": "img_daesagwan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanyang_University_-_ERICA_campus_in_Ansan_(spring_2013)_2_01.jpg",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.411,
+    "y": 0.251,
+    "w": 0.32,
+    "h": 0.15
    },
-   "path": "images/daesagwan_drawn.webp"
+   "path": "images/daesagwan_ed.webp"
   },
   {
    "id": "img_gongwon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jirisan_(summer_2013)_03.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.284,
+    "y": 0.285,
+    "w": 0.264,
+    "h": 0.191
    },
-   "path": "images/gongwon_drawn.webp"
+   "path": "images/gongwon_ed.webp"
   },
   {
    "id": "img_heubyeonguyeok_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-2.0",
+   "author": "oatsy40",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Take_Care._Floor_Slippery_in_Korean_(15410333237).jpg",
+   "attribution": "Photo by oatsy40, CC-BY-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.21,
-    "y": 0.368,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.27,
+    "y": 0.144,
+    "w": 0.32,
+    "h": 0.113
    },
-   "path": "images/heubyeonguyeok_drawn.webp"
+   "path": "images/heubyeonguyeok_ed.webp"
   },
   {
    "id": "img_waipai_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "Dalgial",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naedong_Anglican_Church_7.JPG",
+   "attribution": "Photo by Dalgial, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.21,
-    "y": 0.368,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.34,
+    "y": 0.511,
+    "w": 0.32,
+    "h": 0.114
    },
-   "path": "images/waipai_drawn.webp"
+   "path": "images/waipai_ed.webp"
   },
   {
    "id": "img_chungjeon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "Dalgial",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naedong_Anglican_Church_7.JPG",
+   "attribution": "Photo by Dalgial, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.372,
+    "y": 0.287,
+    "w": 0.257,
+    "h": 0.191
    },
-   "path": "images/chungjeon_drawn.webp"
+   "path": "images/chungjeon_ed.webp"
   },
   {
    "id": "img_eseukeolleiteo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Lesmilitaribulsse",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ROKA_1st_Infantry_Division_HQ_-_Warning_sign.jpg",
+   "attribution": "Photo by Lesmilitaribulsse, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.176,
-    "y": 0.391,
-    "w": 0.649,
-    "h": 0.161
+    "x": 0.248,
+    "y": 0.479,
+    "w": 0.466,
+    "h": 0.109
    },
-   "path": "images/eseukeolleiteo_drawn.webp"
+   "path": "images/eseukeolleiteo_ed.webp"
   },
   {
    "id": "img_gyedan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Lesmilitaribulsse",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ROKA_1st_Infantry_Division_HQ_-_Warning_sign.jpg",
+   "attribution": "Photo by Lesmilitaribulsse, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.363,
+    "y": 0.285,
+    "w": 0.273,
+    "h": 0.191
    },
-   "path": "images/gyedan_drawn.webp"
+   "path": "images/gyedan_ed.webp"
   },
   {
    "id": "img_selpeu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Bongsun",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EA%B0%9C%EA%B3%B5%EC%A7%8020200605.jpg",
+   "attribution": "Photo by Bongsun, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.364,
+    "y": 0.286,
+    "w": 0.273,
+    "h": 0.19
    },
-   "path": "images/selpeu_drawn.webp"
+   "path": "images/selpeu_ed.webp"
   },
   {
    "id": "img_hyeongeum_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "김지섭",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%BD%A9%EB%B0%AD%ED%98%84%EC%88%98%EB%A7%89.jpg",
+   "attribution": "Photo by 김지섭, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.366,
+    "y": 0.285,
+    "w": 0.269,
+    "h": 0.191
    },
-   "path": "images/hyeongeum_drawn.webp"
+   "path": "images/hyeongeum_ed.webp"
   },
   {
    "id": "img_yeyak_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "최광모",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20150331%EC%B5%9C%EA%B4%91%EB%AA%A8185.jpg",
+   "attribution": "Photo by 최광모, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.362,
+    "y": 0.441,
+    "w": 0.296,
+    "h": 0.21
    },
-   "path": "images/yeyak_drawn.webp"
+   "path": "images/yeyak_ed.webp"
   },
   {
    "id": "img_beureikeutaim_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Christian Bolz (크리스티안 볼츠)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gyeonguiseon_Forest_Trail_Park_and_Ttaeng-ttaeng_Street_in_Seoul_(near_Hongdae,_4).jpg",
+   "attribution": "Photo by Christian Bolz (크리스티안 볼츠), CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.176,
-    "y": 0.391,
-    "w": 0.649,
-    "h": 0.161
+    "x": 0.445,
+    "y": 0.344,
+    "w": 0.32,
+    "h": 0.075
    },
-   "path": "images/beureikeutaim_drawn.webp"
+   "path": "images/beureikeutaim_ed.webp"
   },
   {
    "id": "img_hyumu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Christian Bolz (크리스티안 볼츠)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gyeonguiseon_Forest_Trail_Park_and_Ttaeng-ttaeng_Street_in_Seoul_(near_Hongdae,_4).jpg",
+   "attribution": "Photo by Christian Bolz (크리스티안 볼츠), CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.366,
+    "y": 0.286,
+    "w": 0.267,
+    "h": 0.191
    },
-   "path": "images/hyumu_drawn.webp"
+   "path": "images/hyumu_ed.webp"
   },
   {
    "id": "img_seongdang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "슐라",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itaewon_history_park_01.jpg",
+   "attribution": "Photo by 슐라, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.363,
+    "y": 0.286,
+    "w": 0.274,
+    "h": 0.191
    },
-   "path": "images/seongdang_drawn.webp"
+   "path": "images/seongdang_ed.webp"
   },
   {
    "id": "img_ipguksimsa_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Route_4_Okcheon-ro_Road_Seojeong_Intersection_Sign_20240731.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.296,
-    "w": 0.411,
-    "h": 0.149
+    "x": 0.34,
+    "y": 0.325,
+    "w": 0.32,
+    "h": 0.111
    },
-   "path": "images/ipguksimsa_drawn.webp"
+   "path": "images/ipguksimsa_ed.webp"
   },
   {
    "id": "img_suhamul_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "Nesnad at English Wikipedia",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doorwarning-seoulsubway.jpg",
+   "attribution": "Photo by Nesnad at English Wikipedia, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.32,
-    "y": 0.319,
-    "w": 0.535,
-    "h": 0.12
+    "x": 0.198,
+    "y": 0.104,
+    "w": 0.606,
+    "h": 0.129
    },
-   "path": "images/suhamul_drawn.webp"
+   "path": "images/suhamul_ed.webp"
   },
   {
    "id": "img_arex_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Cheongbuk_IC_sign_20240729.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.326,
-    "y": 0.329,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.328,
+    "w": 0.321,
+    "h": 0.11
    },
-   "path": "images/arex_drawn.webp"
+   "path": "images/arex_ed.webp"
   },
   {
    "id": "img_jjajangmyeon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9693.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.298,
+    "y": 0.255,
+    "w": 0.383,
+    "h": 0.181
    },
-   "path": "images/jjajangmyeon_drawn.webp"
+   "path": "images/jjajangmyeon_ed.webp"
   },
   {
    "id": "img_tangsuyuk_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9694.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.306,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.364,
+    "y": 0.487,
+    "w": 0.32,
+    "h": 0.152
    },
-   "path": "images/tangsuyuk_drawn.webp"
+   "path": "images/tangsuyuk_ed.webp"
   },
   {
    "id": "img_incheonyeok_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Holiakim",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_the_seoul_grand_park_station.jpg",
+   "attribution": "Photo by Holiakim, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.256,
+    "y": 0.217,
+    "w": 0.32,
+    "h": 0.156
    },
-   "path": "images/incheonyeok_drawn.webp"
+   "path": "images/incheonyeok_ed.webp"
   },
   {
    "id": "img_myeonsejeom_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171222_things_places_in_south_korea_IMG_9684.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.34,
+    "y": 0.269,
+    "w": 0.32,
+    "h": 0.156
    },
-   "path": "images/myeonsejeom_drawn.webp"
+   "path": "images/myeonsejeom_ed.webp"
   },
   {
    "id": "img_hwajangpum_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-2.0",
+   "author": "Tarkowski from Poland",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:-seoul_(22217934581).jpg",
+   "attribution": "Photo by Tarkowski from Poland, CC-BY-SA-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.47,
+    "y": 0.03,
+    "w": 0.32,
+    "h": 0.149
    },
-   "path": "images/hwajangpum_drawn.webp"
+   "path": "images/hwajangpum_ed.webp"
   },
   {
    "id": "img_gilgeori_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kookmin_Bank_Sanbon_Intersection_Branch_20240722.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.154,
-    "y": 0.333,
-    "w": 0.693,
-    "h": 0.192
+    "x": 0.34,
+    "y": 0.27,
+    "w": 0.32,
+    "h": 0.085
    },
-   "path": "images/gilgeori_drawn.webp"
+   "path": "images/gilgeori_ed.webp"
   },
   {
    "id": "img_sungnyemun_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Bongsun",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EA%B0%9C%EA%B3%B5%EC%A7%8020200605.jpg",
+   "attribution": "Photo by Bongsun, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.34,
+    "y": 0.306,
+    "w": 0.32,
+    "h": 0.15
    },
-   "path": "images/sungnyemun_drawn.webp"
+   "path": "images/sungnyemun_ed.webp"
   },
   {
    "id": "img_galchijorim_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171122_things_places_in_south_korea_IMG_9680.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.247,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.384,
+    "y": 0.31,
+    "w": 0.394,
+    "h": 0.14
    },
-   "path": "images/galchijorim_drawn.webp"
+   "path": "images/galchijorim_ed.webp"
   },
   {
    "id": "img_domae_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171122_things_places_in_south_korea_IMG_9680.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.336,
-    "y": 0.309,
-    "w": 0.328,
-    "h": 0.222
+    "x": 0.279,
+    "y": 0.279,
+    "w": 0.277,
+    "h": 0.203
    },
-   "path": "images/domae_drawn.webp"
+   "path": "images/domae_ed.webp"
   },
   {
    "id": "img_hanbokdaeyeo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9693.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.16,
-    "y": 0.22,
-    "w": 0.681,
-    "h": 0.23
+    "x": 0.213,
+    "y": 0.255,
+    "w": 0.552,
+    "h": 0.181
    },
-   "path": "images/hanbokdaeyeo_drawn.webp"
+   "path": "images/hanbokdaeyeo_ed.webp"
   },
   {
    "id": "img_gyodaesik_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "Dalgial",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naedong_Anglican_Church_7.JPG",
+   "attribution": "Photo by Dalgial, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.253,
-    "y": 0.275,
-    "w": 0.544,
-    "h": 0.128
+    "x": 0.288,
+    "y": 0.591,
+    "w": 0.425,
+    "h": 0.095
    },
-   "path": "images/gyodaesik_drawn.webp"
+   "path": "images/gyodaesik_ed.webp"
   },
   {
    "id": "img_joyonghi_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "최광모",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20150331%EC%B5%9C%EA%B4%91%EB%AA%A8185.jpg",
+   "attribution": "Photo by 최광모, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.314,
-    "y": 0.412,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.292,
+    "y": 0.441,
+    "w": 0.436,
+    "h": 0.21
    },
-   "path": "images/joyonghi_drawn.webp"
+   "path": "images/joyonghi_ed.webp"
   },
   {
    "id": "img_hanokstay_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9694.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.253,
-    "y": 0.231,
-    "w": 0.545,
-    "h": 0.184
+    "x": 0.452,
+    "y": 0.602,
+    "w": 0.357,
+    "h": 0.118
    },
-   "path": "images/hanokstay_drawn.webp"
+   "path": "images/hanokstay_ed.webp"
   },
   {
    "id": "img_gongyepum_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "HaeYoon",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beautiful_Store.jpg",
+   "attribution": "Photo by HaeYoon, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.341,
+    "y": 0.204,
+    "w": 0.32,
+    "h": 0.15
    },
-   "path": "images/gongyepum_drawn.webp"
+   "path": "images/gongyepum_ed.webp"
   },
   {
    "id": "img_ssamzigil_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_sign,_Store_and_Busstop_in_Front_of_the_ROKA_306th_Replacement_Battalion.jpg",
+   "attribution": "Photo by Comiritaries, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.341,
+    "y": 0.12,
+    "w": 0.32,
+    "h": 0.151
    },
-   "path": "images/ssamzigil_drawn.webp"
+   "path": "images/ssamzigil_ed.webp"
   },
   {
    "id": "img_huwon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "슐라",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itaewon_history_park_02.jpg",
+   "attribution": "Photo by 슐라, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.389,
-    "y": 0.231,
-    "w": 0.271,
-    "h": 0.184
+    "x": 0.368,
+    "y": 0.523,
+    "w": 0.264,
+    "h": 0.191
    },
-   "path": "images/huwon_drawn.webp"
+   "path": "images/huwon_ed.webp"
   },
   {
    "id": "img_gwallamsigan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "김지섭",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%BD%A9%EB%B0%AD%ED%98%84%EC%88%98%EB%A7%89.jpg",
+   "attribution": "Photo by 김지섭, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.24,
-    "y": 0.412,
-    "w": 0.52,
-    "h": 0.176
+    "x": 0.274,
+    "y": 0.261,
+    "w": 0.462,
+    "h": 0.148
    },
-   "path": "images/gwallamsigan_drawn.webp"
+   "path": "images/gwallamsigan_ed.webp"
   },
   {
    "id": "img_haeseol_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-2.0",
+   "author": "oatsy40",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Take_Care._Floor_Slippery_in_Korean_(15410333237).jpg",
+   "attribution": "Photo by oatsy40, CC-BY-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.389,
-    "y": 0.231,
-    "w": 0.271,
-    "h": 0.184
+    "x": 0.301,
+    "y": 0.109,
+    "w": 0.261,
+    "h": 0.19
    },
-   "path": "images/haeseol_drawn.webp"
+   "path": "images/haeseol_ed.webp"
   },
   {
    "id": "img_bindaetteok_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-3.0",
+   "author": "米田賢一",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%8B%91%E6%B4%9E%E3%82%AB%E3%83%AB%E3%83%94_-_panoramio.jpg",
+   "attribution": "Photo by 米田賢一, CC-BY-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.265,
-    "y": 0.309,
-    "w": 0.47,
-    "h": 0.222
+    "x": 0.341,
+    "y": 0.304,
+    "w": 0.32,
+    "h": 0.155
    },
-   "path": "images/bindaetteok_drawn.webp"
+   "path": "images/bindaetteok_ed.webp"
   },
   {
    "id": "img_yukhoe_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171222_things_places_in_south_korea_IMG_9684.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.364,
-    "y": 0.231,
-    "w": 0.271,
-    "h": 0.184
+    "x": 0.371,
+    "y": 0.286,
+    "w": 0.258,
+    "h": 0.19
    },
-   "path": "images/yukhoe_drawn.webp"
+   "path": "images/yukhoe_ed.webp"
   },
   {
    "id": "img_mayakgimbap_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165044_things_places_in_south_korea_IMG_9623.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.194,
-    "y": 0.309,
-    "w": 0.612,
-    "h": 0.222
+    "x": 0.341,
+    "y": 0.327,
+    "w": 0.32,
+    "h": 0.11
    },
-   "path": "images/mayakgimbap_drawn.webp"
+   "path": "images/mayakgimbap_ed.webp"
   },
   {
    "id": "img_ddpchulgu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-4.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maju_Bridge_Sign_20240720.jpg",
+   "attribution": "Photo by LandAndTree, CC-BY-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.448,
-    "y": 0.329,
-    "w": 0.241,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.303,
+    "w": 0.32,
+    "h": 0.159
    },
-   "path": "images/ddpchulgu_drawn.webp"
+   "path": "images/ddpchulgu_ed.webp"
   },
   {
    "id": "img_yasijang_1",
@@ -2342,1638 +2342,1638 @@
   },
   {
    "id": "img_pittingrum_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gunpo_Credit_Union_Sanbon_Station_Branch_20240722_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.341,
+    "y": 0.309,
+    "w": 0.32,
+    "h": 0.149
    },
-   "path": "images/pittingrum_drawn.webp"
+   "path": "images/pittingrum_ed.webp"
   },
   {
    "id": "img_hanokkape_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "HaeYoon",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beautiful_Store.jpg",
+   "attribution": "Photo by HaeYoon, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.16,
-    "y": 0.22,
-    "w": 0.681,
-    "h": 0.23
+    "x": 0.341,
+    "y": 0.142,
+    "w": 0.32,
+    "h": 0.105
    },
-   "path": "images/hanokkape_drawn.webp"
+   "path": "images/hanokkape_ed.webp"
   },
   {
    "id": "img_weiting_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-2.0",
+   "author": "oatsy40",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Take_Care._Floor_Slippery_in_Korean_(15410333237).jpg",
+   "attribution": "Photo by oatsy40, CC-BY-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.314,
-    "y": 0.412,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.27,
+    "y": 0.125,
+    "w": 0.32,
+    "h": 0.153
    },
-   "path": "images/weiting_drawn.webp"
+   "path": "images/weiting_ed.webp"
   },
   {
    "id": "img_keibeulka_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "Nesnad at English Wikipedia",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doorwarning-seoulsubway.jpg",
+   "attribution": "Photo by Nesnad at English Wikipedia, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.315,
+    "y": 0.104,
+    "w": 0.372,
+    "h": 0.129
    },
-   "path": "images/keibeulka_drawn.webp"
+   "path": "images/keibeulka_ed.webp"
   },
   {
    "id": "img_jamulsoe_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kookmin_Bank_Sanbon_Intersection_Branch_20240722.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.314,
-    "y": 0.412,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.307,
+    "w": 0.32,
+    "h": 0.151
    },
-   "path": "images/jamulsoe_drawn.webp"
+   "path": "images/jamulsoe_ed.webp"
   },
   {
    "id": "img_sunhwanbeoseu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Monotaxism",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heatwave_Shelter_Sign_in_Sungmun-gil_in_South_Korea.jpg",
+   "attribution": "Photo by Monotaxism, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.326,
-    "y": 0.329,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.325,
+    "w": 0.32,
+    "h": 0.112
    },
-   "path": "images/sunhwanbeoseu_drawn.webp"
+   "path": "images/sunhwanbeoseu_ed.webp"
   },
   {
    "id": "img_hallal_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-2.0",
+   "author": "Tarkowski from Poland",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:-seoul_(22217934581).jpg",
+   "attribution": "Photo by Tarkowski from Poland, CC-BY-SA-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.22,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.391,
+    "y": 0.038,
+    "w": 0.271,
+    "h": 0.191
    },
-   "path": "images/hallal_drawn.webp"
+   "path": "images/hallal_ed.webp"
   },
   {
    "id": "img_rupeutap_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "lumoplank",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hongdae,_Seoul-_Part_II_-_Hongdae2237.jpg",
+   "attribution": "Photo by lumoplank, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.342,
+    "y": 0.308,
+    "w": 0.32,
+    "h": 0.148
    },
-   "path": "images/rupeutap_drawn.webp"
+   "path": "images/rupeutap_ed.webp"
   },
   {
    "id": "img_beureonchi_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_164454_things_places_in_south_korea_IMG_9607.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.306,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.355,
+    "y": 0.206,
+    "w": 0.32,
+    "h": 0.154
    },
-   "path": "images/beureonchi_drawn.webp"
+   "path": "images/beureonchi_ed.webp"
   },
   {
    "id": "img_beoseuking_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ansan_Park_(beind_the_city_hall)_012.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.314,
-    "y": 0.412,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.303,
+    "w": 0.32,
+    "h": 0.155
    },
-   "path": "images/beoseuking_drawn.webp"
+   "path": "images/beoseuking_ed.webp"
   },
   {
    "id": "img_hongdaeyeok_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ROK_Army_7th_Infantry_Division_HQ_-_Entrance_sign.jpg",
+   "attribution": "Photo by Comiritaries, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.27,
-    "y": 0.329,
-    "w": 0.598,
-    "h": 0.176
+    "x": 0.164,
+    "y": 0.242,
+    "w": 0.66,
+    "h": 0.232
    },
-   "path": "images/hongdaeyeok_drawn.webp"
+   "path": "images/hongdaeyeok_ed.webp"
   },
   {
    "id": "img_supgil_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "슐라",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itaewon_history_park_01.jpg",
+   "attribution": "Photo by 슐라, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.239,
-    "y": 0.243,
-    "w": 0.572,
-    "h": 0.169
+    "x": 0.275,
+    "y": 0.42,
+    "w": 0.32,
+    "h": 0.09
    },
-   "path": "images/supgil_drawn.webp"
+   "path": "images/supgil_ed.webp"
   },
   {
    "id": "img_sopumsyap_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165316_things_places_in_south_korea_IMG_9630.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
+    "x": 0.199,
+    "y": 0.266,
+    "w": 0.498,
     "h": 0.23
    },
-   "path": "images/sopumsyap_drawn.webp"
+   "path": "images/sopumsyap_ed.webp"
   },
   {
    "id": "img_ballyeogyeon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "슐라",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itaewon_history_park_02.jpg",
+   "attribution": "Photo by 슐라, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.24,
-    "y": 0.437,
-    "w": 0.52,
-    "h": 0.144
+    "x": 0.286,
+    "y": 0.746,
+    "w": 0.384,
+    "h": 0.101
    },
-   "path": "images/ballyeogyeon_drawn.webp"
+   "path": "images/ballyeogyeon_ed.webp"
   },
   {
    "id": "img_chikin_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "HaeYoon",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beautiful_Store.jpg",
+   "attribution": "Photo by HaeYoon, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.22,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.371,
+    "y": 0.26,
+    "w": 0.259,
+    "h": 0.191
    },
-   "path": "images/chikin_drawn.webp"
+   "path": "images/chikin_ed.webp"
   },
   {
    "id": "img_ttareungi_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Interchange_of_Exit_to_Songsan_and_Mado_Sign_20240729_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.303,
+    "w": 0.32,
+    "h": 0.155
    },
-   "path": "images/ttareungi_drawn.webp"
+   "path": "images/ttareungi_ed.webp"
   },
   {
    "id": "img_papeop_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-3.0",
+   "author": "米田賢一",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%8B%91%E6%B4%9E%E3%82%AB%E3%83%AB%E3%83%94_-_panoramio.jpg",
+   "attribution": "Photo by 米田賢一, CC-BY-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.11,
-    "y": 0.22,
-    "w": 0.78,
-    "h": 0.23
+    "x": 0.281,
+    "y": 0.344,
+    "w": 0.368,
+    "h": 0.103
    },
-   "path": "images/papeop_drawn.webp"
+   "path": "images/papeop_ed.webp"
   },
   {
    "id": "img_sujehwa_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171122_things_places_in_south_korea_IMG_9680.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.384,
+    "y": 0.289,
+    "w": 0.394,
+    "h": 0.183
    },
-   "path": "images/sujehwa_drawn.webp"
+   "path": "images/sujehwa_ed.webp"
   },
   {
    "id": "img_kapegeori_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165504_things_places_in_south_korea_IMG_9634.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.348,
+    "y": 0.18,
+    "w": 0.423,
+    "h": 0.151
    },
-   "path": "images/kapegeori_drawn.webp"
+   "path": "images/kapegeori_ed.webp"
   },
   {
    "id": "img_doseogwan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jirisan_(summer_2013)_03.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.314,
-    "y": 0.412,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.209,
+    "y": 0.286,
+    "w": 0.406,
+    "h": 0.189
    },
-   "path": "images/doseogwan_drawn.webp"
+   "path": "images/doseogwan_ed.webp"
   },
   {
    "id": "img_koekseu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Mado_JC_Sign_20240729.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.306,
+    "w": 0.32,
+    "h": 0.151
    },
-   "path": "images/koekseu_drawn.webp"
+   "path": "images/koekseu_ed.webp"
   },
   {
    "id": "img_iyonggwon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "Dalgial",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naedong_Anglican_Church_7.JPG",
+   "attribution": "Photo by Dalgial, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.34,
+    "y": 0.335,
+    "w": 0.32,
+    "h": 0.154
    },
-   "path": "images/iyonggwon_drawn.webp"
+   "path": "images/iyonggwon_ed.webp"
   },
   {
    "id": "img_daegisigan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Lesmilitaribulsse",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ROKA_1st_Infantry_Division_HQ_-_Warning_sign.jpg",
+   "attribution": "Photo by Lesmilitaribulsse, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.412,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.346,
+    "y": 0.467,
+    "w": 0.32,
+    "h": 0.112
    },
-   "path": "images/daegisigan_drawn.webp"
+   "path": "images/daegisigan_ed.webp"
   },
   {
    "id": "img_kijehan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Christian Bolz (크리스티안 볼츠)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gyeonguiseon_Forest_Trail_Park_and_Ttaeng-ttaeng_Street_in_Seoul_(near_Hongdae,_4).jpg",
+   "attribution": "Photo by Christian Bolz (크리스티안 볼츠), CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.295,
-    "y": 0.412,
-    "w": 0.409,
-    "h": 0.176
+    "x": 0.34,
+    "y": 0.315,
+    "w": 0.32,
+    "h": 0.136
    },
-   "path": "images/kijehan_drawn.webp"
+   "path": "images/kijehan_ed.webp"
   },
   {
    "id": "img_seokchonhosu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "슐라",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itaewon_history_park_02.jpg",
+   "attribution": "Photo by 슐라, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.341,
+    "y": 0.721,
+    "w": 0.32,
+    "h": 0.111
    },
-   "path": "images/seokchonhosu_drawn.webp"
+   "path": "images/seokchonhosu_ed.webp"
   },
   {
    "id": "img_jamsilyeok_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "Nesnad at English Wikipedia",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doorwarning-seoulsubway.jpg",
+   "attribution": "Photo by Nesnad at English Wikipedia, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.368,
+    "y": 0.155,
+    "w": 0.266,
+    "h": 0.191
    },
-   "path": "images/jamsilyeok_drawn.webp"
+   "path": "images/jamsilyeok_ed.webp"
   },
   {
    "id": "img_haenggung_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jirisan_(summer_2013)_03.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.141,
+    "y": 0.286,
+    "w": 0.54,
+    "h": 0.189
    },
-   "path": "images/haenggung_drawn.webp"
+   "path": "images/haenggung_ed.webp"
   },
   {
    "id": "img_seonggwakgil_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Lesmilitaribulsse",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ROKA_1st_Infantry_Division_HQ_-_Warning_sign.jpg",
+   "attribution": "Photo by Lesmilitaribulsse, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.341,
+    "y": 0.305,
+    "w": 0.32,
+    "h": 0.152
    },
-   "path": "images/seonggwakgil_drawn.webp"
+   "path": "images/seonggwakgil_ed.webp"
   },
   {
    "id": "img_wanggalbi_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "lumoplank",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hongdae,_Seoul-_Part_II_-_Hongdae2237.jpg",
+   "attribution": "Photo by lumoplank, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.129,
-    "y": 0.239,
-    "w": 0.742,
-    "h": 0.206
+    "x": 0.341,
+    "y": 0.339,
+    "w": 0.32,
+    "h": 0.085
    },
-   "path": "images/wanggalbi_drawn.webp"
+   "path": "images/wanggalbi_ed.webp"
   },
   {
    "id": "img_pandawoldeu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "김지섭",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%BD%A9%EB%B0%AD%ED%98%84%EC%88%98%EB%A7%89.jpg",
+   "attribution": "Photo by 김지섭, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.281,
+    "y": 0.261,
+    "w": 0.424,
+    "h": 0.148
    },
-   "path": "images/pandawoldeu_drawn.webp"
+   "path": "images/pandawoldeu_ed.webp"
   },
   {
    "id": "img_syeoteul_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-4.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maju_Bridge_Sign_20240720.jpg",
+   "attribution": "Photo by LandAndTree, CC-BY-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.326,
-    "y": 0.329,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.34,
+    "y": 0.326,
+    "w": 0.32,
+    "h": 0.112
    },
-   "path": "images/syeoteul_drawn.webp"
+   "path": "images/syeoteul_ed.webp"
   },
   {
    "id": "img_pereideu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "슐라",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itaewon_history_park_01.jpg",
+   "attribution": "Photo by 슐라, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.412,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.288,
+    "y": 0.393,
+    "w": 0.32,
+    "h": 0.112
    },
-   "path": "images/pereideu_drawn.webp"
+   "path": "images/pereideu_ed.webp"
   },
   {
    "id": "img_churiptongje_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ansan_Park_(beind_the_city_hall)_012.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.412,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.34,
+    "y": 0.324,
+    "w": 0.32,
+    "h": 0.114
    },
-   "path": "images/churiptongje_drawn.webp"
+   "path": "images/churiptongje_ed.webp"
   },
   {
    "id": "img_imjingak_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ROK_Army_7th_Infantry_Division_HQ_-_Entrance_sign.jpg",
+   "attribution": "Photo by Comiritaries, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.258,
+    "y": 0.242,
+    "w": 0.491,
+    "h": 0.232
    },
-   "path": "images/imjingak_drawn.webp"
+   "path": "images/imjingak_ed.webp"
   },
   {
    "id": "img_seonchakjang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Route_4_Okcheon-ro_Road_Seojeong_Intersection_Sign_20240731.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.307,
+    "w": 0.32,
+    "h": 0.147
    },
-   "path": "images/seonchakjang_drawn.webp"
+   "path": "images/seonchakjang_ed.webp"
   },
   {
    "id": "img_jipwaieo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanyang_University_-_ERICA_campus_in_Ansan_(spring_2013)_2_01.jpg",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.364,
+    "y": 0.249,
+    "w": 0.419,
+    "h": 0.149
    },
-   "path": "images/jipwaieo_drawn.webp"
+   "path": "images/jipwaieo_ed.webp"
   },
   {
    "id": "img_dakgalbi_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165044_things_places_in_south_korea_IMG_9623.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.341,
+    "y": 0.304,
+    "w": 0.32,
+    "h": 0.156
    },
-   "path": "images/dakgalbi_drawn.webp"
+   "path": "images/dakgalbi_ed.webp"
   },
   {
    "id": "img_deungsanno_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "김지섭",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%BD%A9%EB%B0%AD%ED%98%84%EC%88%98%EB%A7%89.jpg",
+   "attribution": "Photo by 김지섭, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.338,
+    "y": 0.264,
+    "w": 0.32,
+    "h": 0.15
    },
-   "path": "images/deungsanno_drawn.webp"
+   "path": "images/deungsanno_ed.webp"
   },
   {
    "id": "img_tambangannaeso_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanyang_University_-_ERICA_campus_in_Ansan_(spring_2013)_2_01.jpg",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.239,
-    "y": 0.243,
-    "w": 0.572,
-    "h": 0.169
+    "x": 0.34,
+    "y": 0.261,
+    "w": 0.444,
+    "h": 0.124
    },
-   "path": "images/tambangannaeso_drawn.webp"
+   "path": "images/tambangannaeso_ed.webp"
   },
   {
    "id": "img_dakgangjeong_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165504_things_places_in_south_korea_IMG_9634.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.265,
-    "y": 0.309,
-    "w": 0.47,
-    "h": 0.222
+    "x": 0.383,
+    "y": 0.187,
+    "w": 0.32,
+    "h": 0.157
    },
-   "path": "images/dakgangjeong_drawn.webp"
+   "path": "images/dakgangjeong_ed.webp"
   },
   {
    "id": "img_keopigeori_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9693.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.234,
+    "y": 0.255,
+    "w": 0.51,
+    "h": 0.181
    },
-   "path": "images/keopigeori_drawn.webp"
+   "path": "images/keopigeori_ed.webp"
   },
   {
    "id": "img_haesuyokjang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Bongsun",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EA%B0%9C%EA%B3%B5%EC%A7%8020200605.jpg",
+   "attribution": "Photo by Bongsun, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.405,
+    "y": 0.322,
+    "w": 0.336,
+    "h": 0.117
    },
-   "path": "images/haesuyokjang_drawn.webp"
+   "path": "images/haesuyokjang_ed.webp"
   },
   {
    "id": "img_sundubu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170638_things_places_in_south_korea_IMG_9667.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.11,
-    "y": 0.22,
-    "w": 0.78,
-    "h": 0.23
+    "x": 0.27,
+    "y": 0.337,
+    "w": 0.32,
+    "h": 0.089
    },
-   "path": "images/sundubu_drawn.webp"
+   "path": "images/sundubu_ed.webp"
   },
   {
    "id": "img_hahoetal_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Christian Bolz (크리스티안 볼츠)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gyeonguiseon_Forest_Trail_Park_and_Ttaeng-ttaeng_Street_in_Seoul_(near_Hongdae,_4).jpg",
+   "attribution": "Photo by Christian Bolz (크리스티안 볼츠), CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.342,
+    "y": 0.306,
+    "w": 0.32,
+    "h": 0.15
    },
-   "path": "images/hahoetal_drawn.webp"
+   "path": "images/hahoetal_ed.webp"
   },
   {
    "id": "img_jjimdak_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9694.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.184,
-    "y": 0.22,
-    "w": 0.633,
-    "h": 0.23
+    "x": 0.463,
+    "y": 0.602,
+    "w": 0.334,
+    "h": 0.118
    },
-   "path": "images/jjimdak_drawn.webp"
+   "path": "images/jjimdak_ed.webp"
   },
   {
    "id": "img_minbak_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-3.0",
+   "author": "米田賢一",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%8B%91%E6%B4%9E%E3%82%AB%E3%83%AB%E3%83%94_-_panoramio.jpg",
+   "attribution": "Photo by 米田賢一, CC-BY-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.37,
-    "y": 0.412,
-    "w": 0.26,
-    "h": 0.176
+    "x": 0.368,
+    "y": 0.287,
+    "w": 0.266,
+    "h": 0.191
    },
-   "path": "images/minbak_drawn.webp"
+   "path": "images/minbak_ed.webp"
   },
   {
    "id": "img_bibimbap_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170636_things_places_in_south_korea_IMG_9666.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.37,
+    "y": 0.19,
+    "w": 0.351,
+    "h": 0.166
    },
-   "path": "images/bibimbap_drawn.webp"
+   "path": "images/bibimbap_ed.webp"
   },
   {
    "id": "img_gyeonggijeon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "슐라",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itaewon_history_park_01.jpg",
+   "attribution": "Photo by 슐라, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.341,
+    "y": 0.305,
+    "w": 0.32,
+    "h": 0.153
    },
-   "path": "images/gyeonggijeon_drawn.webp"
+   "path": "images/gyeonggijeon_ed.webp"
   },
   {
    "id": "img_kongnamulgukbap_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171222_things_places_in_south_korea_IMG_9684.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.188,
-    "y": 0.231,
-    "w": 0.624,
-    "h": 0.184
+    "x": 0.279,
+    "y": 0.261,
+    "w": 0.458,
+    "h": 0.127
    },
-   "path": "images/kongnamulgukbap_drawn.webp"
+   "path": "images/kongnamulgukbap_ed.webp"
   },
   {
    "id": "img_iljumun_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "슐라",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itaewon_history_park_02.jpg",
+   "attribution": "Photo by 슐라, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.341,
+    "y": 0.621,
+    "w": 0.32,
+    "h": 0.151
    },
-   "path": "images/iljumun_drawn.webp"
+   "path": "images/iljumun_ed.webp"
   },
   {
    "id": "img_dabotap_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanyang_University_-_ERICA_campus_in_Ansan_(spring_2013)_2_01.jpg",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.409,
+    "y": 0.252,
+    "w": 0.32,
+    "h": 0.151
    },
-   "path": "images/dabotap_drawn.webp"
+   "path": "images/dabotap_ed.webp"
   },
   {
    "id": "img_tempeulseutei_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170636_things_places_in_south_korea_IMG_9666.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.239,
-    "y": 0.243,
-    "w": 0.572,
-    "h": 0.169
+    "x": 0.32,
+    "y": 0.208,
+    "w": 0.452,
+    "h": 0.129
    },
-   "path": "images/tempeulseutei_drawn.webp"
+   "path": "images/tempeulseutei_ed.webp"
   },
   {
    "id": "img_hwangnidangil_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "최광모",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20150331%EC%B5%9C%EA%B4%91%EB%AA%A8185.jpg",
+   "attribution": "Photo by 최광모, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.239,
+    "y": 0.453,
+    "w": 0.522,
+    "h": 0.185
    },
-   "path": "images/hwangnidangil_drawn.webp"
+   "path": "images/hwangnidangil_ed.webp"
   },
   {
    "id": "img_gyeongjuppang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170638_things_places_in_south_korea_IMG_9667.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.34,
+    "y": 0.307,
+    "w": 0.32,
+    "h": 0.148
    },
-   "path": "images/gyeongjuppang_drawn.webp"
+   "path": "images/gyeongjuppang_ed.webp"
   },
   {
    "id": "img_daereungwon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Bongsun",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EA%B0%9C%EA%B3%B5%EC%A7%8020200605.jpg",
+   "attribution": "Photo by Bongsun, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.341,
+    "y": 0.304,
+    "w": 0.32,
+    "h": 0.154
    },
-   "path": "images/daereungwon_drawn.webp"
+   "path": "images/daereungwon_ed.webp"
   },
   {
    "id": "img_parasol_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-2.0",
+   "author": "Tarkowski from Poland",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:-seoul_(22217934581).jpg",
+   "attribution": "Photo by Tarkowski from Poland, CC-BY-SA-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.154,
-    "y": 0.333,
-    "w": 0.693,
-    "h": 0.192
+    "x": 0.379,
+    "y": 0.028,
+    "w": 0.536,
+    "h": 0.142
    },
-   "path": "images/parasol_drawn.webp"
+   "path": "images/parasol_ed.webp"
   },
   {
    "id": "img_haeundaeyeok_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Mado_JC_Sign_20240729.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.326,
-    "y": 0.329,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.258,
+    "y": 0.325,
+    "w": 0.32,
+    "h": 0.114
    },
-   "path": "images/haeundaeyeok_drawn.webp"
+   "path": "images/haeundaeyeok_ed.webp"
   },
   {
    "id": "img_seukaikaepsul_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Mado_JC_Sign_20240729.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.239,
-    "y": 0.243,
-    "w": 0.572,
-    "h": 0.169
+    "x": 0.469,
+    "y": 0.337,
+    "w": 0.32,
+    "h": 0.089
    },
-   "path": "images/seukaikaepsul_drawn.webp"
+   "path": "images/seukaikaepsul_ed.webp"
   },
   {
    "id": "img_gwangandaegyo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_sign,_Store_and_Busstop_in_Front_of_the_ROKA_306th_Replacement_Battalion.jpg",
+   "attribution": "Photo by Comiritaries, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.341,
+    "y": 0.14,
+    "w": 0.32,
+    "h": 0.111
    },
-   "path": "images/gwangandaegyo_drawn.webp"
+   "path": "images/gwangandaegyo_ed.webp"
   },
   {
    "id": "img_deuronsyo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "최광모",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20150331%EC%B5%9C%EA%B4%91%EB%AA%A8185.jpg",
+   "attribution": "Photo by 최광모, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.314,
-    "y": 0.412,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.274,
+    "y": 0.441,
+    "w": 0.474,
+    "h": 0.21
    },
-   "path": "images/deuronsyo_drawn.webp"
+   "path": "images/deuronsyo_ed.webp"
   },
   {
    "id": "img_hoetjip_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Seefooddiet",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naeho_Naengmyeon_01.jpg",
+   "attribution": "Photo by Seefooddiet, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.22,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.373,
+    "y": 0.286,
+    "w": 0.254,
+    "h": 0.191
    },
-   "path": "images/hoetjip_drawn.webp"
+   "path": "images/hoetjip_ed.webp"
   },
   {
    "id": "img_dwaejigukbap_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-2.0",
+   "author": "Tarkowski from Poland",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:-seoul_(22217934581).jpg",
+   "attribution": "Photo by Tarkowski from Poland, CC-BY-SA-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.184,
-    "y": 0.22,
-    "w": 0.633,
-    "h": 0.23
+    "x": 0.442,
+    "y": 0.028,
+    "w": 0.411,
+    "h": 0.142
    },
-   "path": "images/dwaejigukbap_drawn.webp"
+   "path": "images/dwaejigukbap_ed.webp"
   },
   {
    "id": "img_jihasangga_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "HaeYoon",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beautiful_Store.jpg",
+   "attribution": "Photo by HaeYoon, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.326,
-    "y": 0.329,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.151,
+    "w": 0.32,
+    "h": 0.111
    },
-   "path": "images/jihasangga_drawn.webp"
+   "path": "images/jihasangga_ed.webp"
   },
   {
    "id": "img_seomyeonyeok_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Monotaxism",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heatwave_Shelter_Sign_in_Sungmun-gil_in_South_Korea.jpg",
+   "attribution": "Photo by Monotaxism, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.369,
+    "y": 0.287,
+    "w": 0.263,
+    "h": 0.191
    },
-   "path": "images/seomyeonyeok_drawn.webp"
+   "path": "images/seomyeonyeok_ed.webp"
   },
   {
    "id": "img_eorinwangja_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-2.0",
+   "author": "oatsy40",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Take_Care._Floor_Slippery_in_Korean_(15410333237).jpg",
+   "attribution": "Photo by oatsy40, CC-BY-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.27,
+    "y": 0.145,
+    "w": 0.32,
+    "h": 0.111
    },
-   "path": "images/eorinwangja_drawn.webp"
+   "path": "images/eorinwangja_ed.webp"
   },
   {
    "id": "img_seutaempeu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jirisan_(summer_2013)_03.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.253,
-    "y": 0.257,
-    "w": 0.544,
-    "h": 0.151
+    "x": 0.102,
+    "y": 0.298,
+    "w": 0.62,
+    "h": 0.165
    },
-   "path": "images/seutaempeu_drawn.webp"
+   "path": "images/seutaempeu_ed.webp"
   },
   {
    "id": "img_maeulbeoseu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Interchange_of_Exit_to_Songsan_and_Mado_Sign_20240729_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.326,
-    "y": 0.329,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.34,
+    "y": 0.455,
+    "w": 0.32,
+    "h": 0.113
    },
-   "path": "images/maeulbeoseu_drawn.webp"
+   "path": "images/maeulbeoseu_ed.webp"
   },
   {
    "id": "img_hwareo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gunpo_Credit_Union_Sanbon_Station_Branch_20240722_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.336,
-    "y": 0.309,
-    "w": 0.328,
-    "h": 0.222
+    "x": 0.37,
+    "y": 0.286,
+    "w": 0.259,
+    "h": 0.191
    },
-   "path": "images/hwareo_drawn.webp"
+   "path": "images/hwareo_ed.webp"
   },
   {
    "id": "img_chojangjip_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9693.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.298,
+    "y": 0.255,
+    "w": 0.38,
+    "h": 0.181
    },
-   "path": "images/chojangjip_drawn.webp"
+   "path": "images/chojangjip_ed.webp"
   },
   {
    "id": "img_nampodong_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Cheongbuk_IC_sign_20240729.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.306,
+    "w": 0.32,
+    "h": 0.152
    },
-   "path": "images/nampodong_drawn.webp"
+   "path": "images/nampodong_ed.webp"
   },
   {
    "id": "img_baekpalgyedan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Bongsun",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EA%B0%9C%EA%B3%B5%EC%A7%8020200605.jpg",
+   "attribution": "Photo by Bongsun, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.281,
-    "y": 0.231,
-    "w": 0.487,
-    "h": 0.184
+    "x": 0.262,
+    "y": 0.322,
+    "w": 0.326,
+    "h": 0.117
    },
-   "path": "images/baekpalgyedan_drawn.webp"
+   "path": "images/baekpalgyedan_ed.webp"
   },
   {
    "id": "img_sowon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ansan_Park_(beind_the_city_hall)_012.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.37,
-    "y": 0.412,
-    "w": 0.26,
-    "h": 0.176
+    "x": 0.366,
+    "y": 0.286,
+    "w": 0.269,
+    "h": 0.191
    },
-   "path": "images/sowon_drawn.webp"
+   "path": "images/sowon_ed.webp"
   },
   {
    "id": "img_jeongnyujang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ROK_Army_7th_Infantry_Division_HQ_-_Entrance_sign.jpg",
+   "attribution": "Photo by Comiritaries, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.278,
-    "y": 0.34,
-    "w": 0.581,
-    "h": 0.161
+    "x": 0.113,
+    "y": 0.255,
+    "w": 0.782,
+    "h": 0.205
    },
-   "path": "images/jeongnyujang_drawn.webp"
+   "path": "images/jeongnyujang_ed.webp"
   },
   {
    "id": "img_nangmanpocha_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Seefooddiet",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naeho_Naengmyeon_01.jpg",
+   "attribution": "Photo by Seefooddiet, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.194,
-    "y": 0.309,
-    "w": 0.612,
-    "h": 0.222
+    "x": 0.309,
+    "y": 0.434,
+    "w": 0.4,
+    "h": 0.14
    },
-   "path": "images/nangmanpocha_drawn.webp"
+   "path": "images/nangmanpocha_ed.webp"
   },
   {
    "id": "img_haesangkeibeulka_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-4.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maju_Bridge_Sign_20240720.jpg",
+   "attribution": "Photo by LandAndTree, CC-BY-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.242,
-    "y": 0.265,
-    "w": 0.566,
-    "h": 0.14
+    "x": 0.27,
+    "y": 0.377,
+    "w": 0.334,
+    "h": 0.077
    },
-   "path": "images/haesangkeibeulka_drawn.webp"
+   "path": "images/haesangkeibeulka_ed.webp"
   },
   {
    "id": "img_gatkimchi_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165504_things_places_in_south_korea_IMG_9634.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.129,
-    "y": 0.239,
-    "w": 0.742,
-    "h": 0.206
+    "x": 0.279,
+    "y": 0.18,
+    "w": 0.562,
+    "h": 0.151
    },
-   "path": "images/gatkimchi_drawn.webp"
+   "path": "images/gatkimchi_ed.webp"
   },
   {
    "id": "img_ilchul_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_sign,_Store_and_Busstop_in_Front_of_the_ROKA_306th_Replacement_Battalion.jpg",
+   "attribution": "Photo by Comiritaries, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.389,
-    "y": 0.231,
-    "w": 0.271,
-    "h": 0.184
+    "x": 0.369,
+    "y": 0.139,
+    "w": 0.263,
+    "h": 0.191
    },
-   "path": "images/ilchul_drawn.webp"
+   "path": "images/ilchul_ed.webp"
   },
   {
    "id": "img_haenyeo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanyang_University_-_ERICA_campus_in_Ansan_(spring_2013)_2_01.jpg",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.389,
-    "y": 0.231,
-    "w": 0.271,
-    "h": 0.184
+    "x": 0.371,
+    "y": 0.285,
+    "w": 0.259,
+    "h": 0.191
    },
-   "path": "images/haenyeo_drawn.webp"
+   "path": "images/haenyeo_ed.webp"
   },
   {
    "id": "img_tambangno_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_sign,_Store_and_Busstop_in_Front_of_the_ROKA_306th_Replacement_Battalion.jpg",
+   "attribution": "Photo by Comiritaries, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.341,
+    "y": 0.12,
+    "w": 0.32,
+    "h": 0.151
    },
-   "path": "images/tambangno_drawn.webp"
+   "path": "images/tambangno_ed.webp"
   },
   {
    "id": "img_ttangkong_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gunpo_Credit_Union_Sanbon_Station_Branch_20240722_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.116,
-    "y": 0.271,
-    "w": 0.767,
-    "h": 0.164
+    "x": 0.22,
+    "y": 0.342,
+    "w": 0.32,
+    "h": 0.064
    },
-   "path": "images/ttangkong_drawn.webp"
+   "path": "images/ttangkong_ed.webp"
   },
   {
    "id": "img_jeongijajeongeo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Interchange_of_Exit_to_Songsan_and_Mado_Sign_20240729_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.136,
-    "y": 0.315,
-    "w": 0.728,
-    "h": 0.215
+    "x": 0.342,
+    "y": 0.49,
+    "w": 0.373,
+    "h": 0.105
    },
-   "path": "images/jeongijajeongeo_drawn.webp"
+   "path": "images/jeongijajeongeo_ed.webp"
   },
   {
    "id": "img_dohangseon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "Nesnad at English Wikipedia",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doorwarning-seoulsubway.jpg",
+   "attribution": "Photo by Nesnad at English Wikipedia, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.34,
+    "y": 0.124,
+    "w": 0.32,
+    "h": 0.152
    },
-   "path": "images/dohangseon_drawn.webp"
+   "path": "images/dohangseon_ed.webp"
   },
   {
    "id": "img_seongpanak_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Monotaxism",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heatwave_Shelter_Sign_in_Sungmun-gil_in_South_Korea.jpg",
+   "attribution": "Photo by Monotaxism, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.307,
+    "w": 0.32,
+    "h": 0.148
    },
-   "path": "images/seongpanak_drawn.webp"
+   "path": "images/seongpanak_ed.webp"
   },
   {
    "id": "img_tambangyeyak_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "최광모",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20150331%EC%B5%9C%EA%B4%91%EB%AA%A8185.jpg",
+   "attribution": "Photo by 최광모, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.24,
-    "y": 0.412,
-    "w": 0.52,
-    "h": 0.176
+    "x": 0.239,
+    "y": 0.461,
+    "w": 0.522,
+    "h": 0.17
    },
-   "path": "images/tambangyeyak_drawn.webp"
+   "path": "images/tambangyeyak_ed.webp"
   },
   {
    "id": "img_gamgyul_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kookmin_Bank_Sanbon_Intersection_Branch_20240722.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.336,
-    "y": 0.309,
-    "w": 0.328,
-    "h": 0.222
+    "x": 0.364,
+    "y": 0.286,
+    "w": 0.274,
+    "h": 0.19
    },
-   "path": "images/gamgyul_drawn.webp"
+   "path": "images/gamgyul_ed.webp"
   },
   {
    "id": "img_byeongwon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "lumoplank",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hongdae,_Seoul-_Part_II_-_Hongdae2237.jpg",
+   "attribution": "Photo by lumoplank, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.37,
+    "y": 0.288,
+    "w": 0.261,
+    "h": 0.191
    },
-   "path": "images/byeongwon_drawn.webp"
+   "path": "images/byeongwon_ed.webp"
   },
   {
    "id": "img_eunggeupsil_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9694.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.34,
-    "y": 0.168,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.365,
+    "y": 0.489,
+    "w": 0.32,
+    "h": 0.152
    },
-   "path": "images/eunggeupsil_drawn.webp"
+   "path": "images/eunggeupsil_ed.webp"
   },
   {
    "id": "img_uiwon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165044_things_places_in_south_korea_IMG_9623.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.37,
+    "y": 0.286,
+    "w": 0.261,
+    "h": 0.19
    },
-   "path": "images/uiwon_drawn.webp"
+   "path": "images/uiwon_ed.webp"
   },
   {
    "id": "img_naegwa_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_164454_things_places_in_south_korea_IMG_9607.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.369,
+    "y": 0.254,
+    "w": 0.264,
+    "h": 0.191
    },
-   "path": "images/naegwa_drawn.webp"
+   "path": "images/naegwa_ed.webp"
   },
   {
    "id": "img_oegwa_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165316_things_places_in_south_korea_IMG_9630.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.268,
+    "y": 0.253,
+    "w": 0.36,
+    "h": 0.254
    },
-   "path": "images/oegwa_drawn.webp"
+   "path": "images/oegwa_ed.webp"
   },
   {
    "id": "img_soagwa_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171222_things_places_in_south_korea_IMG_9684.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.34,
-    "y": 0.168,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.258,
+    "w": 0.32,
+    "h": 0.149
    },
-   "path": "images/soagwa_drawn.webp"
+   "path": "images/soagwa_ed.webp"
   },
   {
    "id": "img_angwa_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165504_things_places_in_south_korea_IMG_9634.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.367,
+    "y": 0.227,
+    "w": 0.267,
+    "h": 0.191
    },
-   "path": "images/angwa_drawn.webp"
+   "path": "images/angwa_ed.webp"
   },
   {
    "id": "img_pibugwa_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-2.0",
+   "author": "Tarkowski from Poland",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:-seoul_(22217934581).jpg",
+   "attribution": "Photo by Tarkowski from Poland, CC-BY-SA-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.34,
-    "y": 0.168,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.471,
+    "y": 0.03,
+    "w": 0.32,
+    "h": 0.149
    },
-   "path": "images/pibugwa_drawn.webp"
+   "path": "images/pibugwa_ed.webp"
   },
   {
    "id": "img_jeonghyeongoegwa_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gunpo_Credit_Union_Sanbon_Station_Branch_20240722_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.168,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.342,
+    "y": 0.327,
+    "w": 0.32,
+    "h": 0.11
    },
-   "path": "images/jeonghyeongoegwa_drawn.webp"
+   "path": "images/jeonghyeongoegwa_ed.webp"
   },
   {
    "id": "img_sanbuingwa_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kookmin_Bank_Sanbon_Intersection_Branch_20240722.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.168,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.327,
+    "w": 0.32,
+    "h": 0.109
    },
-   "path": "images/sanbuingwa_drawn.webp"
+   "path": "images/sanbuingwa_ed.webp"
   },
   {
    "id": "img_seonghyeongoegwa_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "lumoplank",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hongdae,_Seoul-_Part_II_-_Hongdae2237.jpg",
+   "attribution": "Photo by lumoplank, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.168,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.325,
+    "w": 0.32,
+    "h": 0.111
    },
-   "path": "images/seonghyeongoegwa_drawn.webp"
+   "path": "images/seonghyeongoegwa_ed.webp"
   },
   {
    "id": "img_bogeonso_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "HaeYoon",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beautiful_Store.jpg",
+   "attribution": "Photo by HaeYoon, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.34,
-    "y": 0.168,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.199,
+    "w": 0.32,
+    "h": 0.146
    },
-   "path": "images/bogeonso_drawn.webp"
+   "path": "images/bogeonso_ed.webp"
   },
   {
    "id": "img_yaganjillyo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-3.0",
+   "author": "米田賢一",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%8B%91%E6%B4%9E%E3%82%AB%E3%83%AB%E3%83%94_-_panoramio.jpg",
+   "attribution": "Photo by 米田賢一, CC-BY-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.168,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.34,
+    "y": 0.325,
+    "w": 0.32,
+    "h": 0.111
    },
-   "path": "images/yaganjillyo_drawn.webp"
+   "path": "images/yaganjillyo_ed.webp"
   },
   {
    "id": "img_jillyosigan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170638_things_places_in_south_korea_IMG_9667.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.168,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.323,
+    "y": 0.325,
+    "w": 0.32,
+    "h": 0.111
    },
-   "path": "images/jillyosigan_drawn.webp"
+   "path": "images/jillyosigan_ed.webp"
   },
   {
    "id": "img_cheobangjeon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-3.0",
+   "author": "米田賢一",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%8B%91%E6%B4%9E%E3%82%AB%E3%83%AB%E3%83%94_-_panoramio.jpg",
+   "attribution": "Photo by 米田賢一, CC-BY-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.34,
-    "y": 0.168,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.305,
+    "w": 0.32,
+    "h": 0.152
    },
-   "path": "images/cheobangjeon_drawn.webp"
+   "path": "images/cheobangjeon_ed.webp"
   },
   {
    "id": "img_jeopsu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170636_things_places_in_south_korea_IMG_9666.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.365,
+    "y": 0.218,
+    "w": 0.27,
+    "h": 0.191
    },
-   "path": "images/jeopsu_drawn.webp"
+   "path": "images/jeopsu_ed.webp"
   },
   {
    "id": "img_hyujin_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170638_things_places_in_south_korea_IMG_9667.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.37,
+    "y": 0.287,
+    "w": 0.26,
+    "h": 0.191
    },
-   "path": "images/hyujin_drawn.webp"
+   "path": "images/hyujin_ed.webp"
   },
   {
    "id": "img_sunap_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9693.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.365,
+    "y": 0.268,
+    "w": 0.271,
+    "h": 0.191
    },
-   "path": "images/sunap_drawn.webp"
+   "path": "images/sunap_ed.webp"
   },
   {
    "id": "img_dongmulbyeongwon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171222_things_places_in_south_korea_IMG_9684.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.168,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.302,
+    "y": 0.252,
+    "w": 0.412,
+    "h": 0.146
    },
-   "path": "images/dongmulbyeongwon_drawn.webp"
+   "path": "images/dongmulbyeongwon_ed.webp"
   },
   {
    "id": "img_eunhaeng_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9694.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.37,
+    "y": 0.358,
+    "w": 0.259,
+    "h": 0.191
    },
-   "path": "images/eunhaeng_drawn.webp"
+   "path": "images/eunhaeng_ed.webp"
   },
   {
    "id": "img_miyongsil_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Seefooddiet",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naeho_Naengmyeon_01.jpg",
+   "attribution": "Photo by Seefooddiet, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.341,
+    "y": 0.375,
+    "w": 0.32,
+    "h": 0.155
    },
-   "path": "images/miyongsil_drawn.webp"
+   "path": "images/miyongsil_ed.webp"
   },
   {
    "id": "img_ucheguk_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gunpo_Credit_Union_Sanbon_Station_Branch_20240722_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.341,
+    "y": 0.309,
+    "w": 0.32,
+    "h": 0.149
    },
-   "path": "images/ucheguk_drawn.webp"
+   "path": "images/ucheguk_ed.webp"
   },
   {
    "id": "img_mateu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171122_things_places_in_south_korea_IMG_9680.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.44,
+    "y": 0.279,
+    "w": 0.281,
+    "h": 0.203
    },
-   "path": "images/mateu_drawn.webp"
+   "path": "images/mateu_ed.webp"
   },
   {
    "id": "img_syupeo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171222_things_places_in_south_korea_IMG_9684.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.371,
+    "y": 0.286,
+    "w": 0.257,
+    "h": 0.19
    },
-   "path": "images/syupeo_drawn.webp"
+   "path": "images/syupeo_ed.webp"
   },
   {
    "id": "img_sijang_1",
@@ -3992,123 +3992,123 @@
   },
   {
    "id": "img_otgage_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kookmin_Bank_Sanbon_Intersection_Branch_20240722.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.342,
+    "y": 0.304,
+    "w": 0.321,
+    "h": 0.153
    },
-   "path": "images/otgage_drawn.webp"
+   "path": "images/otgage_ed.webp"
   },
   {
    "id": "img_sinbal_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "HaeYoon",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beautiful_Store.jpg",
+   "attribution": "Photo by HaeYoon, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.364,
+    "y": 0.26,
+    "w": 0.271,
+    "h": 0.191
    },
-   "path": "images/sinbal_drawn.webp"
+   "path": "images/sinbal_ed.webp"
   },
   {
    "id": "img_angyeong_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-3.0",
+   "author": "米田賢一",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%8B%91%E6%B4%9E%E3%82%AB%E3%83%AB%E3%83%94_-_panoramio.jpg",
+   "attribution": "Photo by 米田賢一, CC-BY-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.372,
+    "y": 0.287,
+    "w": 0.257,
+    "h": 0.191
    },
-   "path": "images/angyeong_drawn.webp"
+   "path": "images/angyeong_ed.webp"
   },
   {
    "id": "img_seojeom_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Seefooddiet",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naeho_Naengmyeon_01.jpg",
+   "attribution": "Photo by Seefooddiet, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.369,
+    "y": 0.286,
+    "w": 0.262,
+    "h": 0.191
    },
-   "path": "images/seojeom_drawn.webp"
+   "path": "images/seojeom_ed.webp"
   },
   {
    "id": "img_mungu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gunpo_Credit_Union_Sanbon_Station_Branch_20240722_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.36,
+    "y": 0.286,
+    "w": 0.283,
+    "h": 0.191
    },
-   "path": "images/mungu_drawn.webp"
+   "path": "images/mungu_ed.webp"
   },
   {
    "id": "img_hyudaepon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "lumoplank",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hongdae,_Seoul-_Part_II_-_Hongdae2237.jpg",
+   "attribution": "Photo by lumoplank, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.342,
+    "y": 0.307,
+    "w": 0.32,
+    "h": 0.149
    },
-   "path": "images/hyudaepon_drawn.webp"
+   "path": "images/hyudaepon_ed.webp"
   },
   {
    "id": "img_gwail_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kookmin_Bank_Sanbon_Intersection_Branch_20240722.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.367,
+    "y": 0.286,
+    "w": 0.267,
+    "h": 0.19
    },
-   "path": "images/gwail_drawn.webp"
+   "path": "images/gwail_ed.webp"
   },
   {
    "id": "img_jeongyukjeom_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_164454_things_places_in_south_korea_IMG_9607.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.356,
+    "y": 0.205,
+    "w": 0.32,
+    "h": 0.153
    },
-   "path": "images/jeongyukjeom_drawn.webp"
+   "path": "images/jeongyukjeom_ed.webp"
   },
   {
    "id": "img_kkotjip_1",
@@ -4127,123 +4127,123 @@
   },
   {
    "id": "img_sajingwan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165316_things_places_in_south_korea_IMG_9630.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.199,
+    "y": 0.266,
+    "w": 0.498,
+    "h": 0.229
    },
-   "path": "images/sajingwan_drawn.webp"
+   "path": "images/sajingwan_ed.webp"
   },
   {
    "id": "img_neil_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165044_things_places_in_south_korea_IMG_9623.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.373,
+    "y": 0.285,
+    "w": 0.255,
+    "h": 0.191
    },
-   "path": "images/neil_drawn.webp"
+   "path": "images/neil_ed.webp"
   },
   {
    "id": "img_masaji_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171122_things_places_in_south_korea_IMG_9680.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.221,
+    "y": 0.285,
+    "w": 0.394,
+    "h": 0.191
    },
-   "path": "images/masaji_drawn.webp"
+   "path": "images/masaji_ed.webp"
   },
   {
    "id": "img_sauna_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165044_things_places_in_south_korea_IMG_9623.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.341,
+    "y": 0.308,
+    "w": 0.32,
+    "h": 0.146
    },
-   "path": "images/sauna_drawn.webp"
+   "path": "images/sauna_ed.webp"
   },
   {
    "id": "img_mogyoktang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165504_things_places_in_south_korea_IMG_9634.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.398,
+    "y": 0.18,
+    "w": 0.323,
+    "h": 0.151
    },
-   "path": "images/mogyoktang_drawn.webp"
+   "path": "images/mogyoktang_ed.webp"
   },
   {
    "id": "img_suseon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_164454_things_places_in_south_korea_IMG_9607.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.371,
+    "y": 0.254,
+    "w": 0.259,
+    "h": 0.191
    },
-   "path": "images/suseon_drawn.webp"
+   "path": "images/suseon_ed.webp"
   },
   {
    "id": "img_yeolsoe_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165316_things_places_in_south_korea_IMG_9630.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.277,
+    "y": 0.253,
+    "w": 0.343,
+    "h": 0.254
    },
-   "path": "images/yeolsoe_drawn.webp"
+   "path": "images/yeolsoe_ed.webp"
   },
   {
    "id": "img_boksa_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165504_things_places_in_south_korea_IMG_9634.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.366,
+    "y": 0.227,
+    "w": 0.269,
+    "h": 0.191
    },
-   "path": "images/boksa_drawn.webp"
+   "path": "images/boksa_ed.webp"
   },
   {
    "id": "img_pisibang_1",
@@ -4262,183 +4262,183 @@
   },
   {
    "id": "img_jimbogwan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170636_things_places_in_south_korea_IMG_9666.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.364,
+    "y": 0.19,
+    "w": 0.362,
+    "h": 0.166
    },
-   "path": "images/jimbogwan_drawn.webp"
+   "path": "images/jimbogwan_ed.webp"
   },
   {
    "id": "img_taekbae_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170636_things_places_in_south_korea_IMG_9666.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.372,
+    "y": 0.218,
+    "w": 0.256,
+    "h": 0.191
    },
-   "path": "images/taekbae_drawn.webp"
+   "path": "images/taekbae_ed.webp"
   },
   {
    "id": "img_suri_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170638_things_places_in_south_korea_IMG_9667.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.372,
+    "y": 0.287,
+    "w": 0.258,
+    "h": 0.191
    },
-   "path": "images/suri_drawn.webp"
+   "path": "images/suri_ed.webp"
   },
   {
    "id": "img_hotel_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9693.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.367,
+    "y": 0.268,
+    "w": 0.266,
+    "h": 0.191
    },
-   "path": "images/hotel_drawn.webp"
+   "path": "images/hotel_ed.webp"
   },
   {
    "id": "img_motel_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9694.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.368,
+    "y": 0.358,
+    "w": 0.265,
+    "h": 0.191
    },
-   "path": "images/motel_drawn.webp"
+   "path": "images/motel_ed.webp"
   },
   {
    "id": "img_geseuteuhauseu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Seefooddiet",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naeho_Naengmyeon_01.jpg",
+   "attribution": "Photo by Seefooddiet, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.137,
-    "y": 0.165,
-    "w": 0.726,
-    "h": 0.18
+    "x": 0.235,
+    "y": 0.441,
+    "w": 0.549,
+    "h": 0.126
    },
-   "path": "images/geseuteuhauseu_drawn.webp"
+   "path": "images/geseuteuhauseu_ed.webp"
   },
   {
    "id": "img_sukbak_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171122_things_places_in_south_korea_IMG_9680.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.274,
+    "y": 0.279,
+    "w": 0.286,
+    "h": 0.203
    },
-   "path": "images/sukbak_drawn.webp"
+   "path": "images/sukbak_ed.webp"
   },
   {
    "id": "img_penseon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171222_things_places_in_south_korea_IMG_9684.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.366,
+    "y": 0.286,
+    "w": 0.267,
+    "h": 0.19
    },
-   "path": "images/penseon_drawn.webp"
+   "path": "images/penseon_ed.webp"
   },
   {
    "id": "img_peureonteu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170638_things_places_in_south_korea_IMG_9667.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.341,
+    "y": 0.308,
+    "w": 0.32,
+    "h": 0.146
    },
-   "path": "images/peureonteu_drawn.webp"
+   "path": "images/peureonteu_ed.webp"
   },
   {
    "id": "img_chekeuin_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9693.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.298,
+    "y": 0.255,
+    "w": 0.383,
+    "h": 0.181
    },
-   "path": "images/chekeuin_drawn.webp"
+   "path": "images/chekeuin_ed.webp"
   },
   {
    "id": "img_chekeuaut_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170636_things_places_in_south_korea_IMG_9666.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.184,
-    "y": 0.142,
-    "w": 0.633,
-    "h": 0.23
+    "x": 0.32,
+    "y": 0.193,
+    "w": 0.452,
+    "h": 0.16
    },
-   "path": "images/chekeuaut_drawn.webp"
+   "path": "images/chekeuaut_ed.webp"
   },
   {
    "id": "img_gaeksil_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-2.0",
+   "author": "Tarkowski from Poland",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:-seoul_(22217934581).jpg",
+   "attribution": "Photo by Tarkowski from Poland, CC-BY-SA-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.395,
+    "y": 0.038,
+    "w": 0.262,
+    "h": 0.191
    },
-   "path": "images/gaeksil_drawn.webp"
+   "path": "images/gaeksil_ed.webp"
   },
   {
    "id": "img_atm_1",
@@ -4457,18 +4457,18 @@
   },
   {
    "id": "img_hagwon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "HaeYoon",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beautiful_Store.jpg",
+   "attribution": "Photo by HaeYoon, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.369,
+    "y": 0.26,
+    "w": 0.263,
+    "h": 0.191
    },
-   "path": "images/hagwon_drawn.webp"
+   "path": "images/hagwon_ed.webp"
   },
   {
    "id": "img_helseujang_1",
@@ -4487,63 +4487,63 @@
   },
   {
    "id": "img_danggujang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171222_things_places_in_south_korea_IMG_9684.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.34,
+    "y": 0.26,
+    "w": 0.32,
+    "h": 0.151
    },
-   "path": "images/danggujang_drawn.webp"
+   "path": "images/danggujang_ed.webp"
   },
   {
    "id": "img_cheolmuljeom_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-2.0",
+   "author": "Tarkowski from Poland",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:-seoul_(22217934581).jpg",
+   "attribution": "Photo by Tarkowski from Poland, CC-BY-SA-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.459,
+    "y": 0.031,
+    "w": 0.32,
+    "h": 0.153
    },
-   "path": "images/cheolmuljeom_drawn.webp"
+   "path": "images/cheolmuljeom_ed.webp"
   },
   {
    "id": "img_saju_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-3.0",
+   "author": "米田賢一",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%8B%91%E6%B4%9E%E3%82%AB%E3%83%AB%E3%83%94_-_panoramio.jpg",
+   "attribution": "Photo by 米田賢一, CC-BY-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.364,
+    "y": 0.287,
+    "w": 0.273,
+    "h": 0.191
    },
-   "path": "images/saju_drawn.webp"
+   "path": "images/saju_ed.webp"
   },
   {
    "id": "img_gongbang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Seefooddiet",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naeho_Naengmyeon_01.jpg",
+   "attribution": "Photo by Seefooddiet, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.364,
+    "y": 0.286,
+    "w": 0.273,
+    "h": 0.191
    },
-   "path": "images/gongbang_drawn.webp"
+   "path": "images/gongbang_ed.webp"
   },
   {
    "id": "img_seuteodikape_1",
@@ -4562,288 +4562,288 @@
   },
   {
    "id": "img_taneungot_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Holiakim",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_the_seoul_grand_park_station.jpg",
+   "attribution": "Photo by Holiakim, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.305,
-    "y": 0.318,
-    "w": 0.49,
-    "h": 0.211
+    "x": 0.234,
+    "y": 0.215,
+    "w": 0.356,
+    "h": 0.154
    },
-   "path": "images/taneungot_drawn.webp"
+   "path": "images/taneungot_ed.webp"
   },
   {
    "id": "img_jihacheol_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Holiakim",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_the_seoul_grand_park_station.jpg",
+   "attribution": "Photo by Holiakim, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.25,
+    "y": 0.215,
+    "w": 0.324,
+    "h": 0.154
    },
-   "path": "images/jihacheol_drawn.webp"
+   "path": "images/jihacheol_ed.webp"
   },
   {
    "id": "img_gyotongkadeu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Monotaxism",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heatwave_Shelter_Sign_in_Sungmun-gil_in_South_Korea.jpg",
+   "attribution": "Photo by Monotaxism, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.249,
-    "y": 0.35,
-    "w": 0.601,
-    "h": 0.142
+    "x": 0.345,
+    "y": 0.34,
+    "w": 0.366,
+    "h": 0.081
    },
-   "path": "images/gyotongkadeu_drawn.webp"
+   "path": "images/gyotongkadeu_ed.webp"
   },
   {
    "id": "img_taeksi_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Holiakim",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_the_seoul_grand_park_station.jpg",
+   "attribution": "Photo by Holiakim, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.395,
-    "y": 0.318,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.375,
+    "y": 0.265,
+    "w": 0.252,
+    "h": 0.19
    },
-   "path": "images/taeksi_drawn.webp"
+   "path": "images/taeksi_ed.webp"
   },
   {
    "id": "img_gonghangbeoseu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Route_4_Okcheon-ro_Road_Seojeong_Intersection_Sign_20240731.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.26,
-    "y": 0.318,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.326,
+    "w": 0.32,
+    "h": 0.111
    },
-   "path": "images/gonghangbeoseu_drawn.webp"
+   "path": "images/gonghangbeoseu_ed.webp"
   },
   {
    "id": "img_gosokbeoseu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Cheongbuk_IC_sign_20240729.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.26,
-    "y": 0.318,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.325,
+    "w": 0.321,
+    "h": 0.113
    },
-   "path": "images/gosokbeoseu_drawn.webp"
+   "path": "images/gosokbeoseu_ed.webp"
   },
   {
    "id": "img_sioebeoseu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "Nesnad at English Wikipedia",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doorwarning-seoulsubway.jpg",
+   "attribution": "Photo by Nesnad at English Wikipedia, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.26,
-    "y": 0.318,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.316,
+    "y": 0.104,
+    "w": 0.369,
+    "h": 0.129
    },
-   "path": "images/sioebeoseu_drawn.webp"
+   "path": "images/sioebeoseu_ed.webp"
   },
   {
    "id": "img_teomineol_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-4.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maju_Bridge_Sign_20240720.jpg",
+   "attribution": "Photo by LandAndTree, CC-BY-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.303,
+    "w": 0.32,
+    "h": 0.156
    },
-   "path": "images/teomineol_drawn.webp"
+   "path": "images/teomineol_ed.webp"
   },
   {
    "id": "img_seunggangjang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Interchange_of_Exit_to_Songsan_and_Mado_Sign_20240729_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.306,
+    "w": 0.32,
+    "h": 0.149
    },
-   "path": "images/seunggangjang_drawn.webp"
+   "path": "images/seunggangjang_ed.webp"
   },
   {
    "id": "img_hwanseung_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-4.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maju_Bridge_Sign_20240720.jpg",
+   "attribution": "Photo by LandAndTree, CC-BY-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.395,
-    "y": 0.318,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.365,
+    "y": 0.286,
+    "w": 0.27,
+    "h": 0.191
    },
-   "path": "images/hwanseung_drawn.webp"
+   "path": "images/hwanseung_ed.webp"
   },
   {
    "id": "img_geuphaeng_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Route_4_Okcheon-ro_Road_Seojeong_Intersection_Sign_20240731.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.395,
-    "y": 0.318,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.37,
+    "y": 0.288,
+    "w": 0.262,
+    "h": 0.191
    },
-   "path": "images/geuphaeng_drawn.webp"
+   "path": "images/geuphaeng_ed.webp"
   },
   {
    "id": "img_makcha_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Cheongbuk_IC_sign_20240729.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.395,
-    "y": 0.318,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.366,
+    "y": 0.286,
+    "w": 0.269,
+    "h": 0.191
    },
-   "path": "images/makcha_drawn.webp"
+   "path": "images/makcha_ed.webp"
   },
   {
    "id": "img_cheotcha_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Interchange_of_Exit_to_Songsan_and_Mado_Sign_20240729_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.395,
-    "y": 0.318,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.366,
+    "y": 0.285,
+    "w": 0.269,
+    "h": 0.191
    },
-   "path": "images/cheotcha_drawn.webp"
+   "path": "images/cheotcha_ed.webp"
   },
   {
    "id": "img_noyakjaseok_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Monotaxism",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heatwave_Shelter_Sign_in_Sungmun-gil_in_South_Korea.jpg",
+   "attribution": "Photo by Monotaxism, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.26,
-    "y": 0.318,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.34,
+    "y": 0.324,
+    "w": 0.32,
+    "h": 0.114
    },
-   "path": "images/noyakjaseok_drawn.webp"
+   "path": "images/noyakjaseok_ed.webp"
   },
   {
    "id": "img_annaeso_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Mado_JC_Sign_20240729.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.305,
+    "w": 0.32,
+    "h": 0.152
    },
-   "path": "images/annaeso_drawn.webp"
+   "path": "images/annaeso_ed.webp"
   },
   {
    "id": "img_yusilmulsenteo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Holiakim",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_the_seoul_grand_park_station.jpg",
+   "attribution": "Photo by Holiakim, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.244,
-    "y": 0.332,
-    "w": 0.611,
-    "h": 0.18
+    "x": 0.205,
+    "y": 0.233,
+    "w": 0.414,
+    "h": 0.117
    },
-   "path": "images/yusilmulsenteo_drawn.webp"
+   "path": "images/yusilmulsenteo_ed.webp"
   },
   {
    "id": "img_jajeongeo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ROK_Army_7th_Infantry_Division_HQ_-_Entrance_sign.jpg",
+   "attribution": "Photo by Comiritaries, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.25,
+    "y": 0.242,
+    "w": 0.488,
+    "h": 0.232
    },
-   "path": "images/jajeongeo_drawn.webp"
+   "path": "images/jajeongeo_ed.webp"
   },
   {
    "id": "img_juyuso_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Route_4_Okcheon-ro_Road_Seojeong_Intersection_Sign_20240731.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.31,
+    "w": 0.32,
+    "h": 0.144
    },
-   "path": "images/juyuso_drawn.webp"
+   "path": "images/juyuso_ed.webp"
   },
   {
    "id": "img_renteoka_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Cheongbuk_IC_sign_20240729.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.307,
+    "w": 0.321,
+    "h": 0.149
    },
-   "path": "images/renteoka_drawn.webp"
+   "path": "images/renteoka_ed.webp"
   }
  ]
 }
