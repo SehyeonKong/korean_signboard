@@ -20,6 +20,7 @@ import 'adapters/ocr/mlkit_sign_text_recognizer.dart';
 import 'adapters/srs/fsrs_review_scheduler.dart';
 import 'adapters/system/network_status.dart';
 import 'adapters/system/system_adapters.dart';
+import 'adapters/system/url_opener.dart';
 import 'adapters/translate/mlkit_text_translator.dart';
 import 'adapters/voice/voice_adapters.dart';
 import 'app_version.dart';
@@ -54,6 +55,9 @@ List<Override> bootstrap() {
     cameraFeedFactoryProvider.overrideWithValue(PluginCameraFeed.new),
     signTextRecognizerFactoryProvider.overrideWithValue(MlKitSignTextRecognizer.new),
     textTranslatorProvider.overrideWithValue(MlKitTextTranslator()),
+    onboardingEnabledProvider.overrideWithValue(true),
+    urlOpenerProvider.overrideWithValue(openUrlWithPlatform),
+    privacyUrlProvider.overrideWithValue(base.isEmpty ? null : '${base.replaceAll(RegExp(r'/+$'), '')}/privacy/'),
     packStartupProvider.overrideWith((ref) => ContentPackBoot(
           dictionary: dictionary,
           store: packs,

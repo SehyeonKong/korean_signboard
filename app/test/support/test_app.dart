@@ -53,6 +53,9 @@ List<Override> testOverrides({
   TableTranslator? translator,
   InMemoryImageStore? images,
 
+  /// 첫 실행 안내를 켤지(기본 꺼짐 → 바로 학습 화면).
+  bool onboarding = false,
+
   /// 팩 음성 대신 쓸 것(예: 음성이 없는 팩). 없으면 내장 팩 음성.
   SpeechSource? packAudio,
 
@@ -80,6 +83,7 @@ List<Override> testOverrides({
     signTextRecognizerFactoryProvider.overrideWithValue((recognizers ?? FakeRecognizers()).call),
     textTranslatorProvider.overrideWithValue(translator ?? TableTranslator()),
     imageStoreProvider.overrideWithValue(images ?? InMemoryImageStore()),
+    onboardingEnabledProvider.overrideWithValue(onboarding),
     if (themeMode != null) themeModeProvider.overrideWithValue(themeMode),
   ];
 }

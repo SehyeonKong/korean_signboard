@@ -507,4 +507,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String usedFor(String words) {
     return 'Used for: $words';
   }
+
+  @override
+  String get ob1Title => 'Learn Korean from street signs';
+
+  @override
+  String get ob1Body =>
+      'For travelers who can read Hangul. Every card is a real sign you\'ll see in Korea.';
+
+  @override
+  String get obLang => 'App language';
+
+  @override
+  String get ob2Title => 'Tap to flip, swipe to sort';
+
+  @override
+  String get ob2Body =>
+      'Swipe right if you knew it. Swipe left and it comes back in a few cards.';
+
+  @override
+  String get ob2Flip => 'Tap to flip';
+
+  @override
+  String get ob2Got => 'Got it →';
+
+  @override
+  String get ob2Again => '← Again';
+
+  @override
+  String get ob3Title => '10 cards = one flight';
+
+  @override
+  String get ob3Body =>
+      'Finish a round to fly to the next stop on your Korea trip.';
+
+  @override
+  String get ob4Title => 'Point your camera at a sign';
+
+  @override
+  String get ob4Body =>
+      'Translations appear right on top of the sign. We\'ll ask for camera access the first time you open the camera.';
+
+  @override
+  String get ob4Plate => 'Pharmacy';
+
+  @override
+  String get obQ => 'How many times have you been to Korea?';
+
+  @override
+  String get obQBody =>
+      'We\'ll use this to pick which signs come first. You can change it in Settings.';
+
+  @override
+  String get obStart => 'Start';
+
+  @override
+  String get obSkip => 'Skip';
+
+  @override
+  String get obNext => 'Next';
+
+  @override
+  String get obDone => 'Done';
+
+  @override
+  String obPage(int n, int total) {
+    return 'Page $n of $total';
+  }
+
+  @override
+  String get introAgain => 'Show intro again';
+
+  @override
+  String get introAgainD => 'The 4 cards you saw on first launch';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageD => 'App text and translation language';
+
+  @override
+  String get lang_system => 'Match device';
+
+  @override
+  String get dataSaver => 'Data saver';
+
+  @override
+  String get dataSaverD =>
+      'On mobile data, new photos and audio download only on Wi-Fi';
+
+  @override
+  String get backup => 'Backup';
+
+  @override
+  String backupD(int n, int m) {
+    return '$n photos backed up · $m kept on this phone only. Your progress is backed up with Android backup.';
+  }
+
+  @override
+  String get privacy => 'Privacy policy';
+
+  @override
+  String get privacyD => 'What the app keeps on your phone and what it sends';
+
+  @override
+  String get dataPanel => 'Data';
 }

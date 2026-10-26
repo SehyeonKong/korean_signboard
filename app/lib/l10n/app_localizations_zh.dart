@@ -499,6 +499,106 @@ class AppLocalizationsZh extends AppLocalizations {
   String usedFor(String words) {
     return '用于：$words';
   }
+
+  @override
+  String get ob1Title => '通过街头招牌学韩语';
+
+  @override
+  String get ob1Body => '适合会读韩文字母的游客。每张卡片都是你在韩国会看到的真实招牌。';
+
+  @override
+  String get obLang => '应用语言';
+
+  @override
+  String get ob2Title => '点一下翻面，滑动分类';
+
+  @override
+  String get ob2Body => '认识就往右滑。往左滑，过几张后会再出现。';
+
+  @override
+  String get ob2Flip => '点一下翻面';
+
+  @override
+  String get ob2Got => '记住了 →';
+
+  @override
+  String get ob2Again => '← 再来';
+
+  @override
+  String get ob3Title => '10张卡 = 一次飞行';
+
+  @override
+  String get ob3Body => '完成一轮，就能飞往韩国之旅的下一站。';
+
+  @override
+  String get ob4Title => '用相机对准招牌';
+
+  @override
+  String get ob4Body => '翻译会直接显示在招牌上。第一次打开相机时会请求相机权限。';
+
+  @override
+  String get ob4Plate => '药店';
+
+  @override
+  String get obQ => '你来过韩国几次？';
+
+  @override
+  String get obQBody => '我们会据此决定先学哪些招牌。之后可以在设置里修改。';
+
+  @override
+  String get obStart => '开始';
+
+  @override
+  String get obSkip => '跳过';
+
+  @override
+  String get obNext => '下一步';
+
+  @override
+  String get obDone => '完成';
+
+  @override
+  String obPage(int n, int total) {
+    return '第$n页，共$total页';
+  }
+
+  @override
+  String get introAgain => '再看一遍使用说明';
+
+  @override
+  String get introAgainD => '首次打开时看到的4张说明';
+
+  @override
+  String get language => '语言';
+
+  @override
+  String get languageD => '应用文字和翻译语言';
+
+  @override
+  String get lang_system => '跟随系统';
+
+  @override
+  String get dataSaver => '省流量';
+
+  @override
+  String get dataSaverD => '使用移动数据时，新照片和音频只在 Wi-Fi 下下载';
+
+  @override
+  String get backup => '备份';
+
+  @override
+  String backupD(int n, int m) {
+    return '已备份$n张照片 · $m张仅保存在本机。学习进度通过 Android 备份保存。';
+  }
+
+  @override
+  String get privacy => '隐私政策';
+
+  @override
+  String get privacyD => '应用在手机上保存什么、会发送什么';
+
+  @override
+  String get dataPanel => '数据';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -996,4 +1096,104 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String usedFor(String words) {
     return '用于：$words';
   }
+
+  @override
+  String get ob1Title => '通过街头招牌学韩语';
+
+  @override
+  String get ob1Body => '适合会读韩文字母的游客。每张卡片都是你在韩国会看到的真实招牌。';
+
+  @override
+  String get obLang => '应用语言';
+
+  @override
+  String get ob2Title => '点一下翻面，滑动分类';
+
+  @override
+  String get ob2Body => '认识就往右滑。往左滑，过几张后会再出现。';
+
+  @override
+  String get ob2Flip => '点一下翻面';
+
+  @override
+  String get ob2Got => '记住了 →';
+
+  @override
+  String get ob2Again => '← 再来';
+
+  @override
+  String get ob3Title => '10张卡 = 一次飞行';
+
+  @override
+  String get ob3Body => '完成一轮，就能飞往韩国之旅的下一站。';
+
+  @override
+  String get ob4Title => '用相机对准招牌';
+
+  @override
+  String get ob4Body => '翻译会直接显示在招牌上。第一次打开相机时会请求相机权限。';
+
+  @override
+  String get ob4Plate => '药店';
+
+  @override
+  String get obQ => '你来过韩国几次？';
+
+  @override
+  String get obQBody => '我们会据此决定先学哪些招牌。之后可以在设置里修改。';
+
+  @override
+  String get obStart => '开始';
+
+  @override
+  String get obSkip => '跳过';
+
+  @override
+  String get obNext => '下一步';
+
+  @override
+  String get obDone => '完成';
+
+  @override
+  String obPage(int n, int total) {
+    return '第$n页，共$total页';
+  }
+
+  @override
+  String get introAgain => '再看一遍使用说明';
+
+  @override
+  String get introAgainD => '首次打开时看到的4张说明';
+
+  @override
+  String get language => '语言';
+
+  @override
+  String get languageD => '应用文字和翻译语言';
+
+  @override
+  String get lang_system => '跟随系统';
+
+  @override
+  String get dataSaver => '省流量';
+
+  @override
+  String get dataSaverD => '使用移动数据时，新照片和音频只在 Wi-Fi 下下载';
+
+  @override
+  String get backup => '备份';
+
+  @override
+  String backupD(int n, int m) {
+    return '已备份$n张照片 · $m张仅保存在本机。学习进度通过 Android 备份保存。';
+  }
+
+  @override
+  String get privacy => '隐私政策';
+
+  @override
+  String get privacyD => '应用在手机上保存什么、会发送什么';
+
+  @override
+  String get dataPanel => '数据';
 }

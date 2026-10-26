@@ -35,7 +35,8 @@ void main() {
           themeMode: AppThemeMode.dark,
           autoPlay: false,
           deviceVoiceNoticeShown: true,
-          dataSaver: true);
+          dataSaver: true,
+          uiLanguage: 'zh-Hans');
       await repo.save(s);
       expect(await repo.load(), s);
     });

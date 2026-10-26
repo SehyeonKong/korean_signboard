@@ -84,6 +84,7 @@ flutter:
     - assets/pack/images/
     - assets/pack/audio/
     - assets/pack/stops/
+    - assets/brand/
     - assets/fonts/OFL-IBMPlex.txt
     - assets/fonts/OFL-NanumPenScript.txt
 

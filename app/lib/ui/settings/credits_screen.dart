@@ -98,7 +98,7 @@ class _CreditTile extends StatelessWidget {
   }
 }
 
-/// 저작자 표시 문구 + 원본 주소(길게 누르면 복사). 카드 ⓘ 시트도 같이 쓴다.
+/// 저작자 표시 문구 + 원본 주소(누르면 브라우저, 길게 누르면 복사). 카드 ⓘ 시트도 같이 쓴다.
 class CreditText extends StatelessWidget {
   const CreditText({super.key, required this.image, this.keywords = const []});
 
@@ -117,6 +117,7 @@ class CreditText extends StatelessWidget {
       if (url != null) ...[
         const SizedBox(height: 4),
         GestureDetector(
+          onTap: () => ProviderScope.containerOf(context).read(urlOpenerProvider)(url),
           onLongPress: () => Clipboard.setData(ClipboardData(text: url)),
           child: Text(
             Uri.decodeFull(url),

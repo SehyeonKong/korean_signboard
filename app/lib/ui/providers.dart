@@ -47,6 +47,15 @@ final meaningResolverProvider = Provider<MeaningResolver>((ref) {
 
 final textTranslatorProvider = Provider<TextTranslator>((ref) => _inject('TextTranslator'));
 
+/// https 링크 열기(정책 페이지·사진 원본). 기본은 못 엶(테스트).
+final urlOpenerProvider = Provider<Future<bool> Function(String url)>((ref) => (_) async => false);
+
+/// 개인정보처리방침 주소(PACK_BASE_URL 기준). 없으면 설정에 줄을 숨긴다.
+final privacyUrlProvider = Provider<String?>((ref) => null);
+
+/// 첫 실행이면 안내(/onboarding)를 띄울지. 위젯 테스트는 기본 false(바로 학습 화면), bootstrap이 true.
+final onboardingEnabledProvider = Provider<bool>((ref) => false);
+
 /// 앱 시작 때 콘텐츠 팩 준비·동기화(설계서 6.5). 기본은 아무것도 안 함(테스트), bootstrap이 바꾼다.
 final packStartupProvider = Provider<Future<void> Function()>((ref) => () async {});
 

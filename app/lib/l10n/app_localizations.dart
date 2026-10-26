@@ -1028,6 +1028,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Used for: {words}'**
   String usedFor(String words);
+
+  /// No description provided for @ob1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn Korean from street signs'**
+  String get ob1Title;
+
+  /// No description provided for @ob1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'For travelers who can read Hangul. Every card is a real sign you\'ll see in Korea.'**
+  String get ob1Body;
+
+  /// No description provided for @obLang.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get obLang;
+
+  /// No description provided for @ob2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to flip, swipe to sort'**
+  String get ob2Title;
+
+  /// No description provided for @ob2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe right if you knew it. Swipe left and it comes back in a few cards.'**
+  String get ob2Body;
+
+  /// No description provided for @ob2Flip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to flip'**
+  String get ob2Flip;
+
+  /// No description provided for @ob2Got.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it →'**
+  String get ob2Got;
+
+  /// No description provided for @ob2Again.
+  ///
+  /// In en, this message translates to:
+  /// **'← Again'**
+  String get ob2Again;
+
+  /// No description provided for @ob3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'10 cards = one flight'**
+  String get ob3Title;
+
+  /// No description provided for @ob3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a round to fly to the next stop on your Korea trip.'**
+  String get ob3Body;
+
+  /// No description provided for @ob4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Point your camera at a sign'**
+  String get ob4Title;
+
+  /// No description provided for @ob4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Translations appear right on top of the sign. We\'ll ask for camera access the first time you open the camera.'**
+  String get ob4Body;
+
+  /// No description provided for @ob4Plate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get ob4Plate;
+
+  /// No description provided for @obQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How many times have you been to Korea?'**
+  String get obQ;
+
+  /// No description provided for @obQBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll use this to pick which signs come first. You can change it in Settings.'**
+  String get obQBody;
+
+  /// No description provided for @obStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get obStart;
+
+  /// No description provided for @obSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get obSkip;
+
+  /// No description provided for @obNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get obNext;
+
+  /// No description provided for @obDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get obDone;
+
+  /// No description provided for @obPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n} of {total}'**
+  String obPage(int n, int total);
+
+  /// No description provided for @introAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Show intro again'**
+  String get introAgain;
+
+  /// No description provided for @introAgainD.
+  ///
+  /// In en, this message translates to:
+  /// **'The 4 cards you saw on first launch'**
+  String get introAgainD;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @languageD.
+  ///
+  /// In en, this message translates to:
+  /// **'App text and translation language'**
+  String get languageD;
+
+  /// No description provided for @lang_system.
+  ///
+  /// In en, this message translates to:
+  /// **'Match device'**
+  String get lang_system;
+
+  /// No description provided for @dataSaver.
+  ///
+  /// In en, this message translates to:
+  /// **'Data saver'**
+  String get dataSaver;
+
+  /// No description provided for @dataSaverD.
+  ///
+  /// In en, this message translates to:
+  /// **'On mobile data, new photos and audio download only on Wi-Fi'**
+  String get dataSaverD;
+
+  /// No description provided for @backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backup;
+
+  /// No description provided for @backupD.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} photos backed up · {m} kept on this phone only. Your progress is backed up with Android backup.'**
+  String backupD(int n, int m);
+
+  /// No description provided for @privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacy;
+
+  /// No description provided for @privacyD.
+  ///
+  /// In en, this message translates to:
+  /// **'What the app keeps on your phone and what it sends'**
+  String get privacyD;
+
+  /// No description provided for @dataPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get dataPanel;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,9 @@
 package com.sehyeonkong.ganpan
 
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import io.flutter.embedding.android.FlutterActivity
@@ -27,6 +30,20 @@ class MainActivity : FlutterActivity() {
                     else -> "wifi"
                 }
             )
+        }
+        // 정책 페이지·사진 원본 링크를 기기 브라우저로(https만)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ganpan/system").setMethodCallHandler { call, result ->
+            val url = call.argument<String>("url")
+            if (call.method != "openUrl" || url == null || !url.startsWith("https://")) {
+                result.success(false)
+                return@setMethodCallHandler
+            }
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                result.success(true)
+            } catch (e: ActivityNotFoundException) {
+                result.success(false)
+            }
         }
     }
 }

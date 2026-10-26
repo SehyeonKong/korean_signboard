@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ganpan_core/ganpan_core.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../common/chips.dart';
@@ -38,6 +39,19 @@ class SettingsScreen extends ConsumerWidget {
             Text(l.tabSettings, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: t.gInk)),
             const SizedBox(height: 12),
             _Panel(no: 1, title: l.tabSettings, children: [
+              _Row(
+                title: l.language,
+                desc: l.languageD,
+                child: Wrap(spacing: 8, runSpacing: 8, children: [
+                  for (final (code, label) in [(null, l.lang_system), ('en', 'English'), ('zh-Hans', '简体中文')])
+                    GChip(
+                      key: ValueKey('lang-${code ?? 'system'}'),
+                      label: label,
+                      selected: settings.uiLanguage == code,
+                      onTap: () => save(settings.copyWith(uiLanguage: () => code)),
+                    ),
+                ]),
+              ),
               _Row(
                 title: l.theme,
                 desc: l.themeD,
@@ -79,9 +93,47 @@ class SettingsScreen extends ConsumerWidget {
                   onChanged: (v) => save(settings.copyWith(autoPlay: v)),
                 ),
               ),
+              _Row(
+                title: l.introAgain,
+                desc: l.introAgainD,
+                trailing: TextButton(
+                  key: const ValueKey('intro-again'),
+                  onPressed: () => context.push('/onboarding?replay=1'),
+                  child: Text(l.show),
+                ),
+              ),
             ]),
             const SizedBox(height: 16),
-            _Panel(no: 2, title: l.aboutPanel, children: [
+            _Panel(no: 2, title: l.dataPanel, children: [
+              _Row(
+                title: l.dataSaver,
+                desc: l.dataSaverD,
+                trailing: Switch(
+                  key: const ValueKey('data-saver'),
+                  value: settings.dataSaver,
+                  activeTrackColor: t.accent,
+                  onChanged: (v) => save(settings.copyWith(dataSaver: v)),
+                ),
+              ),
+              _Row(
+                title: l.backup,
+                desc: switch (ref.watch(backupStatusProvider).value) {
+                  final s? => l.backupD(s.inBackup, s.local),
+                  null => '',
+                },
+              ),
+            ]),
+            const SizedBox(height: 16),
+            _Panel(no: 3, title: l.aboutPanel, children: [
+              if (ref.watch(privacyUrlProvider) case final url?)
+                _Row(
+                  title: l.privacy,
+                  desc: l.privacyD,
+                  trailing: TextButton(
+                    onPressed: () => ref.read(urlOpenerProvider)(url),
+                    child: Text(l.show),
+                  ),
+                ),
               _Row(
                 title: l.credits,
                 desc: l.creditsD,
