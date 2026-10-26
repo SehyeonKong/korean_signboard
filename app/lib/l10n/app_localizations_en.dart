@@ -657,4 +657,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get drawnNote => 'Drawn sign · real photo coming soon';
+
+  @override
+  String get aiNote => 'AI-generated image · real photo coming soon';
 }

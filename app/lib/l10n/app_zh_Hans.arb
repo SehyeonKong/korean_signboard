@@ -200,5 +200,6 @@
   "statsD": "复制学习数据（粘贴前不会离开本机）",
   "statsCopy": "复制",
   "statsCopied": "已复制为 JSON",
-  "drawnNote": "示意图 · 实拍照片即将更新"
+  "drawnNote": "示意图 · 实拍照片即将更新",
+  "aiNote": "AI 生成图片 · 实拍照片即将更新"
 }

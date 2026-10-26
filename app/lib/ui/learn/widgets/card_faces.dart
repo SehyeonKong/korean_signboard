@@ -446,6 +446,8 @@ class VisaBack extends StatelessWidget {
                       ? '${l.photo}: ${l.yourPhoto}'
                       : img.source == ImageSource.drawn
                       ? l.drawnNote
+                      : img.source == ImageSource.ai
+                      ? l.aiNote
                       : '${l.photo}: ${[img.author, licenseLabel(img.license)].nonNulls.where((x) => x.isNotEmpty).join(' · ')}',
                       style: TextStyle(fontSize: 11, color: t.inkSoft)),
               ]),

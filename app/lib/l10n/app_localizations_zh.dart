@@ -641,6 +641,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get drawnNote => '示意图 · 实拍照片即将更新';
+
+  @override
+  String get aiNote => 'AI 生成图片 · 实拍照片即将更新';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1280,4 +1283,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get drawnNote => '示意图 · 实拍照片即将更新';
+
+  @override
+  String get aiNote => 'AI 生成图片 · 实拍照片即将更新';
 }

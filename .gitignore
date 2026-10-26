@@ -42,3 +42,6 @@ app/build
 tool/.bin/
 content/photos_inbox/*
 !content/photos_inbox/README.md
+
+# AI 간판 원본(tool/ai_signs.py)
+content/.ai_raw/

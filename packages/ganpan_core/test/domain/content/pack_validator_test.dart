@@ -62,6 +62,14 @@ void main() {
         expect(_errors(_validate(images: [img(l)])), contains(contains('허용 목록')), reason: l);
       }
     });
+    test('그린 간판·AI 생성 이미지는 오류 없이 경고(임시, 실사진으로 바꿀 것)', () {
+      for (final src in [ImageSource.drawn, ImageSource.ai]) {
+        final issues = _validate(images: [img('own', source: src, attribution: null)]);
+        expect(_errors(issues), isEmpty, reason: '$src');
+        expect(issues.where((i) => i.level == IssueLevel.warning).map((i) => i.message), contains(contains('실사진')),
+            reason: '$src');
+      }
+    });
     test('cc 사진은 저작자 표시가 있어야 하고, user 출처는 팩에 못 넣는다', () {
       expect(_errors(_validate(images: [img('CC-BY-4.0', attribution: ' ')])), contains(contains('저작자')));
       expect(_errors(_validate(images: [img('own', source: ImageSource.user)])), contains(contains('user')));

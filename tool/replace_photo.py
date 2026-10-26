@@ -1,4 +1,4 @@
-"""그린 간판(임시)을 실제 사진으로 바꾼다(PRD 9.2 v0.11, 설계서 12장).
+"""그린 간판·AI 이미지(임시)를 실제 사진으로 바꾼다(PRD 9.2 v0.11, 설계서 12장).
 
 사용:
   python3 tool/replace_photo.py <항목id> <사진> [--author 이름] [--license own|CC-BY-4.0|…] [--source-url URL] [--box x,y,w,h]
@@ -99,7 +99,7 @@ def replace(eid, photo, author, license, source_url, box_arg):
         rec.append(f'  sourceUrl: {yq(source_url)}')
     if box:
         rec.append('  keywordBox: { x: %.3f, y: %.3f, w: %.3f, h: %.3f }' % (box['x'], box['y'], box['w'], box['h']))
-    drawn = re.search(r'^- id: (img_' + re.escape(eid) + r'_\d+)\n(?:  .*\n)*?  source: drawn\n(?:  .*\n)*', yml, re.M)
+    drawn = re.search(r'^- id: (img_' + re.escape(eid) + r'_\d+)\n(?:  .*\n)*?  source: (?:drawn|ai)\n(?:  .*\n)*', yml, re.M)
     if drawn:
         img_id = drawn.group(1)
         old_file = re.search(r'^  file: (\S+)$', drawn.group(0), re.M).group(1)
@@ -153,4 +153,5 @@ def main():
         subprocess.run(['dart', 'run', 'bin/ganpan_content.dart', 'build', '--out', '../../app/assets/pack'],
                        cwd=os.path.join(ROOT, 'content/tools'), check=True)
 
-main()
+if __name__ == '__main__':
+    main()
