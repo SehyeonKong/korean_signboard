@@ -2,8 +2,8 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.7.4 |
-| 작성일 | 2026-10-07 (v1.7.4: 2026-10-26) |
+| 문서 버전 | v1.8 |
+| 작성일 | 2026-10-07 (v1.8: 2026-10-26) |
 | 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10.3 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
@@ -14,7 +14,7 @@
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
-| 변경 | v1.7.4 (2026-10-26): 노트8 번역 우선순위 재측정(6.1). v1.7.3: D42 — 매칭: brand가 아닌 항목의 라틴·숫자 단어 대조, OCR 오타 비용(비슷한 자모 짝 반값, 2음절도 짝 1개), 부분 포함과 겹치는 퍼지 창 제외(3.2). 평가 세트 300건 99.7%. v1.7.2: 앱 크기 목표 80MB와 항목별 예산, validate 예산 경고(6.1). v1.7.1 (2026-10-23): D41 — 음성 생성 도구 구현(15.7). D40 — 라틴 섞인 단어의 한글 조각 색인 제외, 별칭으로 우선순위 막기(3.2). D39 — 부분 포함보다 긴 퍼지 우선(3.2). D37 — 노트8 성능·앱 크기 실측과 번역 우선순위·동시 2줄, 모델 번들 결정(6.1). D38 — 평가 러너·signs.csv 형식·기준선(12). D36 — 플래시·일시정지·대기(7.4). D35 — SimilarSigns·FindSimilarSigns 구현 세부, 시트 안 이동(3.9). D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
+| 변경 | v1.8 (2026-10-26): M3 구현 반영 — `ImageStore`는 바이트만(read·delete 추가, 메타데이터는 StudyRepository의 image_assets), `SignPhotoCapture`·`CroppedPhoto`(인식기가 마지막 프레임에서 판 주변을 잘라 줌, 판 탭 순간 캡처), `CropPlan`(core, 순수), StudyRepository M3 메서드(사진·우선 큐·퀴즈·미등록), `SetInDeck`·`RemoveCardPhoto`·`DeleteUnknownSign`, `SaveUnknownSign`은 SaveResult(saved·photoAdded·alreadySaved)(4·5장). Drift v2 테이블과 v1→v2 마이그레이션(6.3), Cropper(6.2), 퀴즈 토글(7.4), Deck 화면(7.5), `PackValidator` 사진 라이선스 검사(3.7). v1.7.4: 노트8 번역 우선순위 재측정(6.1). v1.7.3: D42 — 매칭: brand가 아닌 항목의 라틴·숫자 단어 대조, OCR 오타 비용(비슷한 자모 짝 반값, 2음절도 짝 1개), 부분 포함과 겹치는 퍼지 창 제외(3.2). 평가 세트 300건 99.7%. v1.7.2: 앱 크기 목표 80MB와 항목별 예산, validate 예산 경고(6.1). v1.7.1 (2026-10-23): D41 — 음성 생성 도구 구현(15.7). D40 — 라틴 섞인 단어의 한글 조각 색인 제외, 별칭으로 우선순위 막기(3.2). D39 — 부분 포함보다 긴 퍼지 우선(3.2). D37 — 노트8 성능·앱 크기 실측과 번역 우선순위·동시 2줄, 모델 번들 결정(6.1). D38 — 평가 러너·signs.csv 형식·기준선(12). D36 — 플래시·일시정지·대기(7.4). D35 — SimilarSigns·FindSimilarSigns 구현 세부, 시트 안 이동(3.9). D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -453,10 +453,22 @@ abstract interface class StudyRepository {
   Future<Round?> openRound();
   Future<TripProgress> trip();
   Future<void> saveTrip(TripProgress t);
+  // M3(v1.8): 사진·우선 큐·퀴즈·미등록 간판
+  Future<List<CardImage>> cardImages(String entryId);
+  Future<Map<String, List<CardImage>>> allCardImages();
+  Future<void> addCardImage(CardImage i);
+  Future<void> removeCardImage(String entryId, String imageId);
+  Future<ImageAsset?> userImage(String id);
+  Future<void> putUserImage(ImageAsset a);
+  Future<void> deleteUserImage(String id);
+  Future<List<String>> priority();                       // 퀴즈 오답 후 추가(FR-SRS-04). StartRound가 회차에 넣으면 지운다
+  Future<void> addPriority(String entryId, DateTime at);
+  Future<void> removePriority(Iterable<String> entryIds);
   Future<void> appendQuizLog(QuizLog log);
-  Future<void> addUnknown(UnknownSign u);
+  Future<List<QuizLog>> quizLogs();
+  Future<void> putUnknown(UnknownSign u);                // 같은 id면 덮어씀
   Future<List<UnknownSign>> unknowns();
-  Future<void> updateUnknown(UnknownSign u);
+  Future<void> deleteUnknown(String id);
 }
 abstract interface class ReviewScheduler {
   ReviewState initial(String entryId, DateTime now);
@@ -484,10 +496,16 @@ abstract interface class TextTranslator {
   Future<String?> translate(String ko, String targetLang); // 모델 없으면 null. 예외 대신 null
   Future<void> deleteModel(String targetLang);
 }
-abstract interface class ImageStore {
-  Future<ImageAsset> saveUserCrop(Uint8List jpegBytes);
+abstract interface class ImageStore {               // 바이트만. 메타데이터(ImageAsset)는 StudyRepository(image_assets)
+  Future<ImageAsset> saveUserCrop(Uint8List jpegBytes);   // backup 폴더에 저장, source = user
+  Future<Uint8List?> read(String id);
   Future<List<StoredFile>> userFiles();
   Future<void> moveToLocal(List<String> ids);
+  Future<void> delete(String id);
+}
+final class CroppedPhoto { Uint8List jpeg; NormRect keywordBox; }   // 덱 추가·나중에 보기용 사진
+abstract interface class SignPhotoCapture {              // PlateColorSampler처럼 마지막 프레임을 든 인식기 어댑터가 구현(v1.8)
+  Future<CroppedPhoto?> capture(NormRect box);           // 세운 이미지 기준 상자 주변을 잘라 JPEG로
 }
 // 음성 포트는 15.3에 정의한다: SpeechSource, AudioPlayer, DeviceTts, Connectivity, SpeechSessionInfo
 
@@ -567,8 +585,10 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 
 ### 6.2 이미지 크롭: `Cropper`
 
-- 입력: NV21 바이트, 크기, 회전, 박스(NormRect).
-- 처리(`Isolate.run`): NV21 → RGB → 회전 → 박스에 여백 20%를 더해 크롭 → 긴 변 1024px로 축소 → JPEG(품질 80). `image` 패키지를 쓴다(순수 Dart, 테스트 쉬움).
+- 입력: NV21 바이트, 크기, 회전, 박스(NormRect, 세운 이미지 기준).
+- 계획(core `CropPlan`, 순수): 상자 긴 변의 20%를 사방 여백으로 더해 자르고, 긴 변 1024px 이하로 줄인다(키우지 않음). 결과 사진 안의 키워드 위치(`keywordBox`)도 계산한다.
+- 처리(`Isolate.run`, v1.8): 결과 픽셀마다 원본 한 점만 YUV → RGB로 바꾼다(회전·크롭·축소를 한 번에, 프레임 전체 변환 없음) → JPEG(품질 80). `image` 패키지를 쓴다(순수 Dart, 테스트 쉬움).
+- 판을 탭하는 순간 `SignPhotoCapture.capture(트랙 상자)`를 시작해 두고, 덱 추가·나중에 보기를 누르면 그 결과를 쓴다(실패하면 사진 없이).
 - 사용자 사진은 JPEG로 저장한다. 콘텐츠 팩 이미지는 빌드 도구가 WebP로 만든다. PRD FR-DECK-03을 "JPEG, 약 120KB 이하"로 바꾼다(PRD v0.3).
 
 ### 6.3 DB: Drift
@@ -576,7 +596,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 - 파일: `<appDocuments>/db/ganpan.sqlite`. 백업 규칙에서 `db/` 디렉터리를 통째로 포함하기 위해 하위 폴더에 둔다.
 - 테이블: PRD 7.3의 `cards`, `review_states`, `review_logs`, `sessions`(회차), `trip`, `stop_progress`, `quiz_logs`, `unknown_signs`, `card_images`, `user_image_assets`, `settings`.
 - 사전(entries)은 DB에 넣지 않는다. 활성 팩의 `entries.json`을 메모리로 올린다(수천 항목까지 충분). PRD 7.3의 `entries`, `entry_index`를 지운다(PRD v0.3).
-- 마이그레이션: `schemaVersion` + `MigrationStrategy`. 버전마다 마이그레이션 테스트를 둔다(drift_dev의 schema dump).
+- 마이그레이션: `schemaVersion` + `MigrationStrategy`. 버전마다 마이그레이션 테스트를 둔다. v1(M1) → v2(M3, v1.8): `card_images`·`image_assets`(사용자 사진만)·`priority_queue`·`quiz_logs`·`unknown_signs`를 만든다. 테스트는 v2 DB에서 새 테이블을 지우고 `user_version = 1`로 되돌린 뒤 다시 열어 확인한다(노트8 실기기 데이터도 그대로 올라감).
 - 테스트: `NativeDatabase.memory()`로 core의 `StudyRepository` 계약 테스트를 그대로 돌린다.
 
 ### 6.4 SRS: `FsrsReviewScheduler`
@@ -714,7 +734,8 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 - **비슷한 간판 탭**: 같은 시트 안에서 그 항목의 상세로 바뀐다(뒤로 버튼으로 돌아옴).
 - **플래시·일시정지·대기(D36)**: 위 줄 오른쪽에 손전등(`CameraFeed.setTorch`, 지원 안 하면 꺼진 채)과 일시정지. 일시정지는 프리뷰 정지(`pausePreview`) + `RecognizeFrames.pause`(프레임은 받되 버림) + `CameraOverlayModel.freeze`(지금 줄을 `StableLineTracker.stabilizeAll`로 바로 안정, `TranslateLine(force)`로 한도 없이 번역, `LinePicker` 제한 없음). 2분 동안 화면에 손을 안 대면(`Listener` 포인터 다운으로 타이머 재시작) `goIdle` → 카메라를 닫고 `idle` 단계("Tap to resume"), 탭하면 `activate`. 카메라를 닫으면 일시정지·손전등은 꺼진다
 - **시트 구현(D34)**: `showModalBottomSheet`(화면 82%). 상세 시트는 학습 카드 뒷면 `VisaBack`을 번호 없이(`visaNo: null`) 그대로 쓰고, 원문과 키워드가 정규화해서 다르면 위에 "Read as: 원문 → 키워드". ☆는 `ToggleFavorite`, 🔊는 `SpeakText`(키워드·문장, 팩 음성 → 기기). 간단 시트는 원문 + 🔊(`SpeechKind.raw`, 기기 음성), 기계 번역, "Machine translation · powered by Google Translate", "Not in our dictionary yet" 설명, "Save for later"(저장은 M3 `SaveUnknownSign`, 지금은 다음 업데이트 안내). "+ Add to deck"·Similar signs는 D35 이후.
-- **퀴즈 시트**: 보기 4개 버튼 → 고르면 정답(✓ 초록)과 오답(✕ 빨강) 표시 → 뜻과 한 문장 공개 → "+ Add to deck"(틀렸으면 "Study first"라는 문구로).
+- **퀴즈 시트**: 보기 4개 버튼 → 고르면 정답(✓ 초록)과 오답(✕ 빨강) 표시 → 뜻과 한 문장 공개 → "+ Add to deck"(틀렸으면 "+ Add and study it first"라는 문구로).
+- **퀴즈 구현(v1.8)**: 위 줄 왼쪽 Quiz 토글(흰 알약 + 스위치, 켜면 강조색). `CameraSession.quiz`가 카메라를 다시 켜도 유지되고 `CameraOverlayModel.quiz`로 넘긴다. 켜져 있으면 판 대신 사전 줄에만 "?", 모델 배너를 숨기고 아래 안내를 "Tap a ? to guess what the sign means"로 바꾼다. 답은 `AnswerQuiz`로 quiz_logs에만 남는다
 - **생명주기**: 탭을 떠나거나 앱이 백그라운드로 가면 카메라 컨트롤러와 번역기를 dispose하고, 돌아오면 다시 초기화한다.
 - **구현(D26)**: 프리뷰는 위젯이라 core가 아닌 `app/lib/ui/camera/camera_feed.dart`의 `CameraFeed{open, preview, close}`를 포트로 두고, `cameraFeedFactoryProvider`가 켤 때마다 새 피드를 만든다(어댑터 `PluginCameraFeed`). `CameraSession`(ChangeNotifier)이 `off → checking → permissionNeeded ⇄ requesting → initializing → running | error`를 맡는다. 화면이 보이는지는 go_router 탭의 `TickerMode`로, 앱이 앞에 있는지는 `AppLifecycleState.resumed`로 판단해 `activate/deactivate`한다. 권한 창이 떠 있는 동안(requesting)과 설명 화면(permissionNeeded)에서는 생명주기 변화로 상태를 바꾸지 않고, 설명 화면에서 앱으로 돌아오면 권한을 다시 확인한다(설정에서 켠 경우). 여는 도중 꺼지면 세대 번호로 늦게 끝난 결과를 버리고 피드를 닫는다.
 - **판 레이어 구현(D33)**: `PlateLayer`가 모델이 바뀔 때마다(프레임·풀이·번역) 안정 트랙의 `planFor` → `LinePicker`(사전 줄 먼저, 10개) → `TextFit`(`TextPainter`로 폭 측정, IBM Plex Sans KR Bold)로 판을 정하고, 화면 프레임마다 꼭짓점을 지수 이동 평균(α 0.35)으로 목표에 붙인다. 판은 `Positioned` + `Transform.rotate` 위젯(D34 시트 탭을 위해 CustomPaint 대신 위젯). 새 판은 0.22초 페이드인, 고르지 않게 된 판(추적 잃음·10개 밖)은 0.3초 페이드아웃(프로토타입 `.gone`). 판 색은 인식기 어댑터가 마지막 프레임을 들고 `PlateColorSampler.ringsAt(quad)`로 내주고, `CameraOverlayModel`이 안정된 트랙에 대해 처음과 이후 1초마다 `PlateStyle`을 다시 뽑는다(그전에는 반투명 검정). 원문 버튼은 0.25초 넘게 누르면 '누르고 있는 동안 숨김', 짧게 탭하면 토글. 출처 표기는 기계 번역 판이 하나라도 있을 때 아래 줄 왼쪽에 보인다(자리는 늘 차지해 원문 버튼이 움직이지 않게)
@@ -727,6 +748,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 - 덱 상세: 카드 그리드(썸네일, 키워드, label, 다음 복습일)와 "Study this deck" 버튼이 있다.
 - 카드 상세: 뒷면 정보, 연결된 사진 목록(사용자 사진은 삭제 가능), Similar signs(FR-SIMILAR-05), "Remove from deck" / "Restore"가 있다.
 - Unknown 탭: 원문, 저장 당시 기계 번역, 사진. 팩 갱신으로 매칭되면 배지.
+- **구현(v1.8)**: 탭은 네 칸(Decks | ★ Favorites | My Street | Unknown, 프로토타입). 덱 데이터는 `deckDataProvider` 하나(항목·카드·상태·사진·미등록)를 읽고 바뀌면 invalidate한다. 열 때 `RematchUnknowns`를 먼저 돌린다(몇 개뿐이라 가볍고, 앱 업데이트로 내장 팩이 바뀐 경우도 잡음). 칸은 우표(톱니 가장자리 `_PerforationPainter`, ±1° 기울임): 사진(사용자 사진 먼저), ★, 키워드, 카테고리 점 + label, My Street·New/Due/in Nd. 덱에서 뺀 카드는 흐리게 남겨 되돌릴 수 있게 한다. 카테고리를 고르거나 ★·My Street 탭이면 "Study this deck" → 학습 범위를 그것으로 바꾸고 Learn으로. 카드 상세는 카메라 시트와 같은 `SignSheet`(`DeckCardPage`)라 비슷한 간판을 누르면 그 카드 상세로 바뀐다. 사용자 사진은 `StoreImage`(ImageStore → ImageProvider)로 그린다
 
 ### 7.6 Settings와 온보딩
 
