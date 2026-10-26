@@ -118,7 +118,7 @@ class _PlateLayerState extends ConsumerState<PlateLayer> with SingleTickerProvid
         ((q[3] - q[0]).distance + (q[2] - q[1]).distance) / 2,
       );
 
-  static const _plateFont = TextStyle(fontFamily: 'IBMPlexSansKR', fontWeight: FontWeight.w700, height: 1);
+  static const _plateFont = TextStyle(fontFamily: 'GanpanSansKR', fontWeight: FontWeight.w700, height: 1);
 
   static double _measure(String s, double size) {
     final tp = TextPainter(text: TextSpan(text: s, style: _plateFont.copyWith(fontSize: size)), textDirection: TextDirection.ltr)
@@ -279,7 +279,7 @@ class _TextPlateBox extends StatelessWidget {
                   softWrap: false,
                   // 크기는 TextFit이 판에 맞춰 이미 정했다. 시스템 글자 배율을 또 곱하면 잘린다(노트8 'Lunch box sho').
                   textScaler: TextScaler.noScaling,
-                  style: TextStyle(fontFamily: 'IBMPlexSansKR', fontWeight: FontWeight.w700, fontSize: size, height: 1.08, color: fg),
+                  style: TextStyle(fontFamily: 'GanpanSansKR', fontWeight: FontWeight.w700, fontSize: size, height: 1.08, color: fg),
                 ),
               ),
               if (underline != null)

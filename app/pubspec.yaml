@@ -90,10 +90,10 @@ flutter:
 
   # 글꼴(OFL, assets/fonts/OFL-*.txt). Nanum Pen은 영어 손글씨 문구용 라틴 부분집합
   fonts:
-    - family: IBMPlexSansKR
+    - family: GanpanSansKR
       fonts:
-        - asset: assets/fonts/IBMPlexSansKR-Regular.ttf
-        - asset: assets/fonts/IBMPlexSansKR-Bold.ttf
+        - asset: assets/fonts/GanpanSansKR-Regular.ttf
+        - asset: assets/fonts/GanpanSansKR-Bold.ttf
           weight: 700
     - family: IBMPlexMono
       fonts:

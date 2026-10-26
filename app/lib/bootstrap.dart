@@ -85,7 +85,7 @@ List<Override> bootstrap() {
 void _registerFontLicenses() {
   LicenseRegistry.addLicense(() async* {
     for (final (pkg, file) in [
-      (['IBM Plex Sans KR', 'IBM Plex Mono'], 'OFL-IBMPlex.txt'),
+      (['Ganpan Sans KR (IBM Plex Sans KR 부분집합)', 'IBM Plex Mono'], 'OFL-IBMPlex.txt'),
       (['Nanum Pen Script'], 'OFL-NanumPenScript.txt'),
     ]) {
       yield LicenseEntryWithLineBreaks(pkg, await rootBundle.loadString('assets/fonts/$file'));
