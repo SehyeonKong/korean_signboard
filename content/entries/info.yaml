@@ -51,7 +51,7 @@
   translations:
     en: { label: "Entrance", meaning: "Entrance. The opposite is 출구 (exit).", sentence: "Where is the entrance?" }
     zh-Hans: { label: "入口", meaning: "入口。相反的是출구（出口）。", sentence: "入口在哪里？" }
-  images: []
+  images: [img_ipgu_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -136,7 +136,7 @@
   translations:
     en: { label: "Elevator", meaning: "Elevator. Official signs may say 승강기.", sentence: "Where is the elevator?" }
     zh-Hans: { label: "电梯", meaning: "电梯。正式标牌上也写作승강기。", sentence: "电梯在哪里？" }
-  images: []
+  images: [img_elribeiteo_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -413,7 +413,7 @@
   translations:
     en: { label: "Church", meaning: "Protestant church. The red neon crosses at night are churches.", sentence: "What time is the service?" }
     zh-Hans: { label: "基督教堂", meaning: "基督教（新教）教堂，晚上看到的红色霓虹十字架就是教堂。", sentence: "礼拜几点？" }
-  images: []
+  images: [img_gyohoe_1]
   source: curated
   reviewStatus: unreviewed
 - id: seongdang

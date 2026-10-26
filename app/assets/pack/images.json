@@ -344,6 +344,456 @@
     "h": 0.12
    },
    "path": "images/parisbaguette.jpg"
+  },
+  {
+   "id": "img_hopeu_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "Syced",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Russian_restaurant_in_Busan.jpg",
+   "attribution": "Photo by Syced, CC0 1.0",
+   "keywordBox": {
+    "x": 0.697,
+    "y": 0.441,
+    "w": 0.082,
+    "h": 0.145
+   },
+   "path": "images/hopeu.webp"
+  },
+  {
+   "id": "img_ipgu_1",
+   "source": "cc",
+   "license": "CC-BY-SA-2.0",
+   "author": "by Nagyman",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korea-Bukhansan-15.jpg",
+   "attribution": "Photo by by Nagyman, CC BY-SA 2.0",
+   "keywordBox": {
+    "x": 0.387,
+    "y": 0.389,
+    "w": 0.227,
+    "h": 0.222
+   },
+   "path": "images/ipgu.webp"
+  },
+  {
+   "id": "img_elribeiteo_1",
+   "source": "cc",
+   "license": "CC-BY-SA-4.0",
+   "author": "Holiakim",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_seoul_grand_park_scheldule.jpg",
+   "attribution": "Photo by Holiakim, CC BY-SA 4.0",
+   "keywordBox": {
+    "x": 0.223,
+    "y": 0.79,
+    "w": 0.333,
+    "h": 0.145
+   },
+   "path": "images/elribeiteo.webp"
+  },
+  {
+   "id": "img_gyohoe_1",
+   "source": "cc",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Directional_Sign_in_ROKA_102nd_Replacement_Battalion.jpg",
+   "attribution": "Photo by Comiritaries, CC BY-SA 4.0",
+   "keywordBox": {
+    "x": 0.344,
+    "y": 0.422,
+    "w": 0.312,
+    "h": 0.157
+   },
+   "path": "images/gyohoe.webp"
+  },
+  {
+   "id": "img_haejangguk_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171550_things_places_in_south_korea_IMG_9692.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0 1.0",
+   "keywordBox": {
+    "x": 0.26,
+    "y": 0.06,
+    "w": 0.33,
+    "h": 0.28
+   },
+   "path": "images/haejangguk.webp"
+  },
+  {
+   "id": "img_maepyoso_1",
+   "source": "cc",
+   "license": "CC-BY-SA-2.0",
+   "author": "by Nagyman",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korea-Bukhansan-15.jpg",
+   "attribution": "Photo by by Nagyman, CC BY-SA 2.0",
+   "keywordBox": {
+    "x": 0.244,
+    "y": 0.258,
+    "w": 0.145,
+    "h": 0.105
+   },
+   "path": "images/maepyoso.webp"
+  },
+  {
+   "id": "img_churipgeumji_1",
+   "source": "cc",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanyang_University_-_ERICA_campus_in_Ansan_(spring_2013)_2_01.jpg",
+   "attribution": "Photo by myself (User:Piotrus), CC BY-SA 3.0",
+   "keywordBox": {
+    "x": 0.344,
+    "y": 0.425,
+    "w": 0.312,
+    "h": 0.151
+   },
+   "path": "images/churipgeumji.webp"
+  },
+  {
+   "id": "img_chatjip_1",
+   "source": "cc",
+   "license": "CC-BY-2.0",
+   "author": "Danica from Angang, Gyeongju, Gyeongbuk, South Korea",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_tea_house.jpg",
+   "attribution": "Photo by Danica from Angang, Gyeongju, Gyeongbuk, South Korea, CC BY 2.0",
+   "keywordBox": {
+    "x": 0.37,
+    "y": 0.389,
+    "w": 0.259,
+    "h": 0.222
+   },
+   "path": "images/chatjip.webp"
+  },
+  {
+   "id": "img_jeonmangdae_1",
+   "source": "cc",
+   "license": "CC-BY-SA-4.0",
+   "author": "Dwxn",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240602_120205_Demilitarized_Zone_(DMZ),_South_Korea_02.jpg",
+   "attribution": "Photo by Dwxn, CC BY-SA 4.0",
+   "keywordBox": {
+    "x": 0.378,
+    "y": 0.389,
+    "w": 0.245,
+    "h": 0.222
+   },
+   "path": "images/jeonmangdae.webp"
+  },
+  {
+   "id": "img_dorajeonmangdae_1",
+   "source": "cc",
+   "license": "CC-BY-SA-4.0",
+   "author": "Dwxn",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240602_120205_Demilitarized_Zone_(DMZ),_South_Korea_02.jpg",
+   "attribution": "Photo by Dwxn, CC BY-SA 4.0",
+   "keywordBox": {
+    "x": 0.285,
+    "y": 0.407,
+    "w": 0.335,
+    "h": 0.186
+   },
+   "path": "images/dorajeonmangdae.webp"
+  },
+  {
+   "id": "img_hanuiwon_1",
+   "source": "cc",
+   "license": "CC-BY-3.0",
+   "author": "Krzyżówki",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suwon.jpg",
+   "attribution": "Photo by Krzyżówki, CC BY 3.0",
+   "keywordBox": {
+    "x": 0.3,
+    "y": 0.398,
+    "w": 0.273,
+    "h": 0.203
+   },
+   "path": "images/hanuiwon.webp"
+  },
+  {
+   "id": "img_ibiinhugwa_1",
+   "source": "cc",
+   "license": "CC-BY-3.0",
+   "author": "Krzyżówki",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suwon.jpg",
+   "attribution": "Photo by Krzyżówki, CC BY 3.0",
+   "keywordBox": {
+    "x": 0.808,
+    "y": 0.034,
+    "w": 0.12,
+    "h": 0.127
+   },
+   "path": "images/ibiinhugwa.webp"
+  },
+  {
+   "id": "img_maekdonaldeu_1",
+   "source": "cc",
+   "license": "PD",
+   "author": "Fusebok",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mcdonalds_seoul.JPG",
+   "attribution": "Photo by Fusebok, Public domain",
+   "keywordBox": {
+    "x": 0.159,
+    "y": 0.386,
+    "w": 0.395,
+    "h": 0.25
+   },
+   "path": "images/maekdonaldeu.webp"
+  },
+  {
+   "id": "img_pocha_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_172352_things_places_in_south_korea_IMG_9719.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0 1.0",
+   "keywordBox": {
+    "x": 0.427,
+    "y": 0.674,
+    "w": 0.096,
+    "h": 0.119
+   },
+   "path": "images/pocha.webp"
+  },
+  {
+   "id": "img_muhanripil_1",
+   "source": "cc",
+   "license": "CC-BY-SA-2.0",
+   "author": "bryan...",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kingkong_Budae_Jjigae_Busan_(45698928752).jpg",
+   "attribution": "Photo by bryan..., CC BY-SA 2.0",
+   "keywordBox": {
+    "x": 0.664,
+    "y": 0.0,
+    "w": 0.139,
+    "h": 0.254
+   },
+   "path": "images/muhanripil.webp"
+  },
+  {
+   "id": "img_noraebang_1",
+   "source": "cc",
+   "license": "CC-BY-3.0",
+   "author": "ccfarmer",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samgyeopsal_restaurant_-_panoramio.jpg",
+   "attribution": "Photo by ccfarmer, CC BY 3.0",
+   "keywordBox": {
+    "x": 0.082,
+    "y": 0.354,
+    "w": 0.16,
+    "h": 0.1
+   },
+   "path": "images/noraebang.webp"
+  },
+  {
+   "id": "img_setakso_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_164454_things_places_in_south_korea_IMG_9607.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0 1.0",
+   "keywordBox": {
+    "x": 0.403,
+    "y": 0.172,
+    "w": 0.288,
+    "h": 0.184
+   },
+   "path": "images/setakso.webp"
+  },
+  {
+   "id": "img_ppallaebang_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9693.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0 1.0",
+   "keywordBox": {
+    "x": 0.602,
+    "y": 0.231,
+    "w": 0.215,
+    "h": 0.233
+   },
+   "path": "images/ppallaebang.webp"
+  },
+  {
+   "id": "img_budongsan_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171530_things_places_in_south_korea_IMG_9690.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0 1.0",
+   "keywordBox": {
+    "x": 0.389,
+    "y": 0.683,
+    "w": 0.223,
+    "h": 0.259
+   },
+   "path": "images/budongsan.webp"
+  },
+  {
+   "id": "img_gukbap_1",
+   "source": "cc",
+   "license": "CC-BY-2.0",
+   "author": "lazy fri13th from Tokyo, Japan",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oribori_somorigukbap_(39908018523).jpg",
+   "attribution": "Photo by lazy fri13th from Tokyo, Japan, CC BY 2.0",
+   "keywordBox": {
+    "x": 0.179,
+    "y": 0.573,
+    "w": 0.116,
+    "h": 0.121
+   },
+   "path": "images/gukbap.webp"
+  },
+  {
+   "id": "img_sikdang_1",
+   "source": "cc",
+   "license": "CC-BY-SA-2.0",
+   "author": "bryan... from Taipei, Taiwan",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Food_(31204529963).jpg",
+   "attribution": "Photo by bryan... from Taipei, Taiwan, CC BY-SA 2.0",
+   "keywordBox": {
+    "x": 0.39,
+    "y": 0.401,
+    "w": 0.22,
+    "h": 0.198
+   },
+   "path": "images/sikdang.webp"
+  },
+  {
+   "id": "img_sundae_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165504_things_places_in_south_korea_IMG_9634.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0 1.0",
+   "keywordBox": {
+    "x": 0.487,
+    "y": 0.16,
+    "w": 0.273,
+    "h": 0.194
+   },
+   "path": "images/sundae.webp"
+  },
+  {
+   "id": "img_naengmyeon_1",
+   "source": "cc",
+   "license": "CC-BY-SA-4.0",
+   "author": "Seefooddiet",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naeho_Naengmyeon_01.jpg",
+   "attribution": "Photo by Seefooddiet, CC BY-SA 4.0",
+   "keywordBox": {
+    "x": 0.5,
+    "y": 0.415,
+    "w": 0.28,
+    "h": 0.18
+   },
+   "path": "images/naengmyeon.webp"
+  },
+  {
+   "id": "img_galbi_1",
+   "source": "cc",
+   "license": "CC-BY-3.0",
+   "author": "米田賢一",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%8B%91%E6%B4%9E%E3%82%AB%E3%83%AB%E3%83%94_-_panoramio.jpg",
+   "attribution": "Photo by 米田賢一, CC BY 3.0",
+   "keywordBox": {
+    "x": 0.459,
+    "y": 0.33,
+    "w": 0.176,
+    "h": 0.134
+   },
+   "path": "images/galbi.webp"
+  },
+  {
+   "id": "img_imateu24_1",
+   "source": "cc",
+   "license": "CC-BY-SA-4.0",
+   "author": "LERK",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emart24_AR-Gongdeok-yeok_branch_20191021_063630.jpg",
+   "attribution": "Photo by LERK, CC BY-SA 4.0",
+   "keywordBox": {
+    "x": 0.315,
+    "y": 0.159,
+    "w": 0.296,
+    "h": 0.149
+   },
+   "path": "images/imateu24.webp"
+  },
+  {
+   "id": "img_samgyeopsal_1",
+   "source": "cc",
+   "license": "CC-BY-SA-2.0",
+   "author": "bryan...",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Busan_(31877216178).jpg",
+   "attribution": "Photo by bryan..., CC BY-SA 2.0",
+   "keywordBox": {
+    "x": 0.252,
+    "y": 0.445,
+    "w": 0.142,
+    "h": 0.159
+   },
+   "path": "images/samgyeopsal.webp"
+  },
+  {
+   "id": "img_bulgogi_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170716_things_places_in_south_korea_IMG_9671.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0 1.0",
+   "keywordBox": {
+    "x": 0.383,
+    "y": 0.389,
+    "w": 0.234,
+    "h": 0.222
+   },
+   "path": "images/bulgogi.webp"
+  },
+  {
+   "id": "img_pojang_1",
+   "source": "cc",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170238_things_places_in_south_korea_IMG_9650.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0 1.0",
+   "keywordBox": {
+    "x": 0.381,
+    "y": 0.389,
+    "w": 0.237,
+    "h": 0.222
+   },
+   "path": "images/pojang.webp"
+  },
+  {
+   "id": "img_pyeonuijeom_1",
+   "source": "cc",
+   "license": "CC-BY-SA-4.0",
+   "author": "Hippietrail",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg",
+   "attribution": "Photo by Hippietrail, CC BY-SA 4.0",
+   "keywordBox": {
+    "x": 0.265,
+    "y": 0.21,
+    "w": 0.673,
+    "h": 0.573
+   },
+   "path": "images/pyeonuijeom.webp"
+  },
+  {
+   "id": "img_kape_1",
+   "source": "cc",
+   "license": "CC-BY-SA-2.0",
+   "author": "bryan...",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cafe_Cloud_Bam_Busan_(31877221648).jpg",
+   "attribution": "Photo by bryan..., CC BY-SA 2.0",
+   "keywordBox": {
+    "x": 0.216,
+    "y": 0.456,
+    "w": 0.145,
+    "h": 0.232
+   },
+   "path": "images/kape.webp"
   }
  ]
 }

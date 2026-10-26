@@ -53,7 +53,7 @@
   translations:
     en: { label: "Korean medicine clinic", meaning: "A clinic for traditional Korean medicine: acupuncture and herbal remedies.", sentence: "Can I get acupuncture?" }
     zh-Hans: { label: "韩医院", meaning: "传统韩医诊所，提供针灸和草药。", sentence: "可以扎针吗？" }
-  images: []
+  images: [img_hanuiwon_1]
   source: curated
   reviewStatus: unreviewed
 - id: eunggeupsil
@@ -142,7 +142,7 @@
   translations:
     en: { label: "ENT doctor", meaning: "Ear, nose and throat clinic. Also treats colds and sore throats.", sentence: "I have a sore throat." }
     zh-Hans: { label: "耳鼻喉科", meaning: "耳鼻喉科，也看感冒和嗓子疼。", sentence: "我嗓子疼。" }
-  images: []
+  images: [img_ibiinhugwa_1]
   source: curated
   reviewStatus: unreviewed
 - id: angwa
