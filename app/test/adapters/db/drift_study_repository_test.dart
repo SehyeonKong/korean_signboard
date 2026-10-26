@@ -31,7 +31,11 @@ void main() {
     test('학습 범위와 화면 테마를 저장한다', () async {
       final repo = DriftSettingsRepository(db);
       const s = Settings(
-          studyScope: ScopeCategory('food'), themeMode: AppThemeMode.dark, autoPlay: false, deviceVoiceNoticeShown: true);
+          studyScope: ScopeCategory('food'),
+          themeMode: AppThemeMode.dark,
+          autoPlay: false,
+          deviceVoiceNoticeShown: true,
+          dataSaver: true);
       await repo.save(s);
       expect(await repo.load(), s);
     });

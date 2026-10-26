@@ -20,6 +20,13 @@ class _GanpanAppState extends ConsumerState<GanpanApp> {
   final GoRouter _router = buildRouter();
 
   @override
+  void initState() {
+    super.initState();
+    // 콘텐츠 팩 준비·하루 1회 동기화(설계서 6.5). 화면은 내장 팩으로 먼저 뜨고, 바뀌면 packVersionProvider로 다시 읽는다.
+    Future.microtask(() => ref.read(packStartupProvider)());
+  }
+
+  @override
   void dispose() {
     _router.dispose();
     super.dispose();

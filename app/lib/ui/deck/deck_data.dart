@@ -37,6 +37,7 @@ final class DeckData {
 }
 
 final deckDataProvider = FutureProvider.autoDispose<DeckData>((ref) async {
+  ref.watch(packVersionProvider);
   final dict = ref.watch(dictionaryProvider);
   final study = ref.watch(studyRepositoryProvider);
   // 팩이 바뀌었을 수 있으니 미등록 간판을 먼저 다시 풀어 본다(FR-DECK-07, 몇 개뿐이라 가볍다).

@@ -2,6 +2,9 @@
     xmlns:tools="http://schemas.android.com/tools">
     <!-- 권한은 CAMERA 하나만(PRD REL-07). camera 플러그인이 넣는 마이크·저장소 권한은 뺀다(소리 없이 프리뷰만 씀) -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- 콘텐츠 팩 받기(Cloudflare)와 Wi-Fi 확인(데이터 절약) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
     <!-- 카메라 없는 기기도 학습은 되므로 설치를 막지 않는다 -->

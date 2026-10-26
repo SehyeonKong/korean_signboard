@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:ganpan_content/ganpan_content.dart';
+import 'package:ganpan_core/ganpan_core.dart' show PackManifest;
 import 'package:yaml/yaml.dart';
 
 const _usage = '''
@@ -9,8 +10,9 @@ const _usage = '''
 
 명령:
   validate                        categories.yaml, entries/*.yaml, images/images.yaml 검사
-  build --out <디렉터리> [--version N]
-                                  개발용 내장 팩(entries·categories·images JSON + 사진·음성 복사)
+  build --out <디렉터리> [--version N] [--manifest <파일> --min-app x.y.z]
+                                  팩(entries·categories·images JSON + 사진·음성 복사 + pack_index.json 해시 목록).
+                                  --manifest를 주면 서버용 manifest.json(경로 v{N}/…)도 쓴다(N ≥ 1)
   evaluate [--update-baseline]    eval/signs.csv를 앱과 같은 매처로 채점, eval/baseline.json보다 낮으면 실패
   voice [--yes] [--limit N] [--only id,id] [--delay-ms 1500]
                                   바뀐 팩 음성만 계획(기본: 출력만). --yes면 Typecast로 생성 → audio/*.m4a, audio/index.json
@@ -47,7 +49,8 @@ Future<void> main(List<String> args) async {
           stderr.write(_usage);
           exit(64);
         }
-        exit(_build(root, Directory(out), int.parse(opt('--version') ?? '0')));
+        exit(_build(root, Directory(out), int.parse(opt('--version') ?? '0'),
+            manifest: opt('--manifest'), minApp: opt('--min-app') ?? '0.1.0'));
       default:
         stderr.writeln('알 수 없는 명령: ${args.first}\n');
         stderr.write(_usage);
@@ -120,7 +123,11 @@ int _validate(Directory root) {
   return 1;
 }
 
-int _build(Directory root, Directory out, int version) {
+int _build(Directory root, Directory out, int version, {String? manifest, required String minApp}) {
+  if (manifest != null && version < 1) {
+    stderr.writeln('--manifest에는 --version 1 이상이 필요하다');
+    return 64;
+  }
   final src = _load(root);
   if (src == null) return 66;
   final PackOutput pack;
@@ -139,6 +146,22 @@ int _build(Directory root, Directory out, int version) {
   for (final MapEntry(key: dest, value: from) in pack.copies.entries) {
     final f = File('${out.path}/$dest')..parent.createSync(recursive: true);
     File('${root.path}/$from').copySync(f.path);
+  }
+  final files = hashPackDir(out);
+  File('${out.path}/$packIndexFile').writeAsStringSync('${enc.convert(packIndexJson(version, files))}\n');
+  if (manifest != null) {
+    final m = manifestJson(
+      version: version,
+      minAppVersion: minApp,
+      locales: const ['en', 'zh-Hans'],
+      files: files,
+      publishedAt: DateTime.now(),
+    );
+    PackManifest.parse(m); // 앱과 같은 규칙으로 한 번 더 확인
+    File(manifest)
+      ..parent.createSync(recursive: true)
+      ..writeAsStringSync('${enc.convert(m)}\n');
+    stdout.writeln('✓ manifest: $manifest (파일 ${files.length}개)');
   }
   stdout.writeln('✓ build: ${out.path} (JSON ${pack.json.length}개, 파일 ${pack.copies.length}개, version $version)');
   return 0;

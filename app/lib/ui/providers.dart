@@ -47,6 +47,12 @@ final meaningResolverProvider = Provider<MeaningResolver>((ref) {
 
 final textTranslatorProvider = Provider<TextTranslator>((ref) => _inject('TextTranslator'));
 
+/// 앱 시작 때 콘텐츠 팩 준비·동기화(설계서 6.5). 기본은 아무것도 안 함(테스트), bootstrap이 바꾼다.
+final packStartupProvider = Provider<Future<void> Function()>((ref) => () async {});
+
+/// 팩이 바뀔 때마다 버전(사전을 다시 읽어야 하는 화면이 watch).
+final packVersionProvider = StreamProvider<int>((ref) => ref.watch(dictionaryProvider).packVersionChanges());
+
 /// 사용자 사진 파일(덱 추가·나중에 보기).
 final imageStoreProvider = Provider<ImageStore>((ref) => _inject('ImageStore'));
 
@@ -191,6 +197,19 @@ final studyCardProvider = FutureProvider.autoDispose.family<StudyCard?, String>(
   (ref, entryId) => ref.watch(studyRepositoryProvider).card(entryId),
 );
 
+final afterPackChangeProvider = Provider((ref) => AfterPackChange(
+      study: ref.watch(studyRepositoryProvider),
+      dictionary: ref.watch(dictionaryProvider),
+      settings: ref.watch(settingsRepositoryProvider),
+      clock: ref.watch(clockProvider),
+      rematch: ref.watch(rematchUnknownsProvider),
+      reconcileTrip: ReconcileTrip(
+        study: ref.watch(studyRepositoryProvider),
+        dictionary: ref.watch(dictionaryProvider),
+        clock: ref.watch(clockProvider),
+      ),
+    ));
+
 final setVisitExperienceProvider = Provider((ref) => SetVisitExperience(
       study: ref.watch(studyRepositoryProvider),
       applyVisit: ref.watch(applyVisitExperienceProvider),
@@ -200,7 +219,10 @@ final setVisitExperienceProvider = Provider((ref) => SetVisitExperience(
 final profileProvider = FutureProvider.autoDispose((ref) => ref.watch(studyRepositoryProvider).profile());
 
 /// 활성 팩의 카테고리(학습 범위 시트·덱 칩).
-final categoriesProvider = FutureProvider((ref) => ref.watch(dictionaryProvider).categories());
+final categoriesProvider = FutureProvider((ref) {
+  ref.watch(packVersionProvider);
+  return ref.watch(dictionaryProvider).categories();
+});
 
 // ---- 설정 ----
 

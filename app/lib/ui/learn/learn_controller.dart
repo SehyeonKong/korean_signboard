@@ -250,6 +250,7 @@ final class CardView {
 }
 
 final cardViewProvider = FutureProvider.autoDispose.family<CardView?, String>((ref, entryId) async {
+  ref.watch(packVersionProvider);
   final dict = ref.watch(dictionaryProvider);
   final entry = await dict.byId(entryId);
   if (entry == null) return null;
