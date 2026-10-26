@@ -47,6 +47,9 @@ final meaningResolverProvider = Provider<MeaningResolver>((ref) {
 
 final textTranslatorProvider = Provider<TextTranslator>((ref) => _inject('TextTranslator'));
 
+/// 사용자 사진 파일(덱 추가·나중에 보기).
+final imageStoreProvider = Provider<ImageStore>((ref) => _inject('ImageStore'));
+
 /// 기계 번역 캐시(LRU 500)를 둔 번역. 앱 전체에서 하나.
 final translateLineProvider = Provider((ref) => TranslateLine(ref.watch(textTranslatorProvider)));
 
@@ -136,6 +139,57 @@ final chooseStopProvider = Provider((ref) => ChooseStop(
       dictionary: ref.watch(dictionaryProvider),
       clock: ref.watch(clockProvider),
     ));
+
+// ---- 덱·퀴즈·미등록 간판(M3) ----
+
+final addSignToDeckProvider = Provider((ref) => AddSignToDeck(
+      study: ref.watch(studyRepositoryProvider),
+      images: ref.watch(imageStoreProvider),
+      clock: ref.watch(clockProvider),
+    ));
+
+final setInDeckProvider = Provider((ref) => SetInDeck(
+      study: ref.watch(studyRepositoryProvider),
+      clock: ref.watch(clockProvider),
+    ));
+
+final removeCardPhotoProvider = Provider((ref) => RemoveCardPhoto(
+      study: ref.watch(studyRepositoryProvider),
+      images: ref.watch(imageStoreProvider),
+    ));
+
+final buildQuizProvider = Provider((ref) => BuildQuiz(
+      dictionary: ref.watch(dictionaryProvider),
+      random: ref.watch(randomSourceProvider),
+    ));
+
+final answerQuizProvider = Provider((ref) => AnswerQuiz(
+      study: ref.watch(studyRepositoryProvider),
+      clock: ref.watch(clockProvider),
+      ids: ref.watch(idGeneratorProvider),
+    ));
+
+final saveUnknownSignProvider = Provider((ref) => SaveUnknownSign(
+      study: ref.watch(studyRepositoryProvider),
+      images: ref.watch(imageStoreProvider),
+      clock: ref.watch(clockProvider),
+      ids: ref.watch(idGeneratorProvider),
+    ));
+
+final rematchUnknownsProvider = Provider((ref) => RematchUnknowns(
+      study: ref.watch(studyRepositoryProvider),
+      resolver: ref.watch(meaningResolverProvider),
+    ));
+
+final deleteUnknownSignProvider = Provider((ref) => DeleteUnknownSign(
+      study: ref.watch(studyRepositoryProvider),
+      images: ref.watch(imageStoreProvider),
+    ));
+
+/// 카드 행(없으면 null). 덱 추가 버튼 문구("In deck ✓")에 쓴다.
+final studyCardProvider = FutureProvider.autoDispose.family<StudyCard?, String>(
+  (ref, entryId) => ref.watch(studyRepositoryProvider).card(entryId),
+);
 
 final setVisitExperienceProvider = Provider((ref) => SetVisitExperience(
       study: ref.watch(studyRepositoryProvider),

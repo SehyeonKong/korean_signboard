@@ -5,10 +5,11 @@ import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart
 
 import '../../ui/common/perf_log.dart';
 import '../camera/camera_adapters.dart';
+import '../images/cropper.dart';
 
 /// ML Kit 한국어 글자 인식(설계서 6.1). 블록이 아닌 줄(TextLine) 단위로 내보낸다.
-/// 마지막으로 처리한 프레임 1장을 들고 있다가 판 색 표본을 내준다(6.10).
-final class MlKitSignTextRecognizer implements SignTextRecognizer<Object>, PlateColorSampler {
+/// 마지막으로 처리한 프레임 1장을 들고 있다가 판 색 표본(6.10)과 덱 추가용 사진(6.2)을 내준다.
+final class MlKitSignTextRecognizer implements SignTextRecognizer<Object>, PlateColorSampler, SignPhotoCapture {
   MlKitSignTextRecognizer() : _ocr = TextRecognizer(script: TextRecognitionScript.korean);
 
   final TextRecognizer _ocr;
@@ -18,6 +19,12 @@ final class MlKitSignTextRecognizer implements SignTextRecognizer<Object>, Plate
   List<List<Rgb>> ringsAt(Quad quad) {
     final last = _last;
     return last == null ? const [] : RingSampler.sample(last.$1, quad, rotation: last.$2);
+  }
+
+  @override
+  Future<CroppedPhoto?> capture(NormRect box) async {
+    final last = _last;
+    return last == null ? null : Cropper.crop(last.$1, last.$2, box);
   }
 
   @override

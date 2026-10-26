@@ -180,13 +180,16 @@ void main() {
   group('미등록 간판', () {
     test('저장: 정규화 글자로 중복을 막고, 사진이 없던 항목엔 사진만 붙인다', () async {
       final w = _World();
-      final a = await w.saveUnknown(' 행복 상회 ', machineTranslation: 'Happy store', mtLocale: 'en');
+      final (sign: a, result: ra) = await w.saveUnknown(' 행복 상회 ', machineTranslation: 'Happy store', mtLocale: 'en');
+      expect(ra, SaveResult.saved);
       expect((a.rawText, a.normalized, a.imageId, a.savedAt), ('행복 상회', '행복상회', null, _t0));
-      final b = await w.saveUnknown('행복상회', jpeg: _jpeg(3));
+      final (sign: b, result: rb) = await w.saveUnknown('행복상회', jpeg: _jpeg(3));
+      expect(rb, SaveResult.photoAdded);
       expect(b.id, a.id);
       expect(b.imageId, 'img-1');
       expect(b.machineTranslation, 'Happy store');
-      final c = await w.saveUnknown('행복상회', jpeg: _jpeg(4));
+      final (sign: c, result: rc) = await w.saveUnknown('행복상회', jpeg: _jpeg(4));
+      expect(rc, SaveResult.alreadySaved);
       expect(c, b);
       expect(w.images.ids, {'img-1'});
       expect(await w.repo.unknowns(), [b]);
@@ -213,7 +216,7 @@ void main() {
 
     test('지우기: 행과 사진 모두', () async {
       final w = _World();
-      final u = await w.saveUnknown('행복상회', jpeg: _jpeg(3));
+      final (sign: u, result: _) = await w.saveUnknown('행복상회', jpeg: _jpeg(3));
       await w.deleteUnknown(u.id);
       expect(await w.repo.unknowns(), isEmpty);
       expect(await w.repo.userImage('img-1'), isNull);

@@ -364,4 +364,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get camResume => 'Resume';
+
+  @override
+  String get addToDeck => '+ Add to deck';
+
+  @override
+  String get inDeckAddPhoto => 'In deck ✓ · Add photo';
+
+  @override
+  String get addedToStreet => 'Added to My Street';
+
+  @override
+  String get photoAdded => 'Photo added';
+
+  @override
+  String get alreadyInDeck => 'Already in your deck';
+
+  @override
+  String get savedForLater => 'Saved. Find it in Deck → Unknown.';
+
+  @override
+  String get alreadySaved => 'Already saved';
+
+  @override
+  String get saveFailed => 'Couldn\'t save. Try again.';
+
+  @override
+  String get deckDecks => 'Decks';
+
+  @override
+  String get deckFavs => '★ Favorites';
+
+  @override
+  String get deckStreet => 'My Street';
+
+  @override
+  String get deckUnknown => 'Unknown';
+
+  @override
+  String get deckAll => 'All';
+
+  @override
+  String get noFav => 'No favorites yet. Tap the star on a card.';
+
+  @override
+  String get noStreet => 'Nothing here yet. Add signs from the camera.';
+
+  @override
+  String get noUnknown => 'Signs we couldn\'t explain will show up here.';
+
+  @override
+  String get removeDeck => 'Remove from deck';
+
+  @override
+  String get restoreDeck => 'Put back in deck';
+
+  @override
+  String get removedDeck => 'Removed from deck';
+
+  @override
+  String get restoredDeck => 'Back in deck';
+
+  @override
+  String get dueNew => 'New';
+
+  @override
+  String get dueNow => 'Due';
+
+  @override
+  String dueInDays(int n) {
+    return 'in ${n}d';
+  }
+
+  @override
+  String get studyThisDeck => 'Study this deck';
+
+  @override
+  String get nowInDictionary => 'Now in our dictionary';
+
+  @override
+  String get deleteItem => 'Delete';
+
+  @override
+  String get deletePhoto => 'Delete photo';
+
+  @override
+  String get deleted => 'Deleted';
+
+  @override
+  String get yourPhoto => 'Your photo';
+
+  @override
+  String get outOfDeck => 'Not in deck';
 }

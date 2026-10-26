@@ -301,6 +301,49 @@ void main() {
       expect((await t.runAsync(() => study.card('yakguk')))?.favorite, isTrue);
     });
 
+    testWidgets('AC-19·20: Add to deck → My Street 카드와 크롭 사진, 다시 누르면 사진만 +1', (t) async {
+      final study = InMemoryStudyRepository();
+      await openAndShow(t, '약국', study: study);
+      await t.tap(find.text('Pharmacy'));
+      await settleSheet(t);
+      await t.ensureVisible(find.byKey(const ValueKey('add-to-deck')));
+      expect(find.text('+ Add to deck'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('add-to-deck')));
+      await settleSheet(t);
+      final card = (await t.runAsync(() => study.card('yakguk')))!;
+      expect(card.streetAddedAt, isNotNull);
+      final imgs = (await t.runAsync(() => study.cardImages('yakguk')))!;
+      expect(imgs, hasLength(1));
+      final asset = (await t.runAsync(() => study.userImage(imgs.single.imageId)))!;
+      expect(asset.keywordBox, isNotNull);
+      expect(find.text('Added to My Street'), findsOneWidget);
+      expect(find.text('In deck ✓ · Add photo'), findsOneWidget);
+
+      await t.tap(find.byKey(const ValueKey('add-to-deck')));
+      await settleSheet(t);
+      expect((await t.runAsync(() => study.cardImages('yakguk')))!, hasLength(2));
+      expect((await t.runAsync(() => study.cards()))!, hasLength(1));
+      expect(find.text('Photo added'), findsOneWidget);
+    });
+
+    testWidgets('Save for later → Unknown에 원문·기계 번역·사진 저장, 두 번째는 Already saved', (t) async {
+      final study = InMemoryStudyRepository();
+      await openAndShow(t, '루나헤어',
+          study: study, mt: TableTranslator(table: {('루나헤어', 'en'): 'Luna Hair'}, models: {'en'}));
+      await t.tap(find.text('Luna Hair'));
+      await settleSheet(t);
+      await t.tap(find.byKey(const ValueKey('save-later')));
+      await settleSheet(t);
+      final u = (await t.runAsync(() => study.unknowns()))!.single;
+      expect((u.rawText, u.machineTranslation, u.mtLocale), ('루나헤어', 'Luna Hair', 'en'));
+      expect(u.imageId, isNotNull);
+      expect(find.text('Saved. Find it in Deck → Unknown.'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('save-later')));
+      await settleSheet(t);
+      expect(find.text('Already saved'), findsOneWidget);
+      expect((await t.runAsync(() => study.unknowns()))!, hasLength(1));
+    });
+
     testWidgets('기계 번역 판을 탭하면 간단 시트: 원문·번역·Machine translation 표기(AC-43)', (t) async {
       await openAndShow(t, '루나헤어', mt: TableTranslator(table: {('루나헤어', 'en'): 'Luna Hair'}, models: {'en'}));
       await t.tap(find.text('Luna Hair'));

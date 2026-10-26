@@ -27,6 +27,7 @@ export 'src/application/usecases/trip_usecases.dart';
 export 'src/application/usecases/undo_last_grade.dart';
 export 'src/application/usecases/unknown_usecases.dart';
 export 'src/application/usecases/visit_experience_usecases.dart';
+export 'src/domain/camera/crop_plan.dart';
 export 'src/domain/camera/frame_gate.dart';
 export 'src/domain/camera/frame_geometry.dart';
 export 'src/domain/camera/line_picker.dart';

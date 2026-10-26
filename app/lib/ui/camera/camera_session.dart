@@ -56,6 +56,9 @@ class CameraSession extends ChangeNotifier {
   /// 켜져 있는 동안의 판 상태(꺼지면 null).
   final overlay = ValueNotifier<CameraOverlayModel?>(null);
 
+  /// 지금 인식기가 사진을 잘라 줄 수 있으면(덱 추가·나중에 보기). 카메라가 꺼지면 null.
+  SignPhotoCapture? photoCapture;
+
   /// 번역 모델 상태(켤 때 확인, 확인 전이면 null). 카메라 단계와 따로 둔다(설계서 7.4).
   final modelState = ValueNotifier<ModelState?>(null);
 
@@ -225,6 +228,7 @@ class CameraSession extends ChangeNotifier {
       sampler: recognizer is PlateColorSampler ? recognizer as PlateColorSampler : null,
     );
     overlay.value = model;
+    photoCapture = recognizer is SignPhotoCapture ? recognizer as SignPhotoCapture : null;
     final clock = Stopwatch()..start();
     final loop = RecognizeFrames<Object>(feed.frames, recognizer, elapsed: () => clock.elapsed);
     loop.results.listen((r) {
@@ -250,6 +254,7 @@ class CameraSession extends ChangeNotifier {
     final loop = _loop, feed = _feed, model = overlay.value;
     _loop = null;
     _feed = null;
+    photoCapture = null;
     model?.close();
     if (!_disposed) {
       overlay.value = null;

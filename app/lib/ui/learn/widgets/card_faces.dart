@@ -50,7 +50,7 @@ class PostcardFront extends StatelessWidget {
                             Positioned.fill(
                               child: view.image == null
                                   ? _NoPhoto(keyword: e.keyword)
-                                  : SignPhoto(image: packImage(view.image!.path), box: view.image!.keywordBox),
+                                  : SignPhoto(image: view.photo ?? packImage(view.image!.path), box: view.image!.keywordBox),
                             ),
                             Positioned(left: 10, top: 12, child: _CategoryTag(view.category.nameFor(locale))),
                           ]),
@@ -414,7 +414,9 @@ class VisaBack extends StatelessWidget {
                 const SizedBox(height: 18),
                 if (!view.hasClip) Text(l.deviceVoice, style: TextStyle(fontSize: 11, color: t.inkSoft)),
                 if (img != null)
-                  Text('${l.photo}: ${[img.author, licenseLabel(img.license)].nonNulls.where((x) => x.isNotEmpty).join(' · ')}',
+                  Text(img.source == ImageSource.user
+                      ? '${l.photo}: ${l.yourPhoto}'
+                      : '${l.photo}: ${[img.author, licenseLabel(img.license)].nonNulls.where((x) => x.isNotEmpty).join(' · ')}',
                       style: TextStyle(fontSize: 11, color: t.inkSoft)),
               ]),
             ),

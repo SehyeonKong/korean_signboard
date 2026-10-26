@@ -51,6 +51,7 @@ List<Override> testOverrides({
   FakeCameraFeeds? cameraFeeds,
   FakeRecognizers? recognizers,
   TableTranslator? translator,
+  InMemoryImageStore? images,
 
   /// 팩 음성 대신 쓸 것(예: 음성이 없는 팩). 없으면 내장 팩 음성.
   SpeechSource? packAudio,
@@ -78,6 +79,7 @@ List<Override> testOverrides({
     cameraFeedFactoryProvider.overrideWithValue((cameraFeeds ?? FakeCameraFeeds()).call),
     signTextRecognizerFactoryProvider.overrideWithValue((recognizers ?? FakeRecognizers()).call),
     textTranslatorProvider.overrideWithValue(translator ?? TableTranslator()),
+    imageStoreProvider.overrideWithValue(images ?? InMemoryImageStore()),
     if (themeMode != null) themeModeProvider.overrideWithValue(themeMode),
   ];
 }

@@ -357,6 +357,98 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get camResume => '继续';
+
+  @override
+  String get addToDeck => '+ 加入卡组';
+
+  @override
+  String get inDeckAddPhoto => '已在卡组 ✓ · 添加照片';
+
+  @override
+  String get addedToStreet => '已加入 My Street';
+
+  @override
+  String get photoAdded => '已添加照片';
+
+  @override
+  String get alreadyInDeck => '已经在卡组里';
+
+  @override
+  String get savedForLater => '已保存。可在 卡组 → 未收录 中查看。';
+
+  @override
+  String get alreadySaved => '已经保存过';
+
+  @override
+  String get saveFailed => '保存失败，请重试。';
+
+  @override
+  String get deckDecks => '卡组';
+
+  @override
+  String get deckFavs => '★ 收藏';
+
+  @override
+  String get deckStreet => 'My Street';
+
+  @override
+  String get deckUnknown => '未收录';
+
+  @override
+  String get deckAll => '全部';
+
+  @override
+  String get noFav => '还没有收藏。点卡片上的星标。';
+
+  @override
+  String get noStreet => '这里还是空的。用相机添加招牌吧。';
+
+  @override
+  String get noUnknown => '无法解释的招牌会显示在这里。';
+
+  @override
+  String get removeDeck => '移出卡组';
+
+  @override
+  String get restoreDeck => '放回卡组';
+
+  @override
+  String get removedDeck => '已移出卡组';
+
+  @override
+  String get restoredDeck => '已放回卡组';
+
+  @override
+  String get dueNew => '新';
+
+  @override
+  String get dueNow => '待复习';
+
+  @override
+  String dueInDays(int n) {
+    return '$n天后';
+  }
+
+  @override
+  String get studyThisDeck => '学习这个卡组';
+
+  @override
+  String get nowInDictionary => '已收录';
+
+  @override
+  String get deleteItem => '删除';
+
+  @override
+  String get deletePhoto => '删除照片';
+
+  @override
+  String get deleted => '已删除';
+
+  @override
+  String get yourPhoto => '你的照片';
+
+  @override
+  String get outOfDeck => '不在卡组';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -712,4 +804,96 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get camResume => '继续';
+
+  @override
+  String get addToDeck => '+ 加入卡组';
+
+  @override
+  String get inDeckAddPhoto => '已在卡组 ✓ · 添加照片';
+
+  @override
+  String get addedToStreet => '已加入 My Street';
+
+  @override
+  String get photoAdded => '已添加照片';
+
+  @override
+  String get alreadyInDeck => '已经在卡组里';
+
+  @override
+  String get savedForLater => '已保存。可在 卡组 → 未收录 中查看。';
+
+  @override
+  String get alreadySaved => '已经保存过';
+
+  @override
+  String get saveFailed => '保存失败，请重试。';
+
+  @override
+  String get deckDecks => '卡组';
+
+  @override
+  String get deckFavs => '★ 收藏';
+
+  @override
+  String get deckStreet => 'My Street';
+
+  @override
+  String get deckUnknown => '未收录';
+
+  @override
+  String get deckAll => '全部';
+
+  @override
+  String get noFav => '还没有收藏。点卡片上的星标。';
+
+  @override
+  String get noStreet => '这里还是空的。用相机添加招牌吧。';
+
+  @override
+  String get noUnknown => '无法解释的招牌会显示在这里。';
+
+  @override
+  String get removeDeck => '移出卡组';
+
+  @override
+  String get restoreDeck => '放回卡组';
+
+  @override
+  String get removedDeck => '已移出卡组';
+
+  @override
+  String get restoredDeck => '已放回卡组';
+
+  @override
+  String get dueNew => '新';
+
+  @override
+  String get dueNow => '待复习';
+
+  @override
+  String dueInDays(int n) {
+    return '$n天后';
+  }
+
+  @override
+  String get studyThisDeck => '学习这个卡组';
+
+  @override
+  String get nowInDictionary => '已收录';
+
+  @override
+  String get deleteItem => '删除';
+
+  @override
+  String get deletePhoto => '删除照片';
+
+  @override
+  String get deleted => '已删除';
+
+  @override
+  String get yourPhoto => '你的照片';
+
+  @override
+  String get outOfDeck => '不在卡组';
 }

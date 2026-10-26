@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'adapters/camera/camera_adapters.dart';
 import 'adapters/content/pack_dictionary_repository.dart';
@@ -8,6 +11,7 @@ import 'adapters/content/pack_reader.dart';
 import 'adapters/db/database.dart';
 import 'adapters/db/drift_settings_repository.dart';
 import 'adapters/db/drift_study_repository.dart';
+import 'adapters/images/file_image_store.dart';
 import 'adapters/ocr/mlkit_sign_text_recognizer.dart';
 import 'adapters/srs/fsrs_review_scheduler.dart';
 import 'adapters/system/system_adapters.dart';
@@ -37,6 +41,10 @@ List<Override> bootstrap() {
     cameraFeedFactoryProvider.overrideWithValue(PluginCameraFeed.new),
     signTextRecognizerFactoryProvider.overrideWithValue(MlKitSignTextRecognizer.new),
     textTranslatorProvider.overrideWithValue(MlKitTextTranslator()),
+    imageStoreProvider.overrideWithValue(FileImageStore(
+      () async => Directory('${(await getApplicationDocumentsDirectory()).path}/user_images'),
+      UuidGenerator(),
+    )),
   ];
 }
 

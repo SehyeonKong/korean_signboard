@@ -161,11 +161,16 @@ class _RunningState extends State<_Running> {
     final match = model?.resolutions[trackId]?.match;
     final mt = model?.translations[trackId];
     final lang = widget.session.lang;
+    // 탭한 순간의 프레임에서 사진을 잘라 둔다(덱 추가·나중에 보기에서 쓴다, 실패하면 사진 없이).
+    final box = model?.tracks.where((t) => t.id == trackId).firstOrNull?.quad.bounds;
+    final capture = widget.session.photoCapture;
+    final photo = box == null || capture == null ? null : capture.capture(box).catchError((_) => null);
     switch (plan) {
       case TextPlate(:final entry?, tap: PlateTap.detail):
-        showSignSheet(context, DetailPage(entryId: entry.id, raw: raw, match: match, translation: mt), lang: lang);
+        showSignSheet(context,
+            DetailPage(entryId: entry.id, raw: raw, match: match, translation: mt, photo: photo), lang: lang);
       case TextPlate(:final text, tap: PlateTap.simple):
-        showSignSheet(context, MachinePage(raw: raw, translation: text), lang: lang);
+        showSignSheet(context, MachinePage(raw: raw, translation: text, photo: photo), lang: lang);
       case TextPlate() || QuizMarker() || NoPlate():
         break;
     }

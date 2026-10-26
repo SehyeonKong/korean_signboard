@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
+import '../common/pack_image.dart';
 import '../providers.dart';
 
 /// 되돌리기 한 칸: 채점 기록과 그때 카드의 면(설계서 3.4).
@@ -232,11 +234,15 @@ final class CardView {
     required this.image,
     required this.favorite,
     required this.hasClip,
+    this.photo,
   });
 
   final SignEntry entry;
   final Category category;
   final ImageAsset? image;
+
+  /// [image]를 그릴 것. 없으면 팩 사진 경로로 그린다(사용자 사진은 ImageStore에서).
+  final ImageProvider? photo;
   final bool favorite;
 
   /// 팩 음성(1단계)이 있는지. 없으면 "기기 음성" 안내.
@@ -250,13 +256,19 @@ final cardViewProvider = FutureProvider.autoDispose.family<CardView?, String>((r
   final catalog = await dict.categories();
   final card = await ref.watch(studyRepositoryProvider).card(entryId);
   final state = await ref.watch(studyRepositoryProvider).state(entryId);
-  // 여러 장이면 복습할 때마다 다른 사진(프로토타입 photoFor)
+  // 여러 장이면 복습할 때마다 다른 사진(프로토타입 photoFor). 사용자 사진이 먼저(FR-DECK, D50).
+  final study = ref.watch(studyRepositoryProvider);
+  final photos = <ImageAsset>[
+    for (final ci in await study.cardImages(entryId)) ?await study.userImage(ci.imageId),
+    for (final id in entry.imageIds) ?await dict.image(id),
+  ];
   final reps = state?.reps ?? 0;
-  final imageId = entry.imageIds.isEmpty ? null : entry.imageIds[reps % entry.imageIds.length];
+  final image = photos.isEmpty ? null : photos[reps % photos.length];
   return CardView(
     entry: entry,
     category: catalog.resolve(entry.categoryId),
-    image: imageId == null ? null : await dict.image(imageId),
+    image: image,
+    photo: image == null ? null : photoImage(image, ref.watch(imageStoreProvider)),
     favorite: card?.favorite ?? false,
     hasClip: entry.audio?.keyword != null,
   );

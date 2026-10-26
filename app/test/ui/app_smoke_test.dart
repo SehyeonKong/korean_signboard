@@ -26,7 +26,8 @@ void main() {
     expect(find.text('Point at a sign'), findsOneWidget);
     await t.tap(_tab('DECK'));
     await t.pump(const Duration(milliseconds: 600));
-    expect(find.widgetWithText(AppBar, 'Deck'), findsOneWidget);
+    expect(find.text('Deck'), findsWidgets);
+    expect(find.text('MY STREET'), findsOneWidget);
     await t.tap(_tab('SETTINGS'));
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
     await t.pump(const Duration(milliseconds: 600));

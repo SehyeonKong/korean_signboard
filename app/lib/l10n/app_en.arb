@@ -200,5 +200,42 @@
   "camIdleTap": "Tap to resume",
   "camFlash": "Flash",
   "camPause": "Pause",
-  "camResume": "Resume"
+  "camResume": "Resume",
+  "addToDeck": "+ Add to deck",
+  "inDeckAddPhoto": "In deck ✓ · Add photo",
+  "addedToStreet": "Added to My Street",
+  "photoAdded": "Photo added",
+  "alreadyInDeck": "Already in your deck",
+  "savedForLater": "Saved. Find it in Deck → Unknown.",
+  "alreadySaved": "Already saved",
+  "saveFailed": "Couldn't save. Try again.",
+  "deckDecks": "Decks",
+  "deckFavs": "★ Favorites",
+  "deckStreet": "My Street",
+  "deckUnknown": "Unknown",
+  "deckAll": "All",
+  "noFav": "No favorites yet. Tap the star on a card.",
+  "noStreet": "Nothing here yet. Add signs from the camera.",
+  "noUnknown": "Signs we couldn't explain will show up here.",
+  "removeDeck": "Remove from deck",
+  "restoreDeck": "Put back in deck",
+  "removedDeck": "Removed from deck",
+  "restoredDeck": "Back in deck",
+  "dueNew": "New",
+  "dueNow": "Due",
+  "dueInDays": "in {n}d",
+  "@dueInDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "studyThisDeck": "Study this deck",
+  "nowInDictionary": "Now in our dictionary",
+  "deleteItem": "Delete",
+  "deletePhoto": "Delete photo",
+  "deleted": "Deleted",
+  "yourPhoto": "Your photo",
+  "outOfDeck": "Not in deck"
 }

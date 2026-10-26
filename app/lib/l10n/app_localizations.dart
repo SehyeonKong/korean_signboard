@@ -752,6 +752,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resume'**
   String get camResume;
+
+  /// No description provided for @addToDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add to deck'**
+  String get addToDeck;
+
+  /// No description provided for @inDeckAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'In deck ✓ · Add photo'**
+  String get inDeckAddPhoto;
+
+  /// No description provided for @addedToStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to My Street'**
+  String get addedToStreet;
+
+  /// No description provided for @photoAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo added'**
+  String get photoAdded;
+
+  /// No description provided for @alreadyInDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your deck'**
+  String get alreadyInDeck;
+
+  /// No description provided for @savedForLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Find it in Deck → Unknown.'**
+  String get savedForLater;
+
+  /// No description provided for @alreadySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Already saved'**
+  String get alreadySaved;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Try again.'**
+  String get saveFailed;
+
+  /// No description provided for @deckDecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Decks'**
+  String get deckDecks;
+
+  /// No description provided for @deckFavs.
+  ///
+  /// In en, this message translates to:
+  /// **'★ Favorites'**
+  String get deckFavs;
+
+  /// No description provided for @deckStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'My Street'**
+  String get deckStreet;
+
+  /// No description provided for @deckUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get deckUnknown;
+
+  /// No description provided for @deckAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get deckAll;
+
+  /// No description provided for @noFav.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet. Tap the star on a card.'**
+  String get noFav;
+
+  /// No description provided for @noStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet. Add signs from the camera.'**
+  String get noStreet;
+
+  /// No description provided for @noUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Signs we couldn\'t explain will show up here.'**
+  String get noUnknown;
+
+  /// No description provided for @removeDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from deck'**
+  String get removeDeck;
+
+  /// No description provided for @restoreDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Put back in deck'**
+  String get restoreDeck;
+
+  /// No description provided for @removedDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from deck'**
+  String get removedDeck;
+
+  /// No description provided for @restoredDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Back in deck'**
+  String get restoredDeck;
+
+  /// No description provided for @dueNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get dueNew;
+
+  /// No description provided for @dueNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get dueNow;
+
+  /// No description provided for @dueInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'in {n}d'**
+  String dueInDays(int n);
+
+  /// No description provided for @studyThisDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Study this deck'**
+  String get studyThisDeck;
+
+  /// No description provided for @nowInDictionary.
+  ///
+  /// In en, this message translates to:
+  /// **'Now in our dictionary'**
+  String get nowInDictionary;
+
+  /// No description provided for @deleteItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteItem;
+
+  /// No description provided for @deletePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo'**
+  String get deletePhoto;
+
+  /// No description provided for @deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get deleted;
+
+  /// No description provided for @yourPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo'**
+  String get yourPhoto;
+
+  /// No description provided for @outOfDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in deck'**
+  String get outOfDeck;
 }
 
 class _AppLocalizationsDelegate

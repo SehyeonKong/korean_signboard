@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ganpan_core/ganpan_core.dart';
 
 /// 디자인 E '간판 여권' 토큰(설계서 7.7, 프로토타입 CSS 변수). 카테고리 색은 팩 데이터라 여기 두지 않는다.
 @immutable
@@ -171,4 +172,10 @@ class GanpanTokens extends ThemeExtension<GanpanTokens> {
 
 extension GanpanTokensX on BuildContext {
   GanpanTokens get tokens => Theme.of(this).extension<GanpanTokens>()!;
+
+  /// 팩 카테고리 색(라이트·다크 따로, 설계서 7.7).
+  Color categoryColor(Category c) {
+    final rgb = Theme.of(this).brightness == Brightness.dark ? c.dark : c.light;
+    return Color.fromARGB(255, rgb.r, rgb.g, rgb.b);
+  }
 }
