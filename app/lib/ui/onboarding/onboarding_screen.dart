@@ -357,38 +357,77 @@ class _CameraPage extends ConsumerWidget {
       art: _Phone(
         screen: ColoredBox(
           color: Colors.black,
-          child: img == null
-              ? const SizedBox.expand()
-              : LayoutBuilder(builder: (context, c) {
-                  // 사진을 높이에 맞추고 키워드 상자 자리에 판을 얹는다(가로는 가운데 기준으로 잘림)
-                  const ar = 4 / 3;
-                  final h = c.maxHeight, w = h * ar, dx = (c.maxWidth - w) / 2;
-                  return Stack(children: [
-                    Positioned(left: dx, top: 0, width: w, height: h, child: Image(image: packImage(img.path), fit: BoxFit.cover)),
-                    if (box != null)
-                      Positioned(
-                        left: dx + box.x * w - 6,
-                        top: box.y * h - 4,
-                        width: box.w * w + 12,
-                        height: box.h * h + 8,
-                        child: Container(
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(4)),
-                          child: FittedBox(
-                            child: Padding(
-                              padding: const EdgeInsets.all(4),
-                              child: Text(l.ob4Plate,
-                                  style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF14213D))),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ]);
-                }),
+          child: img == null ? const SizedBox.expand() : _PhotoWithPlate(image: packImage(img.path), box: box, plate: l.ob4Plate),
         ),
         chips: [(const Alignment(0, 0.92), '📷 → ${l.ob4Plate}', t.navy, Colors.white)],
       ),
     );
+  }
+}
+
+/// 사진을 화면 높이에 맞추고, 키워드 상자가 가로 가운데 오게 옮긴 뒤 그 자리에 번역 판을 얹는다.
+class _PhotoWithPlate extends StatefulWidget {
+  const _PhotoWithPlate({required this.image, required this.box, required this.plate});
+
+  final ImageProvider image;
+  final NormRect? box;
+  final String plate;
+
+  @override
+  State<_PhotoWithPlate> createState() => _PhotoWithPlateState();
+}
+
+class _PhotoWithPlateState extends State<_PhotoWithPlate> {
+  Size? _size;
+  ImageStream? _stream;
+  late final _listener = ImageStreamListener((info, _) {
+    if (mounted) setState(() => _size = Size(info.image.width.toDouble(), info.image.height.toDouble()));
+  });
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _stream?.removeListener(_listener);
+    _stream = widget.image.resolve(createLocalImageConfiguration(context))..addListener(_listener);
+  }
+
+  @override
+  void dispose() {
+    _stream?.removeListener(_listener);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final size = _size;
+    if (size == null) return const SizedBox.expand();
+    return LayoutBuilder(builder: (context, c) {
+      final h = c.maxHeight, w = h * size.width / size.height;
+      final box = widget.box;
+      final center = box == null ? 0.5 : box.x + box.w / 2;
+      final dx = (c.maxWidth / 2 - center * w).clamp(c.maxWidth - w, 0.0);
+      return Stack(clipBehavior: Clip.hardEdge, children: [
+        Positioned(left: dx, top: 0, width: w, height: h, child: Image(image: widget.image, fit: BoxFit.fill)),
+        if (box != null)
+          Positioned(
+            left: dx + box.x * w - 6,
+            top: box.y * h - 4,
+            width: box.w * w + 12,
+            height: box.h * h + 8,
+            child: Container(
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(4)),
+              child: FittedBox(
+                fit: BoxFit.contain,
+                child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: Text(widget.plate, style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF14213D))),
+                ),
+              ),
+            ),
+          ),
+      ]);
+    });
   }
 }
 
