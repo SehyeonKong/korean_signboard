@@ -247,6 +247,7 @@ class MachineSheet extends ConsumerWidget {
             final (sign: _, :result) = await ref.read(saveUnknownSignProvider)(raw,
                 machineTranslation: translation, mtLocale: lang, jpeg: shot?.jpeg);
             ref.invalidate(deckDataProvider);
+            if (shot != null) await ref.read(enforceBackupBudgetProvider)();
             return result == SaveResult.alreadySaved ? l.alreadySaved : l.savedForLater;
           },
         ),
@@ -377,6 +378,7 @@ class AddToDeckButton extends ConsumerWidget {
           ..invalidate(studyCardProvider(entryId))
           ..invalidate(cardViewProvider(entryId))
           ..invalidate(deckDataProvider);
+        if (shot != null) await ref.read(enforceBackupBudgetProvider)();
         return switch (r) {
           AddResult.added => l.addedToStreet,
           AddResult.photoAdded => l.photoAdded,

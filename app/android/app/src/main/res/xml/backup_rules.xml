@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 이하(노트8 = Android 9) 백업 규칙. data_extraction_rules.xml의 cloud-backup과 같다. -->
+<full-backup-content>
+    <include domain="root" path="app_flutter/db/" />
+    <include domain="root" path="app_flutter/user_images/backup/" />
+</full-backup-content>

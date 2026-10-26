@@ -148,6 +148,12 @@ final chooseStopProvider = Provider((ref) => ChooseStop(
 
 // ---- 덱·퀴즈·미등록 간판(M3) ----
 
+/// 사진 백업 예산(FR-BACKUP-02). 앱 시작과 사진 추가 뒤에 실행.
+final enforceBackupBudgetProvider = Provider((ref) => EnforceBackupBudget(ref.watch(imageStoreProvider)));
+
+final backupStatusProvider =
+    FutureProvider.autoDispose((ref) => GetBackupStatus(ref.watch(imageStoreProvider))());
+
 final addSignToDeckProvider = Provider((ref) => AddSignToDeck(
       study: ref.watch(studyRepositoryProvider),
       images: ref.watch(imageStoreProvider),
