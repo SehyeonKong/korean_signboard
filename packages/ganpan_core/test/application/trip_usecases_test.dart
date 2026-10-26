@@ -112,10 +112,23 @@ void main() {
   }
 
   group('ChooseStop', () {
-    test('완주 전에는 거부', () async {
+    test('완주 전: 안 간 정거장은 거부', () async {
       final w = _World(40);
       await w.start();
       expect(await w.choose('busan'), isA<ChooseRejected>());
+    });
+
+    test('완주 전: 별 받은 정거장은 회차 도중에도 다시 간다(하던 회차는 닫힘), 본 카드로 회차를 만든다', () async {
+      final w = _World(40);
+      await w.finish(await w.play((await w.start())!));
+      await w.nextFlight();
+      final open = (await w.start())!;
+      await w.grade(open, Rating.good);
+      expect(await w.choose('incheon'), isA<StopChosen>());
+      expect((await w.repo.openRound())?.id, isNot(open.id));
+      final again = (await w.start())!;
+      expect(again.stopId, 'incheon');
+      expect(again.entryIds, isNotEmpty);
     });
 
     test('완주 후: 정거장을 바꾸고, 다음 회차가 그 정거장으로 시작 (AC-48)', () async {
@@ -127,7 +140,7 @@ void main() {
       expect((await w.start())!.stopId, 'incheon');
     });
 
-    test('채점이 시작된 회차가 있으면 거부, 채점 전 회차는 버리고 바꾼다', () async {
+    test('열린 회차는 채점 여부와 상관없이 닫고 바꾼다', () async {
       final w = _World(40);
       await completeTrip(w);
       final open = (await w.start())!;
@@ -135,7 +148,8 @@ void main() {
       expect((await w.repo.openRound())?.id, isNot(open.id));
       final r2 = (await w.start())!;
       await w.grade(r2, Rating.good);
-      expect(await w.choose('incheon'), isA<ChooseRejected>());
+      expect(await w.choose('incheon'), isA<StopChosen>());
+      expect((await w.repo.openRound())?.id, isNot(r2.id));
     });
   });
 

@@ -43,7 +43,7 @@ final class StartRound {
       reachedStopIds: trip.reachedStopIds,
       now: now,
       visit: (await study.profile()).effectiveVisit,
-      freeTravel: trip.isComplete,
+      freeTravel: trip.revisiting,
       priority: priority,
     );
 

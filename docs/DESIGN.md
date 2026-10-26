@@ -2,8 +2,8 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v2.0 |
-| 작성일 | 2026-10-07 (v2.0: 2026-10-26) |
+| 문서 버전 | v2.1 |
+| 작성일 | 2026-10-07 (v2.1: 2026-10-26) |
 | 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10.3 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
@@ -16,6 +16,7 @@
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
 | 변경 | v1.9 (2026-10-26): M4 구현 반영 — 팩: `PackManifest.parse`(경로 차단)·순수 `Sha256`·`PackStore`(내장 팩 위 설치, `.index.json`, 부분 설치)·`SyncContentPack`(데이터 절약은 사진·음성만 미룸)·`AfterPackChange`·`ContentPackBoot`, 빌드가 `pack_index.json`·manifest 생성(6.5). 백업 규칙은 `root` 도메인(`app_flutter`는 files 밑이 아님)·`PruneMissingPhotos`(6.6). 첫 실행 안내·설정 마무리(7.6). 판 글자는 시스템 배율 없이, `LinePicker` 겹침 제거(3.5·7.4, 노트8). 글꼴 부분집합 Ganpan Sans KR(6.1). 통계 `ExportStats`·Drift v3 counters. v1.8 (2026-10-26): M3 구현 반영 — `ImageStore`는 바이트만(read·delete 추가, 메타데이터는 StudyRepository의 image_assets), `SignPhotoCapture`·`CroppedPhoto`(인식기가 마지막 프레임에서 판 주변을 잘라 줌, 판 탭 순간 캡처), `CropPlan`(core, 순수), StudyRepository M3 메서드(사진·우선 큐·퀴즈·미등록), `SetInDeck`·`RemoveCardPhoto`·`DeleteUnknownSign`, `SaveUnknownSign`은 SaveResult(saved·photoAdded·alreadySaved)(4·5장). Drift v2 테이블과 v1→v2 마이그레이션(6.3), Cropper(6.2), 퀴즈 토글(7.4), Deck 화면(7.5), `PackValidator` 사진 라이선스 검사(3.7). v1.7.4: 노트8 번역 우선순위 재측정(6.1). v1.7.3: D42 — 매칭: brand가 아닌 항목의 라틴·숫자 단어 대조, OCR 오타 비용(비슷한 자모 짝 반값, 2음절도 짝 1개), 부분 포함과 겹치는 퍼지 창 제외(3.2). 평가 세트 300건 99.7%. v1.7.2: 앱 크기 목표 80MB와 항목별 예산, validate 예산 경고(6.1). v1.7.1 (2026-10-23): D41 — 음성 생성 도구 구현(15.7). D40 — 라틴 섞인 단어의 한글 조각 색인 제외, 별칭으로 우선순위 막기(3.2). D39 — 부분 포함보다 긴 퍼지 우선(3.2). D37 — 노트8 성능·앱 크기 실측과 번역 우선순위·동시 2줄, 모델 번들 결정(6.1). D38 — 평가 러너·signs.csv 형식·기준선(12). D36 — 플래시·일시정지·대기(7.4). D35 — SimilarSigns·FindSimilarSigns 구현 세부, 시트 안 이동(3.9). D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 변경 | v2.0 (2026-10-26): 임시 그린 간판(PRD 9.2 v0.11) — `ImageSource.drawn`(카드 출처 "Drawn sign · real photo coming soon"), `PackValidator`는 drawn에 경고만. 도구: `tool/draw_signs.py`(지역 카드는 프로토타입 SVG에서 영어 줄 제거, 나머지는 카테고리 틀 → 헤드리스 크롬 래스터 → cwebp q60 720px, 원본 `design/signs/*.svg`, 파일명 `<id>_drawn.webp`), `tool/replace_photo.py`(`content/photos_inbox/<id>.jpg` → 방향 보정·EXIF 제거·WebP q50 720px·Vision OCR로 keywordBox·`images.yaml` drawn→own·팩 다시 빌드). 실사진 교체는 데이터만 바뀌고 앱 코드는 그대로 |
+| 변경 | v2.1 (2026-10-26): v1.0.1 — 완주 전 다시 하기(`TripProgress.revisiting`·`frontier`·`canChoose`, `ChooseStop`은 열린 회차를 채점 여부와 상관없이 닫음, 노선도는 지나온 길을 마지막 별 정거장까지 그림), 자동 재생 기본 꺼짐(설정 키 `auto_play_on_flip`, 예전 `auto_play` 값은 무시) |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -400,7 +401,9 @@ final class TripProgress { String currentStopId; int roundNo; DateTime? complete
 | `isComplete(catalog)` | `completedAt != null`. 완주 뒤 새 정거장이 추가돼도 완주는 유지한다(자유 여행 계속) |
 | `nextStop(catalog)` | 완주 전: `order`가 현재보다 큰 정거장 중 별 없는 첫 정거장 → 없으면 처음부터 별 없는 첫 정거장 → 없으면 null(완주). 완주 후: null(사용자가 고름) |
 | `nextFlight(catalog)` | `nextStop`이 있으면 `currentStopId`를 그것으로. null이면 그대로 두고 노선도에서 고르게 한다 |
-| `chooseStop(id, catalog)` | 완주 후에만 허용. 카탈로그에 있는 id면 `currentStopId = id`. 완주 전에는 거부(노선은 순서대로) |
+| `chooseStop(id, catalog)` | `canChoose`면 `currentStopId = id`. `canChoose` = 완주 후 전부, 완주 전에는 별 받은 정거장과 `frontier`(지금 정거장에 별이 없으면 지금 정거장, 있으면 `nextStop`) — 안 간 정거장은 거부(v2.1, PRD FR-ROUTE-08b) |
+| `revisiting` | 완주했거나 지금 정거장에 별이 있음(다시 하기). `StartRound`가 RoundPlanner `freeTravel`로 넘긴다 |
+| `stateOf(id, catalog:)` | catalog를 주면 `frontier`도 open(노선도에서 원래 가던 곳으로 돌아가기) |
 | `retry(round)` | 같은 `entryIds`로 새 Round(정거장 유지) |
 | `stateOf(stop)` | 화면 표시용: `current` / `cleared`(별 있음) / `open`(완주 후, 별 없음) / `locked`(완주 전, 현재보다 뒤이고 별 없음) / `isNew`(`visitedAt == null && firstSeenAt > 완주 시각 또는 첫 실행 시각`) |
 | `clearedCount`, `starSum` | **카탈로그에 있는 정거장만** 센다(빠진 정거장 기록은 보관만, PRD FR-ROUTE-13) |
@@ -410,7 +413,7 @@ final class TripProgress { String currentStopId; int roundNo; DateTime? complete
 2. `currentStopId`가 카탈로그에 없으면 → 예전 order 기준 다음 정거장(`after`)으로, 그것도 없으면 첫 정거장으로 옮긴다. 빠진 정거장의 기록은 지우지 않는다.
 3. 완주 상태는 바꾸지 않는다. 결과로 `{newStops, movedCurrent}`를 돌려주고, 노선도는 `newStops`가 있으면 "N new stops added" 띠를 띄운다.
 
-**RoundPlanner와의 관계**: 자유 여행(완주 후)에서는 ②단계 "현재 정거장의 새 지역 카드"를 "현재 정거장의 지역 카드 전부(새 카드 먼저, 본 카드는 due가 가까운 순)"로 바꾼다(PRD FR-ROUTE-08a). 그 밖의 순서는 같다.
+**RoundPlanner와의 관계**: 다시 하기(`revisiting`: 완주 후 자유 여행 또는 별 받은 정거장)에서는 ②단계 "현재 정거장의 새 지역 카드"를 "현재 정거장의 지역 카드 전부(새 카드 먼저, 본 카드는 due가 가까운 순)"로 바꾼다(PRD FR-ROUTE-08a). 그 밖의 순서는 같다.
 
 - 노선도 좌표(지그재그, 지역 구분선)는 UI 계층에서 `catalog.ordered`로 계산한다. 정거장 수에 상관없이 그린다.
 - 정거장을 고르면 비행 경로는 두 정거장 사이의 경로 조각(지나는 정거장 포함)이고, 시간은 `clamp(900 + 120 × 정거장 수 차이, 900, 3000)`ms다.
@@ -852,7 +855,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | Round / RoundPlanner | 5단계 순서(AC-44), 10장 채우기(AC-45), 학습 범위 4종, 빈 회차, again 재삽입 3~5(남은 0/1/2/8장), undo 20회 한도, firstGood | 24 |
 | CategoryCatalog / StudyScope | order 정렬, 새 카테고리 추가 시 덱·범위 목록 증가(AC-58), kind → 질문(AC-59), Essentials 합집합, Category 범위가 비면 안 간 정거장 카드로 채움(AC-60), 모르는 id → fallback, 빠진 카테고리 범위 → All | 12 |
 | 방문 경험 | first면 기본 표지가 ④⑤보다 앞(AC-51), once는 ⑤에서 기본 표지가 뒤, repeat 적용 시 안 본 기본 표지만 '이미 앎'(만기 7일, AC-52), 이미 본 카드 불변, 답 없음 = once | 10 |
-| Trip / StarRule / StopCatalog | 별 경계(AC-46), 최고 별 유지, Retry 정거장 유지, nextStop(뒤쪽 별 없는 정거장, 앞쪽 되돌아가기, 완주 → null), 완주 시각 기록, chooseStop(완주 전 거부), order 정렬·중간 삽입(AC-54·57), Reconcile(새 정거장 NEW, 현재 정거장 삭제 시 이동, 빠진 정거장 미집계, AC-55·56) | 22 |
+| Trip / StarRule / StopCatalog | 별 경계(AC-46), 최고 별 유지, Retry 정거장 유지, nextStop(뒤쪽 별 없는 정거장, 앞쪽 되돌아가기, 완주 → null), 완주 시각 기록, chooseStop(완주 전 안 간 정거장 거부, 별 받은 곳·frontier 허용), order 정렬·중간 삽입(AC-54·57), Reconcile(새 정거장 NEW, 현재 정거장 삭제 시 이동, 빠진 정거장 미집계, AC-55·56) | 22 |
 | CardInteraction | 3.4 표의 모든 행, 세로 드래그 무시, 도장 종류 | 15 |
 | ReviewScheduler 계약 | good 연속 증가, again 감소·lapses, replay 동등성, undone 무시 | 8 × 어댑터 2 |
 | StableLineTracker | 0.39s 미발생 / 0.4s 발생, 1회만 발생, IoU 0.49/0.5, 다수결이 바뀔 때만 TextChanged, 1s lost, 다중 트랙 | 15 |

@@ -62,7 +62,7 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
   }
 
   void _onFace(String entryId, CardFace face) {
-    final auto = ref.read(settingsProvider).value?.autoPlay ?? true;
+    final auto = ref.read(settingsProvider).value?.autoPlay ?? false;
     if (face.side == Side.back && auto) _speak(entryId, SpeechKind.keyword);
   }
 

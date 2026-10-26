@@ -95,8 +95,21 @@ void main() {
   });
 
   group('chooseStop (자유 여행, FR-ROUTE-08)', () {
-    test('완주 전에는 거부', () {
+    test('완주 전: 안 간 정거장은 거부', () {
       expect(() => _at('b', ['a']).chooseStop('e', _v1), throwsStateError);
+    });
+
+    test('완주 전: 별 받은 정거장은 다시 갈 수 있고, 다시 한 뒤 다음 정거장은 원래 가던 곳', () {
+      final t = _at('g', ['a', 'b', 'c']).chooseStop('a', _v1);
+      expect(t.currentStopId, 'a');
+      expect(t.revisiting, isTrue);
+      expect(t.records['a']!.bestStars, 2);
+      expect(t.stateOf('g', catalog: _v1), StopState.open, reason: '가던 곳으로 돌아갈 수 있다');
+      expect(t.stateOf('e', catalog: _v1), StopState.locked);
+      expect(t.canChoose('g', _v1), isTrue);
+      expect(t.canChoose('e', _v1), isFalse);
+      expect(t.nextStop(_v1)!.id, 'g');
+      expect(t.chooseStop('g', _v1).revisiting, isFalse);
     });
 
     test('완주 후에는 아무 정거장이나, 별은 그대로 (AC-48)', () {

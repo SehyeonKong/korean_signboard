@@ -10,7 +10,8 @@ final class DriftSettingsRepository implements SettingsRepository {
 
   static const _scope = 'study_scope';
   static const _theme = 'theme_mode';
-  static const _autoPlay = 'auto_play';
+  // v1.0.1부터 기본 꺼짐(FR-SWIPE-15). 예전 키는 기본값 true가 저장돼 있어 새 키로 바꾼다.
+  static const _autoPlay = 'auto_play_on_flip';
   static const _voiceNotice = 'device_voice_notice_shown';
   static const _dataSaver = 'data_saver';
   static const _uiLanguage = 'ui_language';
@@ -22,7 +23,7 @@ final class DriftSettingsRepository implements SettingsRepository {
     return Settings(
       studyScope: StudyScope.decode(kv[_scope]),
       themeMode: AppThemeMode.values.asNameMap()[kv[_theme]] ?? AppThemeMode.system,
-      autoPlay: kv[_autoPlay] != 'false',
+      autoPlay: kv[_autoPlay] == 'true',
       deviceVoiceNoticeShown: kv[_voiceNotice] == 'true',
       dataSaver: kv[_dataSaver] == 'true',
       uiLanguage: switch (kv[_uiLanguage]) { null || '' => null, final v => v },
