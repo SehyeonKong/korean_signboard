@@ -277,6 +277,8 @@ class _TextPlateBox extends StatelessWidget {
                   maxLines: lines.length,
                   overflow: TextOverflow.clip,
                   softWrap: false,
+                  // 크기는 TextFit이 판에 맞춰 이미 정했다. 시스템 글자 배율을 또 곱하면 잘린다(노트8 'Lunch box sho').
+                  textScaler: TextScaler.noScaling,
                   style: TextStyle(fontFamily: 'IBMPlexSansKR', fontWeight: FontWeight.w700, fontSize: size, height: 1.08, color: fg),
                 ),
               ),

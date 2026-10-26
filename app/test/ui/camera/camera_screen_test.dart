@@ -301,6 +301,14 @@ void main() {
       expect((await t.runAsync(() => study.card('yakguk')))?.favorite, isTrue);
     });
 
+    testWidgets('판 글자는 시스템 글자 배율을 따르지 않는다(TextFit이 판에 맞춘 크기, 노트8 1.1배에서 잘림)', (t) async {
+      t.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      await openAndShow(t, '약국');
+      final text = t.widget<Text>(find.text('Pharmacy'));
+      expect(text.textScaler, TextScaler.noScaling);
+    });
+
     testWidgets('AC-19·20: Add to deck → My Street 카드와 크롭 사진, 다시 누르면 사진만 +1', (t) async {
       final study = InMemoryStudyRepository();
       await openAndShow(t, '약국', study: study);
