@@ -1,5 +1,6 @@
 import '../../domain/deck/deck_records.dart';
 import '../../domain/dictionary/image_asset.dart';
+import '../../domain/stats/stats.dart';
 import '../../domain/study/review.dart';
 import '../../domain/study/round.dart';
 import '../../domain/study/study_card.dart';
@@ -69,4 +70,11 @@ abstract interface class StudyRepository {
   /// 저장 순서.
   Future<List<UnknownSign>> unknowns();
   Future<void> deleteUnknown(String id);
+
+  // ---- 통계(D61) ----
+
+  /// 닫힌 회차(번호 순).
+  Future<List<RoundRecord>> rounds();
+  Future<void> bumpCounter(String key, {int by = 1});
+  Future<Map<String, int>> counters();
 }

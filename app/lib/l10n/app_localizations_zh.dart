@@ -599,6 +599,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dataPanel => '数据';
+
+  @override
+  String get stable => '稳定时间';
+
+  @override
+  String get stableD => '文字保持多久不动后开始翻译';
+
+  @override
+  String get model => '翻译模型';
+
+  @override
+  String get modelReady => '已下载（约30 MB）';
+
+  @override
+  String get modelMissing => '未下载。词典里的招牌仍可使用。';
+
+  @override
+  String get modelBusy => '下载中…';
+
+  @override
+  String get modelDownload => '下载';
+
+  @override
+  String get modelDelete => '删除';
+
+  @override
+  String get modelDeleted => '翻译模型已删除';
+
+  @override
+  String get stats => '统计';
+
+  @override
+  String get statsD => '复制学习数据（粘贴前不会离开本机）';
+
+  @override
+  String get statsCopy => '复制';
+
+  @override
+  String get statsCopied => '已复制为 JSON';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1196,4 +1235,43 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get dataPanel => '数据';
+
+  @override
+  String get stable => '稳定时间';
+
+  @override
+  String get stableD => '文字保持多久不动后开始翻译';
+
+  @override
+  String get model => '翻译模型';
+
+  @override
+  String get modelReady => '已下载（约30 MB）';
+
+  @override
+  String get modelMissing => '未下载。词典里的招牌仍可使用。';
+
+  @override
+  String get modelBusy => '下载中…';
+
+  @override
+  String get modelDownload => '下载';
+
+  @override
+  String get modelDelete => '删除';
+
+  @override
+  String get modelDeleted => '翻译模型已删除';
+
+  @override
+  String get stats => '统计';
+
+  @override
+  String get statsD => '复制学习数据（粘贴前不会离开本机）';
+
+  @override
+  String get statsCopy => '复制';
+
+  @override
+  String get statsCopied => '已复制为 JSON';
 }

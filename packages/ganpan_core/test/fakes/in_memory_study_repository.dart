@@ -15,6 +15,8 @@ final class InMemoryStudyRepository implements StudyRepository {
   var _priority = <String>[];
   var _quiz = <QuizLog>[];
   var _unknowns = <UnknownSign>[];
+  var _closed = <RoundRecord>[];
+  final _counters = <String, int>{};
 
   /// 다음 addCardImage를 실패시킨다(트랜잭션 되돌리기 시험).
   bool failNextCardImage = false;
@@ -96,7 +98,10 @@ final class InMemoryStudyRepository implements StudyRepository {
 
   @override
   Future<void> closeRound(String roundId, DateTime at) async {
-    if (_open?.id == roundId) _open = null;
+    final open = _open;
+    if (open?.id != roundId || open == null) return;
+    _closed = [..._closed, RoundRecord(id: open.id, no: open.no, completed: open.isFinished)];
+    _open = null;
   }
 
   @override
@@ -180,4 +185,13 @@ final class InMemoryStudyRepository implements StudyRepository {
 
   @override
   Future<void> deleteUnknown(String id) async => _unknowns.removeWhere((u) => u.id == id);
+
+  @override
+  Future<List<RoundRecord>> rounds() async => [..._closed]..sort((a, b) => a.no.compareTo(b.no));
+
+  @override
+  Future<void> bumpCounter(String key, {int by = 1}) async => _counters[key] = (_counters[key] ?? 0) + by;
+
+  @override
+  Future<Map<String, int>> counters() async => Map.unmodifiable(_counters);
 }

@@ -56,6 +56,7 @@ List<Override> bootstrap() {
     signTextRecognizerFactoryProvider.overrideWithValue(MlKitSignTextRecognizer.new),
     textTranslatorProvider.overrideWithValue(MlKitTextTranslator()),
     onboardingEnabledProvider.overrideWithValue(true),
+    appVersionProvider.overrideWithValue(kAppVersion),
     urlOpenerProvider.overrideWithValue(openUrlWithPlatform),
     privacyUrlProvider.overrideWithValue(base.isEmpty ? null : '${base.replaceAll(RegExp(r'/+$'), '')}/privacy/'),
     packStartupProvider.overrideWith((ref) => ContentPackBoot(

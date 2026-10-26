@@ -36,20 +36,21 @@ void main() {
           autoPlay: false,
           deviceVoiceNoticeShown: true,
           dataSaver: true,
-          uiLanguage: 'zh-Hans');
+          uiLanguage: 'zh-Hans',
+          stableMs: 800);
       await repo.save(s);
       expect(await repo.load(), s);
     });
   });
 
-  test('v1 DB를 v2로 올리면 M3 테이블이 생기고 기존 데이터는 그대로', () async {
+  test('v1 DB를 v3로 올리면 M3·통계 테이블이 생기고 기존 데이터는 그대로', () async {
     final dir = await Directory.systemTemp.createTemp('ganpan_db');
     final file = File('${dir.path}/ganpan.sqlite');
     final t = DateTime.utc(2026, 10, 26);
     var v1 = GanpanDatabase(NativeDatabase(file));
     await DriftStudyRepository(v1).upsertCard(StudyCard(entryId: 'a', favorite: true, updatedAt: t));
     // v1 상태로 되돌린다: M3 테이블을 지우고 버전 1로.
-    for (final name in ['card_images', 'image_assets', 'priority_queue', 'quiz_logs', 'unknown_signs']) {
+    for (final name in ['card_images', 'image_assets', 'priority_queue', 'quiz_logs', 'unknown_signs', 'counters']) {
       await v1.customStatement('DROP TABLE $name');
     }
     await v1.customStatement('PRAGMA user_version = 1');
@@ -62,6 +63,8 @@ void main() {
     await repo.putUnknown(UnknownSign(id: 'n', rawText: 'x', normalized: 'x', savedAt: t));
     expect(await repo.priority(), ['a']);
     expect(await repo.unknowns(), hasLength(1));
+    await repo.bumpCounter('c');
+    expect(await repo.counters(), {'c': 1});
     await v2.close();
     v1 = v2;
     await dir.delete(recursive: true);

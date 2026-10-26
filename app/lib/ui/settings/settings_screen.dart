@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 import 'package:go_router/go_router.dart';
@@ -94,6 +97,19 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               _Row(
+                title: l.stable,
+                desc: l.stableD,
+                child: Wrap(spacing: 8, runSpacing: 8, children: [
+                  for (final ms in Settings.stableChoices)
+                    GChip(
+                      key: ValueKey('stable-$ms'),
+                      label: '${ms / 1000}s',
+                      selected: settings.stableMs == ms,
+                      onTap: () => save(settings.copyWith(stableMs: ms)),
+                    ),
+                ]),
+              ),
+              _Row(
                 title: l.introAgain,
                 desc: l.introAgainD,
                 trailing: TextButton(
@@ -115,6 +131,7 @@ class SettingsScreen extends ConsumerWidget {
                   onChanged: (v) => save(settings.copyWith(dataSaver: v)),
                 ),
               ),
+              const _ModelRow(),
               _Row(
                 title: l.backup,
                 desc: switch (ref.watch(backupStatusProvider).value) {
@@ -141,6 +158,21 @@ class SettingsScreen extends ConsumerWidget {
                   key: const ValueKey('open-credits'),
                   onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CreditsScreen())),
                   child: Text(l.show),
+                ),
+              ),
+              _Row(
+                title: l.stats,
+                desc: l.statsD,
+                trailing: TextButton(
+                  key: const ValueKey('stats-copy'),
+                  onPressed: () async {
+                    final json = await ref.read(exportStatsProvider)();
+                    await Clipboard.setData(ClipboardData(text: const JsonEncoder.withIndent('  ').convert(json)));
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.statsCopied)));
+                    }
+                  },
+                  child: Text(l.statsCopy),
                 ),
               ),
               _Row(
@@ -221,6 +253,67 @@ class _Row extends StatelessWidget {
         ]),
         if (child != null) ...[const SizedBox(height: 10), child!],
       ]),
+    );
+  }
+}
+
+/// 번역 모델(설계서 7.6): 지금 언어 모델 상태와 받기·지우기(FR-SET-01, FR-MT-06).
+class _ModelRow extends ConsumerStatefulWidget {
+  const _ModelRow();
+
+  @override
+  ConsumerState<_ModelRow> createState() => _ModelRowState();
+}
+
+class _ModelRowState extends ConsumerState<_ModelRow> {
+  ModelState? _state;
+  String? _lang;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final lang = Localizations.localeOf(context).languageCode == 'zh' ? 'zh' : 'en';
+    if (lang != _lang) {
+      _lang = lang;
+      _refresh();
+    }
+  }
+
+  Future<void> _refresh() async {
+    final s = await ref.read(textTranslatorProvider).modelState(_lang!);
+    if (mounted) setState(() => _state = s);
+  }
+
+  Future<void> _download() async {
+    setState(() => _state = ModelState.downloading);
+    final s = await ref.read(textTranslatorProvider).download(_lang!);
+    if (mounted) setState(() => _state = s);
+  }
+
+  Future<void> _delete() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    await ref.read(textTranslatorProvider).deleteModel(_lang!);
+    await _refresh();
+    messenger.showSnackBar(SnackBar(content: Text(l.modelDeleted)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final s = _state;
+    return _Row(
+      title: '${l.model} · 한국어 → ${_lang == 'zh' ? '中文' : 'English'}',
+      desc: switch (s) {
+        ModelState.ready => l.modelReady,
+        ModelState.downloading => l.modelBusy,
+        ModelState.missing || null => l.modelMissing,
+      },
+      trailing: switch (s) {
+        ModelState.ready => TextButton(key: const ValueKey('model-delete'), onPressed: _delete, child: Text(l.modelDelete)),
+        ModelState.missing => TextButton(key: const ValueKey('model-download'), onPressed: _download, child: Text(l.modelDownload)),
+        _ => null,
+      },
     );
   }
 }

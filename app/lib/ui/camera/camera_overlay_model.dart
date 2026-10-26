@@ -12,7 +12,9 @@ class CameraOverlayModel extends ChangeNotifier {
     required this.lang,
     required bool Function() modelReady,
     PlateColorSampler? sampler,
-  })  : _resolve = resolve,
+    Duration stableFor = const Duration(milliseconds: 400),
+  })  : _tracker = StableLineTracker(stableFor: stableFor),
+        _resolve = resolve,
         _translate = translate,
         _modelReady = modelReady,
         _sampler = sampler;
@@ -28,7 +30,7 @@ class CameraOverlayModel extends ChangeNotifier {
   /// 번역·label 언어('en', 'zh').
   final String lang;
 
-  final _tracker = StableLineTracker();
+  final StableLineTracker _tracker;
   final _resolutions = <int, Resolution?>{};
   final _translations = <int, String>{};
   final _styles = <int, (PlateStyle, Duration)>{};

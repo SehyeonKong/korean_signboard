@@ -14,6 +14,7 @@ final class DriftSettingsRepository implements SettingsRepository {
   static const _voiceNotice = 'device_voice_notice_shown';
   static const _dataSaver = 'data_saver';
   static const _uiLanguage = 'ui_language';
+  static const _stableMs = 'stable_ms';
 
   @override
   Future<Settings> load() async {
@@ -25,6 +26,10 @@ final class DriftSettingsRepository implements SettingsRepository {
       deviceVoiceNoticeShown: kv[_voiceNotice] == 'true',
       dataSaver: kv[_dataSaver] == 'true',
       uiLanguage: switch (kv[_uiLanguage]) { null || '' => null, final v => v },
+      stableMs: switch (int.tryParse(kv[_stableMs] ?? '')) {
+        final v? when Settings.stableChoices.contains(v) => v,
+        _ => 400,
+      },
     );
   }
 
@@ -37,6 +42,7 @@ final class DriftSettingsRepository implements SettingsRepository {
           (_voiceNotice, '${s.deviceVoiceNoticeShown}'),
           (_dataSaver, '${s.dataSaver}'),
           (_uiLanguage, s.uiLanguage ?? ''),
+          (_stableMs, '${s.stableMs}'),
         ]) {
           await _db.into(_db.settingsTable).insertOnConflictUpdate(SettingsTableCompanion.insert(key: k, value: v));
         }

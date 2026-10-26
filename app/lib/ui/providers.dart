@@ -158,6 +158,15 @@ final chooseStopProvider = Provider((ref) => ChooseStop(
 // ---- 덱·퀴즈·미등록 간판(M3) ----
 
 /// 사진 백업 예산(FR-BACKUP-02). 앱 시작과 사진 추가 뒤에 실행.
+final exportStatsProvider = Provider((ref) => ExportStats(
+      study: ref.watch(studyRepositoryProvider),
+      clock: ref.watch(clockProvider),
+      appVersion: ref.watch(appVersionProvider),
+    ));
+
+/// 앱 버전(bootstrap이 kAppVersion으로).
+final appVersionProvider = Provider<String>((ref) => '0.0.0');
+
 final enforceBackupBudgetProvider = Provider((ref) => EnforceBackupBudget(ref.watch(imageStoreProvider)));
 
 final backupStatusProvider =

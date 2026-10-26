@@ -1220,6 +1220,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Data'**
   String get dataPanel;
+
+  /// No description provided for @stable.
+  ///
+  /// In en, this message translates to:
+  /// **'Stable time'**
+  String get stable;
+
+  /// No description provided for @stableD.
+  ///
+  /// In en, this message translates to:
+  /// **'How long text must stay still before it is translated'**
+  String get stableD;
+
+  /// No description provided for @model.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation model'**
+  String get model;
+
+  /// No description provided for @modelReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded (≈30 MB)'**
+  String get modelReady;
+
+  /// No description provided for @modelMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded. Signs in our dictionary still work.'**
+  String get modelMissing;
+
+  /// No description provided for @modelBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get modelBusy;
+
+  /// No description provided for @modelDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get modelDownload;
+
+  /// No description provided for @modelDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get modelDelete;
+
+  /// No description provided for @modelDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation model deleted'**
+  String get modelDeleted;
+
+  /// No description provided for @stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get stats;
+
+  /// No description provided for @statsD.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy your study numbers (stays on this phone until you paste it)'**
+  String get statsD;
+
+  /// No description provided for @statsCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get statsCopy;
+
+  /// No description provided for @statsCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied as JSON'**
+  String get statsCopied;
 }
 
 class _AppLocalizationsDelegate

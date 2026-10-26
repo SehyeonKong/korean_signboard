@@ -186,5 +186,18 @@
   "backupD": "已备份{n}张照片 · {m}张仅保存在本机。学习进度通过 Android 备份保存。",
   "privacy": "隐私政策",
   "privacyD": "应用在手机上保存什么、会发送什么",
-  "dataPanel": "数据"
+  "dataPanel": "数据",
+  "stable": "稳定时间",
+  "stableD": "文字保持多久不动后开始翻译",
+  "model": "翻译模型",
+  "modelReady": "已下载（约30 MB）",
+  "modelMissing": "未下载。词典里的招牌仍可使用。",
+  "modelBusy": "下载中…",
+  "modelDownload": "下载",
+  "modelDelete": "删除",
+  "modelDeleted": "翻译模型已删除",
+  "stats": "统计",
+  "statsD": "复制学习数据（粘贴前不会离开本机）",
+  "statsCopy": "复制",
+  "statsCopied": "已复制为 JSON"
 }

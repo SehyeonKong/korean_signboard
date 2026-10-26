@@ -379,6 +379,7 @@ class AddToDeckButton extends ConsumerWidget {
           ..invalidate(cardViewProvider(entryId))
           ..invalidate(deckDataProvider);
         if (shot != null) await ref.read(enforceBackupBudgetProvider)();
+        if (r != AddResult.alreadyInDeck) await ref.read(studyRepositoryProvider).bumpCounter(StatCounters.cameraAdded);
         return switch (r) {
           AddResult.added => l.addedToStreet,
           AddResult.photoAdded => l.photoAdded,

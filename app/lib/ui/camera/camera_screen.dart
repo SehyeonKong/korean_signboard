@@ -83,6 +83,8 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
 
   @override
   Widget build(BuildContext context) {
+    final ms = ref.watch(settingsProvider).value?.stableMs;
+    if (ms != null) _session.stableFor = Duration(milliseconds: ms);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
@@ -169,6 +171,7 @@ class _RunningState extends State<_Running> {
     final photo = box == null || capture == null ? null : capture.capture(box).catchError((_) => null);
     switch (plan) {
       case TextPlate(:final entry?, tap: PlateTap.detail):
+        ProviderScope.containerOf(context, listen: false).read(studyRepositoryProvider).bumpCounter(StatCounters.cameraDetailOpened);
         showSignSheet(context,
             DetailPage(entryId: entry.id, raw: raw, match: match, translation: mt, photo: photo), lang: lang);
       case TextPlate(:final text, tap: PlateTap.simple):

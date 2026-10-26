@@ -53,6 +53,9 @@ class CameraSession extends ChangeNotifier {
   /// 번역 대상 언어('en', 'zh'). 다음에 켤 때부터 쓴다.
   String lang;
 
+  /// 안정 시간(설정, FR-CAM-04). 다음에 카메라를 켤 때 적용.
+  Duration stableFor = const Duration(milliseconds: 400);
+
   /// 켜져 있는 동안의 판 상태(꺼지면 null).
   final overlay = ValueNotifier<CameraOverlayModel?>(null);
 
@@ -234,6 +237,7 @@ class CameraSession extends ChangeNotifier {
       lang: lang,
       modelReady: () => modelState.value == ModelState.ready,
       sampler: recognizer is PlateColorSampler ? recognizer as PlateColorSampler : null,
+      stableFor: stableFor,
     );
     model.quiz = quiz.value;
     overlay.value = model;

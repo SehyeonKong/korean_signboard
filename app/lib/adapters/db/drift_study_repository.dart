@@ -363,4 +363,28 @@ final class DriftStudyRepository implements StudyRepository {
 
   @override
   Future<void> deleteUnknown(String id) => (_db.delete(_db.unknownSigns)..where((t) => t.id.equals(id))).go();
+
+  // ---- 통계 ----
+
+  @override
+  Future<List<RoundRecord>> rounds() async {
+    final rows = await (_db.select(_db.sessions)
+          ..where((t) => t.finishedAt.isNotNull())
+          ..orderBy([(t) => OrderingTerm.asc(t.roundNo), (t) => OrderingTerm.asc(t.startedAt)]))
+        .get();
+    return [
+      for (final r in rows)
+        RoundRecord(id: r.id, no: r.roundNo, completed: (jsonDecode(r.queue) as List<Object?>).isEmpty),
+    ];
+  }
+
+  @override
+  Future<void> bumpCounter(String key, {int by = 1}) => _db.customStatement(
+        'INSERT INTO counters ("key", value) VALUES (?, ?) ON CONFLICT("key") DO UPDATE SET value = value + excluded.value',
+        [key, by],
+      );
+
+  @override
+  Future<Map<String, int>> counters() async =>
+      {for (final r in await _db.select(_db.counters).get()) r.key: r.value};
 }

@@ -147,6 +147,22 @@ void studyRepositoryContract(String name, Future<StudyRepository> Function() cre
       expect(await repo.unknowns(), [m]);
     });
 
+    test('통계: 닫힌 회차(끝까지 마쳤는지)와 카운터', () async {
+      final done = Round.start(id: 'r1', no: 1, stopId: 's', entryIds: ['a']).grade(Rating.good, (_) => 0);
+      await repo.saveRound(done);
+      await repo.closeRound('r1', t0);
+      await repo.saveRound(Round.start(id: 'r2', no: 2, stopId: 's', entryIds: ['a', 'b']));
+      await repo.closeRound('r2', t0);
+      expect(await repo.rounds(), const [
+        RoundRecord(id: 'r1', no: 1, completed: true),
+        RoundRecord(id: 'r2', no: 2, completed: false),
+      ]);
+      expect(await repo.counters(), isEmpty);
+      await repo.bumpCounter('x');
+      await repo.bumpCounter('x', by: 2);
+      expect(await repo.counters(), {'x': 3});
+    });
+
     test('transaction: 예외가 나면 그 안의 쓰기를 모두 되돌린다', () async {
       await repo.putState(st('a'));
       await expectLater(

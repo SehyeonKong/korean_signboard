@@ -613,4 +613,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataPanel => 'Data';
+
+  @override
+  String get stable => 'Stable time';
+
+  @override
+  String get stableD => 'How long text must stay still before it is translated';
+
+  @override
+  String get model => 'Translation model';
+
+  @override
+  String get modelReady => 'Downloaded (≈30 MB)';
+
+  @override
+  String get modelMissing =>
+      'Not downloaded. Signs in our dictionary still work.';
+
+  @override
+  String get modelBusy => 'Downloading…';
+
+  @override
+  String get modelDownload => 'Download';
+
+  @override
+  String get modelDelete => 'Delete';
+
+  @override
+  String get modelDeleted => 'Translation model deleted';
+
+  @override
+  String get stats => 'Statistics';
+
+  @override
+  String get statsD =>
+      'Copy your study numbers (stays on this phone until you paste it)';
+
+  @override
+  String get statsCopy => 'Copy';
+
+  @override
+  String get statsCopied => 'Copied as JSON';
 }

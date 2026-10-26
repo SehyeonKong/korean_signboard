@@ -184,6 +184,16 @@ class UnknownSigns extends Table {
   TextColumn get matchedEntryId => text().nullable()();
 }
 
+/// 기기 안 통계 카운터(v3, PRD 1.5 KPI).
+@DataClassName('CounterRow')
+class Counters extends Table {
+  TextColumn get key => text()();
+  IntColumn get value => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
 @DriftDatabase(tables: [
   Cards,
   ReviewStates,
@@ -198,6 +208,7 @@ class UnknownSigns extends Table {
   PriorityQueue,
   QuizLogs,
   UnknownSigns,
+  Counters,
 ])
 class GanpanDatabase extends _$GanpanDatabase {
   GanpanDatabase(super.e);
@@ -216,9 +227,9 @@ class GanpanDatabase extends _$GanpanDatabase {
         ),
       );
 
-  /// v1: M1 학습. v2: M3 사진·우선 큐·퀴즈·미등록 간판.
+  /// v1: M1 학습. v2: M3 사진·우선 큐·퀴즈·미등록 간판. v3: 통계 카운터.
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -228,6 +239,7 @@ class GanpanDatabase extends _$GanpanDatabase {
               await m.createTable(t);
             }
           }
+          if (from < 3) await m.createTable(counters);
         },
       );
 }

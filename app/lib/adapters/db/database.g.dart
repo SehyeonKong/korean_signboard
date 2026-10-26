@@ -5143,6 +5143,214 @@ class UnknownSignsCompanion extends UpdateCompanion<UnknownSignRow> {
   }
 }
 
+class $CountersTable extends Counters
+    with TableInfo<$CountersTable, CounterRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CountersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<int> value = GeneratedColumn<int>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, value];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'counters';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CounterRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  CounterRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CounterRow(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}value'],
+      )!,
+    );
+  }
+
+  @override
+  $CountersTable createAlias(String alias) {
+    return $CountersTable(attachedDatabase, alias);
+  }
+}
+
+class CounterRow extends DataClass implements Insertable<CounterRow> {
+  final String key;
+  final int value;
+  const CounterRow({required this.key, required this.value});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['value'] = Variable<int>(value);
+    return map;
+  }
+
+  CountersCompanion toCompanion(bool nullToAbsent) {
+    return CountersCompanion(key: Value(key), value: Value(value));
+  }
+
+  factory CounterRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CounterRow(
+      key: serializer.fromJson<String>(json['key']),
+      value: serializer.fromJson<int>(json['value']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'value': serializer.toJson<int>(value),
+    };
+  }
+
+  CounterRow copyWith({String? key, int? value}) =>
+      CounterRow(key: key ?? this.key, value: value ?? this.value);
+  CounterRow copyWithCompanion(CountersCompanion data) {
+    return CounterRow(
+      key: data.key.present ? data.key.value : this.key,
+      value: data.value.present ? data.value.value : this.value,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CounterRow(')
+          ..write('key: $key, ')
+          ..write('value: $value')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, value);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CounterRow &&
+          other.key == this.key &&
+          other.value == this.value);
+}
+
+class CountersCompanion extends UpdateCompanion<CounterRow> {
+  final Value<String> key;
+  final Value<int> value;
+  final Value<int> rowid;
+  const CountersCompanion({
+    this.key = const Value.absent(),
+    this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CountersCompanion.insert({
+    required String key,
+    required int value,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       value = Value(value);
+  static Insertable<CounterRow> custom({
+    Expression<String>? key,
+    Expression<int>? value,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CountersCompanion copyWith({
+    Value<String>? key,
+    Value<int>? value,
+    Value<int>? rowid,
+  }) {
+    return CountersCompanion(
+      key: key ?? this.key,
+      value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<int>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CountersCompanion(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$GanpanDatabase extends GeneratedDatabase {
   _$GanpanDatabase(QueryExecutor e) : super(e);
   $GanpanDatabaseManager get managers => $GanpanDatabaseManager(this);
@@ -5159,6 +5367,7 @@ abstract class _$GanpanDatabase extends GeneratedDatabase {
   late final $PriorityQueueTable priorityQueue = $PriorityQueueTable(this);
   late final $QuizLogsTable quizLogs = $QuizLogsTable(this);
   late final $UnknownSignsTable unknownSigns = $UnknownSignsTable(this);
+  late final $CountersTable counters = $CountersTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5177,6 +5386,7 @@ abstract class _$GanpanDatabase extends GeneratedDatabase {
     priorityQueue,
     quizLogs,
     unknownSigns,
+    counters,
   ];
 }
 
@@ -7965,6 +8175,145 @@ typedef $$UnknownSignsTableProcessedTableManager =
       UnknownSignRow,
       PrefetchHooks Function()
     >;
+typedef $$CountersTableCreateCompanionBuilder =
+    CountersCompanion Function({
+      required String key,
+      required int value,
+      Value<int> rowid,
+    });
+typedef $$CountersTableUpdateCompanionBuilder =
+    CountersCompanion Function({
+      Value<String> key,
+      Value<int> value,
+      Value<int> rowid,
+    });
+
+class $$CountersTableFilterComposer
+    extends Composer<_$GanpanDatabase, $CountersTable> {
+  $$CountersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CountersTableOrderingComposer
+    extends Composer<_$GanpanDatabase, $CountersTable> {
+  $$CountersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CountersTableAnnotationComposer
+    extends Composer<_$GanpanDatabase, $CountersTable> {
+  $$CountersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<int> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+}
+
+class $$CountersTableTableManager
+    extends
+        RootTableManager<
+          _$GanpanDatabase,
+          $CountersTable,
+          CounterRow,
+          $$CountersTableFilterComposer,
+          $$CountersTableOrderingComposer,
+          $$CountersTableAnnotationComposer,
+          $$CountersTableCreateCompanionBuilder,
+          $$CountersTableUpdateCompanionBuilder,
+          (
+            CounterRow,
+            BaseReferences<_$GanpanDatabase, $CountersTable, CounterRow>,
+          ),
+          CounterRow,
+          PrefetchHooks Function()
+        > {
+  $$CountersTableTableManager(_$GanpanDatabase db, $CountersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CountersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CountersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CountersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> key = const Value.absent(),
+                Value<int> value = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CountersCompanion(key: key, value: value, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String key,
+                required int value,
+                Value<int> rowid = const Value.absent(),
+              }) => CountersCompanion.insert(
+                key: key,
+                value: value,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CountersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$GanpanDatabase,
+      $CountersTable,
+      CounterRow,
+      $$CountersTableFilterComposer,
+      $$CountersTableOrderingComposer,
+      $$CountersTableAnnotationComposer,
+      $$CountersTableCreateCompanionBuilder,
+      $$CountersTableUpdateCompanionBuilder,
+      (
+        CounterRow,
+        BaseReferences<_$GanpanDatabase, $CountersTable, CounterRow>,
+      ),
+      CounterRow,
+      PrefetchHooks Function()
+    >;
 
 class $GanpanDatabaseManager {
   final _$GanpanDatabase _db;
@@ -7994,4 +8343,6 @@ class $GanpanDatabaseManager {
       $$QuizLogsTableTableManager(_db, _db.quizLogs);
   $$UnknownSignsTableTableManager get unknownSigns =>
       $$UnknownSignsTableTableManager(_db, _db.unknownSigns);
+  $$CountersTableTableManager get counters =>
+      $$CountersTableTableManager(_db, _db.counters);
 }
