@@ -39,4 +39,24 @@ void main() {
     expect((s.inBackup, s.local, s.backupBytes), (2, 2, 200));
     expect((await store.userFiles()).where((f) => !f.inBackup).map((f) => f.id).toSet(), {'img-1', 'img-2'});
   });
+
+  test('PruneMissingPhotos: 파일이 없는 사진(복원 뒤 local)은 카드·미등록에서 떼고 메타 삭제', () async {
+    final repo = InMemoryStudyRepository();
+    final store = InMemoryImageStore();
+    final t0 = DateTime.utc(2026, 11);
+    final kept = await store.saveUserCrop(Uint8List(1));
+    for (final id in [kept.id, 'gone1']) {
+      await repo.putUserImage(ImageAsset(id: id, source: ImageSource.user, path: 'user_images/$id.jpg'));
+      await repo.addCardImage(CardImage(entryId: 'a', imageId: id, addedAt: t0));
+    }
+    await repo.putUserImage(const ImageAsset(id: 'gone2', source: ImageSource.user, path: 'user_images/gone2.jpg'));
+    await repo.putUnknown(UnknownSign(id: 'u', rawText: 'x', normalized: 'X', imageId: 'gone2', savedAt: t0));
+
+    expect(await PruneMissingPhotos(study: repo, images: store)(), 2);
+    expect((await repo.cardImages('a')).map((i) => i.imageId), [kept.id]);
+    expect((await repo.unknowns()).single.imageId, isNull);
+    expect(await repo.userImage('gone1'), isNull);
+    expect(await repo.userImage(kept.id), isNotNull);
+    expect(await PruneMissingPhotos(study: repo, images: store)(), 0);
+  });
 }

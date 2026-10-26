@@ -2,8 +2,8 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.8 |
-| 작성일 | 2026-10-07 (v1.8: 2026-10-26) |
+| 문서 버전 | v1.9 |
+| 작성일 | 2026-10-07 (v1.9: 2026-10-26) |
 | 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10.3 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
@@ -14,7 +14,7 @@
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
-| 변경 | v1.8 (2026-10-26): M3 구현 반영 — `ImageStore`는 바이트만(read·delete 추가, 메타데이터는 StudyRepository의 image_assets), `SignPhotoCapture`·`CroppedPhoto`(인식기가 마지막 프레임에서 판 주변을 잘라 줌, 판 탭 순간 캡처), `CropPlan`(core, 순수), StudyRepository M3 메서드(사진·우선 큐·퀴즈·미등록), `SetInDeck`·`RemoveCardPhoto`·`DeleteUnknownSign`, `SaveUnknownSign`은 SaveResult(saved·photoAdded·alreadySaved)(4·5장). Drift v2 테이블과 v1→v2 마이그레이션(6.3), Cropper(6.2), 퀴즈 토글(7.4), Deck 화면(7.5), `PackValidator` 사진 라이선스 검사(3.7). v1.7.4: 노트8 번역 우선순위 재측정(6.1). v1.7.3: D42 — 매칭: brand가 아닌 항목의 라틴·숫자 단어 대조, OCR 오타 비용(비슷한 자모 짝 반값, 2음절도 짝 1개), 부분 포함과 겹치는 퍼지 창 제외(3.2). 평가 세트 300건 99.7%. v1.7.2: 앱 크기 목표 80MB와 항목별 예산, validate 예산 경고(6.1). v1.7.1 (2026-10-23): D41 — 음성 생성 도구 구현(15.7). D40 — 라틴 섞인 단어의 한글 조각 색인 제외, 별칭으로 우선순위 막기(3.2). D39 — 부분 포함보다 긴 퍼지 우선(3.2). D37 — 노트8 성능·앱 크기 실측과 번역 우선순위·동시 2줄, 모델 번들 결정(6.1). D38 — 평가 러너·signs.csv 형식·기준선(12). D36 — 플래시·일시정지·대기(7.4). D35 — SimilarSigns·FindSimilarSigns 구현 세부, 시트 안 이동(3.9). D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
+| 변경 | v1.9 (2026-10-26): M4 구현 반영 — 팩: `PackManifest.parse`(경로 차단)·순수 `Sha256`·`PackStore`(내장 팩 위 설치, `.index.json`, 부분 설치)·`SyncContentPack`(데이터 절약은 사진·음성만 미룸)·`AfterPackChange`·`ContentPackBoot`, 빌드가 `pack_index.json`·manifest 생성(6.5). 백업 규칙은 `root` 도메인(`app_flutter`는 files 밑이 아님)·`PruneMissingPhotos`(6.6). 첫 실행 안내·설정 마무리(7.6). 판 글자는 시스템 배율 없이, `LinePicker` 겹침 제거(3.5·7.4, 노트8). 글꼴 부분집합 Ganpan Sans KR(6.1). 통계 `ExportStats`·Drift v3 counters. v1.8 (2026-10-26): M3 구현 반영 — `ImageStore`는 바이트만(read·delete 추가, 메타데이터는 StudyRepository의 image_assets), `SignPhotoCapture`·`CroppedPhoto`(인식기가 마지막 프레임에서 판 주변을 잘라 줌, 판 탭 순간 캡처), `CropPlan`(core, 순수), StudyRepository M3 메서드(사진·우선 큐·퀴즈·미등록), `SetInDeck`·`RemoveCardPhoto`·`DeleteUnknownSign`, `SaveUnknownSign`은 SaveResult(saved·photoAdded·alreadySaved)(4·5장). Drift v2 테이블과 v1→v2 마이그레이션(6.3), Cropper(6.2), 퀴즈 토글(7.4), Deck 화면(7.5), `PackValidator` 사진 라이선스 검사(3.7). v1.7.4: 노트8 번역 우선순위 재측정(6.1). v1.7.3: D42 — 매칭: brand가 아닌 항목의 라틴·숫자 단어 대조, OCR 오타 비용(비슷한 자모 짝 반값, 2음절도 짝 1개), 부분 포함과 겹치는 퍼지 창 제외(3.2). 평가 세트 300건 99.7%. v1.7.2: 앱 크기 목표 80MB와 항목별 예산, validate 예산 경고(6.1). v1.7.1 (2026-10-23): D41 — 음성 생성 도구 구현(15.7). D40 — 라틴 섞인 단어의 한글 조각 색인 제외, 별칭으로 우선순위 막기(3.2). D39 — 부분 포함보다 긴 퍼지 우선(3.2). D37 — 노트8 성능·앱 크기 실측과 번역 우선순위·동시 2줄, 모델 번들 결정(6.1). D38 — 평가 러너·signs.csv 형식·기준선(12). D36 — 플래시·일시정지·대기(7.4). D35 — SimilarSigns·FindSimilarSigns 구현 세부, 시트 안 이동(3.9). D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -636,20 +636,19 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 <!-- res/xml/data_extraction_rules.xml (backup_rules.xml도 같은 include/exclude) -->
 <data-extraction-rules>
   <cloud-backup>
-    <include domain="file" path="app_flutter/db/"/>
-    <include domain="file" path="app_flutter/user_images/backup/"/>
-    <include domain="sharedpref" path="."/>
+    <include domain="root" path="app_flutter/db/"/>
+    <include domain="root" path="app_flutter/user_images/backup/"/>
   </cloud-backup>
   <device-transfer>
-    <include domain="file" path="app_flutter/db/"/>
-    <include domain="file" path="app_flutter/user_images/"/>
-    <include domain="sharedpref" path="."/>
+    <include domain="root" path="app_flutter/db/"/>
+    <include domain="root" path="app_flutter/user_images/"/>
   </device-transfer>
 </data-extraction-rules>
 ```
 
 - `include`를 쓰면 나머지(packs/, user_images/local/)는 자동으로 빠진다. 기기 간 이전(device-transfer)은 용량 제한이 없어 사진 전체를 포함한다.
-- 복원 후 처음 실행할 때 DB의 `card_images`가 가리키는 파일이 없으면(local 사진) 그 이미지 참조를 지우고 내장 이미지로 대체한다.
+- 경로(v1.9): Flutter `getApplicationDocumentsDirectory()`는 Android에서 `<data>/app_flutter`라 `files/` 밑이 아니다 → `root` 도메인. 설정은 DB(settings 테이블)라 sharedpref는 필요 없다.
+- 복원 후 처음 실행할 때 DB의 `card_images`·`unknown_signs`가 가리키는 파일이 없으면(local 사진) `PruneMissingPhotos`가 그 참조와 메타데이터를 지운다(앱 시작 때, 팩 사진으로 돌아감).
 - 검증(AC-29): `adb shell bmgr enable true` → `adb shell bmgr backupnow com.sehyeonkong.ganpan` → 앱 삭제 → 재설치(`adb install`)하면 복원된다.
 
 ### 6.7 음성

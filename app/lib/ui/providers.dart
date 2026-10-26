@@ -169,6 +169,12 @@ final appVersionProvider = Provider<String>((ref) => '0.0.0');
 
 final enforceBackupBudgetProvider = Provider((ref) => EnforceBackupBudget(ref.watch(imageStoreProvider)));
 
+/// 복원 뒤 파일 없는 사진 정리(설계서 6.6). 앱 시작 때.
+final pruneMissingPhotosProvider = Provider((ref) => PruneMissingPhotos(
+      study: ref.watch(studyRepositoryProvider),
+      images: ref.watch(imageStoreProvider),
+    ));
+
 final backupStatusProvider =
     FutureProvider.autoDispose((ref) => GetBackupStatus(ref.watch(imageStoreProvider))());
 

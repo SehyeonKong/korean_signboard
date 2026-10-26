@@ -28,6 +28,7 @@ class _GanpanAppState extends ConsumerState<GanpanApp> {
       if (ref.read(onboardingEnabledProvider) && (await ref.read(studyRepositoryProvider).profile()).onboardedAt == null) {
         _router.go('/onboarding');
       }
+      await ref.read(pruneMissingPhotosProvider)();
       await ref.read(enforceBackupBudgetProvider)();
       await ref.read(packStartupProvider)();
     });
