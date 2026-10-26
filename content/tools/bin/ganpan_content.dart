@@ -10,9 +10,10 @@ const _usage = '''
 
 명령:
   validate                        categories.yaml, entries/*.yaml, images/images.yaml 검사
-  build --out <디렉터리> [--version N] [--manifest <파일> --min-app x.y.z]
+  build --out <디렉터리> [--version N] [--manifest <파일> --min-app x.y.z] [--release]
                                   팩(entries·categories·images JSON + 사진·음성 복사 + pack_index.json 해시 목록).
-                                  --manifest를 주면 서버용 manifest.json(경로 v{N}/…)도 쓴다(N ≥ 1)
+                                  --manifest를 주면 서버용 manifest.json(경로 v{N}/…)도 쓴다(N ≥ 1).
+                                  --release: 청취 검수(reviewed)한 음성만 넣는다(나머지는 앱이 기기 음성으로)
   evaluate [--update-baseline]    eval/signs.csv를 앱과 같은 매처로 채점, eval/baseline.json보다 낮으면 실패
   voice [--yes] [--limit N] [--only id,id] [--delay-ms 1500]
                                   바뀐 팩 음성만 계획(기본: 출력만). --yes면 Typecast로 생성 → audio/*.m4a, audio/index.json
@@ -50,7 +51,7 @@ Future<void> main(List<String> args) async {
           exit(64);
         }
         exit(_build(root, Directory(out), int.parse(opt('--version') ?? '0'),
-            manifest: opt('--manifest'), minApp: opt('--min-app') ?? '0.1.0'));
+            manifest: opt('--manifest'), minApp: opt('--min-app') ?? '0.1.0', release: args.contains('--release')));
       default:
         stderr.writeln('알 수 없는 명령: ${args.first}\n');
         stderr.write(_usage);
@@ -123,7 +124,8 @@ int _validate(Directory root) {
   return 1;
 }
 
-int _build(Directory root, Directory out, int version, {String? manifest, required String minApp}) {
+int _build(Directory root, Directory out, int version,
+    {String? manifest, required String minApp, required bool release}) {
   if (manifest != null && version < 1) {
     stderr.writeln('--manifest에는 --version 1 이상이 필요하다');
     return 64;
@@ -132,7 +134,15 @@ int _build(Directory root, Directory out, int version, {String? manifest, requir
   if (src == null) return 66;
   final PackOutput pack;
   try {
-    pack = buildPack(src, audioFiles: _names(Directory('${root.path}/audio')), version: version);
+    var audio = _names(Directory('${root.path}/audio'));
+    if (release) {
+      final index = readVoiceIndex(File('${root.path}/audio/index.json'));
+      final kept = reviewedClips(audio, index);
+      final dropped = audio.where((n) => n.endsWith('.m4a')).length - kept.length;
+      if (dropped > 0) stdout.writeln('! 청취 검수 안 된 음성 $dropped개는 빼고 빌드(앱은 기기 음성으로 읽는다)');
+      audio = kept;
+    }
+    pack = buildPack(src, audioFiles: audio, version: version);
   } on StateError catch (e) {
     stderr.writeln('✗ ${e.message}');
     return 1;

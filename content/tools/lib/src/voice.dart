@@ -129,3 +129,7 @@ Future<int> runVoiceJobs(
   }
   return n;
 }
+
+/// 출시 빌드에 넣을 음성: index.json에서 reviewed인 .m4a만(PRD 9.3 검수 후 팩에 넣는다).
+Set<String> reviewedClips(Set<String> files, Map<String, VoiceRecord> index) =>
+    {for (final f in files) if (f.endsWith('.m4a') && (index[f]?.reviewed ?? false)) f};
