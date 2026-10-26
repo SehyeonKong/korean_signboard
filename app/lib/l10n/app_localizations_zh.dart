@@ -470,6 +470,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get quizUnavailable => '招牌太少，暂时无法出题';
+
+  @override
+  String get aboutPanel => '关于';
+
+  @override
+  String get credits => '照片来源';
+
+  @override
+  String get creditsD => '招牌照片的作者和许可';
+
+  @override
+  String get ossLicenses => '开源许可';
+
+  @override
+  String get ossLicensesD => '本应用使用的字体和库';
+
+  @override
+  String get show => '查看';
+
+  @override
+  String get creditsIntro => '招牌照片按知识共享（CC）或公有领域许可使用。感谢每一位摄影者。';
+
+  @override
+  String get photoInfo => '关于这张照片';
+
+  @override
+  String usedFor(String words) {
+    return '用于：$words';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -938,4 +967,33 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get quizUnavailable => '招牌太少，暂时无法出题';
+
+  @override
+  String get aboutPanel => '关于';
+
+  @override
+  String get credits => '照片来源';
+
+  @override
+  String get creditsD => '招牌照片的作者和许可';
+
+  @override
+  String get ossLicenses => '开源许可';
+
+  @override
+  String get ossLicensesD => '本应用使用的字体和库';
+
+  @override
+  String get show => '查看';
+
+  @override
+  String get creditsIntro => '招牌照片按知识共享（CC）或公有领域许可使用。感谢每一位摄影者。';
+
+  @override
+  String get photoInfo => '关于这张照片';
+
+  @override
+  String usedFor(String words) {
+    return '用于：$words';
+  }
 }

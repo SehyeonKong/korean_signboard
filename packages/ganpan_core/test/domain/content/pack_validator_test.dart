@@ -32,6 +32,7 @@ List<PackIssue> _validate({
   List<Category>? categories,
   List<Stop>? stops,
   Set<String>? imageIds,
+  List<ImageAsset>? images,
 }) =>
     PackValidator.validate(
       entries: entries ?? [SignEntryBuilder().id('a').category('food').translations(_tr).build()],
@@ -39,6 +40,7 @@ List<PackIssue> _validate({
       regions: const [Region(id: 'seoul', order: 200, name: {'en': 'Seoul', 'zh-Hans': '首尔'})],
       stops: stops ?? [_stop('myeongdong', 300)],
       imageIds: imageIds,
+      images: images,
       locales: const ['en', 'zh-Hans'],
     );
 
@@ -47,6 +49,24 @@ List<String> _errors(List<PackIssue> issues) =>
 
 void main() {
   test('올바른 팩은 오류 없음', () => expect(_errors(_validate()), isEmpty));
+
+  group('사진 라이선스(AC-24, 앱이 내려받은 팩에도)', () {
+    ImageAsset img(String license, {ImageSource source = ImageSource.cc, String? attribution = 'Photo by A, CC BY 4.0'}) =>
+        ImageAsset(id: 'img_a_1', source: source, license: license, attribution: attribution, path: 'images/a.webp');
+
+    test('허용 라이선스는 통과', () {
+      expect(_errors(_validate(images: [img('CC-BY-4.0'), img('own', source: ImageSource.own, attribution: null)])), isEmpty);
+    });
+    test('NC·ND·모르는 라이선스는 오류', () {
+      for (final l in ['CC-BY-NC-4.0', 'CC-BY-ND-4.0', 'CC-BY-NC-SA-2.0', 'GFDL']) {
+        expect(_errors(_validate(images: [img(l)])), contains(contains('허용 목록')), reason: l);
+      }
+    });
+    test('cc 사진은 저작자 표시가 있어야 하고, user 출처는 팩에 못 넣는다', () {
+      expect(_errors(_validate(images: [img('CC-BY-4.0', attribution: ' ')])), contains(contains('저작자')));
+      expect(_errors(_validate(images: [img('own', source: ImageSource.user)])), contains(contains('user')));
+    });
+  });
 
   group('색 대비(AC-61)', () {
     test('Rgb.contrast: 흰색 대 검정 21, 같은 색 1', () {

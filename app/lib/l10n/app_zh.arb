@@ -145,5 +145,14 @@
   "quizCorrect": "答对了！",
   "quizWrong": "不太对。",
   "studyFirst": "+ 加入并优先学习",
-  "quizUnavailable": "招牌太少，暂时无法出题"
+  "quizUnavailable": "招牌太少，暂时无法出题",
+  "aboutPanel": "关于",
+  "credits": "照片来源",
+  "creditsD": "招牌照片的作者和许可",
+  "ossLicenses": "开源许可",
+  "ossLicensesD": "本应用使用的字体和库",
+  "show": "查看",
+  "creditsIntro": "招牌照片按知识共享（CC）或公有领域许可使用。感谢每一位摄影者。",
+  "photoInfo": "关于这张照片",
+  "usedFor": "用于：{words}"
 }

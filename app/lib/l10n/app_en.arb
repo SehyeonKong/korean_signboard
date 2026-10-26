@@ -244,5 +244,21 @@
   "quizCorrect": "Correct!",
   "quizWrong": "Not quite.",
   "studyFirst": "+ Add and study it first",
-  "quizUnavailable": "Not enough signs for a quiz yet"
+  "quizUnavailable": "Not enough signs for a quiz yet",
+  "aboutPanel": "About",
+  "credits": "Photo credits",
+  "creditsD": "Who took the sign photos and under which license",
+  "ossLicenses": "Open-source licenses",
+  "ossLicensesD": "Fonts and libraries used in this app",
+  "show": "Show",
+  "creditsIntro": "Sign photos are shared under Creative Commons or public domain licenses. Thank you to every photographer.",
+  "photoInfo": "About this photo",
+  "usedFor": "Used for: {words}",
+  "@usedFor": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  }
 }

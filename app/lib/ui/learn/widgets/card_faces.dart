@@ -11,6 +11,7 @@ import '../../common/paper.dart';
 import '../../common/sign_photo.dart';
 import '../../common/tokens.dart';
 import '../../common/typography.dart';
+import '../../settings/credits_screen.dart';
 import '../learn_controller.dart';
 
 /// 카드 앞면: 에어메일 엽서(사진, 카테고리 꼬리표, 질문, 우표, 소인). PRD FR-SWIPE-01.
@@ -53,6 +54,19 @@ class PostcardFront extends StatelessWidget {
                                   : SignPhoto(image: view.photo ?? packImage(view.image!.path), box: view.image!.keywordBox),
                             ),
                             Positioned(left: 10, top: 12, child: _CategoryTag(view.category.nameFor(locale))),
+                            if (view.image?.source == ImageSource.cc)
+                              Positioned(
+                                right: 4,
+                                bottom: 4,
+                                child: IconButton(
+                                  key: const ValueKey('photo-info'),
+                                  tooltip: AppLocalizations.of(context).photoInfo,
+                                  visualDensity: VisualDensity.compact,
+                                  onPressed: () => showPhotoInfo(context, view.image!),
+                                  icon: const Icon(Icons.info_outline, size: 18, color: Colors.white,
+                                      shadows: [Shadow(color: Color(0xAA000000), blurRadius: 4)]),
+                                ),
+                              ),
                           ]),
                         ),
                       ),

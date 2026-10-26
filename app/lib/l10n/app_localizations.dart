@@ -974,6 +974,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not enough signs for a quiz yet'**
   String get quizUnavailable;
+
+  /// No description provided for @aboutPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutPanel;
+
+  /// No description provided for @credits.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo credits'**
+  String get credits;
+
+  /// No description provided for @creditsD.
+  ///
+  /// In en, this message translates to:
+  /// **'Who took the sign photos and under which license'**
+  String get creditsD;
+
+  /// No description provided for @ossLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get ossLicenses;
+
+  /// No description provided for @ossLicensesD.
+  ///
+  /// In en, this message translates to:
+  /// **'Fonts and libraries used in this app'**
+  String get ossLicensesD;
+
+  /// No description provided for @show.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get show;
+
+  /// No description provided for @creditsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign photos are shared under Creative Commons or public domain licenses. Thank you to every photographer.'**
+  String get creditsIntro;
+
+  /// No description provided for @photoInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'About this photo'**
+  String get photoInfo;
+
+  /// No description provided for @usedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for: {words}'**
+  String usedFor(String words);
 }
 
 class _AppLocalizationsDelegate

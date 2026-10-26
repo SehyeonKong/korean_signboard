@@ -1,5 +1,6 @@
 import '../common/rgb.dart';
 import '../dictionary/category.dart';
+import '../dictionary/image_asset.dart';
 import '../dictionary/sign_entry.dart';
 import '../trip/stop.dart';
 
@@ -26,6 +27,11 @@ abstract final class PackValidator {
   static const lightPaper = Rgb(0xFF, 0xFF, 0xFF);
   static const darkPaper = Rgb(0x1F, 0x27, 0x48);
 
+  /// 허용 라이선스(설계서 3.7). NC·ND는 없다(상업 배포·변형 불가 → 앱에 못 넣음, AC-24).
+  static const licenses = {
+    'CC0-1.0', 'CC-BY-2.0', 'CC-BY-3.0', 'CC-BY-4.0', 'CC-BY-SA-2.0', 'CC-BY-SA-3.0', 'CC-BY-SA-4.0', 'PD', 'own', //
+  };
+
   /// 정거장마다 지역 카드 수(FR-ROUTE-07). 사진이 없을 때 허용 범위는 PRD O-16에서 정한다 → 지금은 경고.
   static const localCardsPerStop = 3;
 
@@ -36,6 +42,9 @@ abstract final class PackValidator {
     required List<Stop> stops,
     required List<String> locales,
     Set<String>? imageIds,
+
+    /// 팩 사진 메타데이터. 주면 라이선스·저작자 표시를 검사한다.
+    List<ImageAsset>? images,
   }) {
     final out = <PackIssue>[];
     void err(String w, String m) => out.add(PackIssue(IssueLevel.error, w, m));
@@ -106,6 +115,16 @@ abstract final class PackValidator {
           if (!imageIds.contains(img)) err(w, "사진 '$img'가 images에 없다");
         }
       }
+    }
+    // ---- 사진 ----
+    for (final img in images ?? const <ImageAsset>[]) {
+      final w = 'image ${img.id}';
+      if (img.source == ImageSource.user) {
+        err(w, '팩 사진에 user 출처는 못 쓴다');
+        continue;
+      }
+      if (!licenses.contains(img.license)) err(w, "라이선스 '${img.license}'는 허용 목록에 없다");
+      if (img.source == ImageSource.cc && (img.attribution ?? '').trim().isEmpty) err(w, 'cc 사진에 저작자 표시가 없다');
     }
     for (final s in stops) {
       final n = perStop[s.id] ?? 0;

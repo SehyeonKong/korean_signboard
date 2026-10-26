@@ -8,6 +8,7 @@ import '../common/paper.dart';
 import '../common/tokens.dart';
 import '../common/typography.dart';
 import '../providers.dart';
+import 'credits_screen.dart';
 
 /// 설정(PRD FR-SET-01). M1: 화면 테마, 방문 경험, 자동 재생. 나머지 항목은 해당 단계에서 더한다.
 class SettingsScreen extends ConsumerWidget {
@@ -76,6 +77,26 @@ class SettingsScreen extends ConsumerWidget {
                   value: settings.autoPlay,
                   activeTrackColor: t.accent,
                   onChanged: (v) => save(settings.copyWith(autoPlay: v)),
+                ),
+              ),
+            ]),
+            const SizedBox(height: 16),
+            _Panel(no: 2, title: l.aboutPanel, children: [
+              _Row(
+                title: l.credits,
+                desc: l.creditsD,
+                trailing: TextButton(
+                  key: const ValueKey('open-credits'),
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CreditsScreen())),
+                  child: Text(l.show),
+                ),
+              ),
+              _Row(
+                title: l.ossLicenses,
+                desc: l.ossLicensesD,
+                trailing: TextButton(
+                  onPressed: () => showLicensePage(context: context, applicationName: 'Ganpan'),
+                  child: Text(l.show),
                 ),
               ),
             ]),

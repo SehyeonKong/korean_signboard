@@ -477,4 +477,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quizUnavailable => 'Not enough signs for a quiz yet';
+
+  @override
+  String get aboutPanel => 'About';
+
+  @override
+  String get credits => 'Photo credits';
+
+  @override
+  String get creditsD => 'Who took the sign photos and under which license';
+
+  @override
+  String get ossLicenses => 'Open-source licenses';
+
+  @override
+  String get ossLicensesD => 'Fonts and libraries used in this app';
+
+  @override
+  String get show => 'Show';
+
+  @override
+  String get creditsIntro =>
+      'Sign photos are shared under Creative Commons or public domain licenses. Thank you to every photographer.';
+
+  @override
+  String get photoInfo => 'About this photo';
+
+  @override
+  String usedFor(String words) {
+    return 'Used for: $words';
+  }
 }
