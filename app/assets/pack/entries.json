@@ -140,7 +140,9 @@
      "sentence": "请给我一个袋子。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_cu_1"
+   ],
    "related": [],
    "speechText": "씨유",
    "audio": {
@@ -176,7 +178,9 @@
      "sentence": "这个多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_daiso_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -212,7 +216,9 @@
      "sentence": "防晒霜在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_oliveyoung_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -249,7 +255,9 @@
      "sentence": "购物车在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_imateu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -285,7 +293,9 @@
      "sentence": "可以退税吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_lottemateu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -321,7 +331,9 @@
      "sentence": "收银台在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hompeulleoseu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -358,7 +370,9 @@
      "sentence": "请给我一个袋子。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sebeunillebeun_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -432,7 +446,9 @@
      "sentence": "一杯冰美式。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seutabeokseu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -470,7 +486,9 @@
      "sentence": "请给我一杯热拿铁。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_idiya_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -507,7 +525,9 @@
      "sentence": "请给我打包一块蛋糕。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_tusseompeulleiseu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -544,7 +564,9 @@
      "sentence": "请给我最大杯。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_megakeopi_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -580,7 +602,9 @@
      "sentence": "请少放冰。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_keompojeukeopi_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -616,7 +640,9 @@
      "sentence": "推荐一个甜的。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_ppaekdabang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -652,7 +678,9 @@
      "sentence": "这个面包是今天做的吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_ttureujureu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -689,7 +717,9 @@
      "sentence": "单球常规杯装。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_baeseukinrabinseu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -727,7 +757,9 @@
      "sentence": "请装六个甜甜圈。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_deonkin_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -802,7 +834,9 @@
      "sentence": "请给我烤肉汉堡套餐。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_lotteria_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -838,7 +872,9 @@
      "sentence": "一个皇堡套餐。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_beogeoking_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -874,7 +910,9 @@
      "sentence": "请给我一个鸡腿堡。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_mamseuteochi_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -911,7 +949,9 @@
      "sentence": "请给我半半。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gyochonchikin_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -948,7 +988,9 @@
      "sentence": "请给我一只黄金橄榄炸鸡。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_bibikyu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -985,7 +1027,9 @@
      "sentence": "请给我一只芝士粉炸鸡。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_bieichissi_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1019,7 +1063,9 @@
      "sentence": "请给我拉面和紫菜包饭。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gimbapcheonguk_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1055,7 +1101,9 @@
      "sentence": "请打包一份鲍鱼粥。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_bonjuk_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1092,7 +1140,9 @@
      "sentence": "一个火腿芝士吐司。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_isaktoseuteu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1128,7 +1178,9 @@
      "sentence": "请给我打包一份炒年糕。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_bunsik_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1382,7 +1434,9 @@
      "sentence": "请给我一份炒年糕。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_tteokbokki_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1564,7 +1618,9 @@
      "sentence": "请给我一个这个面包。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_ppangjip_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1598,7 +1654,9 @@
      "sentence": "这里什么好吃？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hansik_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1634,7 +1692,9 @@
      "sentence": "请给我一份炒码面。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jungsik_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1668,7 +1728,9 @@
      "sentence": "有寿司套餐吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_ilsik_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1702,7 +1764,9 @@
      "sentence": "请给我一份意面。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_yangsik_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1774,7 +1838,9 @@
      "sentence": "请给我两人份猪排骨。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gogitjip_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1880,7 +1946,9 @@
      "sentence": "请给我一份泡菜汤。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jjigae_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1914,7 +1982,9 @@
      "sentence": "请给我一份喜面。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_guksu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1948,7 +2018,9 @@
      "sentence": "请给我两碗刀切面。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_kalguksu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -1982,7 +2054,9 @@
      "sentence": "饺子可以打包吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_mandu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2016,7 +2090,9 @@
      "sentence": "请给我小份猪蹄。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jokbal_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2050,7 +2126,9 @@
      "sentence": "请给我小份白切肉。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_bossam_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2158,7 +2236,9 @@
      "sentence": "两碗牛骨汤。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seolleongtang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2192,7 +2272,9 @@
      "sentence": "请给我一份参鸡汤。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_samgyetang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2226,7 +2308,9 @@
      "sentence": "可以按块卖吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_pija_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2260,7 +2344,9 @@
      "sentence": "请给我套餐。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_haembeogeo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2294,7 +2380,9 @@
      "sentence": "请帮我加热。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_dosirak_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2364,7 +2452,9 @@
      "sentence": "请推荐一个下酒菜。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_suljip_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2436,7 +2526,9 @@
      "sentence": "请给我一份红豆刨冰。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_bingsu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2470,7 +2562,9 @@
      "sentence": "请给我一个这个年糕。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_tteokjip_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2504,7 +2598,9 @@
      "sentence": "这个请给我一点点。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_banchan_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2574,7 +2670,9 @@
      "sentence": "午餐特价到几点？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jeomsimteukseon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2608,7 +2706,9 @@
      "sentence": "可以送到这里吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_baedal_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2714,7 +2814,9 @@
      "sentence": "紧急出口在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_bisanggu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2786,7 +2888,9 @@
      "sentence": "现在营业吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_yeongeopjung_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2820,7 +2924,9 @@
      "sentence": "请拉门。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_danggiseyo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2854,7 +2960,9 @@
      "sentence": "请推门。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_miseyo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2888,7 +2996,9 @@
      "sentence": "这里可以抽烟吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_geumyeon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2922,7 +3032,9 @@
      "sentence": "停车场在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_juchajang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -2994,7 +3106,9 @@
      "sentence": "这个也打折吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seil_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3028,7 +3142,9 @@
      "sentence": "可以打折吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_harin_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3062,7 +3178,9 @@
      "sentence": "请帮帮我。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gyeongchalseo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3098,7 +3216,9 @@
      "sentence": "我的钱包丢了。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_pachulso_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3134,7 +3254,9 @@
      "sentence": "着火了！"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sobangseo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3168,7 +3290,9 @@
      "sentence": "办事大厅在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gucheong_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3204,7 +3328,9 @@
      "sentence": "我来延长签证。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_churipguk_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3238,7 +3364,9 @@
      "sentence": "我的护照丢了。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_daesagwan_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3272,7 +3400,9 @@
      "sentence": "洗手间在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gongwon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3308,7 +3438,9 @@
      "sentence": "在哪里可以抽烟？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_heubyeonguyeok_1"
+   ],
    "related": [
     "geumyeon"
    ],
@@ -3344,7 +3476,9 @@
      "sentence": "Wi-Fi密码是多少？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_waipai_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3378,7 +3512,9 @@
      "sentence": "可以给手机充电吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_chungjeon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3412,7 +3548,9 @@
      "sentence": "自动扶梯在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_eseukeolleiteo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3446,7 +3584,9 @@
      "sentence": "小心台阶。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gyedan_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3480,7 +3620,9 @@
      "sentence": "水在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_selpeu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3514,7 +3656,9 @@
      "sentence": "不能刷卡吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hyeongeum_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3548,7 +3692,9 @@
      "sentence": "我有预约。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_yeyak_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3584,7 +3730,9 @@
      "sentence": "几点重新开门？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_beureikeutaim_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3620,7 +3768,9 @@
      "sentence": "明天开门吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hyumu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3690,7 +3840,9 @@
      "sentence": "弥撒几点？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seongdang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3724,7 +3876,9 @@
      "sentence": "入境审查在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_ipguksimsa_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3758,7 +3912,9 @@
      "sentence": "行李提取处在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_suhamul_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3792,7 +3948,9 @@
      "sentence": "去首尔站的机场铁路在哪里坐？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_arex_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3826,7 +3984,9 @@
      "sentence": "请给我一份炸酱面。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jjajangmyeon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3860,7 +4020,9 @@
      "sentence": "请给我一份小份糖醋肉。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_tangsuyuk_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3894,7 +4056,9 @@
      "sentence": "我在仁川站下车。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_incheonyeok_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3928,7 +4092,9 @@
      "sentence": "需要护照吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_myeonsejeom_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3962,7 +4128,9 @@
      "sentence": "有试用装吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hwajangpum_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -3996,7 +4164,9 @@
      "sentence": "这个多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gilgeori_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4030,7 +4200,9 @@
      "sentence": "崇礼门在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sungnyemun_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4064,7 +4236,9 @@
      "sentence": "请给我两人份辣炖带鱼。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_galchijorim_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4098,7 +4272,9 @@
      "sentence": "也零卖吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_domae_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4168,7 +4344,9 @@
      "sentence": "租韩服多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hanbokdaeyeo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4202,7 +4380,9 @@
      "sentence": "换岗仪式几点开始？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gyodaesik_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4236,7 +4416,9 @@
      "sentence": "这里可以拍照吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_joyonghi_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4306,7 +4488,9 @@
      "sentence": "可以在韩屋住一晚吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hanokstay_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4376,7 +4560,9 @@
      "sentence": "请帮我包装成礼物。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gongyepum_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4410,7 +4596,9 @@
      "sentence": "人人广场在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_ssamzigil_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4444,7 +4632,9 @@
      "sentence": "我预约了后苑参观。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_huwon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4478,7 +4668,9 @@
      "sentence": "可以参观到几点？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gwallamsigan_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4512,7 +4704,9 @@
      "sentence": "有英语讲解吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_haeseol_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4546,7 +4740,9 @@
      "sentence": "请给我一个绿豆煎饼。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_bindaetteok_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4580,7 +4776,9 @@
      "sentence": "有生拌牛肉拌饭吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_yukhoe_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4614,7 +4812,9 @@
      "sentence": "请给我一盘麻药紫菜包饭。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_mayakgimbap_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4648,7 +4848,9 @@
      "sentence": "DDP是几号出口？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_ddpchulgu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4682,7 +4884,9 @@
      "sentence": "夜市什么时候开？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_yasijang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4716,7 +4920,9 @@
      "sentence": "可以试穿吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_pittingrum_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4750,7 +4956,9 @@
      "sentence": "有位子吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hanokkape_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4784,7 +4992,9 @@
      "sentence": "要等多久？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_weiting_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4854,7 +5064,9 @@
      "sentence": "请给我两张往返票。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_keibeulka_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4888,7 +5100,9 @@
      "sentence": "锁在哪里买？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jamulsoe_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4922,7 +5136,9 @@
      "sentence": "这辆车去南山塔吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sunhwanbeoseu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4956,7 +5172,9 @@
      "sentence": "有清真餐厅吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hallal_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -4990,7 +5208,9 @@
      "sentence": "有屋顶的位子吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_rupeutap_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5024,7 +5244,9 @@
      "sentence": "早午餐供应到几点？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_beureonchi_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5058,7 +5280,9 @@
      "sentence": "表演几点开始？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_beoseuking_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5128,7 +5352,9 @@
      "sentence": "机场铁路在哪里换乘？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hongdaeyeok_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5162,7 +5388,9 @@
      "sentence": "沿着林荫路走就可以吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_supgil_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5196,7 +5424,9 @@
      "sentence": "可以只看看吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sopumsyap_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5230,7 +5460,9 @@
      "sentence": "可以带狗进去吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_ballyeogyeon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5264,7 +5496,9 @@
      "sentence": "炸鸡能外送吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_chikin_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5298,7 +5532,9 @@
      "sentence": "首尔公共自行车怎么借？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_ttareungi_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5368,7 +5604,9 @@
      "sentence": "要预约才能进吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_papeop_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5402,7 +5640,9 @@
      "sentence": "这双鞋有别的尺码吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sujehwa_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5436,7 +5676,9 @@
      "sentence": "这里的招牌饮品是什么？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_kapegeori_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5470,7 +5712,9 @@
      "sentence": "可以看书吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_doseogwan_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5504,7 +5748,9 @@
      "sentence": "去COEX走哪个出口？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_koekseu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5538,7 +5784,9 @@
      "sentence": "水族馆入口在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_akuarium_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5572,7 +5820,9 @@
      "sentence": "请给我两张一日票。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_iyonggwon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5606,7 +5856,9 @@
      "sentence": "要等多长时间？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_daegisigan_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5640,7 +5892,9 @@
      "sentence": "小孩也能坐吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_kijehan_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5710,7 +5964,9 @@
      "sentence": "绕湖走一圈要多久？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seokchonhosu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5744,7 +6000,9 @@
      "sentence": "在蚕室站几号出口出去？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jamsilyeok_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5778,7 +6036,9 @@
      "sentence": "行宫门票多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_haenggung_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5812,7 +6072,9 @@
      "sentence": "城墙走一圈要几个小时？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seonggwakgil_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5846,7 +6108,9 @@
      "sentence": "请给我两人份大排骨。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_wanggalbi_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5880,7 +6144,9 @@
      "sentence": "看熊猫往哪里走？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_pandawoldeu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5914,7 +6180,9 @@
      "sentence": "去爱宝乐园的班车在哪里坐？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_syeoteul_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5948,7 +6216,9 @@
      "sentence": "游行几点开始？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_pereideu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -5982,7 +6252,9 @@
      "sentence": "从这里开始不能进吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_churiptongje_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6052,7 +6324,9 @@
      "sentence": "去临津阁的巴士在哪里坐？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_imjingak_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6086,7 +6360,9 @@
      "sentence": "船几分钟一班？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seonchakjang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6120,7 +6396,9 @@
      "sentence": "可以预约滑索吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jipwaieo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6154,7 +6432,9 @@
      "sentence": "请给我两人份辣炒鸡排和炒饭。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_dakgalbi_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6188,7 +6468,9 @@
      "sentence": "这条登山路要走多久？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_deungsanno_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6222,7 +6504,9 @@
      "sentence": "有地图吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_tambangannaeso_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6256,7 +6540,9 @@
      "sentence": "请给我一盒甜辣炸鸡块。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_dakgangjeong_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6290,7 +6576,9 @@
      "sentence": "请给我一杯冰美式。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_keopigeori_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6324,7 +6612,9 @@
      "sentence": "这里可以游泳吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_haesuyokjang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6358,7 +6648,9 @@
      "sentence": "请给我一份嫩豆腐。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sundubu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6392,7 +6684,9 @@
      "sentence": "假面舞表演什么时候开始？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hahoetal_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6426,7 +6720,9 @@
      "sentence": "请给我半只焖鸡。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jjimdak_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6460,7 +6756,9 @@
      "sentence": "今晚有房间吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_minbak_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6494,7 +6792,9 @@
      "sentence": "请给我一份拌饭。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_bibimbap_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6528,7 +6828,9 @@
      "sentence": "庆基殿门票多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gyeonggijeon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6562,7 +6864,9 @@
      "sentence": "请给我一份豆芽汤饭。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_kongnamulgukbap_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6596,7 +6900,9 @@
      "sentence": "佛国寺入口在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_iljumun_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6630,7 +6936,9 @@
      "sentence": "请帮我在多宝塔前拍张照。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_dabotap_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6664,7 +6972,9 @@
      "sentence": "可以体验一天寺院寄宿吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_tempeulseutei_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6698,7 +7008,9 @@
      "sentence": "可以走到皇理团路吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hwangnidangil_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6732,7 +7044,9 @@
      "sentence": "请给我一盒庆州面包。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gyeongjuppang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6766,7 +7080,9 @@
      "sentence": "大陵苑入口在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_daereungwon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6800,7 +7116,9 @@
      "sentence": "遮阳伞一天多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_parasol_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6834,7 +7152,9 @@
      "sentence": "从海云台站可以走到海边吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_haeundaeyeok_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6868,7 +7188,9 @@
      "sentence": "我预约了天空胶囊列车。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seukaikaepsul_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6902,7 +7224,9 @@
      "sentence": "大桥几点亮灯？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gwangandaegyo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6936,7 +7260,9 @@
      "sentence": "今天有无人机表演吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_deuronsyo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -6970,7 +7296,9 @@
      "sentence": "请给我小份比目鱼生鱼片。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hoetjip_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7004,7 +7332,9 @@
      "sentence": "请给我一份猪肉汤饭。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_dwaejigukbap_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7038,7 +7368,9 @@
      "sentence": "走地下商街可以吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jihasangga_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7072,7 +7404,9 @@
      "sentence": "1号线在哪里换乘？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seomyeonyeok_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7106,7 +7440,9 @@
      "sentence": "小王子雕像在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_eorinwangja_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7140,7 +7476,9 @@
      "sentence": "集章地图在哪里买？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seutaempeu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7174,7 +7512,9 @@
      "sentence": "这是去甘川文化村的社区巴士吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_maeulbeoseu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7208,7 +7548,9 @@
      "sentence": "这条鱼一公斤多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hwareo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7242,7 +7584,9 @@
      "sentence": "桌费多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_chojangjip_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7276,7 +7620,9 @@
      "sentence": "可以走到南浦洞吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_nampodong_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7310,7 +7656,9 @@
      "sentence": "下台阶就是寺庙吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_baekpalgyedan_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7344,7 +7692,9 @@
      "sentence": "可以许愿吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sowon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7378,7 +7728,9 @@
      "sentence": "公交车站在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jeongnyujang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7412,7 +7764,9 @@
      "sentence": "请给我一份海鲜三合。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_nangmanpocha_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7446,7 +7800,9 @@
      "sentence": "请给我两张水晶车厢票。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_haesangkeibeulka_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7480,7 +7836,9 @@
      "sentence": "可以帮我寄快递吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gatkimchi_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7514,7 +7872,9 @@
      "sentence": "日出是几点？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_ilchul_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7548,7 +7908,9 @@
      "sentence": "海女表演什么时候？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_haenyeo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7582,7 +7944,9 @@
      "sentence": "到山顶要多久？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_tambangno_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7616,7 +7980,9 @@
      "sentence": "请给我一个花生冰淇淋。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_ttangkong_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7650,7 +8016,9 @@
      "sentence": "请租给我两辆电动自行车。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jeongijajeongeo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7684,7 +8052,9 @@
      "sentence": "最后一班船是几点？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_dohangseon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7718,7 +8088,9 @@
      "sentence": "去城板岳的巴士在哪里坐？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seongpanak_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7752,7 +8124,9 @@
      "sentence": "请帮我确认登山预约。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_tambangyeyak_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7786,7 +8160,9 @@
      "sentence": "可以寄一箱柑橘吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gamgyul_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7897,7 +8273,9 @@
      "sentence": "我得去医院。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_byeongwon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -7967,7 +8345,9 @@
      "sentence": "急诊室在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_eunggeupsil_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8001,7 +8381,9 @@
      "sentence": "可以看病吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_uiwon_1"
+   ],
    "related": [
     "byeongwon"
    ],
@@ -8039,7 +8421,9 @@
      "sentence": "我感冒了来看病。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_naegwa_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8075,7 +8459,9 @@
      "sentence": "我受伤了。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_oegwa_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8112,7 +8498,9 @@
      "sentence": "孩子发烧了。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_soagwa_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8186,7 +8574,9 @@
      "sentence": "我眼睛疼。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_angwa_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8222,7 +8612,9 @@
      "sentence": "皮肤上长东西了。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_pibugwa_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8258,7 +8650,9 @@
      "sentence": "我脚踝扭了。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jeonghyeongoegwa_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8294,7 +8688,9 @@
      "sentence": "我想预约看诊。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sanbuingwa_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8330,7 +8726,9 @@
      "sentence": "我想咨询一下。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seonghyeongoegwa_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8364,7 +8762,9 @@
      "sentence": "这里能打疫苗吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_bogeonso_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8398,7 +8798,9 @@
      "sentence": "现在可以看病吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_yaganjillyo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8432,7 +8834,9 @@
      "sentence": "看诊到几点？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jillyosigan_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8466,7 +8870,9 @@
      "sentence": "这是我的处方。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_cheobangjeon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8500,7 +8906,9 @@
      "sentence": "我是第一次来。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jeopsu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8534,7 +8942,9 @@
      "sentence": "什么时候开门？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hyujin_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8568,7 +8978,9 @@
      "sentence": "我刷卡付款。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sunap_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8602,7 +9014,9 @@
      "sentence": "我的狗生病了。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_dongmulbyeongwon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8744,7 +9158,9 @@
      "sentence": "ATM在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_eunhaeng_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8816,7 +9232,9 @@
      "sentence": "我想剪头发。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_miyongsil_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8850,7 +9268,9 @@
      "sentence": "我想把这个寄到国外。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_ucheguk_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8884,7 +9304,9 @@
      "sentence": "请给我一个袋子。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_mateu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8920,7 +9342,9 @@
      "sentence": "矿泉水在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_syupeo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8956,7 +9380,9 @@
      "sentence": "这个多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sijang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -8990,7 +9416,9 @@
      "sentence": "可以试穿吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_otgage_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9024,7 +9452,9 @@
      "sentence": "有大一号的吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sinbal_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9060,7 +9490,9 @@
      "sentence": "眼镜能修吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_angyeong_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9094,7 +9526,9 @@
      "sentence": "旅游书在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seojeom_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9130,7 +9564,9 @@
      "sentence": "圆珠笔在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_mungu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9166,7 +9602,9 @@
      "sentence": "这里能买SIM卡吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hyudaepon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9200,7 +9638,9 @@
      "sentence": "可以只买一个吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gwail_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9234,7 +9674,9 @@
      "sentence": "请给我烤肉用的。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jeongyukjeom_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9268,7 +9710,9 @@
      "sentence": "请帮我包一束花。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_kkotjip_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9340,7 +9784,9 @@
      "sentence": "可以拍证件照吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sajingwan_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9376,7 +9822,9 @@
      "sentence": "没预约可以吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_neil_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9410,7 +9858,9 @@
      "sentence": "一小时的多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_masaji_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9444,7 +9894,9 @@
      "sentence": "请给我毛巾。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sauna_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9478,7 +9930,9 @@
      "sentence": "门票多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_mogyoktang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9514,7 +9968,9 @@
      "sentence": "请帮我把裤子改短。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_suseon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9548,7 +10004,9 @@
      "sentence": "可以配钥匙吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_yeolsoe_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9584,7 +10042,9 @@
      "sentence": "请帮我打印一张。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_boksa_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9620,7 +10080,9 @@
      "sentence": "一个小时多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_pisibang_1"
+   ],
    "related": [],
    "speechText": "피시방",
    "audio": {
@@ -9656,7 +10118,9 @@
      "sentence": "可以寄存行李吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jimbogwan_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9728,7 +10192,9 @@
      "sentence": "可以寄到国外吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_taekbae_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9762,7 +10228,9 @@
      "sentence": "今天能修好吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_suri_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9796,7 +10264,9 @@
      "sentence": "我要办理入住。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hotel_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9830,7 +10300,9 @@
      "sentence": "住一晚多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_motel_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9864,7 +10336,9 @@
      "sentence": "含早餐吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_geseuteuhauseu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9898,7 +10372,9 @@
      "sentence": "今天有空房吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sukbak_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9932,7 +10408,9 @@
      "sentence": "可以烧烤吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_penseon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -9968,7 +10446,9 @@
      "sentence": "请再给我几条毛巾。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_peureonteu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10002,7 +10482,9 @@
      "sentence": "几点可以入住？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_chekeuin_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10036,7 +10518,9 @@
      "sentence": "退房后可以寄存行李吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_chekeuaut_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10070,7 +10554,9 @@
      "sentence": "可以换房间吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gaeksil_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10106,7 +10592,9 @@
      "sentence": "外国卡能用吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_atm_1"
+   ],
    "related": [],
    "speechText": "에이티엠",
    "audio": {
@@ -10140,7 +10628,9 @@
      "sentence": "我想咨询一下课程。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hagwon_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10177,7 +10667,9 @@
      "sentence": "有一日票吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_helseujang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10211,7 +10703,9 @@
      "sentence": "一个小时多少钱？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_danggujang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10245,7 +10739,9 @@
      "sentence": "有电池吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_cheolmuljeom_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10282,7 +10778,9 @@
      "sentence": "请帮我算一下命。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_saju_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10316,7 +10814,9 @@
      "sentence": "有体验课吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gongbang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10350,7 +10850,9 @@
      "sentence": "有一日票吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seuteodikape_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10614,7 +11116,9 @@
      "sentence": "2号线在哪里坐车？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_taneungot_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10650,7 +11154,9 @@
      "sentence": "地铁站在哪里？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jihacheol_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10686,7 +11192,9 @@
      "sentence": "我想给交通卡充值。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gyotongkadeu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10723,7 +11231,9 @@
      "sentence": "请去这个地址。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_taeksi_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10757,7 +11267,9 @@
      "sentence": "去仁川机场的巴士在哪里坐？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gonghangbeoseu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10791,7 +11303,9 @@
      "sentence": "请给我一张去釜山的票。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_gosokbeoseu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10825,7 +11339,9 @@
      "sentence": "这辆车去春川吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_sioebeoseu_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10859,7 +11375,9 @@
      "sentence": "客运站怎么走？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_teomineol_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10893,7 +11411,9 @@
      "sentence": "是几号站台？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_seunggangjang_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10927,7 +11447,9 @@
      "sentence": "这里可以换乘吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_hwanseung_1"
+   ],
    "related": [
     "garatanun"
    ],
@@ -10963,7 +11485,9 @@
      "sentence": "这是快车吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_geuphaeng_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -10997,7 +11521,9 @@
      "sentence": "末班车几点？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_makcha_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -11031,7 +11557,9 @@
      "sentence": "首班车几点？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_cheotcha_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -11067,7 +11595,9 @@
      "sentence": "请坐这里。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_noyakjaseok_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -11103,7 +11633,9 @@
      "sentence": "有地图吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_annaeso_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -11139,7 +11671,9 @@
      "sentence": "我的包丢了。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_yusilmulsenteo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -11173,7 +11707,9 @@
      "sentence": "可以租自行车吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_jajeongeo_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -11207,7 +11743,9 @@
      "sentence": "请加满。"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_juyuso_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {
@@ -11243,7 +11781,9 @@
      "sentence": "明天可以租车吗？"
     }
    },
-   "imageIds": [],
+   "imageIds": [
+    "img_renteoka_1"
+   ],
    "related": [],
    "speechText": null,
    "audio": {

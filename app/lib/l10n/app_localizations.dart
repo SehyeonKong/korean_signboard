@@ -1298,6 +1298,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copied as JSON'**
   String get statsCopied;
+
+  /// No description provided for @drawnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn sign · real photo coming soon'**
+  String get drawnNote;
 }
 
 class _AppLocalizationsDelegate

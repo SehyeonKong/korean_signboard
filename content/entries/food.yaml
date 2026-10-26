@@ -9,7 +9,7 @@
   translations:
     en: { label: Snack bar, meaning: "Snack bar serving tteokbokki, gimbap and other quick Korean food.", sentence: "One serving of tteokbokki to go, please." }
     zh-Hans: { label: 小吃店, meaning: 小吃店：卖炒年糕、紫菜包饭等简餐。, sentence: 请给我打包一份炒年糕。 }
-  images: []
+  images: [img_bunsik_1]
   reviewStatus: unreviewed
 - id: hotteok
   keyword: "호떡"
@@ -97,7 +97,7 @@
   translations:
     en: { label: "Spicy rice cakes", meaning: "Chewy rice cakes in a sweet, spicy red sauce. The classic snack-bar dish.", sentence: "One serving of tteokbokki, please." }
     zh-Hans: { label: "炒年糕", meaning: "甜辣酱汁里的有嚼劲的年糕，小吃店的招牌菜。", sentence: "请给我一份炒年糕。" }
-  images: []
+  images: [img_tteokbokki_1]
   source: curated
   reviewStatus: unreviewed
 - id: gukbap
@@ -165,7 +165,7 @@
   translations:
     en: { label: "Bakery", meaning: "The everyday word for a bakery. Signs may also borrow 베이커리.", sentence: "One of these breads, please." }
     zh-Hans: { label: "面包店", meaning: "面包店的日常说法，招牌上也常写베이커리。", sentence: "请给我一个这个面包。" }
-  images: []
+  images: [img_ppangjip_1]
   source: curated
   reviewStatus: unreviewed
 # D39 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전
@@ -179,7 +179,7 @@
   translations:
     en: { label: "Korean food", meaning: "Korean restaurant: rice, soup and side dishes. Many places offer a set meal (정식).", sentence: "What is good here?" }
     zh-Hans: { label: "韩餐", meaning: "韩式餐厅：米饭、汤和小菜。很多店有套餐（정식）。", sentence: "这里什么好吃？" }
-  images: []
+  images: [img_hansik_1]
   source: curated
   reviewStatus: unreviewed
 - id: jungsik
@@ -192,7 +192,7 @@
   translations:
     en: { label: "Chinese food", meaning: "Korean-style Chinese restaurant: jajangmyeon, jjamppong and sweet-and-sour pork. Most deliver.", sentence: "One jjamppong, please." }
     zh-Hans: { label: "中餐", meaning: "韩式中餐馆：炸酱面、炒码面、糖醋肉，大多可以外卖。", sentence: "请给我一份炒码面。" }
-  images: []
+  images: [img_jungsik_1]
   source: curated
   reviewStatus: unreviewed
 - id: ilsik
@@ -206,7 +206,7 @@
   translations:
     en: { label: "Japanese food", meaning: "Japanese restaurant: sushi, ramen, tonkatsu or udon.", sentence: "Do you have a sushi set?" }
     zh-Hans: { label: "日料", meaning: "日式餐厅：寿司、拉面、炸猪排、乌冬面。", sentence: "有寿司套餐吗？" }
-  images: []
+  images: [img_ilsik_1]
   source: curated
   reviewStatus: unreviewed
 - id: yangsik
@@ -219,7 +219,7 @@
   translations:
     en: { label: "Western food", meaning: "Western-style restaurant: pasta, steak or cutlet.", sentence: "One pasta, please." }
     zh-Hans: { label: "西餐", meaning: "西式餐厅：意面、牛排、炸猪排。", sentence: "请给我一份意面。" }
-  images: []
+  images: [img_yangsik_1]
   source: curated
   reviewStatus: unreviewed
 - id: sikdang
@@ -248,7 +248,7 @@
   translations:
     en: { label: "Korean BBQ", meaning: "Korean barbecue: you grill meat at your table. Orders are usually for two or more (2인분).", sentence: "Two servings of pork ribs, please." }
     zh-Hans: { label: "烤肉店", meaning: "韩式烤肉店，在桌上自己烤。通常至少点两人份（2인분）。", sentence: "请给我两人份猪排骨。" }
-  images: []
+  images: [img_gogitjip_1]
   source: curated
   reviewStatus: unreviewed
 - id: galbi
@@ -287,7 +287,7 @@
   translations:
     en: { label: "Stew", meaning: "Hearty stew served bubbling with rice. 김치찌개 and 된장찌개 are the classics.", sentence: "One kimchi stew, please." }
     zh-Hans: { label: "炖汤", meaning: "热腾腾的炖菜配米饭，泡菜汤和大酱汤最常见。", sentence: "请给我一份泡菜汤。" }
-  images: []
+  images: [img_jjigae_1]
   source: curated
   reviewStatus: unreviewed
 - id: guksu
@@ -301,7 +301,7 @@
   translations:
     en: { label: "Noodles", meaning: "Noodle shop. 잔치국수 is a light anchovy-broth noodle soup.", sentence: "One banquet noodle soup, please." }
     zh-Hans: { label: "面条", meaning: "面馆。잔치국수是清淡的鳀鱼汤面。", sentence: "请给我一份喜面。" }
-  images: []
+  images: [img_guksu_1]
   source: curated
   reviewStatus: unreviewed
 - id: kalguksu
@@ -315,7 +315,7 @@
   translations:
     en: { label: "Knife noodles", meaning: "Hand-cut wheat noodles in a warm broth, often with clams.", sentence: "Two bowls of knife-cut noodles, please." }
     zh-Hans: { label: "刀切面", meaning: "手切面条配热汤，常放蛤蜊。", sentence: "请给我两碗刀切面。" }
-  images: []
+  images: [img_kalguksu_1]
   source: curated
   reviewStatus: unreviewed
 - id: mandu
@@ -328,7 +328,7 @@
   translations:
     en: { label: "Dumplings", meaning: "Dumplings, steamed or fried. Often sold by the box to take away.", sentence: "Can I get dumplings to go?" }
     zh-Hans: { label: "饺子", meaning: "蒸饺或煎饺，常整盒外带。", sentence: "饺子可以打包吗？" }
-  images: []
+  images: [img_mandu_1]
   source: curated
   reviewStatus: unreviewed
 - id: jokbal
@@ -342,7 +342,7 @@
   translations:
     en: { label: "Pig trotters", meaning: "Braised pig trotters, sliced and eaten wrapped in lettuce. A popular late-night order.", sentence: "A small pig trotters, please." }
     zh-Hans: { label: "猪蹄", meaning: "酱猪蹄切片，用生菜包着吃，常当夜宵。", sentence: "请给我小份猪蹄。" }
-  images: []
+  images: [img_jokbal_1]
   source: curated
   reviewStatus: unreviewed
 - id: bossam
@@ -355,7 +355,7 @@
   translations:
     en: { label: "Boiled pork", meaning: "Boiled pork belly wrapped with kimchi and lettuce.", sentence: "A small boiled pork, please." }
     zh-Hans: { label: "白切肉", meaning: "白煮五花肉，配泡菜和生菜包着吃。", sentence: "请给我小份白切肉。" }
-  images: []
+  images: [img_bossam_1]
   source: curated
   reviewStatus: unreviewed
 - id: sundae
@@ -395,7 +395,7 @@
   translations:
     en: { label: "Ox bone soup", meaning: "Milky ox-bone soup. Add salt and green onion yourself at the table.", sentence: "Two ox bone soups, please." }
     zh-Hans: { label: "牛骨汤", meaning: "奶白色的牛骨汤，盐和葱在桌上自己加。", sentence: "两碗牛骨汤。" }
-  images: []
+  images: [img_seolleongtang_1]
   source: curated
   reviewStatus: unreviewed
 - id: samgyetang
@@ -408,7 +408,7 @@
   translations:
     en: { label: "Ginseng chicken", meaning: "A whole young chicken stuffed with rice and ginseng, served in broth.", sentence: "One ginseng chicken soup, please." }
     zh-Hans: { label: "参鸡汤", meaning: "整只小鸡塞糯米和人参炖的汤。", sentence: "请给我一份参鸡汤。" }
-  images: []
+  images: [img_samgyetang_1]
   source: curated
   reviewStatus: unreviewed
 - id: pija
@@ -421,7 +421,7 @@
   translations:
     en: { label: "Pizza", meaning: "Pizza place. Korean pizzas often have sweet potato or bulgogi toppings.", sentence: "Do you sell it by the slice?" }
     zh-Hans: { label: "披萨", meaning: "披萨店。韩式披萨常有红薯或烤肉口味。", sentence: "可以按块卖吗？" }
-  images: []
+  images: [img_pija_1]
   source: curated
   reviewStatus: unreviewed
 - id: haembeogeo
@@ -434,7 +434,7 @@
   translations:
     en: { label: "Burgers", meaning: "Burger shop. 세트 means a meal with fries and a drink.", sentence: "Make it a set, please." }
     zh-Hans: { label: "汉堡", meaning: "汉堡店。세트是配薯条和饮料的套餐。", sentence: "请给我套餐。" }
-  images: []
+  images: [img_haembeogeo_1]
   source: curated
   reviewStatus: unreviewed
 - id: dosirak
@@ -447,7 +447,7 @@
   translations:
     en: { label: "Lunch box", meaning: "Packed meal in a box. Shops and convenience stores will microwave it for you.", sentence: "Please heat it up." }
     zh-Hans: { label: "便当", meaning: "盒饭。店里或便利店可以帮你加热。", sentence: "请帮我加热。" }
-  images: []
+  images: [img_dosirak_1]
   source: curated
   reviewStatus: unreviewed
 - id: hopeu
@@ -474,7 +474,7 @@
   translations:
     en: { label: "Bar", meaning: "Bar or pub. You are expected to order food (안주) with your drinks.", sentence: "Can you recommend a dish to go with drinks?" }
     zh-Hans: { label: "酒馆", meaning: "酒馆。点酒时一般也要点下酒菜（안주）。", sentence: "请推荐一个下酒菜。" }
-  images: []
+  images: [img_suljip_1]
   source: curated
   reviewStatus: unreviewed
 - id: pocha
@@ -500,7 +500,7 @@
   translations:
     en: { label: "Shaved ice", meaning: "Shaved ice dessert with sweet red beans, fruit or mango. Big enough to share.", sentence: "One red bean shaved ice, please." }
     zh-Hans: { label: "刨冰", meaning: "刨冰甜品，配红豆、水果或芒果，分量够分着吃。", sentence: "请给我一份红豆刨冰。" }
-  images: []
+  images: [img_bingsu_1]
   source: curated
   reviewStatus: unreviewed
 - id: tteokjip
@@ -514,7 +514,7 @@
   translations:
     en: { label: "Rice cake shop", meaning: "Shop selling fresh Korean rice cakes (떡), best early in the day.", sentence: "One of these rice cakes, please." }
     zh-Hans: { label: "年糕店", meaning: "卖新鲜韩式年糕的店，早上最新鲜。", sentence: "请给我一个这个年糕。" }
-  images: []
+  images: [img_tteokjip_1]
   source: curated
   reviewStatus: unreviewed
 - id: banchan
@@ -527,7 +527,7 @@
   translations:
     en: { label: "Side dishes", meaning: "Side dish shop: kimchi and small dishes sold by weight or by the box.", sentence: "Just a little of this, please." }
     zh-Hans: { label: "小菜", meaning: "小菜店：泡菜和各种小菜按重量或按盒卖。", sentence: "这个请给我一点点。" }
-  images: []
+  images: [img_banchan_1]
   source: curated
   reviewStatus: unreviewed
 - id: muhanripil
@@ -555,7 +555,7 @@
   translations:
     en: { label: "Lunch special", meaning: "Cheaper lunch menu on weekdays, usually until about 2 or 3 p.m.", sentence: "Until what time is the lunch special?" }
     zh-Hans: { label: "午餐特价", meaning: "工作日午餐特价，一般到下午两三点。", sentence: "午餐特价到几点？" }
-  images: []
+  images: [img_jeomsimteukseon_1]
   source: curated
   reviewStatus: unreviewed
 - id: baedal
@@ -568,6 +568,6 @@
   translations:
     en: { label: "Delivery", meaning: "Delivery. 배달 가능 means they deliver.", sentence: "Can you deliver here?" }
     zh-Hans: { label: "外卖", meaning: "外卖。배달 가능就是可以送餐。", sentence: "可以送到这里吗？" }
-  images: []
+  images: [img_baedal_1]
   source: curated
   reviewStatus: unreviewed

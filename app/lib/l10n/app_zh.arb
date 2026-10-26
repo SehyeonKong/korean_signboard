@@ -199,5 +199,6 @@
   "stats": "统计",
   "statsD": "复制学习数据（粘贴前不会离开本机）",
   "statsCopy": "复制",
-  "statsCopied": "已复制为 JSON"
+  "statsCopied": "已复制为 JSON",
+  "drawnNote": "示意图 · 实拍照片即将更新"
 }

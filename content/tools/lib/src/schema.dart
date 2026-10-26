@@ -35,7 +35,8 @@ abstract final class Schema {
 
   static const imageRequired = {'id', 'file', 'source', 'license'};
   static const imageOptional = {'author', 'sourceUrl', 'keywordBox', 'attribution'};
-  static const imageSources = {'cc', 'own'};
+  /// drawn = 실사진 전 임시 그린 간판(라이선스 own, PRD 9.2 v0.11).
+  static const imageSources = {'cc', 'own', 'drawn'};
 
   /// 허용 라이선스(설계서 3.7) → 표시 이름. PD = 퍼블릭 도메인.
   static const licenses = {

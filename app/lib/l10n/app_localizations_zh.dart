@@ -638,6 +638,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get statsCopied => '已复制为 JSON';
+
+  @override
+  String get drawnNote => '示意图 · 实拍照片即将更新';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1274,4 +1277,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get statsCopied => '已复制为 JSON';
+
+  @override
+  String get drawnNote => '示意图 · 实拍照片即将更新';
 }

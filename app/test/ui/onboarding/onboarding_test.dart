@@ -8,7 +8,7 @@ import '../../support/test_app.dart';
 
 Future<void> _settle(WidgetTester t) async {
   await t.pump();
-  await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+  await settleApp(t);
   await t.pump(const Duration(milliseconds: 500));
 }
 

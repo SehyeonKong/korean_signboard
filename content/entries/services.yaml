@@ -49,7 +49,7 @@
   translations:
     en: { label: "Bank", meaning: "Bank. ATMs marked Global or 해외 카드 accept foreign cards.", sentence: "Where is the ATM?" }
     zh-Hans: { label: "银行", meaning: "银行。标着Global或해외 카드的ATM可以用外国卡。", sentence: "ATM在哪里？" }
-  images: []
+  images: [img_eunhaeng_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -77,7 +77,7 @@
   translations:
     en: { label: "Hair salon", meaning: "Hair salon. 헤어샵 is a newer word for the same place.", sentence: "I would like a haircut." }
     zh-Hans: { label: "美发店", meaning: "美发店，헤어샵是同一个意思的新说法。", sentence: "我想剪头发。" }
-  images: []
+  images: [img_miyongsil_1]
   source: curated
   reviewStatus: unreviewed
 - id: ucheguk
@@ -90,7 +90,7 @@
   translations:
     en: { label: "Post office", meaning: "Post office. You can send parcels abroad here.", sentence: "I want to send this abroad." }
     zh-Hans: { label: "邮局", meaning: "邮局，可以寄国际包裹。", sentence: "我想把这个寄到国外。" }
-  images: []
+  images: [img_ucheguk_1]
   source: curated
   reviewStatus: unreviewed
 # D39 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 쇼핑
@@ -104,7 +104,7 @@
   translations:
     en: { label: "Supermarket", meaning: "Supermarket. Bags cost extra, so bring your own or ask for one.", sentence: "One bag, please." }
     zh-Hans: { label: "超市", meaning: "超市。购物袋要另外付钱，可以自带或向店员要。", sentence: "请给我一个袋子。" }
-  images: []
+  images: [img_mateu_1]
   source: curated
   reviewStatus: unreviewed
 - id: syupeo
@@ -117,7 +117,7 @@
   translations:
     en: { label: "Corner store", meaning: "Small neighborhood grocery store.", sentence: "Where is the bottled water?" }
     zh-Hans: { label: "小超市", meaning: "社区小超市。", sentence: "矿泉水在哪里？" }
-  images: []
+  images: [img_syupeo_1]
   source: curated
   reviewStatus: unreviewed
 - id: sijang
@@ -130,7 +130,7 @@
   translations:
     en: { label: "Market", meaning: "Traditional market with food stalls. Some stalls take cash only.", sentence: "How much is this?" }
     zh-Hans: { label: "市场", meaning: "传统市场，有很多小吃摊，有些摊位只收现金。", sentence: "这个多少钱？" }
-  images: []
+  images: [img_sijang_1]
   source: curated
   reviewStatus: unreviewed
 - id: otgage
@@ -144,7 +144,7 @@
   translations:
     en: { label: "Clothing store", meaning: "Clothing store.", sentence: "Can I try this on?" }
     zh-Hans: { label: "服装店", meaning: "服装店。", sentence: "可以试穿吗？" }
-  images: []
+  images: [img_otgage_1]
   source: curated
   reviewStatus: unreviewed
 - id: sinbal
@@ -157,7 +157,7 @@
   translations:
     en: { label: "Shoes", meaning: "Shoe store. Sizes are in millimeters, like 250.", sentence: "Do you have a bigger size?" }
     zh-Hans: { label: "鞋", meaning: "鞋店。尺码按毫米算，比如250。", sentence: "有大一号的吗？" }
-  images: []
+  images: [img_sinbal_1]
   source: curated
   reviewStatus: unreviewed
 - id: angyeong
@@ -170,7 +170,7 @@
   translations:
     en: { label: "Glasses", meaning: "Optician. Glasses are often made the same day.", sentence: "Can you fix my glasses?" }
     zh-Hans: { label: "眼镜", meaning: "眼镜店，常常当天就能配好。", sentence: "眼镜能修吗？" }
-  images: []
+  images: [img_angyeong_1]
   source: curated
   reviewStatus: unreviewed
 - id: seojeom
@@ -183,7 +183,7 @@
   translations:
     en: { label: "Bookstore", meaning: "Bookstore.", sentence: "Where are the travel books?" }
     zh-Hans: { label: "书店", meaning: "书店。", sentence: "旅游书在哪里？" }
-  images: []
+  images: [img_seojeom_1]
   source: curated
   reviewStatus: unreviewed
 - id: mungu
@@ -196,7 +196,7 @@
   translations:
     en: { label: "Stationery", meaning: "Stationery shop: pens, notebooks and small gifts.", sentence: "Where are the pens?" }
     zh-Hans: { label: "文具", meaning: "文具店：笔、本子和小礼物。", sentence: "圆珠笔在哪里？" }
-  images: []
+  images: [img_mungu_1]
   source: curated
   reviewStatus: unreviewed
 - id: hyudaepon
@@ -209,7 +209,7 @@
   translations:
     en: { label: "Phone shop", meaning: "Mobile phone shop. Some sell SIM cards (유심) for visitors.", sentence: "Can I buy a SIM card here?" }
     zh-Hans: { label: "手机店", meaning: "手机店，有的卖给游客用的SIM卡（유심）。", sentence: "这里能买SIM卡吗？" }
-  images: []
+  images: [img_hyudaepon_1]
   source: curated
   reviewStatus: unreviewed
 - id: gwail
@@ -222,7 +222,7 @@
   translations:
     en: { label: "Fruit", meaning: "Fruit shop or stall. Prices are often per basket.", sentence: "Do you sell just one?" }
     zh-Hans: { label: "水果", meaning: "水果店或水果摊，常按一筐标价。", sentence: "可以只买一个吗？" }
-  images: []
+  images: [img_gwail_1]
   source: curated
   reviewStatus: unreviewed
 - id: jeongyukjeom
@@ -236,7 +236,7 @@
   translations:
     en: { label: "Butcher", meaning: "Butcher shop. Some let you grill the meat you buy at a restaurant next door.", sentence: "For grilling, please." }
     zh-Hans: { label: "肉铺", meaning: "肉铺。有的可以把买的肉拿到旁边的餐厅烤。", sentence: "请给我烤肉用的。" }
-  images: []
+  images: [img_jeongyukjeom_1]
   source: curated
   reviewStatus: unreviewed
 - id: kkotjip
@@ -250,7 +250,7 @@
   translations:
     en: { label: "Flower shop", meaning: "Florist.", sentence: "Could you make a bouquet?" }
     zh-Hans: { label: "花店", meaning: "花店。", sentence: "请帮我包一束花。" }
-  images: []
+  images: [img_kkotjip_1]
   source: curated
   reviewStatus: unreviewed
 # D40 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 생활 서비스
@@ -277,7 +277,7 @@
   translations:
     en: { label: "Photo studio", meaning: "Photo studio. They take passport and ID photos, often ready in minutes.", sentence: "Can I get ID photos taken?" }
     zh-Hans: { label: "照相馆", meaning: "照相馆，可以拍护照和证件照，几分钟就能取。", sentence: "可以拍证件照吗？" }
-  images: []
+  images: [img_sajingwan_1]
   source: curated
   reviewStatus: unreviewed
 - id: neil
@@ -290,7 +290,7 @@
   translations:
     en: { label: "Nail salon", meaning: "Nail salon.", sentence: "I have no booking. Is that okay?" }
     zh-Hans: { label: "美甲", meaning: "美甲店。", sentence: "没预约可以吗？" }
-  images: []
+  images: [img_neil_1]
   source: curated
   reviewStatus: unreviewed
 - id: masaji
@@ -303,7 +303,7 @@
   translations:
     en: { label: "Massage", meaning: "Massage shop. Prices are usually by course length.", sentence: "How much is the one-hour course?" }
     zh-Hans: { label: "按摩", meaning: "按摩店，一般按时长定价。", sentence: "一小时的多少钱？" }
-  images: []
+  images: [img_masaji_1]
   source: curated
   reviewStatus: unreviewed
 - id: sauna
@@ -316,7 +316,7 @@
   translations:
     en: { label: "Sauna", meaning: "Sauna and bathhouse, often in the same building as a 찜질방.", sentence: "A towel, please." }
     zh-Hans: { label: "桑拿", meaning: "桑拿浴室，常和汗蒸房在同一栋楼。", sentence: "请给我毛巾。" }
-  images: []
+  images: [img_sauna_1]
   source: curated
   reviewStatus: unreviewed
 - id: mogyoktang
@@ -329,7 +329,7 @@
   translations:
     en: { label: "Bathhouse", meaning: "Public bathhouse. Bathing is nude and separated by gender.", sentence: "How much is entry?" }
     zh-Hans: { label: "澡堂", meaning: "公共澡堂，男女分开，需要裸浴。", sentence: "门票多少钱？" }
-  images: []
+  images: [img_mogyoktang_1]
   source: curated
   reviewStatus: unreviewed
 - id: suseon
@@ -342,7 +342,7 @@
   translations:
     en: { label: "Alterations", meaning: "Clothing alterations and repairs.", sentence: "Please shorten these trousers." }
     zh-Hans: { label: "改衣", meaning: "改衣服、修补衣物。", sentence: "请帮我把裤子改短。" }
-  images: []
+  images: [img_suseon_1]
   source: curated
   reviewStatus: unreviewed
 - id: yeolsoe
@@ -355,7 +355,7 @@
   translations:
     en: { label: "Locksmith", meaning: "Key cutting and lock service.", sentence: "Can you copy this key?" }
     zh-Hans: { label: "配钥匙", meaning: "配钥匙、开锁服务。", sentence: "可以配钥匙吗？" }
-  images: []
+  images: [img_yeolsoe_1]
   source: curated
   reviewStatus: unreviewed
 - id: boksa
@@ -369,7 +369,7 @@
   translations:
     en: { label: "Copy and print", meaning: "Copy and print shop.", sentence: "Please print one page." }
     zh-Hans: { label: "复印", meaning: "复印打印店。", sentence: "请帮我打印一张。" }
-  images: []
+  images: [img_boksa_1]
   source: curated
   reviewStatus: unreviewed
 - id: pisibang
@@ -383,7 +383,7 @@
   translations:
     en: { label: "Internet cafe", meaning: "Gaming internet cafe, open late or 24 hours. You pay by the hour.", sentence: "How much is one hour?" }
     zh-Hans: { label: "网吧", meaning: "网吧，营业到很晚或24小时，按小时收费。", sentence: "一个小时多少钱？" }
-  images: []
+  images: [img_pisibang_1]
   source: curated
   reviewStatus: unreviewed
 - id: jimbogwan
@@ -396,7 +396,7 @@
   translations:
     en: { label: "Luggage storage", meaning: "Luggage storage, found near big stations and tourist areas.", sentence: "Can I leave my bags here?" }
     zh-Hans: { label: "行李寄存", meaning: "行李寄存，大车站和景点附近有。", sentence: "可以寄存行李吗？" }
-  images: []
+  images: [img_jimbogwan_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -423,7 +423,7 @@
   translations:
     en: { label: "Parcel service", meaning: "Parcel delivery. Convenience stores also take parcels.", sentence: "Can I send this abroad?" }
     zh-Hans: { label: "快递", meaning: "快递，便利店也可以寄。", sentence: "可以寄到国外吗？" }
-  images: []
+  images: [img_taekbae_1]
   source: curated
   reviewStatus: unreviewed
 - id: suri
@@ -436,7 +436,7 @@
   translations:
     en: { label: "Repairs", meaning: "Repair shop. The word before it says what they fix, like 휴대폰 수리.", sentence: "Can you fix it today?" }
     zh-Hans: { label: "维修", meaning: "维修店，前面的词说明修什么，比如휴대폰 수리（修手机）。", sentence: "今天能修好吗？" }
-  images: []
+  images: [img_suri_1]
   source: curated
   reviewStatus: unreviewed
 # D40 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 숙박
@@ -450,7 +450,7 @@
   translations:
     en: { label: "Hotel", meaning: "Hotel.", sentence: "I would like to check in." }
     zh-Hans: { label: "酒店", meaning: "酒店。", sentence: "我要办理入住。" }
-  images: []
+  images: [img_hotel_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -464,7 +464,7 @@
   translations:
     en: { label: "Motel", meaning: "Budget motel, often with neon signs. Fine for a cheap night.", sentence: "How much for one night?" }
     zh-Hans: { label: "汽车旅馆", meaning: "经济型旅馆，常有霓虹招牌，适合便宜住一晚。", sentence: "住一晚多少钱？" }
-  images: []
+  images: [img_motel_1]
   source: curated
   reviewStatus: unreviewed
 - id: geseuteuhauseu
@@ -477,7 +477,7 @@
   translations:
     en: { label: "Guesthouse", meaning: "Guesthouse with dorms or small rooms, popular with backpackers.", sentence: "Is breakfast included?" }
     zh-Hans: { label: "旅舍", meaning: "青年旅舍式民宿，有多人间或小房间，背包客常住。", sentence: "含早餐吗？" }
-  images: []
+  images: [img_geseuteuhauseu_1]
   source: curated
   reviewStatus: unreviewed
 - id: sukbak
@@ -491,7 +491,7 @@
   translations:
     en: { label: "Lodging", meaning: "Lodging. Signs may add 대실 for short daytime stays.", sentence: "Do you have a room tonight?" }
     zh-Hans: { label: "住宿", meaning: "住宿。招牌上的대실是白天短时间休息。", sentence: "今天有空房吗？" }
-  images: []
+  images: [img_sukbak_1]
   source: curated
   reviewStatus: unreviewed
 - id: penseon
@@ -504,7 +504,7 @@
   translations:
     en: { label: "Holiday cottage", meaning: "Countryside rental cottage, often with a barbecue area.", sentence: "Can we have a barbecue?" }
     zh-Hans: { label: "度假屋", meaning: "郊外的度假小屋，常有烧烤区。", sentence: "可以烧烤吗？" }
-  images: []
+  images: [img_penseon_1]
   source: curated
   reviewStatus: unreviewed
 - id: peureonteu
@@ -517,7 +517,7 @@
   translations:
     en: { label: "Front desk", meaning: "Front desk or reception at a hotel.", sentence: "More towels, please." }
     zh-Hans: { label: "前台", meaning: "酒店前台。", sentence: "请再给我几条毛巾。" }
-  images: []
+  images: [img_peureonteu_1]
   source: curated
   reviewStatus: unreviewed
 - id: chekeuin
@@ -530,7 +530,7 @@
   translations:
     en: { label: "Check-in", meaning: "Check-in.", sentence: "What time is check-in?" }
     zh-Hans: { label: "入住", meaning: "办理入住。", sentence: "几点可以入住？" }
-  images: []
+  images: [img_chekeuin_1]
   source: curated
   reviewStatus: unreviewed
 - id: chekeuaut
@@ -543,7 +543,7 @@
   translations:
     en: { label: "Check-out", meaning: "Check-out.", sentence: "Can I leave my bags after check-out?" }
     zh-Hans: { label: "退房", meaning: "退房。", sentence: "退房后可以寄存行李吗？" }
-  images: []
+  images: [img_chekeuaut_1]
   source: curated
   reviewStatus: unreviewed
 - id: gaeksil
@@ -557,7 +557,7 @@
   translations:
     en: { label: "Guest rooms", meaning: "Guest rooms. Signs point to floors or room numbers.", sentence: "Can I change rooms?" }
     zh-Hans: { label: "客房", meaning: "客房，指示牌标出楼层或房号。", sentence: "可以换房间吗？" }
-  images: []
+  images: [img_gaeksil_1]
   source: curated
   reviewStatus: unreviewed
 # D40 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 금융
@@ -572,7 +572,7 @@
   translations:
     en: { label: "ATM", meaning: "Cash machine. Look for 해외 카드 or Global ATM for foreign cards.", sentence: "Does it take foreign cards?" }
     zh-Hans: { label: "取款机", meaning: "自动取款机。外国卡找写着해외 카드或Global ATM的机器。", sentence: "外国卡能用吗？" }
-  images: []
+  images: [img_atm_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -587,7 +587,7 @@
   translations:
     en: { label: "Academy", meaning: "Private after-school academy: English, math, art or music.", sentence: "I would like to ask about classes." }
     zh-Hans: { label: "补习班", meaning: "私立补习班：英语、数学、美术或音乐。", sentence: "我想咨询一下课程。" }
-  images: []
+  images: [img_hagwon_1]
   source: curated
   reviewStatus: unreviewed
 - id: helseujang
@@ -600,7 +600,7 @@
   translations:
     en: { label: "Gym", meaning: "Gym.", sentence: "Do you have a day pass?" }
     zh-Hans: { label: "健身房", meaning: "健身房。", sentence: "有一日票吗？" }
-  images: []
+  images: [img_helseujang_1]
   source: curated
   reviewStatus: unreviewed
 - id: danggujang
@@ -613,7 +613,7 @@
   translations:
     en: { label: "Billiards", meaning: "Billiards hall.", sentence: "How much is one hour?" }
     zh-Hans: { label: "台球厅", meaning: "台球厅。", sentence: "一个小时多少钱？" }
-  images: []
+  images: [img_danggujang_1]
   source: curated
   reviewStatus: unreviewed
 - id: cheolmuljeom
@@ -627,7 +627,7 @@
   translations:
     en: { label: "Hardware store", meaning: "Hardware store: tools, batteries and small repairs.", sentence: "Do you have batteries?" }
     zh-Hans: { label: "五金店", meaning: "五金店：工具、电池、小修理。", sentence: "有电池吗？" }
-  images: []
+  images: [img_cheolmuljeom_1]
   source: curated
   reviewStatus: unreviewed
 - id: saju
@@ -640,7 +640,7 @@
   translations:
     en: { label: "Fortune telling", meaning: "Fortune telling by your birth date and time. 사주카페 does readings over tea.", sentence: "Please read my fortune." }
     zh-Hans: { label: "算命", meaning: "根据生辰八字算命。사주카페可以边喝茶边算。", sentence: "请帮我算一下命。" }
-  images: []
+  images: [img_saju_1]
   source: curated
   reviewStatus: unreviewed
 - id: gongbang
@@ -653,7 +653,7 @@
   translations:
     en: { label: "Craft workshop", meaning: "Craft studio. Many offer one-day classes (원데이 클래스).", sentence: "Do you have a trial class?" }
     zh-Hans: { label: "手工坊", meaning: "手工工作室，很多有一日体验课（원데이 클래스）。", sentence: "有体验课吗？" }
-  images: []
+  images: [img_gongbang_1]
   source: curated
   reviewStatus: unreviewed
 - id: seuteodikape
@@ -666,6 +666,6 @@
   translations:
     en: { label: "Study cafe", meaning: "Quiet paid study room open long hours. Not a place to chat.", sentence: "Do you have a day pass?" }
     zh-Hans: { label: "自习咖啡厅", meaning: "安静的付费自习室，营业时间长，不适合聊天。", sentence: "有一日票吗？" }
-  images: []
+  images: [img_seuteodikape_1]
   source: curated
   reviewStatus: unreviewed

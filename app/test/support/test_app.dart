@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:ganpan/adapters/content/pack_dictionary_repository.dart';
 import 'package:ganpan/adapters/content/pack_reader.dart';
@@ -114,3 +115,12 @@ final class RecordingTts implements DeviceTts {
 
 Widget testApp({List<Override>? overrides}) =>
     ProviderScope(overrides: overrides ?? testOverrides(), child: const GanpanApp());
+
+/// 실제 비동기(에셋 읽기·사진 디코드)와 프레임을 번갈아 진행한다. 한 번에 끝나지 않는 일이 여러 단계로 이어지므로
+/// (팩 → 회차 → 카드 사진) 몇 차례 반복한다.
+Future<void> settleApp(WidgetTester t, {int rounds = 3}) async {
+  for (var i = 0; i < rounds; i++) {
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await t.pump(const Duration(milliseconds: 300));
+  }
+}

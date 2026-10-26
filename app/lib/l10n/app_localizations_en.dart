@@ -654,4 +654,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsCopied => 'Copied as JSON';
+
+  @override
+  String get drawnNote => 'Drawn sign · real photo coming soon';
 }
