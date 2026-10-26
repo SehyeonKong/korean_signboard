@@ -10,6 +10,7 @@ final class Settings {
     this.themeMode = AppThemeMode.system,
     this.autoPlay = true,
     this.deviceVoiceNoticeShown = false,
+    this.dataSaver = false,
   });
 
   final StudyScope studyScope;
@@ -21,17 +22,22 @@ final class Settings {
   /// "device voice" 표시를 이미 보여줬는지(FR-VOICE-07).
   final bool deviceVoiceNoticeShown;
 
+  /// 데이터 절약: 모바일 데이터에선 팩 사진·음성을 안 받는다(FR-CONTENT-05, FR-SET-01).
+  final bool dataSaver;
+
   Settings copyWith({
     StudyScope? studyScope,
     AppThemeMode? themeMode,
     bool? autoPlay,
     bool? deviceVoiceNoticeShown,
+    bool? dataSaver,
   }) =>
       Settings(
         studyScope: studyScope ?? this.studyScope,
         themeMode: themeMode ?? this.themeMode,
         autoPlay: autoPlay ?? this.autoPlay,
         deviceVoiceNoticeShown: deviceVoiceNoticeShown ?? this.deviceVoiceNoticeShown,
+        dataSaver: dataSaver ?? this.dataSaver,
       );
 
   @override
@@ -40,8 +46,9 @@ final class Settings {
       other.studyScope == studyScope &&
       other.themeMode == themeMode &&
       other.autoPlay == autoPlay &&
-      other.deviceVoiceNoticeShown == deviceVoiceNoticeShown;
+      other.deviceVoiceNoticeShown == deviceVoiceNoticeShown &&
+      other.dataSaver == dataSaver;
 
   @override
-  int get hashCode => Object.hash(studyScope, themeMode, autoPlay, deviceVoiceNoticeShown);
+  int get hashCode => Object.hash(studyScope, themeMode, autoPlay, deviceVoiceNoticeShown, dataSaver);
 }

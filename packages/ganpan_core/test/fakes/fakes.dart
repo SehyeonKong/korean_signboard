@@ -2,6 +2,7 @@
 library;
 
 export 'camera_fakes.dart';
+export 'content_fakes.dart';
 export 'fixed_interval_scheduler.dart';
 export 'in_memory_dictionary.dart';
 export 'in_memory_image_store.dart';

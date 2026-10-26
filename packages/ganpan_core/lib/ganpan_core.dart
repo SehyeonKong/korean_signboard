@@ -2,6 +2,7 @@
 library;
 
 export 'src/application/ports/camera_permission.dart';
+export 'src/application/ports/content_pack.dart';
 export 'src/application/ports/dictionary_repository.dart';
 export 'src/application/ports/image_store.dart';
 export 'src/application/ports/meaning_resolver.dart';
@@ -12,6 +13,7 @@ export 'src/application/ports/study_repository.dart';
 export 'src/application/ports/system.dart';
 export 'src/application/ports/text_translator.dart';
 export 'src/application/ports/voice_ports.dart';
+export 'src/application/usecases/content_usecases.dart';
 export 'src/application/usecases/deck_usecases.dart';
 export 'src/application/usecases/find_similar_signs.dart';
 export 'src/application/usecases/grade_card.dart';
@@ -41,6 +43,8 @@ export 'src/domain/camera/view_mapping.dart';
 export 'src/domain/common/locale_pick.dart';
 export 'src/domain/common/lru.dart';
 export 'src/domain/common/rgb.dart';
+export 'src/domain/common/sha256.dart';
+export 'src/domain/content/pack_manifest.dart';
 export 'src/domain/content/pack_validator.dart';
 export 'src/domain/deck/deck_records.dart';
 export 'src/domain/dictionary/category.dart';
