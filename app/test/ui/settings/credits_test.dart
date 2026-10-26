@@ -47,7 +47,7 @@ void main() {
     final shownText = <String>{};
     for (var k = 0; k < 400; k++) {
       for (final e in find.byWidgetPredicate((w) => '${w.key}'.contains("'credit-")).evaluate()) {
-        seen.add('${(e.widget.key! as ValueKey<String>).value}'.substring('credit-'.length));
+        seen.add((e.widget.key! as ValueKey<String>).value.substring('credit-'.length));
       }
       for (final e in find.descendant(of: list, matching: find.byType(Text)).evaluate()) {
         shownText.add((e.widget as Text).data ?? '');
