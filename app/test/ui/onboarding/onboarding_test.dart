@@ -103,4 +103,24 @@ void main() {
     expect(find.text('通过街头招牌学韩语'), findsOneWidget);
     expect((await t.runAsync(() => settings.load()))!.uiLanguage, 'zh-Hans');
   });
+
+  for (final mode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('안내 칩 글자는 바탕과 다른 색(${mode.name})', (t) async {
+      await t.pumpWidget(testApp(overrides: testOverrides(onboarding: true, themeMode: mode)));
+      await _settle(t);
+      void expectReadable(String text) {
+        final label = find.text(text);
+        final chip = find.ancestor(of: label, matching: find.byType(Container)).first;
+        final bg = (t.widget<Container>(chip).decoration! as BoxDecoration).color;
+        expect(t.widget<Text>(label).style!.color, isNot(bg), reason: text);
+      }
+
+      await _next(t);
+      expectReadable('Tap to flip');
+      await _next(t);
+      expectReadable('10 × ✓ = ✈');
+      await _next(t);
+      expectReadable('📷 → Pharmacy');
+    });
+  }
 }

@@ -117,4 +117,19 @@ void main() {
     expect((await t.runAsync(() => study.unknowns()))!.map((u) => u.rawText), ['약국']);
     expect(images.ids, isEmpty);
   });
+
+  for (final mode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('고른 탭 글자는 바탕과 다른 색(${mode.name})', (t) async {
+      await t.pumpWidget(testApp(overrides: testOverrides(themeMode: mode)));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.tap(_tab('DECK'));
+      await _settle(t);
+      await _segment(t, 'street');
+      final label = find.descendant(of: find.byKey(const ValueKey('deck-tab-street')), matching: find.byType(Text));
+      final box = find.descendant(of: find.byKey(const ValueKey('deck-tab-street')), matching: find.byType(AnimatedContainer));
+      final bg = (t.widget<AnimatedContainer>(box).decoration! as BoxDecoration).color;
+      expect(t.widget<Text>(label).style!.color, isNot(bg));
+    });
+  }
 }
