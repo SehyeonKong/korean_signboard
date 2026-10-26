@@ -344,6 +344,46 @@ void main() {
       expect((await t.runAsync(() => study.unknowns()))!, hasLength(1));
     });
 
+    testWidgets('AC-21·22: Quiz를 켜면 번역 판 대신 "?", 보기 4개·정답 1개, 틀린 뒤 추가하면 우선 큐, SRS 기록 없음',
+        (t) async {
+      final study = InMemoryStudyRepository();
+      await openAndShow(t, '약국', study: study);
+      expect(find.text('Pharmacy'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('cam-quiz')));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(find.text('Pharmacy'), findsNothing);
+      expect(find.text('Tap a ? to guess what the sign means'), findsOneWidget);
+      final badge = find.byWidgetPredicate((w) => w.key is ValueKey && '${(w.key! as ValueKey).value}'.startsWith('quiz-'));
+      expect(badge, findsOneWidget);
+
+      await t.tap(badge);
+      await settleSheet(t);
+      expect(find.text('What does this sign mean?'.toUpperCase()), findsOneWidget);
+      for (var i = 0; i < 4; i++) {
+        expect(find.byKey(ValueKey('quiz-opt-$i')), findsOneWidget);
+      }
+      // 준비한 난수가 0뿐이라 정답은 0번 자리
+      expect(find.descendant(of: find.byKey(const ValueKey('quiz-opt-0')), matching: find.text('Pharmacy')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('quiz-opt-1')));
+      await settleSheet(t);
+      expect(find.text('NOT QUITE.'), findsNothing);
+      expect(find.text('Not quite.'), findsOneWidget);
+      expect(find.byKey(const ValueKey('quiz-reveal')), findsOneWidget);
+      expect((await t.runAsync(() => study.quizLogs()))!.single.correct, isFalse);
+
+      final list = find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).first;
+      await t.scrollUntilVisible(find.byKey(const ValueKey('add-to-deck')), 200, scrollable: list);
+      await t.drag(list, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.text('+ Add and study it first'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('add-to-deck')));
+      await settleSheet(t);
+      expect((await t.runAsync(() => study.card('yakguk')))?.streetAddedAt, isNotNull);
+      expect(await t.runAsync(() => study.priority()), ['yakguk']);
+      expect(await t.runAsync(() => study.logs('yakguk')), isEmpty);
+      expect(await t.runAsync(() => study.state('yakguk')), isNull);
+    });
+
     testWidgets('기계 번역 판을 탭하면 간단 시트: 원문·번역·Machine translation 표기(AC-43)', (t) async {
       await openAndShow(t, '루나헤어', mt: TableTranslator(table: {('루나헤어', 'en'): 'Luna Hair'}, models: {'en'}));
       await t.tap(find.text('Luna Hair'));

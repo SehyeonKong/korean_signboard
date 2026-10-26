@@ -237,5 +237,12 @@
   "deletePhoto": "Delete photo",
   "deleted": "Deleted",
   "yourPhoto": "Your photo",
-  "outOfDeck": "Not in deck"
+  "outOfDeck": "Not in deck",
+  "camQuiz": "Quiz",
+  "quizHint": "Tap a ? to guess what the sign means",
+  "quizQ": "What does this sign mean?",
+  "quizCorrect": "Correct!",
+  "quizWrong": "Not quite.",
+  "studyFirst": "+ Add and study it first",
+  "quizUnavailable": "Not enough signs for a quiz yet"
 }

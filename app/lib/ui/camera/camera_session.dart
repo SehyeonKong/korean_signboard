@@ -66,6 +66,14 @@ class CameraSession extends ChangeNotifier {
   final paused = ValueNotifier<bool>(false);
   final torch = ValueNotifier<bool>(false);
 
+  /// 퀴즈 모드(FR-QUIZ-01). 카메라를 다시 켜도 유지한다.
+  final quiz = ValueNotifier<bool>(false);
+
+  void toggleQuiz() {
+    quiz.value = !quiz.value;
+    overlay.value?.quiz = quiz.value;
+  }
+
   CameraPhase _phase = CameraPhase.off;
   CameraPermissionStatus? _status;
   bool _deniedThisRun = false;
@@ -227,6 +235,7 @@ class CameraSession extends ChangeNotifier {
       modelReady: () => modelState.value == ModelState.ready,
       sampler: recognizer is PlateColorSampler ? recognizer as PlateColorSampler : null,
     );
+    model.quiz = quiz.value;
     overlay.value = model;
     photoCapture = recognizer is SignPhotoCapture ? recognizer as SignPhotoCapture : null;
     final clock = Stopwatch()..start();
@@ -289,6 +298,7 @@ class CameraSession extends ChangeNotifier {
     _disposed = true;
     _gen++;
     _shutdown().whenComplete(() {
+      quiz.dispose();
       overlay.dispose();
       modelState.dispose();
       paused.dispose();

@@ -932,6 +932,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not in deck'**
   String get outOfDeck;
+
+  /// No description provided for @camQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get camQuiz;
+
+  /// No description provided for @quizHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a ? to guess what the sign means'**
+  String get quizHint;
+
+  /// No description provided for @quizQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What does this sign mean?'**
+  String get quizQ;
+
+  /// No description provided for @quizCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get quizCorrect;
+
+  /// No description provided for @quizWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite.'**
+  String get quizWrong;
+
+  /// No description provided for @studyFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add and study it first'**
+  String get studyFirst;
+
+  /// No description provided for @quizUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough signs for a quiz yet'**
+  String get quizUnavailable;
 }
 
 class _AppLocalizationsDelegate

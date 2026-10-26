@@ -138,5 +138,12 @@
   "deletePhoto": "删除照片",
   "deleted": "已删除",
   "yourPhoto": "你的照片",
-  "outOfDeck": "不在卡组"
+  "outOfDeck": "不在卡组",
+  "camQuiz": "测验",
+  "quizHint": "点“?”猜猜招牌的意思",
+  "quizQ": "这个标志是什么意思？",
+  "quizCorrect": "答对了！",
+  "quizWrong": "不太对。",
+  "studyFirst": "+ 加入并优先学习",
+  "quizUnavailable": "招牌太少，暂时无法出题"
 }

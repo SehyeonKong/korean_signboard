@@ -67,14 +67,23 @@ class CameraOverlayModel extends ChangeNotifier {
   /// 판 색(아직 못 뽑았으면 반투명 검정).
   PlateStyle styleFor(int trackId) => _styles[trackId]?.$1 ?? _noSample;
 
+  /// 퀴즈 모드(FR-QUIZ-01): 번역 판 대신 학습 간판에 "?"만.
+  bool get quiz => _quiz;
+  bool _quiz = false;
+  set quiz(bool v) {
+    if (v == _quiz) return;
+    _quiz = v;
+    notifyListeners();
+  }
+
   /// 트랙 하나에 그릴 판(설계서 3.5 OverlayPlanner). 안정 전이거나 풀이 전이면 덮지 않는다.
-  PlatePlan planFor(TrackedLine t, {bool quiz = false}) {
+  PlatePlan planFor(TrackedLine t) {
     if (!t.stable || !_resolutions.containsKey(t.id)) return const NoPlate();
     return OverlayPlanner.plan(
       raw: t.text,
       match: _resolutions[t.id]?.match,
       translation: _translations[t.id],
-      quiz: quiz,
+      quiz: _quiz,
       locale: lang,
     );
   }

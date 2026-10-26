@@ -449,6 +449,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get outOfDeck => '不在卡组';
+
+  @override
+  String get camQuiz => '测验';
+
+  @override
+  String get quizHint => '点“?”猜猜招牌的意思';
+
+  @override
+  String get quizQ => '这个标志是什么意思？';
+
+  @override
+  String get quizCorrect => '答对了！';
+
+  @override
+  String get quizWrong => '不太对。';
+
+  @override
+  String get studyFirst => '+ 加入并优先学习';
+
+  @override
+  String get quizUnavailable => '招牌太少，暂时无法出题';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -896,4 +917,25 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get outOfDeck => '不在卡组';
+
+  @override
+  String get camQuiz => '测验';
+
+  @override
+  String get quizHint => '点“?”猜猜招牌的意思';
+
+  @override
+  String get quizQ => '这个标志是什么意思？';
+
+  @override
+  String get quizCorrect => '答对了！';
+
+  @override
+  String get quizWrong => '不太对。';
+
+  @override
+  String get studyFirst => '+ 加入并优先学习';
+
+  @override
+  String get quizUnavailable => '招牌太少，暂时无法出题';
 }

@@ -456,4 +456,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get outOfDeck => 'Not in deck';
+
+  @override
+  String get camQuiz => 'Quiz';
+
+  @override
+  String get quizHint => 'Tap a ? to guess what the sign means';
+
+  @override
+  String get quizQ => 'What does this sign mean?';
+
+  @override
+  String get quizCorrect => 'Correct!';
+
+  @override
+  String get quizWrong => 'Not quite.';
+
+  @override
+  String get studyFirst => '+ Add and study it first';
+
+  @override
+  String get quizUnavailable => 'Not enough signs for a quiz yet';
 }
