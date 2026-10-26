@@ -10,13 +10,31 @@ final class InMemoryStudyRepository implements StudyRepository {
   Round? _open;
   TripProgress? _trip;
   var _profile = const Profile();
+  var _images = <CardImage>[];
+  final _userImages = <String, ImageAsset>{};
+  var _priority = <String>[];
+  var _quiz = <QuizLog>[];
+  var _unknowns = <UnknownSign>[];
+  var _closed = <RoundRecord>[];
+  final _counters = <String, int>{};
+
+  /// 다음 addCardImage를 실패시킨다(트랜잭션 되돌리기 시험).
+  bool failNextCardImage = false;
 
   @override
   Future<T> transaction<T>(Future<T> Function() body) async {
     final snap = (Map.of(_cards), Map.of(_states), List.of(_logs), _open, _trip, _profile);
+    final snap2 = (List.of(_images), Map.of(_userImages), List.of(_priority), List.of(_quiz), List.of(_unknowns));
     try {
       return await body();
     } catch (_) {
+      _images = snap2.$1;
+      _userImages
+        ..clear()
+        ..addAll(snap2.$2);
+      _priority = snap2.$3;
+      _quiz = snap2.$4;
+      _unknowns = snap2.$5;
       _cards
         ..clear()
         ..addAll(snap.$1);
@@ -80,7 +98,10 @@ final class InMemoryStudyRepository implements StudyRepository {
 
   @override
   Future<void> closeRound(String roundId, DateTime at) async {
-    if (_open?.id == roundId) _open = null;
+    final open = _open;
+    if (open?.id != roundId || open == null) return;
+    _closed = [..._closed, RoundRecord(id: open.id, no: open.no, completed: open.isFinished)];
+    _open = null;
   }
 
   @override
@@ -94,4 +115,83 @@ final class InMemoryStudyRepository implements StudyRepository {
 
   @override
   Future<void> saveProfile(Profile p) async => _profile = p;
+
+  @override
+  Future<List<CardImage>> cardImages(String entryId) async => [for (final i in _images) if (i.entryId == entryId) i];
+
+  @override
+  Future<Map<String, List<CardImage>>> allCardImages() async {
+    final out = <String, List<CardImage>>{};
+    for (final i in _images) {
+      (out[i.entryId] ??= []).add(i);
+    }
+    return out;
+  }
+
+  @override
+  Future<void> addCardImage(CardImage image) async {
+    if (failNextCardImage) {
+      failNextCardImage = false;
+      throw StateError('db');
+    }
+    _images.add(image);
+  }
+
+  @override
+  Future<void> removeCardImage(String entryId, String imageId) async =>
+      _images.removeWhere((i) => i.entryId == entryId && i.imageId == imageId);
+
+  @override
+  Future<ImageAsset?> userImage(String id) async => _userImages[id];
+
+  @override
+  Future<void> putUserImage(ImageAsset asset) async => _userImages[asset.id] = asset;
+
+  @override
+  Future<void> deleteUserImage(String id) async => _userImages.remove(id);
+
+  @override
+  Future<List<String>> priority() async => List.unmodifiable(_priority);
+
+  @override
+  Future<void> addPriority(String entryId, DateTime at) async {
+    if (!_priority.contains(entryId)) _priority.add(entryId);
+  }
+
+  @override
+  Future<void> removePriority(Iterable<String> entryIds) async {
+    final drop = entryIds.toSet();
+    _priority = [for (final id in _priority) if (!drop.contains(id)) id];
+  }
+
+  @override
+  Future<void> appendQuizLog(QuizLog log) async => _quiz.add(log);
+
+  @override
+  Future<List<QuizLog>> quizLogs() async => List.unmodifiable(_quiz);
+
+  @override
+  Future<void> putUnknown(UnknownSign sign) async {
+    final i = _unknowns.indexWhere((u) => u.id == sign.id);
+    if (i < 0) {
+      _unknowns.add(sign);
+    } else {
+      _unknowns[i] = sign;
+    }
+  }
+
+  @override
+  Future<List<UnknownSign>> unknowns() async => List.unmodifiable(_unknowns);
+
+  @override
+  Future<void> deleteUnknown(String id) async => _unknowns.removeWhere((u) => u.id == id);
+
+  @override
+  Future<List<RoundRecord>> rounds() async => [..._closed]..sort((a, b) => a.no.compareTo(b.no));
+
+  @override
+  Future<void> bumpCounter(String key, {int by = 1}) async => _counters[key] = (_counters[key] ?? 0) + by;
+
+  @override
+  Future<Map<String, int>> counters() async => Map.unmodifiable(_counters);
 }

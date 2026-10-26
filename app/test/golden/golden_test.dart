@@ -28,7 +28,7 @@ import 'package:ganpan_core/ganpan_core.dart';
 
 Future<void> _loadFonts() async {
   for (final (family, files) in [
-    ('IBMPlexSansKR', ['IBMPlexSansKR-Regular.ttf', 'IBMPlexSansKR-Bold.ttf']),
+    ('GanpanSansKR', ['GanpanSansKR-Regular.ttf', 'GanpanSansKR-Bold.ttf']),
     ('IBMPlexMono', ['IBMPlexMono-Medium.ttf', 'IBMPlexMono-Bold.ttf']),
     ('NanumPen', ['NanumPenScript-Latin.ttf']),
   ]) {

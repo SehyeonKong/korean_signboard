@@ -364,4 +364,297 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get camResume => 'Resume';
+
+  @override
+  String get addToDeck => '+ Add to deck';
+
+  @override
+  String get inDeckAddPhoto => 'In deck ✓ · Add photo';
+
+  @override
+  String get addedToStreet => 'Added to My Street';
+
+  @override
+  String get photoAdded => 'Photo added';
+
+  @override
+  String get alreadyInDeck => 'Already in your deck';
+
+  @override
+  String get savedForLater => 'Saved. Find it in Deck → Unknown.';
+
+  @override
+  String get alreadySaved => 'Already saved';
+
+  @override
+  String get saveFailed => 'Couldn\'t save. Try again.';
+
+  @override
+  String get deckDecks => 'Decks';
+
+  @override
+  String get deckFavs => '★ Favorites';
+
+  @override
+  String get deckStreet => 'My Street';
+
+  @override
+  String get deckUnknown => 'Unknown';
+
+  @override
+  String get deckAll => 'All';
+
+  @override
+  String get noFav => 'No favorites yet. Tap the star on a card.';
+
+  @override
+  String get noStreet => 'Nothing here yet. Add signs from the camera.';
+
+  @override
+  String get noUnknown => 'Signs we couldn\'t explain will show up here.';
+
+  @override
+  String get removeDeck => 'Remove from deck';
+
+  @override
+  String get restoreDeck => 'Put back in deck';
+
+  @override
+  String get removedDeck => 'Removed from deck';
+
+  @override
+  String get restoredDeck => 'Back in deck';
+
+  @override
+  String get dueNew => 'New';
+
+  @override
+  String get dueNow => 'Due';
+
+  @override
+  String dueInDays(int n) {
+    return 'in ${n}d';
+  }
+
+  @override
+  String get studyThisDeck => 'Study this deck';
+
+  @override
+  String get nowInDictionary => 'Now in our dictionary';
+
+  @override
+  String get deleteItem => 'Delete';
+
+  @override
+  String get deletePhoto => 'Delete photo';
+
+  @override
+  String get deleted => 'Deleted';
+
+  @override
+  String get yourPhoto => 'Your photo';
+
+  @override
+  String get outOfDeck => 'Not in deck';
+
+  @override
+  String get camQuiz => 'Quiz';
+
+  @override
+  String get quizHint => 'Tap a ? to guess what the sign means';
+
+  @override
+  String get quizQ => 'What does this sign mean?';
+
+  @override
+  String get quizCorrect => 'Correct!';
+
+  @override
+  String get quizWrong => 'Not quite.';
+
+  @override
+  String get studyFirst => '+ Add and study it first';
+
+  @override
+  String get quizUnavailable => 'Not enough signs for a quiz yet';
+
+  @override
+  String get aboutPanel => 'About';
+
+  @override
+  String get credits => 'Photo credits';
+
+  @override
+  String get creditsD => 'Who took the sign photos and under which license';
+
+  @override
+  String get ossLicenses => 'Open-source licenses';
+
+  @override
+  String get ossLicensesD => 'Fonts and libraries used in this app';
+
+  @override
+  String get show => 'Show';
+
+  @override
+  String get creditsIntro =>
+      'Sign photos are shared under Creative Commons or public domain licenses. Thank you to every photographer.';
+
+  @override
+  String get photoInfo => 'About this photo';
+
+  @override
+  String usedFor(String words) {
+    return 'Used for: $words';
+  }
+
+  @override
+  String get ob1Title => 'Learn Korean from street signs';
+
+  @override
+  String get ob1Body =>
+      'For travelers who can read Hangul. Every card is a real sign you\'ll see in Korea.';
+
+  @override
+  String get obLang => 'App language';
+
+  @override
+  String get ob2Title => 'Tap to flip, swipe to sort';
+
+  @override
+  String get ob2Body =>
+      'Swipe right if you knew it. Swipe left and it comes back in a few cards.';
+
+  @override
+  String get ob2Flip => 'Tap to flip';
+
+  @override
+  String get ob2Got => 'Got it →';
+
+  @override
+  String get ob2Again => '← Again';
+
+  @override
+  String get ob3Title => '10 cards = one flight';
+
+  @override
+  String get ob3Body =>
+      'Finish a round to fly to the next stop on your Korea trip.';
+
+  @override
+  String get ob4Title => 'Point your camera at a sign';
+
+  @override
+  String get ob4Body =>
+      'Translations appear right on top of the sign. We\'ll ask for camera access the first time you open the camera.';
+
+  @override
+  String get ob4Plate => 'Pharmacy';
+
+  @override
+  String get obQ => 'How many times have you been to Korea?';
+
+  @override
+  String get obQBody =>
+      'We\'ll use this to pick which signs come first. You can change it in Settings.';
+
+  @override
+  String get obStart => 'Start';
+
+  @override
+  String get obSkip => 'Skip';
+
+  @override
+  String get obNext => 'Next';
+
+  @override
+  String get obDone => 'Done';
+
+  @override
+  String obPage(int n, int total) {
+    return 'Page $n of $total';
+  }
+
+  @override
+  String get introAgain => 'Show intro again';
+
+  @override
+  String get introAgainD => 'The 4 cards you saw on first launch';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageD => 'App text and translation language';
+
+  @override
+  String get lang_system => 'Match device';
+
+  @override
+  String get dataSaver => 'Data saver';
+
+  @override
+  String get dataSaverD =>
+      'On mobile data, new photos and audio download only on Wi-Fi';
+
+  @override
+  String get backup => 'Backup';
+
+  @override
+  String backupD(int n, int m) {
+    return '$n photos backed up · $m kept on this phone only. Your progress is backed up with Android backup.';
+  }
+
+  @override
+  String get privacy => 'Privacy policy';
+
+  @override
+  String get privacyD => 'What the app keeps on your phone and what it sends';
+
+  @override
+  String get dataPanel => 'Data';
+
+  @override
+  String get stable => 'Stable time';
+
+  @override
+  String get stableD => 'How long text must stay still before it is translated';
+
+  @override
+  String get model => 'Translation model';
+
+  @override
+  String get modelReady => 'Downloaded (≈30 MB)';
+
+  @override
+  String get modelMissing =>
+      'Not downloaded. Signs in our dictionary still work.';
+
+  @override
+  String get modelBusy => 'Downloading…';
+
+  @override
+  String get modelDownload => 'Download';
+
+  @override
+  String get modelDelete => 'Delete';
+
+  @override
+  String get modelDeleted => 'Translation model deleted';
+
+  @override
+  String get stats => 'Statistics';
+
+  @override
+  String get statsD =>
+      'Copy your study numbers (stays on this phone until you paste it)';
+
+  @override
+  String get statsCopy => 'Copy';
+
+  @override
+  String get statsCopied => 'Copied as JSON';
+
+  @override
+  String get drawnNote => 'Drawn sign · real photo coming soon';
 }

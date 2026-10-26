@@ -357,6 +357,290 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get camResume => '继续';
+
+  @override
+  String get addToDeck => '+ 加入卡组';
+
+  @override
+  String get inDeckAddPhoto => '已在卡组 ✓ · 添加照片';
+
+  @override
+  String get addedToStreet => '已加入 My Street';
+
+  @override
+  String get photoAdded => '已添加照片';
+
+  @override
+  String get alreadyInDeck => '已经在卡组里';
+
+  @override
+  String get savedForLater => '已保存。可在 卡组 → 未收录 中查看。';
+
+  @override
+  String get alreadySaved => '已经保存过';
+
+  @override
+  String get saveFailed => '保存失败，请重试。';
+
+  @override
+  String get deckDecks => '卡组';
+
+  @override
+  String get deckFavs => '★ 收藏';
+
+  @override
+  String get deckStreet => 'My Street';
+
+  @override
+  String get deckUnknown => '未收录';
+
+  @override
+  String get deckAll => '全部';
+
+  @override
+  String get noFav => '还没有收藏。点卡片上的星标。';
+
+  @override
+  String get noStreet => '这里还是空的。用相机添加招牌吧。';
+
+  @override
+  String get noUnknown => '无法解释的招牌会显示在这里。';
+
+  @override
+  String get removeDeck => '移出卡组';
+
+  @override
+  String get restoreDeck => '放回卡组';
+
+  @override
+  String get removedDeck => '已移出卡组';
+
+  @override
+  String get restoredDeck => '已放回卡组';
+
+  @override
+  String get dueNew => '新';
+
+  @override
+  String get dueNow => '待复习';
+
+  @override
+  String dueInDays(int n) {
+    return '$n天后';
+  }
+
+  @override
+  String get studyThisDeck => '学习这个卡组';
+
+  @override
+  String get nowInDictionary => '已收录';
+
+  @override
+  String get deleteItem => '删除';
+
+  @override
+  String get deletePhoto => '删除照片';
+
+  @override
+  String get deleted => '已删除';
+
+  @override
+  String get yourPhoto => '你的照片';
+
+  @override
+  String get outOfDeck => '不在卡组';
+
+  @override
+  String get camQuiz => '测验';
+
+  @override
+  String get quizHint => '点“?”猜猜招牌的意思';
+
+  @override
+  String get quizQ => '这个标志是什么意思？';
+
+  @override
+  String get quizCorrect => '答对了！';
+
+  @override
+  String get quizWrong => '不太对。';
+
+  @override
+  String get studyFirst => '+ 加入并优先学习';
+
+  @override
+  String get quizUnavailable => '招牌太少，暂时无法出题';
+
+  @override
+  String get aboutPanel => '关于';
+
+  @override
+  String get credits => '照片来源';
+
+  @override
+  String get creditsD => '招牌照片的作者和许可';
+
+  @override
+  String get ossLicenses => '开源许可';
+
+  @override
+  String get ossLicensesD => '本应用使用的字体和库';
+
+  @override
+  String get show => '查看';
+
+  @override
+  String get creditsIntro => '招牌照片按知识共享（CC）或公有领域许可使用。感谢每一位摄影者。';
+
+  @override
+  String get photoInfo => '关于这张照片';
+
+  @override
+  String usedFor(String words) {
+    return '用于：$words';
+  }
+
+  @override
+  String get ob1Title => '通过街头招牌学韩语';
+
+  @override
+  String get ob1Body => '适合会读韩文字母的游客。每张卡片都是你在韩国会看到的真实招牌。';
+
+  @override
+  String get obLang => '应用语言';
+
+  @override
+  String get ob2Title => '点一下翻面，滑动分类';
+
+  @override
+  String get ob2Body => '认识就往右滑。往左滑，过几张后会再出现。';
+
+  @override
+  String get ob2Flip => '点一下翻面';
+
+  @override
+  String get ob2Got => '记住了 →';
+
+  @override
+  String get ob2Again => '← 再来';
+
+  @override
+  String get ob3Title => '10张卡 = 一次飞行';
+
+  @override
+  String get ob3Body => '完成一轮，就能飞往韩国之旅的下一站。';
+
+  @override
+  String get ob4Title => '用相机对准招牌';
+
+  @override
+  String get ob4Body => '翻译会直接显示在招牌上。第一次打开相机时会请求相机权限。';
+
+  @override
+  String get ob4Plate => '药店';
+
+  @override
+  String get obQ => '你来过韩国几次？';
+
+  @override
+  String get obQBody => '我们会据此决定先学哪些招牌。之后可以在设置里修改。';
+
+  @override
+  String get obStart => '开始';
+
+  @override
+  String get obSkip => '跳过';
+
+  @override
+  String get obNext => '下一步';
+
+  @override
+  String get obDone => '完成';
+
+  @override
+  String obPage(int n, int total) {
+    return '第$n页，共$total页';
+  }
+
+  @override
+  String get introAgain => '再看一遍使用说明';
+
+  @override
+  String get introAgainD => '首次打开时看到的4张说明';
+
+  @override
+  String get language => '语言';
+
+  @override
+  String get languageD => '应用文字和翻译语言';
+
+  @override
+  String get lang_system => '跟随系统';
+
+  @override
+  String get dataSaver => '省流量';
+
+  @override
+  String get dataSaverD => '使用移动数据时，新照片和音频只在 Wi-Fi 下下载';
+
+  @override
+  String get backup => '备份';
+
+  @override
+  String backupD(int n, int m) {
+    return '已备份$n张照片 · $m张仅保存在本机。学习进度通过 Android 备份保存。';
+  }
+
+  @override
+  String get privacy => '隐私政策';
+
+  @override
+  String get privacyD => '应用在手机上保存什么、会发送什么';
+
+  @override
+  String get dataPanel => '数据';
+
+  @override
+  String get stable => '稳定时间';
+
+  @override
+  String get stableD => '文字保持多久不动后开始翻译';
+
+  @override
+  String get model => '翻译模型';
+
+  @override
+  String get modelReady => '已下载（约30 MB）';
+
+  @override
+  String get modelMissing => '未下载。词典里的招牌仍可使用。';
+
+  @override
+  String get modelBusy => '下载中…';
+
+  @override
+  String get modelDownload => '下载';
+
+  @override
+  String get modelDelete => '删除';
+
+  @override
+  String get modelDeleted => '翻译模型已删除';
+
+  @override
+  String get stats => '统计';
+
+  @override
+  String get statsD => '复制学习数据（粘贴前不会离开本机）';
+
+  @override
+  String get statsCopy => '复制';
+
+  @override
+  String get statsCopied => '已复制为 JSON';
+
+  @override
+  String get drawnNote => '示意图 · 实拍照片即将更新';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -712,4 +996,288 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get camResume => '继续';
+
+  @override
+  String get addToDeck => '+ 加入卡组';
+
+  @override
+  String get inDeckAddPhoto => '已在卡组 ✓ · 添加照片';
+
+  @override
+  String get addedToStreet => '已加入 My Street';
+
+  @override
+  String get photoAdded => '已添加照片';
+
+  @override
+  String get alreadyInDeck => '已经在卡组里';
+
+  @override
+  String get savedForLater => '已保存。可在 卡组 → 未收录 中查看。';
+
+  @override
+  String get alreadySaved => '已经保存过';
+
+  @override
+  String get saveFailed => '保存失败，请重试。';
+
+  @override
+  String get deckDecks => '卡组';
+
+  @override
+  String get deckFavs => '★ 收藏';
+
+  @override
+  String get deckStreet => 'My Street';
+
+  @override
+  String get deckUnknown => '未收录';
+
+  @override
+  String get deckAll => '全部';
+
+  @override
+  String get noFav => '还没有收藏。点卡片上的星标。';
+
+  @override
+  String get noStreet => '这里还是空的。用相机添加招牌吧。';
+
+  @override
+  String get noUnknown => '无法解释的招牌会显示在这里。';
+
+  @override
+  String get removeDeck => '移出卡组';
+
+  @override
+  String get restoreDeck => '放回卡组';
+
+  @override
+  String get removedDeck => '已移出卡组';
+
+  @override
+  String get restoredDeck => '已放回卡组';
+
+  @override
+  String get dueNew => '新';
+
+  @override
+  String get dueNow => '待复习';
+
+  @override
+  String dueInDays(int n) {
+    return '$n天后';
+  }
+
+  @override
+  String get studyThisDeck => '学习这个卡组';
+
+  @override
+  String get nowInDictionary => '已收录';
+
+  @override
+  String get deleteItem => '删除';
+
+  @override
+  String get deletePhoto => '删除照片';
+
+  @override
+  String get deleted => '已删除';
+
+  @override
+  String get yourPhoto => '你的照片';
+
+  @override
+  String get outOfDeck => '不在卡组';
+
+  @override
+  String get camQuiz => '测验';
+
+  @override
+  String get quizHint => '点“?”猜猜招牌的意思';
+
+  @override
+  String get quizQ => '这个标志是什么意思？';
+
+  @override
+  String get quizCorrect => '答对了！';
+
+  @override
+  String get quizWrong => '不太对。';
+
+  @override
+  String get studyFirst => '+ 加入并优先学习';
+
+  @override
+  String get quizUnavailable => '招牌太少，暂时无法出题';
+
+  @override
+  String get aboutPanel => '关于';
+
+  @override
+  String get credits => '照片来源';
+
+  @override
+  String get creditsD => '招牌照片的作者和许可';
+
+  @override
+  String get ossLicenses => '开源许可';
+
+  @override
+  String get ossLicensesD => '本应用使用的字体和库';
+
+  @override
+  String get show => '查看';
+
+  @override
+  String get creditsIntro => '招牌照片按知识共享（CC）或公有领域许可使用。感谢每一位摄影者。';
+
+  @override
+  String get photoInfo => '关于这张照片';
+
+  @override
+  String usedFor(String words) {
+    return '用于：$words';
+  }
+
+  @override
+  String get ob1Title => '通过街头招牌学韩语';
+
+  @override
+  String get ob1Body => '适合会读韩文字母的游客。每张卡片都是你在韩国会看到的真实招牌。';
+
+  @override
+  String get obLang => '应用语言';
+
+  @override
+  String get ob2Title => '点一下翻面，滑动分类';
+
+  @override
+  String get ob2Body => '认识就往右滑。往左滑，过几张后会再出现。';
+
+  @override
+  String get ob2Flip => '点一下翻面';
+
+  @override
+  String get ob2Got => '记住了 →';
+
+  @override
+  String get ob2Again => '← 再来';
+
+  @override
+  String get ob3Title => '10张卡 = 一次飞行';
+
+  @override
+  String get ob3Body => '完成一轮，就能飞往韩国之旅的下一站。';
+
+  @override
+  String get ob4Title => '用相机对准招牌';
+
+  @override
+  String get ob4Body => '翻译会直接显示在招牌上。第一次打开相机时会请求相机权限。';
+
+  @override
+  String get ob4Plate => '药店';
+
+  @override
+  String get obQ => '你来过韩国几次？';
+
+  @override
+  String get obQBody => '我们会据此决定先学哪些招牌。之后可以在设置里修改。';
+
+  @override
+  String get obStart => '开始';
+
+  @override
+  String get obSkip => '跳过';
+
+  @override
+  String get obNext => '下一步';
+
+  @override
+  String get obDone => '完成';
+
+  @override
+  String obPage(int n, int total) {
+    return '第$n页，共$total页';
+  }
+
+  @override
+  String get introAgain => '再看一遍使用说明';
+
+  @override
+  String get introAgainD => '首次打开时看到的4张说明';
+
+  @override
+  String get language => '语言';
+
+  @override
+  String get languageD => '应用文字和翻译语言';
+
+  @override
+  String get lang_system => '跟随系统';
+
+  @override
+  String get dataSaver => '省流量';
+
+  @override
+  String get dataSaverD => '使用移动数据时，新照片和音频只在 Wi-Fi 下下载';
+
+  @override
+  String get backup => '备份';
+
+  @override
+  String backupD(int n, int m) {
+    return '已备份$n张照片 · $m张仅保存在本机。学习进度通过 Android 备份保存。';
+  }
+
+  @override
+  String get privacy => '隐私政策';
+
+  @override
+  String get privacyD => '应用在手机上保存什么、会发送什么';
+
+  @override
+  String get dataPanel => '数据';
+
+  @override
+  String get stable => '稳定时间';
+
+  @override
+  String get stableD => '文字保持多久不动后开始翻译';
+
+  @override
+  String get model => '翻译模型';
+
+  @override
+  String get modelReady => '已下载（约30 MB）';
+
+  @override
+  String get modelMissing => '未下载。词典里的招牌仍可使用。';
+
+  @override
+  String get modelBusy => '下载中…';
+
+  @override
+  String get modelDownload => '下载';
+
+  @override
+  String get modelDelete => '删除';
+
+  @override
+  String get modelDeleted => '翻译模型已删除';
+
+  @override
+  String get stats => '统计';
+
+  @override
+  String get statsD => '复制学习数据（粘贴前不会离开本机）';
+
+  @override
+  String get statsCopy => '复制';
+
+  @override
+  String get statsCopied => '已复制为 JSON';
+
+  @override
+  String get drawnNote => '示意图 · 实拍照片即将更新';
 }

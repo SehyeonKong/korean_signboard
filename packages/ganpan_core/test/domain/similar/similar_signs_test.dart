@@ -85,5 +85,12 @@ void main() {
     expect(ids(out).take(2), ['bunsik/u1', 'bunsik/b1']);
   });
 
+  test('매칭 항목 사진이 1장뿐이면 자기 자신은 빼고, 사용자 사진과 합쳐 2장이면 넣는다', () {
+    final alone = index.find(match: match('yakguk', '약국', (0, 2)), raw: '약국');
+    expect(alone.where((i) => i.entry.id == 'yakguk'), isEmpty);
+    final withUser = index.find(match: match('yakguk', '약국', (0, 2)), raw: '약국', userImages: ['u1']);
+    expect(ids(withUser).take(2), ['yakguk/u1', 'yakguk/y1']);
+  });
+
   test('결과가 없으면 빈 목록', () => expect(index.find(raw: '가나다'), isEmpty));
 }

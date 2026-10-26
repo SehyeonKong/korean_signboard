@@ -50,7 +50,7 @@
   translations:
     en: { label: "Convenience store", meaning: "One of the big convenience store chains, with GS25 and 7-Eleven. Most are open 24 hours.", sentence: "Can I get a bag, please?" }
     zh-Hans: { label: "便利店", meaning: "韩国主要便利店连锁之一（还有GS25、7-Eleven），大多24小时营业。", sentence: "请给我一个袋子。" }
-  images: []
+  images: [img_cu_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -64,7 +64,7 @@
   translations:
     en: { label: "Discount store", meaning: "A huge discount chain: household goods, snacks and souvenirs, mostly 1,000–5,000 won.", sentence: "How much is this?" }
     zh-Hans: { label: "大创", meaning: "超大的平价连锁店，卖日用品、零食和纪念品，大多1000到5000韩元。", sentence: "这个多少钱？" }
-  images: []
+  images: [img_daiso_1]
   source: curated
   reviewStatus: unreviewed
 - id: oliveyoung
@@ -77,7 +77,7 @@
   translations:
     en: { label: "Beauty store", meaning: "Korea's biggest health and beauty chain: skincare, cosmetics and snacks.", sentence: "Where is the sunscreen?" }
     zh-Hans: { label: "Olive Young", meaning: "韩国最大的美妆健康连锁店：护肤品、化妆品和零食。", sentence: "防晒霜在哪里？" }
-  images: []
+  images: [img_oliveyoung_1]
   source: curated
   reviewStatus: unreviewed
 # D41 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 프랜차이즈
@@ -91,7 +91,7 @@
   translations:
     en: { label: "E-Mart", meaning: "Large supermarket chain with groceries and household goods.", sentence: "Where are the shopping carts?" }
     zh-Hans: { label: "易买得", meaning: "大型连锁超市，卖食品和日用品。", sentence: "购物车在哪里？" }
-  images: []
+  images: [img_imateu_1]
   source: curated
   reviewStatus: unreviewed
 - id: lottemateu
@@ -104,7 +104,7 @@
   translations:
     en: { label: "Lotte Mart", meaning: "Large supermarket chain. Big branches offer tax refunds for visitors.", sentence: "Can I get a tax refund?" }
     zh-Hans: { label: "乐天玛特", meaning: "大型连锁超市，大店可以给游客退税。", sentence: "可以退税吗？" }
-  images: []
+  images: [img_lottemateu_1]
   source: curated
   reviewStatus: unreviewed
 - id: hompeulleoseu
@@ -117,7 +117,7 @@
   translations:
     en: { label: "Homeplus", meaning: "Large supermarket chain.", sentence: "Where is the checkout?" }
     zh-Hans: { label: "Homeplus超市", meaning: "大型连锁超市。", sentence: "收银台在哪里？" }
-  images: []
+  images: [img_hompeulleoseu_1]
   source: curated
   reviewStatus: unreviewed
 - id: sebeunillebeun
@@ -130,7 +130,7 @@
   translations:
     en: { label: "7-Eleven", meaning: "Convenience store chain, open 24 hours.", sentence: "One bag, please." }
     zh-Hans: { label: "7-11", meaning: "24小时连锁便利店。", sentence: "请给我一个袋子。" }
-  images: []
+  images: [img_sebeunillebeun_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -145,7 +145,7 @@
   translations:
     en: { label: "Emart24", meaning: "Convenience store chain.", sentence: "Can I use the microwave?" }
     zh-Hans: { label: "emart24", meaning: "连锁便利店。", sentence: "可以用微波炉吗？" }
-  images: []
+  images: [img_imateu24_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -159,7 +159,7 @@
   translations:
     en: { label: "Starbucks", meaning: "Coffee chain. Order by size: tall, grande, venti.", sentence: "One iced Americano, please." }
     zh-Hans: { label: "星巴克", meaning: "连锁咖啡店，按杯型点：中杯、大杯、超大杯。", sentence: "一杯冰美式。" }
-  images: []
+  images: [img_seutabeokseu_1]
   source: curated
   reviewStatus: unreviewed
 - id: idiya
@@ -172,7 +172,7 @@
   translations:
     en: { label: "Ediya Coffee", meaning: "Budget coffee chain found in almost every neighborhood.", sentence: "One hot latte, please." }
     zh-Hans: { label: "伊蒂雅", meaning: "平价连锁咖啡店，几乎每个街区都有。", sentence: "请给我一杯热拿铁。" }
-  images: []
+  images: [img_idiya_1]
   source: curated
   reviewStatus: unreviewed
 - id: tusseompeulleiseu
@@ -185,7 +185,7 @@
   translations:
     en: { label: "A Twosome Place", meaning: "Coffee chain known for cakes and desserts.", sentence: "One slice of cake to go, please." }
     zh-Hans: { label: "A Twosome Place", meaning: "以蛋糕甜点出名的连锁咖啡店。", sentence: "请给我打包一块蛋糕。" }
-  images: []
+  images: [img_tusseompeulleiseu_1]
   source: curated
   reviewStatus: unreviewed
 - id: megakeopi
@@ -198,7 +198,7 @@
   translations:
     en: { label: "Mega Coffee", meaning: "Cheap coffee chain with very large cups. Mostly takeout.", sentence: "The biggest size, please." }
     zh-Hans: { label: "Mega咖啡", meaning: "杯子很大的平价咖啡连锁，多为外带。", sentence: "请给我最大杯。" }
-  images: []
+  images: [img_megakeopi_1]
   source: curated
   reviewStatus: unreviewed
 - id: keompojeukeopi
@@ -211,7 +211,7 @@
   translations:
     en: { label: "Compose Coffee", meaning: "Cheap takeout coffee chain.", sentence: "Less ice, please." }
     zh-Hans: { label: "Compose咖啡", meaning: "平价外带咖啡连锁。", sentence: "请少放冰。" }
-  images: []
+  images: [img_keompojeukeopi_1]
   source: curated
   reviewStatus: unreviewed
 - id: ppaekdabang
@@ -225,7 +225,7 @@
   translations:
     en: { label: "Paik's Coffee", meaning: "Cheap coffee chain with big, sweet drinks.", sentence: "Can you recommend something sweet?" }
     zh-Hans: { label: "Paik's咖啡", meaning: "饮料便宜又甜、杯子大的咖啡连锁。", sentence: "推荐一个甜的。" }
-  images: []
+  images: [img_ppaekdabang_1]
   source: curated
   reviewStatus: unreviewed
 - id: ttureujureu
@@ -238,7 +238,7 @@
   translations:
     en: { label: "Tous les Jours", meaning: "Bakery chain: bread, cakes and sandwiches.", sentence: "Was this bread made today?" }
     zh-Hans: { label: "多乐之日", meaning: "连锁面包店：面包、蛋糕、三明治。", sentence: "这个面包是今天做的吗？" }
-  images: []
+  images: [img_ttureujureu_1]
   source: curated
   reviewStatus: unreviewed
 - id: baeseukinrabinseu
@@ -251,7 +251,7 @@
   translations:
     en: { label: "Baskin-Robbins", meaning: "Ice cream chain (Koreans call it 베라).", sentence: "A single regular in a cup, please." }
     zh-Hans: { label: "芭斯罗缤", meaning: "冰淇淋连锁店（韩国人叫它베라）。", sentence: "单球常规杯装。" }
-  images: []
+  images: [img_baeseukinrabinseu_1]
   source: curated
   reviewStatus: unreviewed
 - id: deonkin
@@ -264,7 +264,7 @@
   translations:
     en: { label: "Dunkin'", meaning: "Donut and coffee chain.", sentence: "Six donuts in a box, please." }
     zh-Hans: { label: "Dunkin'甜甜圈", meaning: "甜甜圈和咖啡连锁。", sentence: "请装六个甜甜圈。" }
-  images: []
+  images: [img_deonkin_1]
   source: curated
   reviewStatus: unreviewed
 - id: maekdonaldeu
@@ -277,7 +277,7 @@
   translations:
     en: { label: "McDonald's", meaning: "McDonald's. Order at the touch-screen kiosk; most have an English option.", sentence: "Do I order at the kiosk?" }
     zh-Hans: { label: "麦当劳", meaning: "麦当劳。用点餐机点餐，大多有英文。", sentence: "是在点餐机上点吗？" }
-  images: []
+  images: [img_maekdonaldeu_1]
   source: curated
   reviewStatus: unreviewed
 - id: lotteria
@@ -290,7 +290,7 @@
   translations:
     en: { label: "Lotteria", meaning: "Korean burger chain. Try the bulgogi burger.", sentence: "A bulgogi burger set, please." }
     zh-Hans: { label: "乐天利", meaning: "韩国汉堡连锁，可以试试烤肉汉堡。", sentence: "请给我烤肉汉堡套餐。" }
-  images: []
+  images: [img_lotteria_1]
   source: curated
   reviewStatus: unreviewed
 - id: beogeoking
@@ -303,7 +303,7 @@
   translations:
     en: { label: "Burger King", meaning: "Burger King.", sentence: "One Whopper set, please." }
     zh-Hans: { label: "汉堡王", meaning: "汉堡王。", sentence: "一个皇堡套餐。" }
-  images: []
+  images: [img_beogeoking_1]
   source: curated
   reviewStatus: unreviewed
 - id: mamseuteochi
@@ -316,7 +316,7 @@
   translations:
     en: { label: "Mom's Touch", meaning: "Korean chicken burger chain.", sentence: "One Thigh Burger, please." }
     zh-Hans: { label: "妈妈之手", meaning: "韩国鸡肉汉堡连锁。", sentence: "请给我一个鸡腿堡。" }
-  images: []
+  images: [img_mamseuteochi_1]
   source: curated
   reviewStatus: unreviewed
 - id: gyochonchikin
@@ -329,7 +329,7 @@
   translations:
     en: { label: "Kyochon Chicken", meaning: "Fried chicken chain known for soy-garlic chicken.", sentence: "Half and half, please." }
     zh-Hans: { label: "校村炸鸡", meaning: "以酱油蒜味炸鸡出名的连锁店。", sentence: "请给我半半。" }
-  images: []
+  images: [img_gyochonchikin_1]
   source: curated
   reviewStatus: unreviewed
 - id: bibikyu
@@ -342,7 +342,7 @@
   translations:
     en: { label: "BBQ Chicken", meaning: "Fried chicken chain (not barbecue).", sentence: "One Golden Olive chicken, please." }
     zh-Hans: { label: "BBQ炸鸡", meaning: "炸鸡连锁店（不是烧烤）。", sentence: "请给我一只黄金橄榄炸鸡。" }
-  images: []
+  images: [img_bibikyu_1]
   source: curated
   reviewStatus: unreviewed
 - id: bieichissi
@@ -355,7 +355,7 @@
   translations:
     en: { label: "bhc Chicken", meaning: "Fried chicken chain known for cheese-powder chicken (뿌링클).", sentence: "One Bburinkle chicken, please." }
     zh-Hans: { label: "bhc炸鸡", meaning: "以芝士粉炸鸡（뿌링클）出名的连锁店。", sentence: "请给我一只芝士粉炸鸡。" }
-  images: []
+  images: [img_bieichissi_1]
   source: curated
   reviewStatus: unreviewed
 - id: gimbapcheonguk
@@ -368,7 +368,7 @@
   translations:
     en: { label: "Gimbap Heaven", meaning: "Cheap all-day snack restaurant: gimbap, ramyeon, tteokbokki and simple meals.", sentence: "Ramyeon and gimbap, please." }
     zh-Hans: { label: "紫菜包饭天国", meaning: "平价快餐店，全天卖紫菜包饭、拉面、炒年糕和家常饭。", sentence: "请给我拉面和紫菜包饭。" }
-  images: []
+  images: [img_gimbapcheonguk_1]
   source: curated
   reviewStatus: unreviewed
 - id: bonjuk
@@ -381,7 +381,7 @@
   translations:
     en: { label: "Bonjuk", meaning: "Rice porridge chain. Good when you feel unwell.", sentence: "One abalone porridge to go, please." }
     zh-Hans: { label: "本粥", meaning: "粥品连锁店，身体不舒服时很适合。", sentence: "请打包一份鲍鱼粥。" }
-  images: []
+  images: [img_bonjuk_1]
   source: curated
   reviewStatus: unreviewed
 - id: isaktoseuteu
@@ -394,6 +394,6 @@
   translations:
     en: { label: "Isaac Toast", meaning: "Breakfast toast sandwich chain with a sweet sauce.", sentence: "One ham and cheese toast, please." }
     zh-Hans: { label: "Isaac吐司", meaning: "早餐吐司三明治连锁，带甜酱。", sentence: "一个火腿芝士吐司。" }
-  images: []
+  images: [img_isaktoseuteu_1]
   source: curated
   reviewStatus: unreviewed

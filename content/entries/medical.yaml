@@ -38,7 +38,7 @@
   translations:
     en: { label: "Hospital", meaning: "Hospital or doctor's office. Smaller clinics say 의원.", sentence: "I need to go to the hospital." }
     zh-Hans: { label: "医院", meaning: "医院。小诊所写作의원。", sentence: "我得去医院。" }
-  images: []
+  images: [img_byeongwon_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -53,7 +53,7 @@
   translations:
     en: { label: "Korean medicine clinic", meaning: "A clinic for traditional Korean medicine: acupuncture and herbal remedies.", sentence: "Can I get acupuncture?" }
     zh-Hans: { label: "韩医院", meaning: "传统韩医诊所，提供针灸和草药。", sentence: "可以扎针吗？" }
-  images: []
+  images: [img_hanuiwon_1]
   source: curated
   reviewStatus: unreviewed
 - id: eunggeupsil
@@ -67,7 +67,7 @@
   translations:
     en: { label: "Emergency room", meaning: "Emergency room at a hospital. For an ambulance, call 119.", sentence: "Where is the emergency room?" }
     zh-Hans: { label: "急诊室", meaning: "医院的急诊室。叫救护车请打119。", sentence: "急诊室在哪里？" }
-  images: []
+  images: [img_eunggeupsil_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -83,7 +83,7 @@
   translations:
     en: { label: "Clinic", meaning: "Small doctor's clinic. The word before it tells you the specialty, like 내과.", sentence: "Can I see a doctor?" }
     zh-Hans: { label: "诊所", meaning: "小诊所，前面的词说明科室，比如내과（内科）。", sentence: "可以看病吗？" }
-  images: []
+  images: [img_uiwon_1]
   related: [byeongwon]
   basic: true
   source: curated
@@ -99,7 +99,7 @@
   translations:
     en: { label: "Internal medicine", meaning: "Internal medicine: colds, fever and stomach problems. A good first stop.", sentence: "I am here for a cold." }
     zh-Hans: { label: "内科", meaning: "内科：感冒、发烧、肠胃问题，生病先来这里。", sentence: "我感冒了来看病。" }
-  images: []
+  images: [img_naegwa_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -114,7 +114,7 @@
   translations:
     en: { label: "Surgery", meaning: "Surgery clinic for cuts and injuries.", sentence: "I got hurt." }
     zh-Hans: { label: "外科", meaning: "外科，处理伤口和外伤。", sentence: "我受伤了。" }
-  images: []
+  images: [img_oegwa_1]
   source: curated
   reviewStatus: unreviewed
 - id: soagwa
@@ -128,7 +128,7 @@
   translations:
     en: { label: "Pediatrics", meaning: "Children's doctor. Newer signs say 소아청소년과.", sentence: "My child has a fever." }
     zh-Hans: { label: "儿科", meaning: "儿科，新招牌写作소아청소년과。", sentence: "孩子发烧了。" }
-  images: []
+  images: [img_soagwa_1]
   source: curated
   reviewStatus: unreviewed
 - id: ibiinhugwa
@@ -142,7 +142,7 @@
   translations:
     en: { label: "ENT doctor", meaning: "Ear, nose and throat clinic. Also treats colds and sore throats.", sentence: "I have a sore throat." }
     zh-Hans: { label: "耳鼻喉科", meaning: "耳鼻喉科，也看感冒和嗓子疼。", sentence: "我嗓子疼。" }
-  images: []
+  images: [img_ibiinhugwa_1]
   source: curated
   reviewStatus: unreviewed
 - id: angwa
@@ -156,7 +156,7 @@
   translations:
     en: { label: "Eye doctor", meaning: "Eye clinic.", sentence: "My eye hurts." }
     zh-Hans: { label: "眼科", meaning: "眼科。", sentence: "我眼睛疼。" }
-  images: []
+  images: [img_angwa_1]
   source: curated
   reviewStatus: unreviewed
 - id: pibugwa
@@ -170,7 +170,7 @@
   translations:
     en: { label: "Dermatology", meaning: "Skin clinic. Many also offer cosmetic care.", sentence: "I have a rash." }
     zh-Hans: { label: "皮肤科", meaning: "皮肤科，很多也做美容护理。", sentence: "皮肤上长东西了。" }
-  images: []
+  images: [img_pibugwa_1]
   source: curated
   reviewStatus: unreviewed
 - id: jeonghyeongoegwa
@@ -184,7 +184,7 @@
   translations:
     en: { label: "Orthopedics", meaning: "Bone and joint clinic: sprains, back pain, fractures.", sentence: "I sprained my ankle." }
     zh-Hans: { label: "骨科", meaning: "骨科：扭伤、腰疼、骨折。", sentence: "我脚踝扭了。" }
-  images: []
+  images: [img_jeonghyeongoegwa_1]
   source: curated
   reviewStatus: unreviewed
 - id: sanbuingwa
@@ -198,7 +198,7 @@
   translations:
     en: { label: "Women's clinic", meaning: "Obstetrics and gynecology.", sentence: "I would like to book an appointment." }
     zh-Hans: { label: "妇产科", meaning: "妇产科。", sentence: "我想预约看诊。" }
-  images: []
+  images: [img_sanbuingwa_1]
   source: curated
   reviewStatus: unreviewed
 - id: seonghyeongoegwa
@@ -212,7 +212,7 @@
   translations:
     en: { label: "Plastic surgery", meaning: "Plastic surgery clinic. Common around Gangnam.", sentence: "I would like a consultation." }
     zh-Hans: { label: "整形外科", meaning: "整形外科，江南一带很多。", sentence: "我想咨询一下。" }
-  images: []
+  images: [img_seonghyeongoegwa_1]
   source: curated
   reviewStatus: unreviewed
 - id: bogeonso
@@ -225,7 +225,7 @@
   translations:
     en: { label: "Health center", meaning: "Public health center run by the district. Cheap basic care and vaccinations.", sentence: "Can I get a vaccination here?" }
     zh-Hans: { label: "保健所", meaning: "区政府的公共卫生中心，基本诊疗和疫苗接种很便宜。", sentence: "这里能打疫苗吗？" }
-  images: []
+  images: [img_bogeonso_1]
   source: curated
   reviewStatus: unreviewed
 - id: yaganjillyo
@@ -239,7 +239,7 @@
   translations:
     en: { label: "Night clinic", meaning: "Open in the evening after normal hours. Check the hours below the sign.", sentence: "Are you seeing patients now?" }
     zh-Hans: { label: "夜间门诊", meaning: "晚上也看诊，营业时间写在招牌下面。", sentence: "现在可以看病吗？" }
-  images: []
+  images: [img_yaganjillyo_1]
   source: curated
   reviewStatus: unreviewed
 - id: jillyosigan
@@ -253,7 +253,7 @@
   translations:
     en: { label: "Opening hours", meaning: "Clinic hours. 점심시간 is the lunch break when they are closed.", sentence: "Until what time are you open?" }
     zh-Hans: { label: "门诊时间", meaning: "门诊时间。점심시간是午休，不看诊。", sentence: "看诊到几点？" }
-  images: []
+  images: [img_jillyosigan_1]
   source: curated
   reviewStatus: unreviewed
 - id: cheobangjeon
@@ -266,7 +266,7 @@
   translations:
     en: { label: "Prescription", meaning: "Prescription. Clinics give you one to take to a pharmacy nearby.", sentence: "Here is my prescription." }
     zh-Hans: { label: "处方", meaning: "处方。诊所开好后拿到附近药店取药。", sentence: "这是我的处方。" }
-  images: []
+  images: [img_cheobangjeon_1]
   source: curated
   reviewStatus: unreviewed
 - id: jeopsu
@@ -280,7 +280,7 @@
   translations:
     en: { label: "Reception", meaning: "Reception or check-in desk. Bring your passport.", sentence: "It is my first visit." }
     zh-Hans: { label: "挂号", meaning: "挂号处，带上护照。", sentence: "我是第一次来。" }
-  images: []
+  images: [img_jeopsu_1]
   source: curated
   reviewStatus: unreviewed
 - id: hyujin
@@ -293,7 +293,7 @@
   translations:
     en: { label: "Closed today", meaning: "The clinic is closed (no consultations). The sign usually says until when.", sentence: "When do you open?" }
     zh-Hans: { label: "停诊", meaning: "停诊，招牌上一般写着停到什么时候。", sentence: "什么时候开门？" }
-  images: []
+  images: [img_hyujin_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -307,7 +307,7 @@
   translations:
     en: { label: "Payment desk", meaning: "Payment desk at a hospital or clinic.", sentence: "I will pay by card." }
     zh-Hans: { label: "收费处", meaning: "医院或诊所的收费处。", sentence: "我刷卡付款。" }
-  images: []
+  images: [img_sunap_1]
   source: curated
   reviewStatus: unreviewed
 - id: dongmulbyeongwon
@@ -320,6 +320,6 @@
   translations:
     en: { label: "Vet", meaning: "Animal hospital (veterinarian).", sentence: "My dog is sick." }
     zh-Hans: { label: "动物医院", meaning: "宠物医院。", sentence: "我的狗生病了。" }
-  images: []
+  images: [img_dongmulbyeongwon_1]
   source: curated
   reviewStatus: unreviewed

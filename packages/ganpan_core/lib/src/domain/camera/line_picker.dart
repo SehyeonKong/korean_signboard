@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../dictionary/image_asset.dart';
 import 'recognized_line.dart';
 import 'view_mapping.dart';
 
@@ -24,6 +25,7 @@ abstract final class LinePicker {
   static const minTextHeight = 0.025;
 
   /// 사전에 맞은 줄을 먼저, 그다음 점수(넓이 × 화면 중앙과의 가까움) 순으로 최대 [maxLines]개.
+  /// 앞서 고른 줄과 [maxOverlap] 이상 겹치는 줄은 뺀다.
   /// [maxLines]가 null이면 제한 없음(일시정지 프레임).
   static List<PickCandidate> pick(List<PickCandidate> lines, ViewMapping view, {int? maxLines = 10}) {
     final scored = <(PickCandidate, double)>[];
@@ -37,8 +39,26 @@ abstract final class LinePicker {
       if (a.$1.matched != b.$1.matched) return a.$1.matched ? -1 : 1;
       return b.$2.compareTo(a.$2);
     });
-    final picked = [for (final (c, _) in scored) c];
-    return maxLines == null || picked.length <= maxLines ? picked : picked.sublist(0, maxLines);
+    // 이미 고른 줄과 많이 겹치면 뺀다(같은 간판을 OCR이 전체·일부 두 줄로 읽으면 판이 겹쳐 그려짐, 노트8 '한솥')
+    final picked = <PickCandidate>[];
+    for (final (c, _) in scored) {
+      if (maxLines != null && picked.length >= maxLines) break;
+      if (picked.any((p) => overlapRatio(p.quad.bounds, c.quad.bounds) >= maxOverlap)) continue;
+      picked.add(c);
+    }
+    return picked;
+  }
+
+  /// 이만큼(작은 쪽 넓이 대비) 겹치면 같은 자리로 본다.
+  static const maxOverlap = 0.5;
+
+  /// 겹친 넓이 ÷ 둘 중 작은 상자 넓이.
+  static double overlapRatio(NormRect a, NormRect b) {
+    final w = math.min(a.right, b.right) - math.max(a.x, b.x);
+    final h = math.min(a.bottom, b.bottom) - math.max(a.y, b.y);
+    if (w <= 0 || h <= 0) return 0;
+    final small = math.min(a.w * a.h, b.w * b.h);
+    return small <= 0 ? 0 : w * h / small;
   }
 
   /// 화면 크기를 모를 때(번역 순서 정하기) 이미지 기준으로 같은 규칙을 쓴다: 글자 높이가 이미지 높이의

@@ -53,8 +53,14 @@ class CameraSession extends ChangeNotifier {
   /// 번역 대상 언어('en', 'zh'). 다음에 켤 때부터 쓴다.
   String lang;
 
+  /// 안정 시간(설정, FR-CAM-04). 다음에 카메라를 켤 때 적용.
+  Duration stableFor = const Duration(milliseconds: 400);
+
   /// 켜져 있는 동안의 판 상태(꺼지면 null).
   final overlay = ValueNotifier<CameraOverlayModel?>(null);
+
+  /// 지금 인식기가 사진을 잘라 줄 수 있으면(덱 추가·나중에 보기). 카메라가 꺼지면 null.
+  SignPhotoCapture? photoCapture;
 
   /// 번역 모델 상태(켤 때 확인, 확인 전이면 null). 카메라 단계와 따로 둔다(설계서 7.4).
   final modelState = ValueNotifier<ModelState?>(null);
@@ -62,6 +68,14 @@ class CameraSession extends ChangeNotifier {
   /// 일시정지(프레임 고정, FR-CAM-07)와 손전등. 카메라를 닫으면 둘 다 꺼진다.
   final paused = ValueNotifier<bool>(false);
   final torch = ValueNotifier<bool>(false);
+
+  /// 퀴즈 모드(FR-QUIZ-01). 카메라를 다시 켜도 유지한다.
+  final quiz = ValueNotifier<bool>(false);
+
+  void toggleQuiz() {
+    quiz.value = !quiz.value;
+    overlay.value?.quiz = quiz.value;
+  }
 
   CameraPhase _phase = CameraPhase.off;
   CameraPermissionStatus? _status;
@@ -223,8 +237,11 @@ class CameraSession extends ChangeNotifier {
       lang: lang,
       modelReady: () => modelState.value == ModelState.ready,
       sampler: recognizer is PlateColorSampler ? recognizer as PlateColorSampler : null,
+      stableFor: stableFor,
     );
+    model.quiz = quiz.value;
     overlay.value = model;
+    photoCapture = recognizer is SignPhotoCapture ? recognizer as SignPhotoCapture : null;
     final clock = Stopwatch()..start();
     final loop = RecognizeFrames<Object>(feed.frames, recognizer, elapsed: () => clock.elapsed);
     loop.results.listen((r) {
@@ -250,6 +267,7 @@ class CameraSession extends ChangeNotifier {
     final loop = _loop, feed = _feed, model = overlay.value;
     _loop = null;
     _feed = null;
+    photoCapture = null;
     model?.close();
     if (!_disposed) {
       overlay.value = null;
@@ -284,6 +302,7 @@ class CameraSession extends ChangeNotifier {
     _disposed = true;
     _gen++;
     _shutdown().whenComplete(() {
+      quiz.dispose();
       overlay.dispose();
       modelState.dispose();
       paused.dispose();

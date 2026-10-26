@@ -36,8 +36,12 @@ class RoundTicket extends StatelessWidget {
   /// 도착 화면: 진행선이 끝까지 차고 비행기 대신 목적지 테두리가 강조된다.
   final bool arrived;
 
+  /// 티켓은 높이가 고정이라 글자를 1.3배까지만(NFR-A11Y-01).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     final t = context.tokens;
     final l = AppLocalizations.of(context);
     final n = total < 2 ? 2 : total;
@@ -67,7 +71,7 @@ class RoundTicket extends StatelessWidget {
                           left: Radius.circular(14),
                         ),
                       ),
-                      child: Column(
+                      child: FittedBox(fit: BoxFit.scaleDown, child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
@@ -85,7 +89,7 @@ class RoundTicket extends StatelessWidget {
                             ),
                           ),
                         ],
-                      ),
+                      )),
                     ),
                     Container(
                       width: 2,

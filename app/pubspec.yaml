@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.11.1
@@ -44,6 +44,7 @@ dependencies:
   go_router: ^17.5.0
   google_mlkit_text_recognition: ^0.16.0
   google_mlkit_translation: ^0.14.0
+  image: ^4.12.0
   intl: ^0.20.2
   just_audio: ^0.10.6
   path_provider: ^2.1.6
@@ -83,15 +84,16 @@ flutter:
     - assets/pack/images/
     - assets/pack/audio/
     - assets/pack/stops/
+    - assets/brand/
     - assets/fonts/OFL-IBMPlex.txt
     - assets/fonts/OFL-NanumPenScript.txt
 
   # 글꼴(OFL, assets/fonts/OFL-*.txt). Nanum Pen은 영어 손글씨 문구용 라틴 부분집합
   fonts:
-    - family: IBMPlexSansKR
+    - family: GanpanSansKR
       fonts:
-        - asset: assets/fonts/IBMPlexSansKR-Regular.ttf
-        - asset: assets/fonts/IBMPlexSansKR-Bold.ttf
+        - asset: assets/fonts/GanpanSansKR-Regular.ttf
+        - asset: assets/fonts/GanpanSansKR-Bold.ttf
           weight: 700
     - family: IBMPlexMono
       fonts:

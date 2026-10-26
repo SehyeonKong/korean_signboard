@@ -127,7 +127,89 @@ class SettingsTable extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
-@DriftDatabase(tables: [Cards, ReviewStates, ReviewLogs, Sessions, Trip, StopProgress, ProfileTable, SettingsTable])
+/// 카드 1 : 사진 N(PRD 7.3 card_images, v2). seq로 추가 순서를 지킨다.
+@DataClassName('CardImageRow')
+class CardImages extends Table {
+  IntColumn get seq => integer().autoIncrement()();
+  TextColumn get entryId => text()();
+  TextColumn get imageId => text()();
+  IntColumn get addedAt => integer().map(const UtcMicros())();
+}
+
+/// 사용자 사진 메타데이터(PRD 7.3 image_assets, v2). 팩 사진은 팩에 있다.
+@DataClassName('ImageAssetRow')
+class ImageAssets extends Table {
+  TextColumn get id => text()();
+  TextColumn get source => text()();
+  TextColumn get license => text().nullable()();
+  TextColumn get author => text().nullable()();
+  TextColumn get sourceUrl => text().nullable()();
+  TextColumn get attribution => text().nullable()();
+  TextColumn get keywordBox => text().nullable()(); // JSON {x,y,w,h}
+  TextColumn get path => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// 다음 회차 맨 앞에 둘 카드(FR-SRS-04, v2).
+@DataClassName('PriorityRow')
+class PriorityQueue extends Table {
+  IntColumn get seq => integer().autoIncrement()();
+  TextColumn get entryId => text().unique()();
+  IntColumn get addedAt => integer().map(const UtcMicros())();
+}
+
+/// 퀴즈 답(통계 전용, v2).
+@DataClassName('QuizLogRow')
+class QuizLogs extends Table {
+  IntColumn get seq => integer().autoIncrement()();
+  TextColumn get id => text().unique()();
+  TextColumn get entryId => text()();
+  BoolColumn get correct => boolean()();
+  IntColumn get answeredAt => integer().map(const UtcMicros())();
+}
+
+/// 사전에 없는 간판(PRD 7.3 unknown_signs, v2).
+@DataClassName('UnknownSignRow')
+class UnknownSigns extends Table {
+  IntColumn get seq => integer().autoIncrement()();
+  TextColumn get id => text().unique()();
+  TextColumn get rawText => text()();
+  TextColumn get normalized => text()();
+  TextColumn get machineTranslation => text().nullable()();
+  TextColumn get mtLocale => text().nullable()();
+  TextColumn get imageId => text().nullable()();
+  IntColumn get savedAt => integer().map(const UtcMicros())();
+  TextColumn get matchedEntryId => text().nullable()();
+}
+
+/// 기기 안 통계 카운터(v3, PRD 1.5 KPI).
+@DataClassName('CounterRow')
+class Counters extends Table {
+  TextColumn get key => text()();
+  IntColumn get value => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
+@DriftDatabase(tables: [
+  Cards,
+  ReviewStates,
+  ReviewLogs,
+  Sessions,
+  Trip,
+  StopProgress,
+  ProfileTable,
+  SettingsTable,
+  CardImages,
+  ImageAssets,
+  PriorityQueue,
+  QuizLogs,
+  UnknownSigns,
+  Counters,
+])
 class GanpanDatabase extends _$GanpanDatabase {
   GanpanDatabase(super.e);
 
@@ -145,6 +227,19 @@ class GanpanDatabase extends _$GanpanDatabase {
         ),
       );
 
+  /// v1: M1 학습. v2: M3 사진·우선 큐·퀴즈·미등록 간판. v3: 통계 카운터.
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 3;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            for (final TableInfo<Table, Object?> t in [cardImages, imageAssets, priorityQueue, quizLogs, unknownSigns]) {
+              await m.createTable(t);
+            }
+          }
+          if (from < 3) await m.createTable(counters);
+        },
+      );
 }

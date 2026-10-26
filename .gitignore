@@ -37,3 +37,8 @@ app/test/golden/failures/
 # iCloud 동기화 제외용 빌드 폴더(build는 이 폴더로 가는 링크)
 *.nosync/
 app/build
+
+# 그린 간판 교체 도구
+tool/.bin/
+content/photos_inbox/*
+!content/photos_inbox/README.md

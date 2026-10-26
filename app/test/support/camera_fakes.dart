@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 import 'package:ganpan/ui/camera/camera_feed.dart';
@@ -72,9 +73,17 @@ final class FakeCameraFeeds {
 }
 
 /// 프레임(문자열)을 그 글자 한 줄로 읽는 가짜 인식기. [failing]이면 예외. 판 색은 늘 [ring] 한 색.
-final class FakeRecognizer implements SignTextRecognizer<Object>, PlateColorSampler {
+/// 사진은 3바이트 가짜 JPEG, 키워드 상자는 받은 상자 그대로.
+final class FakeRecognizer implements SignTextRecognizer<Object>, PlateColorSampler, SignPhotoCapture {
   bool failing = false;
   Rgb ring = const Rgb(200, 30, 30);
+  final captured = <NormRect>[];
+
+  @override
+  Future<CroppedPhoto?> capture(NormRect box) async {
+    captured.add(box);
+    return CroppedPhoto(Uint8List.fromList([0xFF, 0xD8, captured.length]), box);
+  }
 
   @override
   List<List<Rgb>> ringsAt(Quad quad) => [List.filled(20, ring), List.filled(20, ring), List.filled(20, ring)];

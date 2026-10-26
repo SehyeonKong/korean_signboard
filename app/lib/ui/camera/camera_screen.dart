@@ -10,9 +10,11 @@ import '../../l10n/app_localizations.dart';
 import '../common/ganpan_icons.dart';
 import '../common/paper.dart';
 import '../common/tokens.dart';
+import '../common/typography.dart';
 import '../providers.dart';
 import 'camera_session.dart';
 import 'plate_layer.dart';
+import 'quiz_sheet.dart';
 import 'sign_sheets.dart';
 
 /// Camera 탭(설계서 7.4): 권한 설명·거부 처리, 프리뷰, 생명주기, 번역 판, 원문 버튼, 모델 배너.
@@ -81,6 +83,8 @@ class _CameraScreenState extends ConsumerState<CameraScreen> with WidgetsBinding
 
   @override
   Widget build(BuildContext context) {
+    final ms = ref.watch(settingsProvider).value?.stableMs;
+    if (ms != null) _session.stableFor = Duration(milliseconds: ms);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
@@ -161,12 +165,20 @@ class _RunningState extends State<_Running> {
     final match = model?.resolutions[trackId]?.match;
     final mt = model?.translations[trackId];
     final lang = widget.session.lang;
+    // 탭한 순간의 프레임에서 사진을 잘라 둔다(덱 추가·나중에 보기에서 쓴다, 실패하면 사진 없이).
+    final box = model?.tracks.where((t) => t.id == trackId).firstOrNull?.quad.bounds;
+    final capture = widget.session.photoCapture;
+    final photo = box == null || capture == null ? null : capture.capture(box).catchError((_) => null);
     switch (plan) {
       case TextPlate(:final entry?, tap: PlateTap.detail):
-        showSignSheet(context, DetailPage(entryId: entry.id, raw: raw, match: match, translation: mt), lang: lang);
+        ProviderScope.containerOf(context, listen: false).read(studyRepositoryProvider).bumpCounter(StatCounters.cameraDetailOpened);
+        showSignSheet(context,
+            DetailPage(entryId: entry.id, raw: raw, match: match, translation: mt, photo: photo), lang: lang);
       case TextPlate(:final text, tap: PlateTap.simple):
-        showSignSheet(context, MachinePage(raw: raw, translation: text), lang: lang);
-      case TextPlate() || QuizMarker() || NoPlate():
+        showSignSheet(context, MachinePage(raw: raw, translation: text, photo: photo), lang: lang);
+      case QuizMarker(:final entry):
+        showQuizSheet(context, entryId: entry.id, raw: raw, photo: photo);
+      case TextPlate() || NoPlate():
         break;
     }
   }
@@ -194,7 +206,10 @@ class _RunningState extends State<_Running> {
           child: SafeArea(
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               _TopBar(session: session),
-              _ModelBanner(session: session),
+              ValueListenableBuilder(
+                valueListenable: session.quiz,
+                builder: (context, quiz, _) => quiz ? const SizedBox.shrink() : _ModelBanner(session: session),
+              ),
             ]),
           ),
         ),
@@ -212,7 +227,7 @@ class _RunningState extends State<_Running> {
   }
 }
 
-/// 위 줄 오른쪽: 손전등, 일시정지(FR-CAM-07). 퀴즈 토글은 퀴즈 단계에서.
+/// 위 줄: 왼쪽 Quiz 토글(FR-QUIZ-01), 오른쪽 손전등·일시정지(FR-CAM-07).
 class _TopBar extends StatelessWidget {
   const _TopBar({required this.session});
 
@@ -238,7 +253,12 @@ class _TopBar extends StatelessWidget {
         );
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
-      child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+      child: Row(children: [
+        ValueListenableBuilder(
+          valueListenable: session.quiz,
+          builder: (context, on, _) => _QuizToggle(on: on, label: l.camQuiz, onTap: session.toggleQuiz),
+        ),
+        const Spacer(),
         ValueListenableBuilder(
           valueListenable: session.torch,
           builder: (context, on, _) =>
@@ -303,7 +323,11 @@ class _BottomBar extends StatelessWidget {
             decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(14)),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text(l.camAim, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+              child: ValueListenableBuilder(
+                valueListenable: session.quiz,
+                builder: (context, quiz, _) => Text(quiz ? l.quizHint : l.camAim,
+                    style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+              ),
             ),
           ),
           const SizedBox(height: 10),
@@ -527,6 +551,48 @@ class _Notice extends StatelessWidget {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 프로토타입 .toggle: 흰 알약 + 스위치(켜면 강조색).
+class _QuizToggle extends StatelessWidget {
+  const _QuizToggle({required this.on, required this.label, required this.onTap});
+
+  final bool on;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      button: true,
+      toggled: on,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        key: const ValueKey('cam-quiz'),
+        onTap: onTap,
+        child: Container(
+          height: 40,
+          padding: const EdgeInsets.only(left: 14, right: 6),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Text(label.toUpperCase(), style: GFonts.label(const Color(0xFF14213D), size: 11)),
+            const SizedBox(width: 8),
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 160),
+              width: 34,
+              height: 20,
+              padding: const EdgeInsets.all(3),
+              alignment: on ? Alignment.centerRight : Alignment.centerLeft,
+              decoration: BoxDecoration(color: on ? t.accent : const Color(0xFFCBD2E1), borderRadius: BorderRadius.circular(10)),
+              child: Container(width: 14, height: 14, decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle)),
+            ),
+          ]),
         ),
       ),
     );

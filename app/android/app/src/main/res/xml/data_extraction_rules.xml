@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ 백업 규칙(설계서 6.6, FR-BACKUP-01·02). 학습 DB(설정 포함)와 사용자 사진 backup 폴더만.
+     콘텐츠 팩(packs/, 다시 받을 수 있음)과 사진 local 폴더(15MB 넘친 것)는 넣지 않는다.
+     getApplicationDocumentsDirectory() = <data>/app_flutter → root 도메인 기준 경로. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="root" path="app_flutter/db/" />
+        <include domain="root" path="app_flutter/user_images/backup/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="root" path="app_flutter/db/" />
+        <include domain="root" path="app_flutter/user_images/" />
+    </device-transfer>
+</data-extraction-rules>

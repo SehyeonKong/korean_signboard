@@ -752,6 +752,558 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resume'**
   String get camResume;
+
+  /// No description provided for @addToDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add to deck'**
+  String get addToDeck;
+
+  /// No description provided for @inDeckAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'In deck ✓ · Add photo'**
+  String get inDeckAddPhoto;
+
+  /// No description provided for @addedToStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to My Street'**
+  String get addedToStreet;
+
+  /// No description provided for @photoAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo added'**
+  String get photoAdded;
+
+  /// No description provided for @alreadyInDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your deck'**
+  String get alreadyInDeck;
+
+  /// No description provided for @savedForLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Find it in Deck → Unknown.'**
+  String get savedForLater;
+
+  /// No description provided for @alreadySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Already saved'**
+  String get alreadySaved;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Try again.'**
+  String get saveFailed;
+
+  /// No description provided for @deckDecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Decks'**
+  String get deckDecks;
+
+  /// No description provided for @deckFavs.
+  ///
+  /// In en, this message translates to:
+  /// **'★ Favorites'**
+  String get deckFavs;
+
+  /// No description provided for @deckStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'My Street'**
+  String get deckStreet;
+
+  /// No description provided for @deckUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get deckUnknown;
+
+  /// No description provided for @deckAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get deckAll;
+
+  /// No description provided for @noFav.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet. Tap the star on a card.'**
+  String get noFav;
+
+  /// No description provided for @noStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet. Add signs from the camera.'**
+  String get noStreet;
+
+  /// No description provided for @noUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Signs we couldn\'t explain will show up here.'**
+  String get noUnknown;
+
+  /// No description provided for @removeDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from deck'**
+  String get removeDeck;
+
+  /// No description provided for @restoreDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Put back in deck'**
+  String get restoreDeck;
+
+  /// No description provided for @removedDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from deck'**
+  String get removedDeck;
+
+  /// No description provided for @restoredDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Back in deck'**
+  String get restoredDeck;
+
+  /// No description provided for @dueNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get dueNew;
+
+  /// No description provided for @dueNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get dueNow;
+
+  /// No description provided for @dueInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'in {n}d'**
+  String dueInDays(int n);
+
+  /// No description provided for @studyThisDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Study this deck'**
+  String get studyThisDeck;
+
+  /// No description provided for @nowInDictionary.
+  ///
+  /// In en, this message translates to:
+  /// **'Now in our dictionary'**
+  String get nowInDictionary;
+
+  /// No description provided for @deleteItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteItem;
+
+  /// No description provided for @deletePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo'**
+  String get deletePhoto;
+
+  /// No description provided for @deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get deleted;
+
+  /// No description provided for @yourPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo'**
+  String get yourPhoto;
+
+  /// No description provided for @outOfDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in deck'**
+  String get outOfDeck;
+
+  /// No description provided for @camQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get camQuiz;
+
+  /// No description provided for @quizHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a ? to guess what the sign means'**
+  String get quizHint;
+
+  /// No description provided for @quizQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What does this sign mean?'**
+  String get quizQ;
+
+  /// No description provided for @quizCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get quizCorrect;
+
+  /// No description provided for @quizWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite.'**
+  String get quizWrong;
+
+  /// No description provided for @studyFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add and study it first'**
+  String get studyFirst;
+
+  /// No description provided for @quizUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough signs for a quiz yet'**
+  String get quizUnavailable;
+
+  /// No description provided for @aboutPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutPanel;
+
+  /// No description provided for @credits.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo credits'**
+  String get credits;
+
+  /// No description provided for @creditsD.
+  ///
+  /// In en, this message translates to:
+  /// **'Who took the sign photos and under which license'**
+  String get creditsD;
+
+  /// No description provided for @ossLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get ossLicenses;
+
+  /// No description provided for @ossLicensesD.
+  ///
+  /// In en, this message translates to:
+  /// **'Fonts and libraries used in this app'**
+  String get ossLicensesD;
+
+  /// No description provided for @show.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get show;
+
+  /// No description provided for @creditsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign photos are shared under Creative Commons or public domain licenses. Thank you to every photographer.'**
+  String get creditsIntro;
+
+  /// No description provided for @photoInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'About this photo'**
+  String get photoInfo;
+
+  /// No description provided for @usedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for: {words}'**
+  String usedFor(String words);
+
+  /// No description provided for @ob1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn Korean from street signs'**
+  String get ob1Title;
+
+  /// No description provided for @ob1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'For travelers who can read Hangul. Every card is a real sign you\'ll see in Korea.'**
+  String get ob1Body;
+
+  /// No description provided for @obLang.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get obLang;
+
+  /// No description provided for @ob2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to flip, swipe to sort'**
+  String get ob2Title;
+
+  /// No description provided for @ob2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe right if you knew it. Swipe left and it comes back in a few cards.'**
+  String get ob2Body;
+
+  /// No description provided for @ob2Flip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to flip'**
+  String get ob2Flip;
+
+  /// No description provided for @ob2Got.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it →'**
+  String get ob2Got;
+
+  /// No description provided for @ob2Again.
+  ///
+  /// In en, this message translates to:
+  /// **'← Again'**
+  String get ob2Again;
+
+  /// No description provided for @ob3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'10 cards = one flight'**
+  String get ob3Title;
+
+  /// No description provided for @ob3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a round to fly to the next stop on your Korea trip.'**
+  String get ob3Body;
+
+  /// No description provided for @ob4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Point your camera at a sign'**
+  String get ob4Title;
+
+  /// No description provided for @ob4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Translations appear right on top of the sign. We\'ll ask for camera access the first time you open the camera.'**
+  String get ob4Body;
+
+  /// No description provided for @ob4Plate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get ob4Plate;
+
+  /// No description provided for @obQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How many times have you been to Korea?'**
+  String get obQ;
+
+  /// No description provided for @obQBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll use this to pick which signs come first. You can change it in Settings.'**
+  String get obQBody;
+
+  /// No description provided for @obStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get obStart;
+
+  /// No description provided for @obSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get obSkip;
+
+  /// No description provided for @obNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get obNext;
+
+  /// No description provided for @obDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get obDone;
+
+  /// No description provided for @obPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n} of {total}'**
+  String obPage(int n, int total);
+
+  /// No description provided for @introAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Show intro again'**
+  String get introAgain;
+
+  /// No description provided for @introAgainD.
+  ///
+  /// In en, this message translates to:
+  /// **'The 4 cards you saw on first launch'**
+  String get introAgainD;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @languageD.
+  ///
+  /// In en, this message translates to:
+  /// **'App text and translation language'**
+  String get languageD;
+
+  /// No description provided for @lang_system.
+  ///
+  /// In en, this message translates to:
+  /// **'Match device'**
+  String get lang_system;
+
+  /// No description provided for @dataSaver.
+  ///
+  /// In en, this message translates to:
+  /// **'Data saver'**
+  String get dataSaver;
+
+  /// No description provided for @dataSaverD.
+  ///
+  /// In en, this message translates to:
+  /// **'On mobile data, new photos and audio download only on Wi-Fi'**
+  String get dataSaverD;
+
+  /// No description provided for @backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backup;
+
+  /// No description provided for @backupD.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} photos backed up · {m} kept on this phone only. Your progress is backed up with Android backup.'**
+  String backupD(int n, int m);
+
+  /// No description provided for @privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacy;
+
+  /// No description provided for @privacyD.
+  ///
+  /// In en, this message translates to:
+  /// **'What the app keeps on your phone and what it sends'**
+  String get privacyD;
+
+  /// No description provided for @dataPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get dataPanel;
+
+  /// No description provided for @stable.
+  ///
+  /// In en, this message translates to:
+  /// **'Stable time'**
+  String get stable;
+
+  /// No description provided for @stableD.
+  ///
+  /// In en, this message translates to:
+  /// **'How long text must stay still before it is translated'**
+  String get stableD;
+
+  /// No description provided for @model.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation model'**
+  String get model;
+
+  /// No description provided for @modelReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded (≈30 MB)'**
+  String get modelReady;
+
+  /// No description provided for @modelMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded. Signs in our dictionary still work.'**
+  String get modelMissing;
+
+  /// No description provided for @modelBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get modelBusy;
+
+  /// No description provided for @modelDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get modelDownload;
+
+  /// No description provided for @modelDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get modelDelete;
+
+  /// No description provided for @modelDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation model deleted'**
+  String get modelDeleted;
+
+  /// No description provided for @stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get stats;
+
+  /// No description provided for @statsD.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy your study numbers (stays on this phone until you paste it)'**
+  String get statsD;
+
+  /// No description provided for @statsCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get statsCopy;
+
+  /// No description provided for @statsCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied as JSON'**
+  String get statsCopied;
+
+  /// No description provided for @drawnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn sign · real photo coming soon'**
+  String get drawnNote;
 }
 
 class _AppLocalizationsDelegate

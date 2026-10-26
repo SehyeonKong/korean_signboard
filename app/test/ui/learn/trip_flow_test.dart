@@ -8,9 +8,7 @@ import '../../../../packages/ganpan_core/test/fakes/fakes.dart';
 import '../../support/test_app.dart';
 
 Future<void> _settle(WidgetTester t, {int frames = 3}) async {
-  await t.runAsync(
-    () => Future<void>.delayed(const Duration(milliseconds: 100)),
-  );
+  await settleApp(t);
   for (var i = 0; i < frames; i++) {
     await t.pump(const Duration(milliseconds: 400));
   }

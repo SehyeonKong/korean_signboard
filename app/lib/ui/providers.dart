@@ -47,6 +47,24 @@ final meaningResolverProvider = Provider<MeaningResolver>((ref) {
 
 final textTranslatorProvider = Provider<TextTranslator>((ref) => _inject('TextTranslator'));
 
+/// https 링크 열기(정책 페이지·사진 원본). 기본은 못 엶(테스트).
+final urlOpenerProvider = Provider<Future<bool> Function(String url)>((ref) => (_) async => false);
+
+/// 개인정보처리방침 주소(PACK_BASE_URL 기준). 없으면 설정에 줄을 숨긴다.
+final privacyUrlProvider = Provider<String?>((ref) => null);
+
+/// 첫 실행이면 안내(/onboarding)를 띄울지. 위젯 테스트는 기본 false(바로 학습 화면), bootstrap이 true.
+final onboardingEnabledProvider = Provider<bool>((ref) => false);
+
+/// 앱 시작 때 콘텐츠 팩 준비·동기화(설계서 6.5). 기본은 아무것도 안 함(테스트), bootstrap이 바꾼다.
+final packStartupProvider = Provider<Future<void> Function()>((ref) => () async {});
+
+/// 팩이 바뀔 때마다 버전(사전을 다시 읽어야 하는 화면이 watch).
+final packVersionProvider = StreamProvider<int>((ref) => ref.watch(dictionaryProvider).packVersionChanges());
+
+/// 사용자 사진 파일(덱 추가·나중에 보기).
+final imageStoreProvider = Provider<ImageStore>((ref) => _inject('ImageStore'));
+
 /// 기계 번역 캐시(LRU 500)를 둔 번역. 앱 전체에서 하나.
 final translateLineProvider = Provider((ref) => TranslateLine(ref.watch(textTranslatorProvider)));
 
@@ -137,6 +155,91 @@ final chooseStopProvider = Provider((ref) => ChooseStop(
       clock: ref.watch(clockProvider),
     ));
 
+// ---- 덱·퀴즈·미등록 간판(M3) ----
+
+/// 사진 백업 예산(FR-BACKUP-02). 앱 시작과 사진 추가 뒤에 실행.
+final exportStatsProvider = Provider((ref) => ExportStats(
+      study: ref.watch(studyRepositoryProvider),
+      clock: ref.watch(clockProvider),
+      appVersion: ref.watch(appVersionProvider),
+    ));
+
+/// 앱 버전(bootstrap이 kAppVersion으로).
+final appVersionProvider = Provider<String>((ref) => '0.0.0');
+
+final enforceBackupBudgetProvider = Provider((ref) => EnforceBackupBudget(ref.watch(imageStoreProvider)));
+
+/// 복원 뒤 파일 없는 사진 정리(설계서 6.6). 앱 시작 때.
+final pruneMissingPhotosProvider = Provider((ref) => PruneMissingPhotos(
+      study: ref.watch(studyRepositoryProvider),
+      images: ref.watch(imageStoreProvider),
+    ));
+
+final backupStatusProvider =
+    FutureProvider.autoDispose((ref) => GetBackupStatus(ref.watch(imageStoreProvider))());
+
+final addSignToDeckProvider = Provider((ref) => AddSignToDeck(
+      study: ref.watch(studyRepositoryProvider),
+      images: ref.watch(imageStoreProvider),
+      clock: ref.watch(clockProvider),
+    ));
+
+final setInDeckProvider = Provider((ref) => SetInDeck(
+      study: ref.watch(studyRepositoryProvider),
+      clock: ref.watch(clockProvider),
+    ));
+
+final removeCardPhotoProvider = Provider((ref) => RemoveCardPhoto(
+      study: ref.watch(studyRepositoryProvider),
+      images: ref.watch(imageStoreProvider),
+    ));
+
+final buildQuizProvider = Provider((ref) => BuildQuiz(
+      dictionary: ref.watch(dictionaryProvider),
+      random: ref.watch(randomSourceProvider),
+    ));
+
+final answerQuizProvider = Provider((ref) => AnswerQuiz(
+      study: ref.watch(studyRepositoryProvider),
+      clock: ref.watch(clockProvider),
+      ids: ref.watch(idGeneratorProvider),
+    ));
+
+final saveUnknownSignProvider = Provider((ref) => SaveUnknownSign(
+      study: ref.watch(studyRepositoryProvider),
+      images: ref.watch(imageStoreProvider),
+      clock: ref.watch(clockProvider),
+      ids: ref.watch(idGeneratorProvider),
+    ));
+
+final rematchUnknownsProvider = Provider((ref) => RematchUnknowns(
+      study: ref.watch(studyRepositoryProvider),
+      resolver: ref.watch(meaningResolverProvider),
+    ));
+
+final deleteUnknownSignProvider = Provider((ref) => DeleteUnknownSign(
+      study: ref.watch(studyRepositoryProvider),
+      images: ref.watch(imageStoreProvider),
+    ));
+
+/// 카드 행(없으면 null). 덱 추가 버튼 문구("In deck ✓")에 쓴다.
+final studyCardProvider = FutureProvider.autoDispose.family<StudyCard?, String>(
+  (ref, entryId) => ref.watch(studyRepositoryProvider).card(entryId),
+);
+
+final afterPackChangeProvider = Provider((ref) => AfterPackChange(
+      study: ref.watch(studyRepositoryProvider),
+      dictionary: ref.watch(dictionaryProvider),
+      settings: ref.watch(settingsRepositoryProvider),
+      clock: ref.watch(clockProvider),
+      rematch: ref.watch(rematchUnknownsProvider),
+      reconcileTrip: ReconcileTrip(
+        study: ref.watch(studyRepositoryProvider),
+        dictionary: ref.watch(dictionaryProvider),
+        clock: ref.watch(clockProvider),
+      ),
+    ));
+
 final setVisitExperienceProvider = Provider((ref) => SetVisitExperience(
       study: ref.watch(studyRepositoryProvider),
       applyVisit: ref.watch(applyVisitExperienceProvider),
@@ -146,7 +249,10 @@ final setVisitExperienceProvider = Provider((ref) => SetVisitExperience(
 final profileProvider = FutureProvider.autoDispose((ref) => ref.watch(studyRepositoryProvider).profile());
 
 /// 활성 팩의 카테고리(학습 범위 시트·덱 칩).
-final categoriesProvider = FutureProvider((ref) => ref.watch(dictionaryProvider).categories());
+final categoriesProvider = FutureProvider((ref) {
+  ref.watch(packVersionProvider);
+  return ref.watch(dictionaryProvider).categories();
+});
 
 // ---- 설정 ----
 

@@ -1,6 +1,8 @@
 import '../common/json_read.dart';
 
-enum ImageSource { cc, own, user }
+/// cc = Commons 등 CC 사진, own = 운영자가 찍은 사진, user = 앱 사용자 사진(기기 안),
+/// drawn = 실사진을 구하기 전 임시 그린 간판(PRD 9.2 v0.11, 나중에 own·cc로 바꾼다).
+enum ImageSource { cc, own, user, drawn }
 
 /// 0~1로 정규화한 사각형(사진의 키워드 위치, 카메라 줄의 외접 사각형).
 final class NormRect {

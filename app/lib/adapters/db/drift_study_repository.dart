@@ -231,4 +231,160 @@ final class DriftStudyRepository implements StudyRepository {
           onboardedAt: Value(p.onboardedAt),
         ),
       );
+
+  // ---- 덱·사진 ----
+
+  @override
+  Future<List<CardImage>> cardImages(String entryId) async {
+    final rows = await (_db.select(_db.cardImages)
+          ..where((t) => t.entryId.equals(entryId))
+          ..orderBy([(t) => OrderingTerm.asc(t.seq)]))
+        .get();
+    return [for (final r in rows) _cardImage(r)];
+  }
+
+  @override
+  Future<Map<String, List<CardImage>>> allCardImages() async {
+    final rows = await (_db.select(_db.cardImages)..orderBy([(t) => OrderingTerm.asc(t.seq)])).get();
+    final out = <String, List<CardImage>>{};
+    for (final r in rows) {
+      (out[r.entryId] ??= []).add(_cardImage(r));
+    }
+    return out;
+  }
+
+  static CardImage _cardImage(CardImageRow r) => CardImage(entryId: r.entryId, imageId: r.imageId, addedAt: r.addedAt);
+
+  @override
+  Future<void> addCardImage(CardImage i) => _db
+      .into(_db.cardImages)
+      .insert(CardImagesCompanion.insert(entryId: i.entryId, imageId: i.imageId, addedAt: i.addedAt));
+
+  @override
+  Future<void> removeCardImage(String entryId, String imageId) =>
+      (_db.delete(_db.cardImages)..where((t) => t.entryId.equals(entryId) & t.imageId.equals(imageId))).go();
+
+  @override
+  Future<ImageAsset?> userImage(String id) async {
+    final r = await (_db.select(_db.imageAssets)..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (r == null) return null;
+    return ImageAsset(
+      id: r.id,
+      source: ImageSource.values.byName(r.source),
+      license: r.license,
+      author: r.author,
+      sourceUrl: r.sourceUrl,
+      attribution: r.attribution,
+      keywordBox: r.keywordBox == null ? null : NormRect.fromJson(jsonDecode(r.keywordBox!) as Map<String, Object?>),
+      path: r.path,
+    );
+  }
+
+  @override
+  Future<void> putUserImage(ImageAsset a) => _db.into(_db.imageAssets).insertOnConflictUpdate(
+        ImageAssetsCompanion.insert(
+          id: a.id,
+          source: a.source.name,
+          license: Value(a.license),
+          author: Value(a.author),
+          sourceUrl: Value(a.sourceUrl),
+          attribution: Value(a.attribution),
+          keywordBox: Value(a.keywordBox == null ? null : jsonEncode(a.keywordBox!.toJson())),
+          path: a.path,
+        ),
+      );
+
+  @override
+  Future<void> deleteUserImage(String id) => (_db.delete(_db.imageAssets)..where((t) => t.id.equals(id))).go();
+
+  @override
+  Future<List<String>> priority() async {
+    final rows = await (_db.select(_db.priorityQueue)..orderBy([(t) => OrderingTerm.asc(t.seq)])).get();
+    return [for (final r in rows) r.entryId];
+  }
+
+  @override
+  Future<void> addPriority(String entryId, DateTime at) => _db
+      .into(_db.priorityQueue)
+      .insert(PriorityQueueCompanion.insert(entryId: entryId, addedAt: at), mode: InsertMode.insertOrIgnore);
+
+  @override
+  Future<void> removePriority(Iterable<String> entryIds) =>
+      (_db.delete(_db.priorityQueue)..where((t) => t.entryId.isIn(entryIds))).go();
+
+  // ---- 퀴즈·미등록 간판 ----
+
+  @override
+  Future<void> appendQuizLog(QuizLog l) => _db.into(_db.quizLogs).insert(
+      QuizLogsCompanion.insert(id: l.id, entryId: l.entryId, correct: l.correct, answeredAt: l.answeredAt));
+
+  @override
+  Future<List<QuizLog>> quizLogs() async {
+    final rows = await (_db.select(_db.quizLogs)..orderBy([(t) => OrderingTerm.asc(t.seq)])).get();
+    return [
+      for (final r in rows) QuizLog(id: r.id, entryId: r.entryId, correct: r.correct, answeredAt: r.answeredAt),
+    ];
+  }
+
+  @override
+  Future<void> putUnknown(UnknownSign u) async {
+    final row = UnknownSignsCompanion(
+      id: Value(u.id),
+      rawText: Value(u.rawText),
+      normalized: Value(u.normalized),
+      machineTranslation: Value(u.machineTranslation),
+      mtLocale: Value(u.mtLocale),
+      imageId: Value(u.imageId),
+      savedAt: Value(u.savedAt),
+      matchedEntryId: Value(u.matchedEntryId),
+    );
+    // 덮어쓸 때 seq(저장 순서)는 그대로 둔다.
+    final n = await (_db.update(_db.unknownSigns)..where((t) => t.id.equals(u.id))).write(row);
+    if (n == 0) await _db.into(_db.unknownSigns).insert(row);
+  }
+
+  @override
+  Future<List<UnknownSign>> unknowns() async {
+    final rows = await (_db.select(_db.unknownSigns)..orderBy([(t) => OrderingTerm.asc(t.seq)])).get();
+    return [
+      for (final r in rows)
+        UnknownSign(
+          id: r.id,
+          rawText: r.rawText,
+          normalized: r.normalized,
+          machineTranslation: r.machineTranslation,
+          mtLocale: r.mtLocale,
+          imageId: r.imageId,
+          savedAt: r.savedAt,
+          matchedEntryId: r.matchedEntryId,
+        ),
+    ];
+  }
+
+  @override
+  Future<void> deleteUnknown(String id) => (_db.delete(_db.unknownSigns)..where((t) => t.id.equals(id))).go();
+
+  // ---- 통계 ----
+
+  @override
+  Future<List<RoundRecord>> rounds() async {
+    final rows = await (_db.select(_db.sessions)
+          ..where((t) => t.finishedAt.isNotNull())
+          ..orderBy([(t) => OrderingTerm.asc(t.roundNo), (t) => OrderingTerm.asc(t.startedAt)]))
+        .get();
+    return [
+      for (final r in rows)
+        RoundRecord(id: r.id, no: r.roundNo, completed: (jsonDecode(r.queue) as List<Object?>).isEmpty),
+    ];
+  }
+
+  @override
+  Future<void> bumpCounter(String key, {int by = 1}) => _db.customStatement(
+        'INSERT INTO counters ("key", value) VALUES (?, ?) ON CONFLICT("key") DO UPDATE SET value = value + excluded.value',
+        [key, by],
+      );
+
+  @override
+  Future<Map<String, int>> counters() async =>
+      {for (final r in await _db.select(_db.counters).get()) r.key: r.value};
 }

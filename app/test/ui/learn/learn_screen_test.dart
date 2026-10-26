@@ -6,8 +6,7 @@ import '../../../../packages/ganpan_core/test/fakes/fakes.dart';
 import '../../support/test_app.dart';
 
 Future<void> _settle(WidgetTester t) async {
-  await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
-  await t.pump(const Duration(milliseconds: 400));
+  await settleApp(t);
   await t.pump(const Duration(milliseconds: 400));
 }
 
@@ -20,7 +19,7 @@ final class _NoPackAudio implements SpeechSource {
   Future<SpeechClip?> find(SpeechRequest r, {required Duration timeout}) async => null;
 }
 
-/// 한솥 → 파리바게뜨 → 호떡 → 분식(사진 없음) 순서로 나오는 작은 사전.
+/// 한솥 → 파리바게뜨 → 호떡 → 분식 순서로 나오는 작은 사전.
 const _ids = ['hansot', 'parisbaguette', 'hotteok', 'bunsik'];
 
 void main() {
@@ -60,15 +59,10 @@ void main() {
     final player = RecordingPlayer();
     await t.pumpWidget(testApp(overrides: testOverrides(player: player, tts: tts, only: _ids, packAudio: _NoPackAudio())));
     await _settle(t);
-    // 분식(사진이 없어 앞면에 키워드가 보임)이 나올 때까지 넘긴다
-    Finder onTop(String text) => find.descendant(of: find.byKey(const ValueKey('swipe-card')), matching: find.text(text));
-    for (var i = 0; i < 12 && onTop('분식').evaluate().isEmpty; i++) {
-      await t.tap(find.text('Got it'));
-      await _settle(t);
-    }
     await t.tap(find.byKey(const ValueKey('swipe-card')));
     await _settle(t);
-    expect(onTop('분식'), findsOneWidget);
+    expect(find.text('Lunch box shop'), findsOneWidget); // 한솥 뒷면
+    expect(player.played, isEmpty);
     expect(find.textContaining('No Korean voice'), findsOneWidget);
   });
 }

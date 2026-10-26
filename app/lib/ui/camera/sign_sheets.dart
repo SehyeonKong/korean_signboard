@@ -7,6 +7,7 @@ import '../common/ganpan_icons.dart';
 import '../common/pack_image.dart';
 import '../common/tokens.dart';
 import '../common/typography.dart';
+import '../deck/deck_data.dart';
 import '../learn/learn_controller.dart';
 import '../learn/widgets/card_faces.dart';
 import '../providers.dart';
@@ -27,21 +28,32 @@ sealed class SheetPage {
 }
 
 /// 학습 간판 상세. [raw]는 카메라가 읽은 줄(비슷한 간판에서 왔으면 키워드), [match]·[translation]은 비슷한 간판 계산용.
+/// [photo]는 판을 탭한 순간 잘라 둔 사진(비슷한 간판에서 왔으면 없음).
 final class DetailPage extends SheetPage {
-  const DetailPage({required this.entryId, required this.raw, this.match, this.translation});
+  const DetailPage({required this.entryId, required this.raw, this.match, this.translation, this.photo});
 
   final String entryId;
   final String raw;
   final MatchResult? match;
   final String? translation;
+  final Future<CroppedPhoto?>? photo;
 }
 
 /// 사전에 없는 줄의 기계 번역.
 final class MachinePage extends SheetPage {
-  const MachinePage({required this.raw, required this.translation});
+  const MachinePage({required this.raw, required this.translation, this.photo});
 
   final String raw;
   final String translation;
+  final Future<CroppedPhoto?>? photo;
+}
+
+/// 덱의 카드 상세(설계서 7.5): 사진 목록(사용자 사진은 지울 수 있음), 뒷면 정보, ☆, 덱에서 빼기·되돌리기,
+/// 비슷한 간판(FR-SIMILAR-05).
+final class DeckCardPage extends SheetPage {
+  const DeckCardPage({required this.entryId});
+
+  final String entryId;
 }
 
 class SignSheet extends StatefulWidget {
@@ -57,22 +69,16 @@ class SignSheet extends StatefulWidget {
 class _SignSheetState extends State<SignSheet> {
   late final _stack = <SheetPage>[widget.first];
 
-  void _push(SimilarItem item) => setState(() => _stack.add(DetailPage(
-        entryId: item.entry.id,
-        raw: item.entry.keyword,
-        match: MatchResult(
-          entry: item.entry,
-          kind: MatchKind.exact,
-          matchedText: item.entry.keyword,
-          span: (0, item.entry.keyword.length),
-        ),
-      )));
+  void _push(SimilarItem item) => setState(() => _stack.add(_stack.last is DeckCardPage
+      ? DeckCardPage(entryId: item.entry.id)
+      : DetailPage(entryId: item.entry.id, raw: item.entry.keyword, match: _exact(item.entry))));
 
   @override
   Widget build(BuildContext context) {
     final page = _stack.last;
     final back = _stack.length > 1 ? () => setState(_stack.removeLast) : null;
     final similar = switch (page) {
+      DeckCardPage(:final entryId) => _DeckSimilar(key: ValueKey(_stack.length), entryId: entryId, lang: widget.lang, onTap: _push),
       DetailPage(:final match, :final raw, :final translation) =>
         _SimilarList(key: ValueKey(_stack.length), match: match, raw: raw, translation: translation, lang: widget.lang, onTap: _push),
       MachinePage(:final raw, :final translation) =>
@@ -81,8 +87,11 @@ class _SignSheetState extends State<SignSheet> {
     return _SheetFrame(
       onBack: back,
       child: switch (page) {
-        DetailPage(:final entryId, :final raw) => SignDetailSheet(entryId: entryId, raw: raw, similar: similar),
-        MachinePage(:final raw, :final translation) => MachineSheet(raw: raw, translation: translation, similar: similar),
+        DetailPage(:final entryId, :final raw, :final photo) =>
+          SignDetailSheet(entryId: entryId, raw: raw, photo: photo, similar: similar),
+        MachinePage(:final raw, :final translation, :final photo) =>
+          MachineSheet(raw: raw, translation: translation, lang: widget.lang, photo: photo, similar: similar),
+        DeckCardPage(:final entryId) => DeckCardSheet(entryId: entryId, similar: similar),
       },
     );
   }
@@ -141,14 +150,15 @@ class _SheetFrame extends StatelessWidget {
   }
 }
 
-/// 학습 간판 상세: 원문 → 키워드, 뒷면 정보(발음·문장·🔊), ☆. "+ Add to deck"·비슷한 간판은 다음 단계.
+/// 학습 간판 상세: 원문 → 키워드, 뒷면 정보(발음·문장·🔊), ☆, "+ Add to deck"(FR-DECK-03·04), 비슷한 간판.
 class SignDetailSheet extends ConsumerWidget {
-  const SignDetailSheet({super.key, required this.entryId, required this.raw, this.similar});
+  const SignDetailSheet({super.key, required this.entryId, required this.raw, this.photo, this.similar});
 
   final String entryId;
 
   /// 카메라가 읽은 줄 글자.
   final String raw;
+  final Future<CroppedPhoto?>? photo;
   final Widget? similar;
 
   @override
@@ -186,6 +196,8 @@ class SignDetailSheet extends ConsumerWidget {
               onSpeakSentence: () => _speak(ref, context, req(SpeechKind.sentence)),
             ),
           ),
+          const SizedBox(height: 12),
+          AddToDeckButton(entryId: entryId, photo: photo),
           ?similar,
         ]),
     );
@@ -193,12 +205,15 @@ class SignDetailSheet extends ConsumerWidget {
 }
 
 /// 사전에 없는 줄: 원문, 기계 번역과 출처 표기(FR-MT-05·07), 🔊(기기 음성), "Not in our dictionary yet",
-/// "Save for later"(저장은 M3에서, 지금은 안내만).
+/// "Save for later"(FR-DECK-07: 원문·그때 기계 번역·사진을 Unknown에 저장).
 class MachineSheet extends ConsumerWidget {
-  const MachineSheet({super.key, required this.raw, required this.translation, this.similar});
+  const MachineSheet(
+      {super.key, required this.raw, required this.translation, required this.lang, this.photo, this.similar});
 
   final String raw;
   final String translation;
+  final String lang;
+  final Future<CroppedPhoto?>? photo;
   final Widget? similar;
 
   @override
@@ -224,17 +239,17 @@ class MachineSheet extends ConsumerWidget {
           TextSpan(text: l.unknownDesc),
         ])),
         const SizedBox(height: 18),
-        FilledButton(
-          onPressed: () => ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(l.saveLaterSoon))),
-          style: FilledButton.styleFrom(
-            backgroundColor: t.cta,
-            foregroundColor: t.ctaInk,
-            shape: const StadiumBorder(),
-            minimumSize: const Size.fromHeight(50),
-          ),
-          child: Text(l.saveLater, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+        _BusyButton(
+          key: const ValueKey('save-later'),
+          label: l.saveLater,
+          onPressed: () async {
+            final shot = await photo;
+            final (sign: _, :result) = await ref.read(saveUnknownSignProvider)(raw,
+                machineTranslation: translation, mtLocale: lang, jpeg: shot?.jpeg);
+            ref.invalidate(deckDataProvider);
+            if (shot != null) await ref.read(enforceBackupBudgetProvider)();
+            return result == SaveResult.alreadySaved ? l.alreadySaved : l.savedForLater;
+          },
         ),
         ?similar,
       ]);
@@ -329,6 +344,259 @@ class _SimilarListState extends ConsumerState<_SimilarList> {
           ),
         ]);
       },
+    );
+  }
+}
+
+/// 덱 추가 버튼. My Street에 이미 있으면 "In deck ✓ · Add photo"(사진만 붙임, FR-DECK-04).
+class AddToDeckButton extends ConsumerWidget {
+  const AddToDeckButton({super.key, required this.entryId, this.photo, this.fromQuizWrong = false, this.label});
+
+  final String entryId;
+  final Future<CroppedPhoto?>? photo;
+
+  /// 퀴즈에서 틀린 뒤 추가 → 다음 회차 맨 앞(FR-QUIZ-04).
+  final bool fromQuizWrong;
+
+  /// 기본 문구 대신(퀴즈 오답 "Study first").
+  final String? label;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final card = ref.watch(studyCardProvider(entryId)).value;
+    final inStreet = card != null && card.streetAddedAt != null && card.inDeck;
+    return _BusyButton(
+      key: const ValueKey('add-to-deck'),
+      label: inStreet ? l.inDeckAddPhoto : (label ?? l.addToDeck),
+      secondary: inStreet,
+      onPressed: () async {
+        final shot = await photo;
+        final r = await ref
+            .read(addSignToDeckProvider)(entryId, jpeg: shot?.jpeg, keywordBox: shot?.keywordBox, fromQuizWrong: fromQuizWrong);
+        ref
+          ..invalidate(studyCardProvider(entryId))
+          ..invalidate(cardViewProvider(entryId))
+          ..invalidate(deckDataProvider);
+        if (shot != null) await ref.read(enforceBackupBudgetProvider)();
+        if (r != AddResult.alreadyInDeck) await ref.read(studyRepositoryProvider).bumpCounter(StatCounters.cameraAdded);
+        return switch (r) {
+          AddResult.added => l.addedToStreet,
+          AddResult.photoAdded => l.photoAdded,
+          AddResult.alreadyInDeck => l.alreadyInDeck,
+        };
+      },
+    );
+  }
+}
+
+/// 누르면 일을 하는 동안 막고, 끝나면 돌려받은 문구를 토스트로 띄우는 버튼.
+class _BusyButton extends StatefulWidget {
+  const _BusyButton({super.key, required this.label, required this.onPressed, this.secondary = false});
+
+  final String label;
+  final Future<String> Function() onPressed;
+  final bool secondary;
+
+  @override
+  State<_BusyButton> createState() => _BusyButtonState();
+}
+
+class _BusyButtonState extends State<_BusyButton> {
+  var _busy = false;
+
+  Future<void> _run() async {
+    setState(() => _busy = true);
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = AppLocalizations.of(context).saveFailed;
+    String msg;
+    try {
+      msg = await widget.onPressed();
+    } catch (_) {
+      msg = failed;
+    }
+    if (mounted) setState(() => _busy = false);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(msg), duration: const Duration(seconds: 2)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final child = _busy
+        ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2.4))
+        : Text(widget.label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16));
+    final shape = FilledButton.styleFrom(shape: const StadiumBorder(), minimumSize: const Size.fromHeight(50));
+    return widget.secondary
+        ? OutlinedButton(
+            onPressed: _busy ? null : _run,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: t.navy,
+              side: BorderSide(color: t.navy, width: 1.5),
+              shape: const StadiumBorder(),
+              minimumSize: const Size.fromHeight(50),
+            ),
+            child: child,
+          )
+        : FilledButton(
+            onPressed: _busy ? null : _run,
+            style: shape.copyWith(
+              backgroundColor: WidgetStatePropertyAll(t.cta),
+              foregroundColor: WidgetStatePropertyAll(t.ctaInk),
+            ),
+            child: child,
+          );
+  }
+}
+
+MatchResult _exact(SignEntry e) =>
+    MatchResult(entry: e, kind: MatchKind.exact, matchedText: e.keyword, span: (0, e.keyword.length));
+
+/// 덱 카드의 비슷한 간판: 그 항목 자신을 키워드로 찾는다(자기 자신은 빠진다).
+class _DeckSimilar extends ConsumerWidget {
+  const _DeckSimilar({super.key, required this.entryId, required this.lang, required this.onTap});
+
+  final String entryId;
+  final String lang;
+  final void Function(SimilarItem) onTap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final e = ref.watch(cardViewProvider(entryId)).value?.entry;
+    if (e == null) return const SizedBox.shrink();
+    return _SimilarList(
+      key: ValueKey('deck-similar-$entryId'),
+      match: _exact(e),
+      raw: e.keyword,
+      translation: e.translationFor('en').label,
+      lang: lang,
+      onTap: onTap,
+    );
+  }
+}
+
+/// 덱 카드 상세(설계서 7.5).
+class DeckCardSheet extends ConsumerWidget {
+  const DeckCardSheet({super.key, required this.entryId, this.similar});
+
+  final String entryId;
+  final Widget? similar;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final view = ref.watch(cardViewProvider(entryId)).value;
+    final item = ref.watch(deckDataProvider).value?.byId(entryId);
+    if (view == null) return const SizedBox.shrink();
+    final e = view.entry;
+    final inDeck = item?.card.inDeck ?? true;
+    SpeechRequest req(SpeechKind k) =>
+        SpeechRequest(text: k == SpeechKind.keyword ? (e.speechText ?? e.keyword) : e.sentenceKo, kind: k, entryId: e.id);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (item != null && item.photos.length > 1) ...[
+          _PhotoStrip(item: item),
+          const SizedBox(height: 10),
+        ],
+        Expanded(
+          child: VisaBack(
+            view: view,
+            visaNo: null,
+            onStar: () async {
+              await toggleFavorite(ref, entryId);
+              ref.invalidate(deckDataProvider);
+            },
+            onSpeakKeyword: () => _speak(ref, context, req(SpeechKind.keyword)),
+            onSpeakSentence: () => _speak(ref, context, req(SpeechKind.sentence)),
+          ),
+        ),
+        const SizedBox(height: 12),
+        _BusyButton(
+          key: const ValueKey('deck-in-out'),
+          label: inDeck ? l.removeDeck : l.restoreDeck,
+          secondary: inDeck,
+          onPressed: () async {
+            await ref.read(setInDeckProvider)(entryId, inDeck: !inDeck);
+            ref
+              ..invalidate(deckDataProvider)
+              ..invalidate(studyCardProvider(entryId));
+            return inDeck ? l.removedDeck : l.restoredDeck;
+          },
+        ),
+        ?similar,
+      ]),
+    );
+  }
+}
+
+/// 카드에 붙은 사진 전부(사용자 사진 먼저). 사용자 사진은 ✕로 지운다.
+class _PhotoStrip extends ConsumerWidget {
+  const _PhotoStrip({required this.item});
+
+  final DeckItem item;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
+    final l = AppLocalizations.of(context);
+    final store = ref.watch(imageStoreProvider);
+    return SizedBox(
+      height: 92,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: item.photos.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 10),
+        itemBuilder: (context, i) {
+          final p = item.photos[i];
+          final user = p.source == ImageSource.user;
+          return Stack(children: [
+            Container(
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.white, width: 4),
+                boxShadow: const [BoxShadow(color: Color(0x4014213D), blurRadius: 8, offset: Offset(0, 3))],
+              ),
+              child: Image(
+                key: ValueKey('photo-${p.id}'),
+                image: photoImage(p, store),
+                width: 112,
+                height: 84,
+                fit: BoxFit.cover,
+                errorBuilder: (context, _, _) => SizedBox(width: 112, height: 84, child: ColoredBox(color: t.paperAlt)),
+              ),
+            ),
+            if (user)
+              Positioned(
+                left: 6,
+                bottom: 6,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                  decoration: BoxDecoration(color: t.accent, borderRadius: BorderRadius.circular(8)),
+                  child: Text(l.yourPhoto, style: GFonts.label(Colors.white, size: 9)),
+                ),
+              ),
+            if (user)
+              Positioned(
+                right: 2,
+                top: 2,
+                child: IconButton(
+                  key: ValueKey('photo-delete-${p.id}'),
+                  tooltip: l.deletePhoto,
+                  visualDensity: VisualDensity.compact,
+                  style: IconButton.styleFrom(backgroundColor: const Color(0x99000000)),
+                  onPressed: () async {
+                    await ref.read(removeCardPhotoProvider)(item.entry.id, p.id);
+                    ref
+                      ..invalidate(deckDataProvider)
+                      ..invalidate(cardViewProvider(item.entry.id));
+                  },
+                  icon: const Icon(Icons.close, size: 16, color: Colors.white),
+                ),
+              ),
+          ]);
+        },
+      ),
     );
   }
 }

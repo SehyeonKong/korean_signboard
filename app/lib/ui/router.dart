@@ -6,12 +6,18 @@ import 'camera/camera_screen.dart';
 import 'common/ganpan_icons.dart';
 import 'deck/deck_screen.dart';
 import 'learn/learn_screen.dart';
+import 'onboarding/onboarding_screen.dart';
 import 'settings/settings_screen.dart';
 
 /// 하단 4탭 셸(설계서 7.1). 탭마다 내비게이션 스택을 따로 둔다.
 GoRouter buildRouter() => GoRouter(
       initialLocation: '/learn',
       routes: [
+        // 첫 실행 안내(설계서 7.6). ?replay=1 = 설정의 Show intro again(질문 없음)
+        GoRoute(
+          path: '/onboarding',
+          builder: (context, state) => OnboardingScreen(replay: state.uri.queryParameters['replay'] == '1'),
+        ),
         StatefulShellRoute.indexedStack(
           builder: (context, state, shell) => _TabShell(shell: shell),
           branches: [

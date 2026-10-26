@@ -11,6 +11,7 @@ import '../../common/paper.dart';
 import '../../common/sign_photo.dart';
 import '../../common/tokens.dart';
 import '../../common/typography.dart';
+import '../../settings/credits_screen.dart';
 import '../learn_controller.dart';
 
 /// 카드 앞면: 에어메일 엽서(사진, 카테고리 꼬리표, 질문, 우표, 소인). PRD FR-SWIPE-01.
@@ -20,8 +21,12 @@ class PostcardFront extends StatelessWidget {
   final CardView view;
   final VoidCallback? onStar;
 
+  /// 카드는 고정 비율 종이라 글자를 1.4배까지만 키운다(시스템 200%에서도 넘치지 않게, NFR-A11Y-01).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      MediaQuery.withClampedTextScaling(maxScaleFactor: 1.4, child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     final t = context.tokens;
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
@@ -42,7 +47,7 @@ class PostcardFront extends StatelessWidget {
                   decoration: BoxDecoration(color: t.paper, borderRadius: BorderRadius.circular(14)),
                   child: Padding(
                     padding: const EdgeInsets.all(12),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    child: LayoutBuilder(builder: (context, box) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                       Expanded(
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(10),
@@ -50,14 +55,31 @@ class PostcardFront extends StatelessWidget {
                             Positioned.fill(
                               child: view.image == null
                                   ? _NoPhoto(keyword: e.keyword)
-                                  : SignPhoto(image: packImage(view.image!.path), box: view.image!.keywordBox),
+                                  : SignPhoto(image: view.photo ?? packImage(view.image!.path), box: view.image!.keywordBox),
                             ),
                             Positioned(left: 10, top: 12, child: _CategoryTag(view.category.nameFor(locale))),
+                            if (view.image?.source == ImageSource.cc)
+                              Positioned(
+                                right: 4,
+                                bottom: 4,
+                                child: IconButton(
+                                  key: const ValueKey('photo-info'),
+                                  tooltip: AppLocalizations.of(context).photoInfo,
+                                  visualDensity: VisualDensity.compact,
+                                  onPressed: () => showPhotoInfo(context, view.image!),
+                                  icon: const Icon(Icons.info_outline, size: 18, color: Colors.white,
+                                      shadows: [Shadow(color: Color(0xAA000000), blurRadius: 4)]),
+                                ),
+                              ),
                           ]),
                         ),
                       ),
                       const SizedBox(height: 10),
-                      ConstrainedBox(
+                      // 보통은 제 높이 그대로, 큰 글자·작은 화면이라 카드 절반을 넘으면 줄여 넣는다(NFR-A11Y-01)
+                      ConstrainedBox(constraints: BoxConstraints(maxHeight: box.maxHeight * 0.5), child: LayoutBuilder(builder: (context, c) => FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.topLeft,
+                        child: SizedBox(width: c.maxWidth, child: ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 96),
                         child: Padding(
                           padding: const EdgeInsets.only(right: 112),
@@ -81,8 +103,9 @@ class PostcardFront extends StatelessWidget {
                             ]),
                           ]),
                         ),
-                      ),
-                    ]),
+                      )),
+                      ))),
+                    ])),
                   ),
                 ),
               ),
@@ -167,9 +190,10 @@ class _PostageStamp extends StatelessWidget {
               color: accent,
               padding: const EdgeInsets.fromLTRB(0, 4, 0, 3),
               child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('KOREA', style: GFonts.label(Colors.white, size: 8)),
+                // 장식 글자라 시스템 글자 크기를 따르지 않는다(우표 틀이 고정 크기)
+                Text('KOREA', textScaler: TextScaler.noScaling, style: GFonts.label(Colors.white, size: 8)),
                 SvgPicture.string(GIcons.categorySvg(categoryId), width: 30, height: 30),
-                Text('₩500', style: GFonts.label(Colors.white, size: 8)),
+                Text('₩500', textScaler: TextScaler.noScaling, style: GFonts.label(Colors.white, size: 8)),
               ]),
             ),
           ),
@@ -335,8 +359,12 @@ class VisaBack extends StatelessWidget {
     return n <= 2 ? 60 : n == 3 ? 52 : n == 4 ? 42 : 34;
   }
 
+  /// 카드는 고정 비율 종이라 글자를 1.4배까지만 키운다(시스템 200%에서도 넘치지 않게, NFR-A11Y-01).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      MediaQuery.withClampedTextScaling(maxScaleFactor: 1.4, child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     final t = context.tokens;
     final l = AppLocalizations.of(context);
     final e = view.entry;
@@ -414,7 +442,11 @@ class VisaBack extends StatelessWidget {
                 const SizedBox(height: 18),
                 if (!view.hasClip) Text(l.deviceVoice, style: TextStyle(fontSize: 11, color: t.inkSoft)),
                 if (img != null)
-                  Text('${l.photo}: ${[img.author, licenseLabel(img.license)].nonNulls.where((x) => x.isNotEmpty).join(' · ')}',
+                  Text(img.source == ImageSource.user
+                      ? '${l.photo}: ${l.yourPhoto}'
+                      : img.source == ImageSource.drawn
+                      ? l.drawnNote
+                      : '${l.photo}: ${[img.author, licenseLabel(img.license)].nonNulls.where((x) => x.isNotEmpty).join(' · ')}',
                       style: TextStyle(fontSize: 11, color: t.inkSoft)),
               ]),
             ),

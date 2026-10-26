@@ -58,6 +58,20 @@ void main() {
     expect(ids(out).any((id) => id >= 12), isFalse);
   });
 
+  test('같은 자리를 전체·일부로 두 번 읽으면 앞선 줄(사전 줄·큰 줄)만 남긴다(노트8 한솥)', () {
+    final whole = cand(1, '한솥', 0.2, 0.3, 0.5, 0.08, matched: true);
+    final part = cand(2, '한', 0.3, 0.3, 0.15, 0.08);
+    final other = cand(3, '김밥', 0.2, 0.6, 0.4, 0.08);
+    expect(ids(LinePicker.pick([part, whole, other], _m)), [1, 3]);
+  });
+
+  test('overlapRatio: 작은 상자 기준, 안 겹치면 0', () {
+    const a = NormRect(x: 0, y: 0, w: 0.4, h: 0.2), b = NormRect(x: 0.2, y: 0, w: 0.4, h: 0.2);
+    expect(LinePicker.overlapRatio(a, b), closeTo(0.5, 1e-9));
+    expect(LinePicker.overlapRatio(a, const NormRect(x: 0.5, y: 0.5, w: 0.1, h: 0.1)), 0);
+    expect(LinePicker.overlapRatio(a, const NormRect(x: 0.1, y: 0.05, w: 0.1, h: 0.1)), closeTo(1, 1e-9));
+  });
+
   test('일시정지 프레임은 개수 제한 없음(maxLines: null)', () {
     final lines = [for (var i = 0; i < 14; i++) cand(i, '가게$i', 0.1, 0.02 + i * 0.07, 0.3, 0.05)];
     expect(LinePicker.pick(lines, _m, maxLines: null), hasLength(14));

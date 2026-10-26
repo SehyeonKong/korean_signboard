@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 /// 디자인 E 글꼴(설계서 7.7).
 abstract final class GFonts {
-  static const body = 'IBMPlexSansKR';
+  static const body = 'GanpanSansKR'; // IBM Plex Sans KR 부분집합(tool/subset_fonts.py)
   static const mono = 'IBMPlexMono';
   static const hand = 'NanumPen';
 

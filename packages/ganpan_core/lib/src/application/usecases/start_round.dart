@@ -31,6 +31,7 @@ final class StartRound {
     final now = clock.now();
     final stops = await dictionary.stops();
     final trip = await study.trip() ?? TripProgress.begin(stops, now);
+    final priority = await study.priority();
     final queue = RoundPlanner.plan(
       entries: await dictionary.all(),
       catalog: await dictionary.categories(),
@@ -43,6 +44,7 @@ final class StartRound {
       now: now,
       visit: (await study.profile()).effectiveVisit,
       freeTravel: trip.isComplete,
+      priority: priority,
     );
 
     return study.transaction(() async {
@@ -56,6 +58,8 @@ final class StartRound {
       final round = Round.start(id: ids.newId(), no: no, stopId: trip.currentStopId, entryIds: queue);
       await study.saveTrip(trip.copyWith(roundNo: no));
       await study.saveRound(round);
+      // 우선 카드는 한 번 회차에 들어가면 끝(FR-SRS-04).
+      await study.removePriority(queue.where(priority.contains));
       return round;
     });
   }

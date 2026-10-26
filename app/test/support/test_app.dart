@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:ganpan/adapters/content/pack_dictionary_repository.dart';
 import 'package:ganpan/adapters/content/pack_reader.dart';
@@ -51,6 +52,10 @@ List<Override> testOverrides({
   FakeCameraFeeds? cameraFeeds,
   FakeRecognizers? recognizers,
   TableTranslator? translator,
+  InMemoryImageStore? images,
+
+  /// 첫 실행 안내를 켤지(기본 꺼짐 → 바로 학습 화면).
+  bool onboarding = false,
 
   /// 팩 음성 대신 쓸 것(예: 음성이 없는 팩). 없으면 내장 팩 음성.
   SpeechSource? packAudio,
@@ -78,6 +83,8 @@ List<Override> testOverrides({
     cameraFeedFactoryProvider.overrideWithValue((cameraFeeds ?? FakeCameraFeeds()).call),
     signTextRecognizerFactoryProvider.overrideWithValue((recognizers ?? FakeRecognizers()).call),
     textTranslatorProvider.overrideWithValue(translator ?? TableTranslator()),
+    imageStoreProvider.overrideWithValue(images ?? InMemoryImageStore()),
+    onboardingEnabledProvider.overrideWithValue(onboarding),
     if (themeMode != null) themeModeProvider.overrideWithValue(themeMode),
   ];
 }
@@ -108,3 +115,12 @@ final class RecordingTts implements DeviceTts {
 
 Widget testApp({List<Override>? overrides}) =>
     ProviderScope(overrides: overrides ?? testOverrides(), child: const GanpanApp());
+
+/// 실제 비동기(에셋 읽기·사진 디코드)와 프레임을 번갈아 진행한다. 한 번에 끝나지 않는 일이 여러 단계로 이어지므로
+/// (팩 → 회차 → 카드 사진) 몇 차례 반복한다.
+Future<void> settleApp(WidgetTester t, {int rounds = 3}) async {
+  for (var i = 0; i < rounds; i++) {
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await t.pump(const Duration(milliseconds: 300));
+  }
+}

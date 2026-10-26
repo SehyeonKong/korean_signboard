@@ -200,5 +200,131 @@
   "camIdleTap": "Tap to resume",
   "camFlash": "Flash",
   "camPause": "Pause",
-  "camResume": "Resume"
+  "camResume": "Resume",
+  "addToDeck": "+ Add to deck",
+  "inDeckAddPhoto": "In deck ✓ · Add photo",
+  "addedToStreet": "Added to My Street",
+  "photoAdded": "Photo added",
+  "alreadyInDeck": "Already in your deck",
+  "savedForLater": "Saved. Find it in Deck → Unknown.",
+  "alreadySaved": "Already saved",
+  "saveFailed": "Couldn't save. Try again.",
+  "deckDecks": "Decks",
+  "deckFavs": "★ Favorites",
+  "deckStreet": "My Street",
+  "deckUnknown": "Unknown",
+  "deckAll": "All",
+  "noFav": "No favorites yet. Tap the star on a card.",
+  "noStreet": "Nothing here yet. Add signs from the camera.",
+  "noUnknown": "Signs we couldn't explain will show up here.",
+  "removeDeck": "Remove from deck",
+  "restoreDeck": "Put back in deck",
+  "removedDeck": "Removed from deck",
+  "restoredDeck": "Back in deck",
+  "dueNew": "New",
+  "dueNow": "Due",
+  "dueInDays": "in {n}d",
+  "@dueInDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "studyThisDeck": "Study this deck",
+  "nowInDictionary": "Now in our dictionary",
+  "deleteItem": "Delete",
+  "deletePhoto": "Delete photo",
+  "deleted": "Deleted",
+  "yourPhoto": "Your photo",
+  "outOfDeck": "Not in deck",
+  "camQuiz": "Quiz",
+  "quizHint": "Tap a ? to guess what the sign means",
+  "quizQ": "What does this sign mean?",
+  "quizCorrect": "Correct!",
+  "quizWrong": "Not quite.",
+  "studyFirst": "+ Add and study it first",
+  "quizUnavailable": "Not enough signs for a quiz yet",
+  "aboutPanel": "About",
+  "credits": "Photo credits",
+  "creditsD": "Who took the sign photos and under which license",
+  "ossLicenses": "Open-source licenses",
+  "ossLicensesD": "Fonts and libraries used in this app",
+  "show": "Show",
+  "creditsIntro": "Sign photos are shared under Creative Commons or public domain licenses. Thank you to every photographer.",
+  "photoInfo": "About this photo",
+  "usedFor": "Used for: {words}",
+  "@usedFor": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "ob1Title": "Learn Korean from street signs",
+  "ob1Body": "For travelers who can read Hangul. Every card is a real sign you'll see in Korea.",
+  "obLang": "App language",
+  "ob2Title": "Tap to flip, swipe to sort",
+  "ob2Body": "Swipe right if you knew it. Swipe left and it comes back in a few cards.",
+  "ob2Flip": "Tap to flip",
+  "ob2Got": "Got it →",
+  "ob2Again": "← Again",
+  "ob3Title": "10 cards = one flight",
+  "ob3Body": "Finish a round to fly to the next stop on your Korea trip.",
+  "ob4Title": "Point your camera at a sign",
+  "ob4Body": "Translations appear right on top of the sign. We'll ask for camera access the first time you open the camera.",
+  "ob4Plate": "Pharmacy",
+  "obQ": "How many times have you been to Korea?",
+  "obQBody": "We'll use this to pick which signs come first. You can change it in Settings.",
+  "obStart": "Start",
+  "obSkip": "Skip",
+  "obNext": "Next",
+  "obDone": "Done",
+  "obPage": "Page {n} of {total}",
+  "@obPage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "introAgain": "Show intro again",
+  "introAgainD": "The 4 cards you saw on first launch",
+  "language": "Language",
+  "languageD": "App text and translation language",
+  "lang_system": "Match device",
+  "dataSaver": "Data saver",
+  "dataSaverD": "On mobile data, new photos and audio download only on Wi-Fi",
+  "backup": "Backup",
+  "backupD": "{n} photos backed up · {m} kept on this phone only. Your progress is backed up with Android backup.",
+  "@backupD": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "privacy": "Privacy policy",
+  "privacyD": "What the app keeps on your phone and what it sends",
+  "dataPanel": "Data",
+  "stable": "Stable time",
+  "stableD": "How long text must stay still before it is translated",
+  "model": "Translation model",
+  "modelReady": "Downloaded (≈30 MB)",
+  "modelMissing": "Not downloaded. Signs in our dictionary still work.",
+  "modelBusy": "Downloading…",
+  "modelDownload": "Download",
+  "modelDelete": "Delete",
+  "modelDeleted": "Translation model deleted",
+  "stats": "Statistics",
+  "statsD": "Copy your study numbers (stays on this phone until you paste it)",
+  "statsCopy": "Copy",
+  "statsCopied": "Copied as JSON",
+  "drawnNote": "Drawn sign · real photo coming soon"
 }

@@ -301,6 +301,97 @@ void main() {
       expect((await t.runAsync(() => study.card('yakguk')))?.favorite, isTrue);
     });
 
+    testWidgets('판 글자는 시스템 글자 배율을 따르지 않는다(TextFit이 판에 맞춘 크기, 노트8 1.1배에서 잘림)', (t) async {
+      t.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      await openAndShow(t, '약국');
+      final text = t.widget<Text>(find.text('Pharmacy'));
+      expect(text.textScaler, TextScaler.noScaling);
+    });
+
+    testWidgets('AC-19·20: Add to deck → My Street 카드와 크롭 사진, 다시 누르면 사진만 +1', (t) async {
+      final study = InMemoryStudyRepository();
+      await openAndShow(t, '약국', study: study);
+      await t.tap(find.text('Pharmacy'));
+      await settleSheet(t);
+      await t.ensureVisible(find.byKey(const ValueKey('add-to-deck')));
+      expect(find.text('+ Add to deck'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('add-to-deck')));
+      await settleSheet(t);
+      final card = (await t.runAsync(() => study.card('yakguk')))!;
+      expect(card.streetAddedAt, isNotNull);
+      final imgs = (await t.runAsync(() => study.cardImages('yakguk')))!;
+      expect(imgs, hasLength(1));
+      final asset = (await t.runAsync(() => study.userImage(imgs.single.imageId)))!;
+      expect(asset.keywordBox, isNotNull);
+      expect(find.text('Added to My Street'), findsOneWidget);
+      expect(find.text('In deck ✓ · Add photo'), findsOneWidget);
+
+      await t.tap(find.byKey(const ValueKey('add-to-deck')));
+      await settleSheet(t);
+      expect((await t.runAsync(() => study.cardImages('yakguk')))!, hasLength(2));
+      expect((await t.runAsync(() => study.cards()))!, hasLength(1));
+      expect(find.text('Photo added'), findsOneWidget);
+    });
+
+    testWidgets('Save for later → Unknown에 원문·기계 번역·사진 저장, 두 번째는 Already saved', (t) async {
+      final study = InMemoryStudyRepository();
+      await openAndShow(t, '루나헤어',
+          study: study, mt: TableTranslator(table: {('루나헤어', 'en'): 'Luna Hair'}, models: {'en'}));
+      await t.tap(find.text('Luna Hair'));
+      await settleSheet(t);
+      await t.tap(find.byKey(const ValueKey('save-later')));
+      await settleSheet(t);
+      final u = (await t.runAsync(() => study.unknowns()))!.single;
+      expect((u.rawText, u.machineTranslation, u.mtLocale), ('루나헤어', 'Luna Hair', 'en'));
+      expect(u.imageId, isNotNull);
+      expect(find.text('Saved. Find it in Deck → Unknown.'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('save-later')));
+      await settleSheet(t);
+      expect(find.text('Already saved'), findsOneWidget);
+      expect((await t.runAsync(() => study.unknowns()))!, hasLength(1));
+    });
+
+    testWidgets('AC-21·22: Quiz를 켜면 번역 판 대신 "?", 보기 4개·정답 1개, 틀린 뒤 추가하면 우선 큐, SRS 기록 없음',
+        (t) async {
+      final study = InMemoryStudyRepository();
+      await openAndShow(t, '약국', study: study);
+      expect(find.text('Pharmacy'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('cam-quiz')));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(find.text('Pharmacy'), findsNothing);
+      expect(find.text('Tap a ? to guess what the sign means'), findsOneWidget);
+      final badge = find.byWidgetPredicate((w) => w.key is ValueKey && '${(w.key! as ValueKey).value}'.startsWith('quiz-'));
+      expect(badge, findsOneWidget);
+
+      await t.tap(badge);
+      await settleSheet(t);
+      expect(find.text('What does this sign mean?'.toUpperCase()), findsOneWidget);
+      for (var i = 0; i < 4; i++) {
+        expect(find.byKey(ValueKey('quiz-opt-$i')), findsOneWidget);
+      }
+      // 준비한 난수가 0뿐이라 정답은 0번 자리
+      expect(find.descendant(of: find.byKey(const ValueKey('quiz-opt-0')), matching: find.text('Pharmacy')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('quiz-opt-1')));
+      await settleSheet(t);
+      expect(find.text('NOT QUITE.'), findsNothing);
+      expect(find.text('Not quite.'), findsOneWidget);
+      expect(find.byKey(const ValueKey('quiz-reveal')), findsOneWidget);
+      expect((await t.runAsync(() => study.quizLogs()))!.single.correct, isFalse);
+
+      final list = find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).first;
+      await t.scrollUntilVisible(find.byKey(const ValueKey('add-to-deck')), 200, scrollable: list);
+      await t.drag(list, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.text('+ Add and study it first'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('add-to-deck')));
+      await settleSheet(t);
+      expect((await t.runAsync(() => study.card('yakguk')))?.streetAddedAt, isNotNull);
+      expect(await t.runAsync(() => study.priority()), ['yakguk']);
+      expect(await t.runAsync(() => study.logs('yakguk')), isEmpty);
+      expect(await t.runAsync(() => study.state('yakguk')), isNull);
+    });
+
     testWidgets('기계 번역 판을 탭하면 간단 시트: 원문·번역·Machine translation 표기(AC-43)', (t) async {
       await openAndShow(t, '루나헤어', mt: TableTranslator(table: {('루나헤어', 'en'): 'Luna Hair'}, models: {'en'}));
       await t.tap(find.text('Luna Hair'));
