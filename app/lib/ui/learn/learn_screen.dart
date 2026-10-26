@@ -301,7 +301,7 @@ class _Controls extends StatelessWidget {
               minimumSize: const Size.fromHeight(54),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Text(l.gotBtn, style: label),
+              Flexible(child: Text(l.gotBtn, style: label, overflow: TextOverflow.fade, softWrap: false)),
               const SizedBox(width: 8),
               RotatedBox(quarterTurns: 1, child: GIcon(GIcons.plane, size: 16, color: t.ctaInk)),
             ]),

@@ -35,7 +35,7 @@ class GChip extends StatelessWidget {
                 Container(width: 9, height: 9, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)),
                 const SizedBox(width: 6),
               ],
-              Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fg)),
+              Flexible(child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fg))),
             ]),
           ),
         ),

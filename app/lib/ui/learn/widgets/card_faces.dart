@@ -21,8 +21,12 @@ class PostcardFront extends StatelessWidget {
   final CardView view;
   final VoidCallback? onStar;
 
+  /// 카드는 고정 비율 종이라 글자를 1.4배까지만 키운다(시스템 200%에서도 넘치지 않게, NFR-A11Y-01).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      MediaQuery.withClampedTextScaling(maxScaleFactor: 1.4, child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     final t = context.tokens;
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
@@ -43,7 +47,7 @@ class PostcardFront extends StatelessWidget {
                   decoration: BoxDecoration(color: t.paper, borderRadius: BorderRadius.circular(14)),
                   child: Padding(
                     padding: const EdgeInsets.all(12),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    child: LayoutBuilder(builder: (context, box) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                       Expanded(
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(10),
@@ -71,7 +75,11 @@ class PostcardFront extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 10),
-                      ConstrainedBox(
+                      // 보통은 제 높이 그대로, 큰 글자·작은 화면이라 카드 절반을 넘으면 줄여 넣는다(NFR-A11Y-01)
+                      ConstrainedBox(constraints: BoxConstraints(maxHeight: box.maxHeight * 0.5), child: LayoutBuilder(builder: (context, c) => FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.topLeft,
+                        child: SizedBox(width: c.maxWidth, child: ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 96),
                         child: Padding(
                           padding: const EdgeInsets.only(right: 112),
@@ -95,8 +103,9 @@ class PostcardFront extends StatelessWidget {
                             ]),
                           ]),
                         ),
-                      ),
-                    ]),
+                      )),
+                      ))),
+                    ])),
                   ),
                 ),
               ),
@@ -181,9 +190,10 @@ class _PostageStamp extends StatelessWidget {
               color: accent,
               padding: const EdgeInsets.fromLTRB(0, 4, 0, 3),
               child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('KOREA', style: GFonts.label(Colors.white, size: 8)),
+                // 장식 글자라 시스템 글자 크기를 따르지 않는다(우표 틀이 고정 크기)
+                Text('KOREA', textScaler: TextScaler.noScaling, style: GFonts.label(Colors.white, size: 8)),
                 SvgPicture.string(GIcons.categorySvg(categoryId), width: 30, height: 30),
-                Text('₩500', style: GFonts.label(Colors.white, size: 8)),
+                Text('₩500', textScaler: TextScaler.noScaling, style: GFonts.label(Colors.white, size: 8)),
               ]),
             ),
           ),
@@ -349,8 +359,12 @@ class VisaBack extends StatelessWidget {
     return n <= 2 ? 60 : n == 3 ? 52 : n == 4 ? 42 : 34;
   }
 
+  /// 카드는 고정 비율 종이라 글자를 1.4배까지만 키운다(시스템 200%에서도 넘치지 않게, NFR-A11Y-01).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      MediaQuery.withClampedTextScaling(maxScaleFactor: 1.4, child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     final t = context.tokens;
     final l = AppLocalizations.of(context);
     final e = view.entry;
