@@ -1,10 +1,12 @@
+import '../../domain/deck/deck_records.dart';
+import '../../domain/dictionary/image_asset.dart';
 import '../../domain/study/review.dart';
 import '../../domain/study/round.dart';
 import '../../domain/study/study_card.dart';
 import '../../domain/study/visit_experience.dart';
 import '../../domain/trip/trip_progress.dart';
 
-/// 학습 데이터 저장소(설계서 4장). 퀴즈·모르는 간판 메서드는 M3에 추가한다.
+/// 학습 데이터 저장소(설계서 4장).
 abstract interface class StudyRepository {
   /// body 안의 쓰기를 원자적으로 반영한다. 예외가 나면 모두 되돌린다.
   Future<T> transaction<T>(Future<T> Function() body);
@@ -35,4 +37,36 @@ abstract interface class StudyRepository {
 
   Future<Profile> profile();
   Future<void> saveProfile(Profile p);
+
+  // ---- 덱·사진(M3) ----
+
+  /// 그 카드의 사진(추가 순).
+  Future<List<CardImage>> cardImages(String entryId);
+
+  /// 사진이 있는 모든 카드 → 사진 목록(추가 순).
+  Future<Map<String, List<CardImage>>> allCardImages();
+  Future<void> addCardImage(CardImage image);
+  Future<void> removeCardImage(String entryId, String imageId);
+
+  /// 사용자 사진 메타데이터(PRD 7.3 image_assets, source = user).
+  Future<ImageAsset?> userImage(String id);
+  Future<void> putUserImage(ImageAsset asset);
+  Future<void> deleteUserImage(String id);
+
+  /// 다음 회차 맨 앞에 둘 카드(퀴즈에서 틀린 뒤 추가, FR-SRS-04). 추가 순, 중복 없음.
+  Future<List<String>> priority();
+  Future<void> addPriority(String entryId, DateTime at);
+  Future<void> removePriority(Iterable<String> entryIds);
+
+  // ---- 퀴즈·미등록 간판(M3) ----
+
+  Future<void> appendQuizLog(QuizLog log);
+  Future<List<QuizLog>> quizLogs();
+
+  /// 같은 id면 덮어쓴다.
+  Future<void> putUnknown(UnknownSign sign);
+
+  /// 저장 순서.
+  Future<List<UnknownSign>> unknowns();
+  Future<void> deleteUnknown(String id);
 }

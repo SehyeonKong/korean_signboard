@@ -91,6 +91,62 @@ void studyRepositoryContract(String name, Future<StudyRepository> Function() cre
       expect(await repo.profile(), p);
     });
 
+    test('카드 사진: 추가 순, 카드별 묶음, 빼기', () async {
+      final a1 = CardImage(entryId: 'a', imageId: 'u1', addedAt: t0);
+      final a2 = CardImage(entryId: 'a', imageId: 'u2', addedAt: t0.add(const Duration(minutes: 1)));
+      final b1 = CardImage(entryId: 'b', imageId: 'u3', addedAt: t0);
+      await repo.addCardImage(a1);
+      await repo.addCardImage(b1);
+      await repo.addCardImage(a2);
+      expect(await repo.cardImages('a'), [a1, a2]);
+      expect(await repo.cardImages('z'), isEmpty);
+      expect(await repo.allCardImages(), {'a': [a1, a2], 'b': [b1]});
+      await repo.removeCardImage('a', 'u1');
+      expect(await repo.cardImages('a'), [a2]);
+    });
+
+    test('사용자 사진 메타데이터: 저장·읽기·삭제(키워드 상자 포함)', () async {
+      const img = ImageAsset(
+          id: 'u1', source: ImageSource.user, path: 'user/u1.jpg', keywordBox: NormRect(x: .1, y: .2, w: .3, h: .4));
+      expect(await repo.userImage('u1'), isNull);
+      await repo.putUserImage(img);
+      final back = (await repo.userImage('u1'))!;
+      expect((back.id, back.source, back.path, back.keywordBox), (img.id, img.source, img.path, img.keywordBox));
+      await repo.deleteUserImage('u1');
+      expect(await repo.userImage('u1'), isNull);
+    });
+
+    test('우선 큐: 추가 순, 중복 무시, 빼기', () async {
+      await repo.addPriority('a', t0);
+      await repo.addPriority('b', t0.add(const Duration(minutes: 1)));
+      await repo.addPriority('a', t0.add(const Duration(minutes: 2)));
+      expect(await repo.priority(), ['a', 'b']);
+      await repo.removePriority(['a', 'z']);
+      expect(await repo.priority(), ['b']);
+    });
+
+    test('퀴즈 기록: 추가 순', () async {
+      final q1 = QuizLog(id: 'q1', entryId: 'a', correct: true, answeredAt: t0);
+      final q2 = QuizLog(id: 'q2', entryId: 'b', correct: false, answeredAt: t0.add(const Duration(seconds: 5)));
+      await repo.appendQuizLog(q1);
+      await repo.appendQuizLog(q2);
+      expect(await repo.quizLogs(), [q1, q2]);
+    });
+
+    test('미등록 간판: 저장 순, 덮어쓰기, 삭제', () async {
+      final u1 = UnknownSign(
+          id: 'n1', rawText: '행복상회', normalized: '행복상회', machineTranslation: 'Happy shop', mtLocale: 'en', savedAt: t0);
+      final u2 = UnknownSign(id: 'n2', rawText: 'ABC', normalized: 'ABC', savedAt: t0.add(const Duration(minutes: 1)));
+      await repo.putUnknown(u1);
+      await repo.putUnknown(u2);
+      expect(await repo.unknowns(), [u1, u2]);
+      final m = u1.copyWith(matchedEntryId: () => 'sanghoe', imageId: () => 'u9');
+      await repo.putUnknown(m);
+      expect(await repo.unknowns(), [m, u2]);
+      await repo.deleteUnknown('n2');
+      expect(await repo.unknowns(), [m]);
+    });
+
     test('transaction: 예외가 나면 그 안의 쓰기를 모두 되돌린다', () async {
       await repo.putState(st('a'));
       await expectLater(

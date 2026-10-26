@@ -3146,6 +3146,2003 @@ class SettingsTableCompanion extends UpdateCompanion<SettingRow> {
   }
 }
 
+class $CardImagesTable extends CardImages
+    with TableInfo<$CardImagesTable, CardImageRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CardImagesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _seqMeta = const VerificationMeta('seq');
+  @override
+  late final GeneratedColumn<int> seq = GeneratedColumn<int>(
+    'seq',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _entryIdMeta = const VerificationMeta(
+    'entryId',
+  );
+  @override
+  late final GeneratedColumn<String> entryId = GeneratedColumn<String>(
+    'entry_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _imageIdMeta = const VerificationMeta(
+    'imageId',
+  );
+  @override
+  late final GeneratedColumn<String> imageId = GeneratedColumn<String>(
+    'image_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> addedAt =
+      GeneratedColumn<int>(
+        'added_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($CardImagesTable.$converteraddedAt);
+  @override
+  List<GeneratedColumn> get $columns => [seq, entryId, imageId, addedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'card_images';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CardImageRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('seq')) {
+      context.handle(
+        _seqMeta,
+        seq.isAcceptableOrUnknown(data['seq']!, _seqMeta),
+      );
+    }
+    if (data.containsKey('entry_id')) {
+      context.handle(
+        _entryIdMeta,
+        entryId.isAcceptableOrUnknown(data['entry_id']!, _entryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryIdMeta);
+    }
+    if (data.containsKey('image_id')) {
+      context.handle(
+        _imageIdMeta,
+        imageId.isAcceptableOrUnknown(data['image_id']!, _imageIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_imageIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {seq};
+  @override
+  CardImageRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CardImageRow(
+      seq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seq'],
+      )!,
+      entryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_id'],
+      )!,
+      imageId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}image_id'],
+      )!,
+      addedAt: $CardImagesTable.$converteraddedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}added_at'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $CardImagesTable createAlias(String alias) {
+    return $CardImagesTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $converteraddedAt = const UtcMicros();
+}
+
+class CardImageRow extends DataClass implements Insertable<CardImageRow> {
+  final int seq;
+  final String entryId;
+  final String imageId;
+  final DateTime addedAt;
+  const CardImageRow({
+    required this.seq,
+    required this.entryId,
+    required this.imageId,
+    required this.addedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['seq'] = Variable<int>(seq);
+    map['entry_id'] = Variable<String>(entryId);
+    map['image_id'] = Variable<String>(imageId);
+    {
+      map['added_at'] = Variable<int>(
+        $CardImagesTable.$converteraddedAt.toSql(addedAt),
+      );
+    }
+    return map;
+  }
+
+  CardImagesCompanion toCompanion(bool nullToAbsent) {
+    return CardImagesCompanion(
+      seq: Value(seq),
+      entryId: Value(entryId),
+      imageId: Value(imageId),
+      addedAt: Value(addedAt),
+    );
+  }
+
+  factory CardImageRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CardImageRow(
+      seq: serializer.fromJson<int>(json['seq']),
+      entryId: serializer.fromJson<String>(json['entryId']),
+      imageId: serializer.fromJson<String>(json['imageId']),
+      addedAt: serializer.fromJson<DateTime>(json['addedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'seq': serializer.toJson<int>(seq),
+      'entryId': serializer.toJson<String>(entryId),
+      'imageId': serializer.toJson<String>(imageId),
+      'addedAt': serializer.toJson<DateTime>(addedAt),
+    };
+  }
+
+  CardImageRow copyWith({
+    int? seq,
+    String? entryId,
+    String? imageId,
+    DateTime? addedAt,
+  }) => CardImageRow(
+    seq: seq ?? this.seq,
+    entryId: entryId ?? this.entryId,
+    imageId: imageId ?? this.imageId,
+    addedAt: addedAt ?? this.addedAt,
+  );
+  CardImageRow copyWithCompanion(CardImagesCompanion data) {
+    return CardImageRow(
+      seq: data.seq.present ? data.seq.value : this.seq,
+      entryId: data.entryId.present ? data.entryId.value : this.entryId,
+      imageId: data.imageId.present ? data.imageId.value : this.imageId,
+      addedAt: data.addedAt.present ? data.addedAt.value : this.addedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CardImageRow(')
+          ..write('seq: $seq, ')
+          ..write('entryId: $entryId, ')
+          ..write('imageId: $imageId, ')
+          ..write('addedAt: $addedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(seq, entryId, imageId, addedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CardImageRow &&
+          other.seq == this.seq &&
+          other.entryId == this.entryId &&
+          other.imageId == this.imageId &&
+          other.addedAt == this.addedAt);
+}
+
+class CardImagesCompanion extends UpdateCompanion<CardImageRow> {
+  final Value<int> seq;
+  final Value<String> entryId;
+  final Value<String> imageId;
+  final Value<DateTime> addedAt;
+  const CardImagesCompanion({
+    this.seq = const Value.absent(),
+    this.entryId = const Value.absent(),
+    this.imageId = const Value.absent(),
+    this.addedAt = const Value.absent(),
+  });
+  CardImagesCompanion.insert({
+    this.seq = const Value.absent(),
+    required String entryId,
+    required String imageId,
+    required DateTime addedAt,
+  }) : entryId = Value(entryId),
+       imageId = Value(imageId),
+       addedAt = Value(addedAt);
+  static Insertable<CardImageRow> custom({
+    Expression<int>? seq,
+    Expression<String>? entryId,
+    Expression<String>? imageId,
+    Expression<int>? addedAt,
+  }) {
+    return RawValuesInsertable({
+      if (seq != null) 'seq': seq,
+      if (entryId != null) 'entry_id': entryId,
+      if (imageId != null) 'image_id': imageId,
+      if (addedAt != null) 'added_at': addedAt,
+    });
+  }
+
+  CardImagesCompanion copyWith({
+    Value<int>? seq,
+    Value<String>? entryId,
+    Value<String>? imageId,
+    Value<DateTime>? addedAt,
+  }) {
+    return CardImagesCompanion(
+      seq: seq ?? this.seq,
+      entryId: entryId ?? this.entryId,
+      imageId: imageId ?? this.imageId,
+      addedAt: addedAt ?? this.addedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (seq.present) {
+      map['seq'] = Variable<int>(seq.value);
+    }
+    if (entryId.present) {
+      map['entry_id'] = Variable<String>(entryId.value);
+    }
+    if (imageId.present) {
+      map['image_id'] = Variable<String>(imageId.value);
+    }
+    if (addedAt.present) {
+      map['added_at'] = Variable<int>(
+        $CardImagesTable.$converteraddedAt.toSql(addedAt.value),
+      );
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CardImagesCompanion(')
+          ..write('seq: $seq, ')
+          ..write('entryId: $entryId, ')
+          ..write('imageId: $imageId, ')
+          ..write('addedAt: $addedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ImageAssetsTable extends ImageAssets
+    with TableInfo<$ImageAssetsTable, ImageAssetRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ImageAssetsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _licenseMeta = const VerificationMeta(
+    'license',
+  );
+  @override
+  late final GeneratedColumn<String> license = GeneratedColumn<String>(
+    'license',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _authorMeta = const VerificationMeta('author');
+  @override
+  late final GeneratedColumn<String> author = GeneratedColumn<String>(
+    'author',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceUrlMeta = const VerificationMeta(
+    'sourceUrl',
+  );
+  @override
+  late final GeneratedColumn<String> sourceUrl = GeneratedColumn<String>(
+    'source_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _attributionMeta = const VerificationMeta(
+    'attribution',
+  );
+  @override
+  late final GeneratedColumn<String> attribution = GeneratedColumn<String>(
+    'attribution',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _keywordBoxMeta = const VerificationMeta(
+    'keywordBox',
+  );
+  @override
+  late final GeneratedColumn<String> keywordBox = GeneratedColumn<String>(
+    'keyword_box',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pathMeta = const VerificationMeta('path');
+  @override
+  late final GeneratedColumn<String> path = GeneratedColumn<String>(
+    'path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    source,
+    license,
+    author,
+    sourceUrl,
+    attribution,
+    keywordBox,
+    path,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'image_assets';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ImageAssetRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceMeta);
+    }
+    if (data.containsKey('license')) {
+      context.handle(
+        _licenseMeta,
+        license.isAcceptableOrUnknown(data['license']!, _licenseMeta),
+      );
+    }
+    if (data.containsKey('author')) {
+      context.handle(
+        _authorMeta,
+        author.isAcceptableOrUnknown(data['author']!, _authorMeta),
+      );
+    }
+    if (data.containsKey('source_url')) {
+      context.handle(
+        _sourceUrlMeta,
+        sourceUrl.isAcceptableOrUnknown(data['source_url']!, _sourceUrlMeta),
+      );
+    }
+    if (data.containsKey('attribution')) {
+      context.handle(
+        _attributionMeta,
+        attribution.isAcceptableOrUnknown(
+          data['attribution']!,
+          _attributionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('keyword_box')) {
+      context.handle(
+        _keywordBoxMeta,
+        keywordBox.isAcceptableOrUnknown(data['keyword_box']!, _keywordBoxMeta),
+      );
+    }
+    if (data.containsKey('path')) {
+      context.handle(
+        _pathMeta,
+        path.isAcceptableOrUnknown(data['path']!, _pathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pathMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ImageAssetRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ImageAssetRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      license: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}license'],
+      ),
+      author: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}author'],
+      ),
+      sourceUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_url'],
+      ),
+      attribution: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}attribution'],
+      ),
+      keywordBox: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}keyword_box'],
+      ),
+      path: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}path'],
+      )!,
+    );
+  }
+
+  @override
+  $ImageAssetsTable createAlias(String alias) {
+    return $ImageAssetsTable(attachedDatabase, alias);
+  }
+}
+
+class ImageAssetRow extends DataClass implements Insertable<ImageAssetRow> {
+  final String id;
+  final String source;
+  final String? license;
+  final String? author;
+  final String? sourceUrl;
+  final String? attribution;
+  final String? keywordBox;
+  final String path;
+  const ImageAssetRow({
+    required this.id,
+    required this.source,
+    this.license,
+    this.author,
+    this.sourceUrl,
+    this.attribution,
+    this.keywordBox,
+    required this.path,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['source'] = Variable<String>(source);
+    if (!nullToAbsent || license != null) {
+      map['license'] = Variable<String>(license);
+    }
+    if (!nullToAbsent || author != null) {
+      map['author'] = Variable<String>(author);
+    }
+    if (!nullToAbsent || sourceUrl != null) {
+      map['source_url'] = Variable<String>(sourceUrl);
+    }
+    if (!nullToAbsent || attribution != null) {
+      map['attribution'] = Variable<String>(attribution);
+    }
+    if (!nullToAbsent || keywordBox != null) {
+      map['keyword_box'] = Variable<String>(keywordBox);
+    }
+    map['path'] = Variable<String>(path);
+    return map;
+  }
+
+  ImageAssetsCompanion toCompanion(bool nullToAbsent) {
+    return ImageAssetsCompanion(
+      id: Value(id),
+      source: Value(source),
+      license: license == null && nullToAbsent
+          ? const Value.absent()
+          : Value(license),
+      author: author == null && nullToAbsent
+          ? const Value.absent()
+          : Value(author),
+      sourceUrl: sourceUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceUrl),
+      attribution: attribution == null && nullToAbsent
+          ? const Value.absent()
+          : Value(attribution),
+      keywordBox: keywordBox == null && nullToAbsent
+          ? const Value.absent()
+          : Value(keywordBox),
+      path: Value(path),
+    );
+  }
+
+  factory ImageAssetRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ImageAssetRow(
+      id: serializer.fromJson<String>(json['id']),
+      source: serializer.fromJson<String>(json['source']),
+      license: serializer.fromJson<String?>(json['license']),
+      author: serializer.fromJson<String?>(json['author']),
+      sourceUrl: serializer.fromJson<String?>(json['sourceUrl']),
+      attribution: serializer.fromJson<String?>(json['attribution']),
+      keywordBox: serializer.fromJson<String?>(json['keywordBox']),
+      path: serializer.fromJson<String>(json['path']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'source': serializer.toJson<String>(source),
+      'license': serializer.toJson<String?>(license),
+      'author': serializer.toJson<String?>(author),
+      'sourceUrl': serializer.toJson<String?>(sourceUrl),
+      'attribution': serializer.toJson<String?>(attribution),
+      'keywordBox': serializer.toJson<String?>(keywordBox),
+      'path': serializer.toJson<String>(path),
+    };
+  }
+
+  ImageAssetRow copyWith({
+    String? id,
+    String? source,
+    Value<String?> license = const Value.absent(),
+    Value<String?> author = const Value.absent(),
+    Value<String?> sourceUrl = const Value.absent(),
+    Value<String?> attribution = const Value.absent(),
+    Value<String?> keywordBox = const Value.absent(),
+    String? path,
+  }) => ImageAssetRow(
+    id: id ?? this.id,
+    source: source ?? this.source,
+    license: license.present ? license.value : this.license,
+    author: author.present ? author.value : this.author,
+    sourceUrl: sourceUrl.present ? sourceUrl.value : this.sourceUrl,
+    attribution: attribution.present ? attribution.value : this.attribution,
+    keywordBox: keywordBox.present ? keywordBox.value : this.keywordBox,
+    path: path ?? this.path,
+  );
+  ImageAssetRow copyWithCompanion(ImageAssetsCompanion data) {
+    return ImageAssetRow(
+      id: data.id.present ? data.id.value : this.id,
+      source: data.source.present ? data.source.value : this.source,
+      license: data.license.present ? data.license.value : this.license,
+      author: data.author.present ? data.author.value : this.author,
+      sourceUrl: data.sourceUrl.present ? data.sourceUrl.value : this.sourceUrl,
+      attribution: data.attribution.present
+          ? data.attribution.value
+          : this.attribution,
+      keywordBox: data.keywordBox.present
+          ? data.keywordBox.value
+          : this.keywordBox,
+      path: data.path.present ? data.path.value : this.path,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImageAssetRow(')
+          ..write('id: $id, ')
+          ..write('source: $source, ')
+          ..write('license: $license, ')
+          ..write('author: $author, ')
+          ..write('sourceUrl: $sourceUrl, ')
+          ..write('attribution: $attribution, ')
+          ..write('keywordBox: $keywordBox, ')
+          ..write('path: $path')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    source,
+    license,
+    author,
+    sourceUrl,
+    attribution,
+    keywordBox,
+    path,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ImageAssetRow &&
+          other.id == this.id &&
+          other.source == this.source &&
+          other.license == this.license &&
+          other.author == this.author &&
+          other.sourceUrl == this.sourceUrl &&
+          other.attribution == this.attribution &&
+          other.keywordBox == this.keywordBox &&
+          other.path == this.path);
+}
+
+class ImageAssetsCompanion extends UpdateCompanion<ImageAssetRow> {
+  final Value<String> id;
+  final Value<String> source;
+  final Value<String?> license;
+  final Value<String?> author;
+  final Value<String?> sourceUrl;
+  final Value<String?> attribution;
+  final Value<String?> keywordBox;
+  final Value<String> path;
+  final Value<int> rowid;
+  const ImageAssetsCompanion({
+    this.id = const Value.absent(),
+    this.source = const Value.absent(),
+    this.license = const Value.absent(),
+    this.author = const Value.absent(),
+    this.sourceUrl = const Value.absent(),
+    this.attribution = const Value.absent(),
+    this.keywordBox = const Value.absent(),
+    this.path = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ImageAssetsCompanion.insert({
+    required String id,
+    required String source,
+    this.license = const Value.absent(),
+    this.author = const Value.absent(),
+    this.sourceUrl = const Value.absent(),
+    this.attribution = const Value.absent(),
+    this.keywordBox = const Value.absent(),
+    required String path,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       source = Value(source),
+       path = Value(path);
+  static Insertable<ImageAssetRow> custom({
+    Expression<String>? id,
+    Expression<String>? source,
+    Expression<String>? license,
+    Expression<String>? author,
+    Expression<String>? sourceUrl,
+    Expression<String>? attribution,
+    Expression<String>? keywordBox,
+    Expression<String>? path,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (source != null) 'source': source,
+      if (license != null) 'license': license,
+      if (author != null) 'author': author,
+      if (sourceUrl != null) 'source_url': sourceUrl,
+      if (attribution != null) 'attribution': attribution,
+      if (keywordBox != null) 'keyword_box': keywordBox,
+      if (path != null) 'path': path,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ImageAssetsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? source,
+    Value<String?>? license,
+    Value<String?>? author,
+    Value<String?>? sourceUrl,
+    Value<String?>? attribution,
+    Value<String?>? keywordBox,
+    Value<String>? path,
+    Value<int>? rowid,
+  }) {
+    return ImageAssetsCompanion(
+      id: id ?? this.id,
+      source: source ?? this.source,
+      license: license ?? this.license,
+      author: author ?? this.author,
+      sourceUrl: sourceUrl ?? this.sourceUrl,
+      attribution: attribution ?? this.attribution,
+      keywordBox: keywordBox ?? this.keywordBox,
+      path: path ?? this.path,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (license.present) {
+      map['license'] = Variable<String>(license.value);
+    }
+    if (author.present) {
+      map['author'] = Variable<String>(author.value);
+    }
+    if (sourceUrl.present) {
+      map['source_url'] = Variable<String>(sourceUrl.value);
+    }
+    if (attribution.present) {
+      map['attribution'] = Variable<String>(attribution.value);
+    }
+    if (keywordBox.present) {
+      map['keyword_box'] = Variable<String>(keywordBox.value);
+    }
+    if (path.present) {
+      map['path'] = Variable<String>(path.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImageAssetsCompanion(')
+          ..write('id: $id, ')
+          ..write('source: $source, ')
+          ..write('license: $license, ')
+          ..write('author: $author, ')
+          ..write('sourceUrl: $sourceUrl, ')
+          ..write('attribution: $attribution, ')
+          ..write('keywordBox: $keywordBox, ')
+          ..write('path: $path, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PriorityQueueTable extends PriorityQueue
+    with TableInfo<$PriorityQueueTable, PriorityRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PriorityQueueTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _seqMeta = const VerificationMeta('seq');
+  @override
+  late final GeneratedColumn<int> seq = GeneratedColumn<int>(
+    'seq',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _entryIdMeta = const VerificationMeta(
+    'entryId',
+  );
+  @override
+  late final GeneratedColumn<String> entryId = GeneratedColumn<String>(
+    'entry_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> addedAt =
+      GeneratedColumn<int>(
+        'added_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($PriorityQueueTable.$converteraddedAt);
+  @override
+  List<GeneratedColumn> get $columns => [seq, entryId, addedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'priority_queue';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PriorityRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('seq')) {
+      context.handle(
+        _seqMeta,
+        seq.isAcceptableOrUnknown(data['seq']!, _seqMeta),
+      );
+    }
+    if (data.containsKey('entry_id')) {
+      context.handle(
+        _entryIdMeta,
+        entryId.isAcceptableOrUnknown(data['entry_id']!, _entryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {seq};
+  @override
+  PriorityRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PriorityRow(
+      seq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seq'],
+      )!,
+      entryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_id'],
+      )!,
+      addedAt: $PriorityQueueTable.$converteraddedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}added_at'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $PriorityQueueTable createAlias(String alias) {
+    return $PriorityQueueTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $converteraddedAt = const UtcMicros();
+}
+
+class PriorityRow extends DataClass implements Insertable<PriorityRow> {
+  final int seq;
+  final String entryId;
+  final DateTime addedAt;
+  const PriorityRow({
+    required this.seq,
+    required this.entryId,
+    required this.addedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['seq'] = Variable<int>(seq);
+    map['entry_id'] = Variable<String>(entryId);
+    {
+      map['added_at'] = Variable<int>(
+        $PriorityQueueTable.$converteraddedAt.toSql(addedAt),
+      );
+    }
+    return map;
+  }
+
+  PriorityQueueCompanion toCompanion(bool nullToAbsent) {
+    return PriorityQueueCompanion(
+      seq: Value(seq),
+      entryId: Value(entryId),
+      addedAt: Value(addedAt),
+    );
+  }
+
+  factory PriorityRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PriorityRow(
+      seq: serializer.fromJson<int>(json['seq']),
+      entryId: serializer.fromJson<String>(json['entryId']),
+      addedAt: serializer.fromJson<DateTime>(json['addedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'seq': serializer.toJson<int>(seq),
+      'entryId': serializer.toJson<String>(entryId),
+      'addedAt': serializer.toJson<DateTime>(addedAt),
+    };
+  }
+
+  PriorityRow copyWith({int? seq, String? entryId, DateTime? addedAt}) =>
+      PriorityRow(
+        seq: seq ?? this.seq,
+        entryId: entryId ?? this.entryId,
+        addedAt: addedAt ?? this.addedAt,
+      );
+  PriorityRow copyWithCompanion(PriorityQueueCompanion data) {
+    return PriorityRow(
+      seq: data.seq.present ? data.seq.value : this.seq,
+      entryId: data.entryId.present ? data.entryId.value : this.entryId,
+      addedAt: data.addedAt.present ? data.addedAt.value : this.addedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PriorityRow(')
+          ..write('seq: $seq, ')
+          ..write('entryId: $entryId, ')
+          ..write('addedAt: $addedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(seq, entryId, addedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PriorityRow &&
+          other.seq == this.seq &&
+          other.entryId == this.entryId &&
+          other.addedAt == this.addedAt);
+}
+
+class PriorityQueueCompanion extends UpdateCompanion<PriorityRow> {
+  final Value<int> seq;
+  final Value<String> entryId;
+  final Value<DateTime> addedAt;
+  const PriorityQueueCompanion({
+    this.seq = const Value.absent(),
+    this.entryId = const Value.absent(),
+    this.addedAt = const Value.absent(),
+  });
+  PriorityQueueCompanion.insert({
+    this.seq = const Value.absent(),
+    required String entryId,
+    required DateTime addedAt,
+  }) : entryId = Value(entryId),
+       addedAt = Value(addedAt);
+  static Insertable<PriorityRow> custom({
+    Expression<int>? seq,
+    Expression<String>? entryId,
+    Expression<int>? addedAt,
+  }) {
+    return RawValuesInsertable({
+      if (seq != null) 'seq': seq,
+      if (entryId != null) 'entry_id': entryId,
+      if (addedAt != null) 'added_at': addedAt,
+    });
+  }
+
+  PriorityQueueCompanion copyWith({
+    Value<int>? seq,
+    Value<String>? entryId,
+    Value<DateTime>? addedAt,
+  }) {
+    return PriorityQueueCompanion(
+      seq: seq ?? this.seq,
+      entryId: entryId ?? this.entryId,
+      addedAt: addedAt ?? this.addedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (seq.present) {
+      map['seq'] = Variable<int>(seq.value);
+    }
+    if (entryId.present) {
+      map['entry_id'] = Variable<String>(entryId.value);
+    }
+    if (addedAt.present) {
+      map['added_at'] = Variable<int>(
+        $PriorityQueueTable.$converteraddedAt.toSql(addedAt.value),
+      );
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PriorityQueueCompanion(')
+          ..write('seq: $seq, ')
+          ..write('entryId: $entryId, ')
+          ..write('addedAt: $addedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $QuizLogsTable extends QuizLogs
+    with TableInfo<$QuizLogsTable, QuizLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $QuizLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _seqMeta = const VerificationMeta('seq');
+  @override
+  late final GeneratedColumn<int> seq = GeneratedColumn<int>(
+    'seq',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _entryIdMeta = const VerificationMeta(
+    'entryId',
+  );
+  @override
+  late final GeneratedColumn<String> entryId = GeneratedColumn<String>(
+    'entry_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _correctMeta = const VerificationMeta(
+    'correct',
+  );
+  @override
+  late final GeneratedColumn<bool> correct = GeneratedColumn<bool>(
+    'correct',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("correct" IN (0, 1))',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> answeredAt =
+      GeneratedColumn<int>(
+        'answered_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($QuizLogsTable.$converteransweredAt);
+  @override
+  List<GeneratedColumn> get $columns => [seq, id, entryId, correct, answeredAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'quiz_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<QuizLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('seq')) {
+      context.handle(
+        _seqMeta,
+        seq.isAcceptableOrUnknown(data['seq']!, _seqMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('entry_id')) {
+      context.handle(
+        _entryIdMeta,
+        entryId.isAcceptableOrUnknown(data['entry_id']!, _entryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryIdMeta);
+    }
+    if (data.containsKey('correct')) {
+      context.handle(
+        _correctMeta,
+        correct.isAcceptableOrUnknown(data['correct']!, _correctMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_correctMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {seq};
+  @override
+  QuizLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return QuizLogRow(
+      seq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seq'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      entryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_id'],
+      )!,
+      correct: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}correct'],
+      )!,
+      answeredAt: $QuizLogsTable.$converteransweredAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}answered_at'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $QuizLogsTable createAlias(String alias) {
+    return $QuizLogsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $converteransweredAt = const UtcMicros();
+}
+
+class QuizLogRow extends DataClass implements Insertable<QuizLogRow> {
+  final int seq;
+  final String id;
+  final String entryId;
+  final bool correct;
+  final DateTime answeredAt;
+  const QuizLogRow({
+    required this.seq,
+    required this.id,
+    required this.entryId,
+    required this.correct,
+    required this.answeredAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['seq'] = Variable<int>(seq);
+    map['id'] = Variable<String>(id);
+    map['entry_id'] = Variable<String>(entryId);
+    map['correct'] = Variable<bool>(correct);
+    {
+      map['answered_at'] = Variable<int>(
+        $QuizLogsTable.$converteransweredAt.toSql(answeredAt),
+      );
+    }
+    return map;
+  }
+
+  QuizLogsCompanion toCompanion(bool nullToAbsent) {
+    return QuizLogsCompanion(
+      seq: Value(seq),
+      id: Value(id),
+      entryId: Value(entryId),
+      correct: Value(correct),
+      answeredAt: Value(answeredAt),
+    );
+  }
+
+  factory QuizLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return QuizLogRow(
+      seq: serializer.fromJson<int>(json['seq']),
+      id: serializer.fromJson<String>(json['id']),
+      entryId: serializer.fromJson<String>(json['entryId']),
+      correct: serializer.fromJson<bool>(json['correct']),
+      answeredAt: serializer.fromJson<DateTime>(json['answeredAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'seq': serializer.toJson<int>(seq),
+      'id': serializer.toJson<String>(id),
+      'entryId': serializer.toJson<String>(entryId),
+      'correct': serializer.toJson<bool>(correct),
+      'answeredAt': serializer.toJson<DateTime>(answeredAt),
+    };
+  }
+
+  QuizLogRow copyWith({
+    int? seq,
+    String? id,
+    String? entryId,
+    bool? correct,
+    DateTime? answeredAt,
+  }) => QuizLogRow(
+    seq: seq ?? this.seq,
+    id: id ?? this.id,
+    entryId: entryId ?? this.entryId,
+    correct: correct ?? this.correct,
+    answeredAt: answeredAt ?? this.answeredAt,
+  );
+  QuizLogRow copyWithCompanion(QuizLogsCompanion data) {
+    return QuizLogRow(
+      seq: data.seq.present ? data.seq.value : this.seq,
+      id: data.id.present ? data.id.value : this.id,
+      entryId: data.entryId.present ? data.entryId.value : this.entryId,
+      correct: data.correct.present ? data.correct.value : this.correct,
+      answeredAt: data.answeredAt.present
+          ? data.answeredAt.value
+          : this.answeredAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('QuizLogRow(')
+          ..write('seq: $seq, ')
+          ..write('id: $id, ')
+          ..write('entryId: $entryId, ')
+          ..write('correct: $correct, ')
+          ..write('answeredAt: $answeredAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(seq, id, entryId, correct, answeredAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is QuizLogRow &&
+          other.seq == this.seq &&
+          other.id == this.id &&
+          other.entryId == this.entryId &&
+          other.correct == this.correct &&
+          other.answeredAt == this.answeredAt);
+}
+
+class QuizLogsCompanion extends UpdateCompanion<QuizLogRow> {
+  final Value<int> seq;
+  final Value<String> id;
+  final Value<String> entryId;
+  final Value<bool> correct;
+  final Value<DateTime> answeredAt;
+  const QuizLogsCompanion({
+    this.seq = const Value.absent(),
+    this.id = const Value.absent(),
+    this.entryId = const Value.absent(),
+    this.correct = const Value.absent(),
+    this.answeredAt = const Value.absent(),
+  });
+  QuizLogsCompanion.insert({
+    this.seq = const Value.absent(),
+    required String id,
+    required String entryId,
+    required bool correct,
+    required DateTime answeredAt,
+  }) : id = Value(id),
+       entryId = Value(entryId),
+       correct = Value(correct),
+       answeredAt = Value(answeredAt);
+  static Insertable<QuizLogRow> custom({
+    Expression<int>? seq,
+    Expression<String>? id,
+    Expression<String>? entryId,
+    Expression<bool>? correct,
+    Expression<int>? answeredAt,
+  }) {
+    return RawValuesInsertable({
+      if (seq != null) 'seq': seq,
+      if (id != null) 'id': id,
+      if (entryId != null) 'entry_id': entryId,
+      if (correct != null) 'correct': correct,
+      if (answeredAt != null) 'answered_at': answeredAt,
+    });
+  }
+
+  QuizLogsCompanion copyWith({
+    Value<int>? seq,
+    Value<String>? id,
+    Value<String>? entryId,
+    Value<bool>? correct,
+    Value<DateTime>? answeredAt,
+  }) {
+    return QuizLogsCompanion(
+      seq: seq ?? this.seq,
+      id: id ?? this.id,
+      entryId: entryId ?? this.entryId,
+      correct: correct ?? this.correct,
+      answeredAt: answeredAt ?? this.answeredAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (seq.present) {
+      map['seq'] = Variable<int>(seq.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (entryId.present) {
+      map['entry_id'] = Variable<String>(entryId.value);
+    }
+    if (correct.present) {
+      map['correct'] = Variable<bool>(correct.value);
+    }
+    if (answeredAt.present) {
+      map['answered_at'] = Variable<int>(
+        $QuizLogsTable.$converteransweredAt.toSql(answeredAt.value),
+      );
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('QuizLogsCompanion(')
+          ..write('seq: $seq, ')
+          ..write('id: $id, ')
+          ..write('entryId: $entryId, ')
+          ..write('correct: $correct, ')
+          ..write('answeredAt: $answeredAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $UnknownSignsTable extends UnknownSigns
+    with TableInfo<$UnknownSignsTable, UnknownSignRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UnknownSignsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _seqMeta = const VerificationMeta('seq');
+  @override
+  late final GeneratedColumn<int> seq = GeneratedColumn<int>(
+    'seq',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _rawTextMeta = const VerificationMeta(
+    'rawText',
+  );
+  @override
+  late final GeneratedColumn<String> rawText = GeneratedColumn<String>(
+    'raw_text',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _normalizedMeta = const VerificationMeta(
+    'normalized',
+  );
+  @override
+  late final GeneratedColumn<String> normalized = GeneratedColumn<String>(
+    'normalized',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _machineTranslationMeta =
+      const VerificationMeta('machineTranslation');
+  @override
+  late final GeneratedColumn<String> machineTranslation =
+      GeneratedColumn<String>(
+        'machine_translation',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _mtLocaleMeta = const VerificationMeta(
+    'mtLocale',
+  );
+  @override
+  late final GeneratedColumn<String> mtLocale = GeneratedColumn<String>(
+    'mt_locale',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _imageIdMeta = const VerificationMeta(
+    'imageId',
+  );
+  @override
+  late final GeneratedColumn<String> imageId = GeneratedColumn<String>(
+    'image_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> savedAt =
+      GeneratedColumn<int>(
+        'saved_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($UnknownSignsTable.$convertersavedAt);
+  static const VerificationMeta _matchedEntryIdMeta = const VerificationMeta(
+    'matchedEntryId',
+  );
+  @override
+  late final GeneratedColumn<String> matchedEntryId = GeneratedColumn<String>(
+    'matched_entry_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    seq,
+    id,
+    rawText,
+    normalized,
+    machineTranslation,
+    mtLocale,
+    imageId,
+    savedAt,
+    matchedEntryId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'unknown_signs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<UnknownSignRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('seq')) {
+      context.handle(
+        _seqMeta,
+        seq.isAcceptableOrUnknown(data['seq']!, _seqMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('raw_text')) {
+      context.handle(
+        _rawTextMeta,
+        rawText.isAcceptableOrUnknown(data['raw_text']!, _rawTextMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_rawTextMeta);
+    }
+    if (data.containsKey('normalized')) {
+      context.handle(
+        _normalizedMeta,
+        normalized.isAcceptableOrUnknown(data['normalized']!, _normalizedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_normalizedMeta);
+    }
+    if (data.containsKey('machine_translation')) {
+      context.handle(
+        _machineTranslationMeta,
+        machineTranslation.isAcceptableOrUnknown(
+          data['machine_translation']!,
+          _machineTranslationMeta,
+        ),
+      );
+    }
+    if (data.containsKey('mt_locale')) {
+      context.handle(
+        _mtLocaleMeta,
+        mtLocale.isAcceptableOrUnknown(data['mt_locale']!, _mtLocaleMeta),
+      );
+    }
+    if (data.containsKey('image_id')) {
+      context.handle(
+        _imageIdMeta,
+        imageId.isAcceptableOrUnknown(data['image_id']!, _imageIdMeta),
+      );
+    }
+    if (data.containsKey('matched_entry_id')) {
+      context.handle(
+        _matchedEntryIdMeta,
+        matchedEntryId.isAcceptableOrUnknown(
+          data['matched_entry_id']!,
+          _matchedEntryIdMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {seq};
+  @override
+  UnknownSignRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UnknownSignRow(
+      seq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seq'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      rawText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}raw_text'],
+      )!,
+      normalized: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}normalized'],
+      )!,
+      machineTranslation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}machine_translation'],
+      ),
+      mtLocale: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mt_locale'],
+      ),
+      imageId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}image_id'],
+      ),
+      savedAt: $UnknownSignsTable.$convertersavedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}saved_at'],
+        )!,
+      ),
+      matchedEntryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}matched_entry_id'],
+      ),
+    );
+  }
+
+  @override
+  $UnknownSignsTable createAlias(String alias) {
+    return $UnknownSignsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $convertersavedAt = const UtcMicros();
+}
+
+class UnknownSignRow extends DataClass implements Insertable<UnknownSignRow> {
+  final int seq;
+  final String id;
+  final String rawText;
+  final String normalized;
+  final String? machineTranslation;
+  final String? mtLocale;
+  final String? imageId;
+  final DateTime savedAt;
+  final String? matchedEntryId;
+  const UnknownSignRow({
+    required this.seq,
+    required this.id,
+    required this.rawText,
+    required this.normalized,
+    this.machineTranslation,
+    this.mtLocale,
+    this.imageId,
+    required this.savedAt,
+    this.matchedEntryId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['seq'] = Variable<int>(seq);
+    map['id'] = Variable<String>(id);
+    map['raw_text'] = Variable<String>(rawText);
+    map['normalized'] = Variable<String>(normalized);
+    if (!nullToAbsent || machineTranslation != null) {
+      map['machine_translation'] = Variable<String>(machineTranslation);
+    }
+    if (!nullToAbsent || mtLocale != null) {
+      map['mt_locale'] = Variable<String>(mtLocale);
+    }
+    if (!nullToAbsent || imageId != null) {
+      map['image_id'] = Variable<String>(imageId);
+    }
+    {
+      map['saved_at'] = Variable<int>(
+        $UnknownSignsTable.$convertersavedAt.toSql(savedAt),
+      );
+    }
+    if (!nullToAbsent || matchedEntryId != null) {
+      map['matched_entry_id'] = Variable<String>(matchedEntryId);
+    }
+    return map;
+  }
+
+  UnknownSignsCompanion toCompanion(bool nullToAbsent) {
+    return UnknownSignsCompanion(
+      seq: Value(seq),
+      id: Value(id),
+      rawText: Value(rawText),
+      normalized: Value(normalized),
+      machineTranslation: machineTranslation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(machineTranslation),
+      mtLocale: mtLocale == null && nullToAbsent
+          ? const Value.absent()
+          : Value(mtLocale),
+      imageId: imageId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(imageId),
+      savedAt: Value(savedAt),
+      matchedEntryId: matchedEntryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(matchedEntryId),
+    );
+  }
+
+  factory UnknownSignRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UnknownSignRow(
+      seq: serializer.fromJson<int>(json['seq']),
+      id: serializer.fromJson<String>(json['id']),
+      rawText: serializer.fromJson<String>(json['rawText']),
+      normalized: serializer.fromJson<String>(json['normalized']),
+      machineTranslation: serializer.fromJson<String?>(
+        json['machineTranslation'],
+      ),
+      mtLocale: serializer.fromJson<String?>(json['mtLocale']),
+      imageId: serializer.fromJson<String?>(json['imageId']),
+      savedAt: serializer.fromJson<DateTime>(json['savedAt']),
+      matchedEntryId: serializer.fromJson<String?>(json['matchedEntryId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'seq': serializer.toJson<int>(seq),
+      'id': serializer.toJson<String>(id),
+      'rawText': serializer.toJson<String>(rawText),
+      'normalized': serializer.toJson<String>(normalized),
+      'machineTranslation': serializer.toJson<String?>(machineTranslation),
+      'mtLocale': serializer.toJson<String?>(mtLocale),
+      'imageId': serializer.toJson<String?>(imageId),
+      'savedAt': serializer.toJson<DateTime>(savedAt),
+      'matchedEntryId': serializer.toJson<String?>(matchedEntryId),
+    };
+  }
+
+  UnknownSignRow copyWith({
+    int? seq,
+    String? id,
+    String? rawText,
+    String? normalized,
+    Value<String?> machineTranslation = const Value.absent(),
+    Value<String?> mtLocale = const Value.absent(),
+    Value<String?> imageId = const Value.absent(),
+    DateTime? savedAt,
+    Value<String?> matchedEntryId = const Value.absent(),
+  }) => UnknownSignRow(
+    seq: seq ?? this.seq,
+    id: id ?? this.id,
+    rawText: rawText ?? this.rawText,
+    normalized: normalized ?? this.normalized,
+    machineTranslation: machineTranslation.present
+        ? machineTranslation.value
+        : this.machineTranslation,
+    mtLocale: mtLocale.present ? mtLocale.value : this.mtLocale,
+    imageId: imageId.present ? imageId.value : this.imageId,
+    savedAt: savedAt ?? this.savedAt,
+    matchedEntryId: matchedEntryId.present
+        ? matchedEntryId.value
+        : this.matchedEntryId,
+  );
+  UnknownSignRow copyWithCompanion(UnknownSignsCompanion data) {
+    return UnknownSignRow(
+      seq: data.seq.present ? data.seq.value : this.seq,
+      id: data.id.present ? data.id.value : this.id,
+      rawText: data.rawText.present ? data.rawText.value : this.rawText,
+      normalized: data.normalized.present
+          ? data.normalized.value
+          : this.normalized,
+      machineTranslation: data.machineTranslation.present
+          ? data.machineTranslation.value
+          : this.machineTranslation,
+      mtLocale: data.mtLocale.present ? data.mtLocale.value : this.mtLocale,
+      imageId: data.imageId.present ? data.imageId.value : this.imageId,
+      savedAt: data.savedAt.present ? data.savedAt.value : this.savedAt,
+      matchedEntryId: data.matchedEntryId.present
+          ? data.matchedEntryId.value
+          : this.matchedEntryId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UnknownSignRow(')
+          ..write('seq: $seq, ')
+          ..write('id: $id, ')
+          ..write('rawText: $rawText, ')
+          ..write('normalized: $normalized, ')
+          ..write('machineTranslation: $machineTranslation, ')
+          ..write('mtLocale: $mtLocale, ')
+          ..write('imageId: $imageId, ')
+          ..write('savedAt: $savedAt, ')
+          ..write('matchedEntryId: $matchedEntryId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    seq,
+    id,
+    rawText,
+    normalized,
+    machineTranslation,
+    mtLocale,
+    imageId,
+    savedAt,
+    matchedEntryId,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UnknownSignRow &&
+          other.seq == this.seq &&
+          other.id == this.id &&
+          other.rawText == this.rawText &&
+          other.normalized == this.normalized &&
+          other.machineTranslation == this.machineTranslation &&
+          other.mtLocale == this.mtLocale &&
+          other.imageId == this.imageId &&
+          other.savedAt == this.savedAt &&
+          other.matchedEntryId == this.matchedEntryId);
+}
+
+class UnknownSignsCompanion extends UpdateCompanion<UnknownSignRow> {
+  final Value<int> seq;
+  final Value<String> id;
+  final Value<String> rawText;
+  final Value<String> normalized;
+  final Value<String?> machineTranslation;
+  final Value<String?> mtLocale;
+  final Value<String?> imageId;
+  final Value<DateTime> savedAt;
+  final Value<String?> matchedEntryId;
+  const UnknownSignsCompanion({
+    this.seq = const Value.absent(),
+    this.id = const Value.absent(),
+    this.rawText = const Value.absent(),
+    this.normalized = const Value.absent(),
+    this.machineTranslation = const Value.absent(),
+    this.mtLocale = const Value.absent(),
+    this.imageId = const Value.absent(),
+    this.savedAt = const Value.absent(),
+    this.matchedEntryId = const Value.absent(),
+  });
+  UnknownSignsCompanion.insert({
+    this.seq = const Value.absent(),
+    required String id,
+    required String rawText,
+    required String normalized,
+    this.machineTranslation = const Value.absent(),
+    this.mtLocale = const Value.absent(),
+    this.imageId = const Value.absent(),
+    required DateTime savedAt,
+    this.matchedEntryId = const Value.absent(),
+  }) : id = Value(id),
+       rawText = Value(rawText),
+       normalized = Value(normalized),
+       savedAt = Value(savedAt);
+  static Insertable<UnknownSignRow> custom({
+    Expression<int>? seq,
+    Expression<String>? id,
+    Expression<String>? rawText,
+    Expression<String>? normalized,
+    Expression<String>? machineTranslation,
+    Expression<String>? mtLocale,
+    Expression<String>? imageId,
+    Expression<int>? savedAt,
+    Expression<String>? matchedEntryId,
+  }) {
+    return RawValuesInsertable({
+      if (seq != null) 'seq': seq,
+      if (id != null) 'id': id,
+      if (rawText != null) 'raw_text': rawText,
+      if (normalized != null) 'normalized': normalized,
+      if (machineTranslation != null) 'machine_translation': machineTranslation,
+      if (mtLocale != null) 'mt_locale': mtLocale,
+      if (imageId != null) 'image_id': imageId,
+      if (savedAt != null) 'saved_at': savedAt,
+      if (matchedEntryId != null) 'matched_entry_id': matchedEntryId,
+    });
+  }
+
+  UnknownSignsCompanion copyWith({
+    Value<int>? seq,
+    Value<String>? id,
+    Value<String>? rawText,
+    Value<String>? normalized,
+    Value<String?>? machineTranslation,
+    Value<String?>? mtLocale,
+    Value<String?>? imageId,
+    Value<DateTime>? savedAt,
+    Value<String?>? matchedEntryId,
+  }) {
+    return UnknownSignsCompanion(
+      seq: seq ?? this.seq,
+      id: id ?? this.id,
+      rawText: rawText ?? this.rawText,
+      normalized: normalized ?? this.normalized,
+      machineTranslation: machineTranslation ?? this.machineTranslation,
+      mtLocale: mtLocale ?? this.mtLocale,
+      imageId: imageId ?? this.imageId,
+      savedAt: savedAt ?? this.savedAt,
+      matchedEntryId: matchedEntryId ?? this.matchedEntryId,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (seq.present) {
+      map['seq'] = Variable<int>(seq.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (rawText.present) {
+      map['raw_text'] = Variable<String>(rawText.value);
+    }
+    if (normalized.present) {
+      map['normalized'] = Variable<String>(normalized.value);
+    }
+    if (machineTranslation.present) {
+      map['machine_translation'] = Variable<String>(machineTranslation.value);
+    }
+    if (mtLocale.present) {
+      map['mt_locale'] = Variable<String>(mtLocale.value);
+    }
+    if (imageId.present) {
+      map['image_id'] = Variable<String>(imageId.value);
+    }
+    if (savedAt.present) {
+      map['saved_at'] = Variable<int>(
+        $UnknownSignsTable.$convertersavedAt.toSql(savedAt.value),
+      );
+    }
+    if (matchedEntryId.present) {
+      map['matched_entry_id'] = Variable<String>(matchedEntryId.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UnknownSignsCompanion(')
+          ..write('seq: $seq, ')
+          ..write('id: $id, ')
+          ..write('rawText: $rawText, ')
+          ..write('normalized: $normalized, ')
+          ..write('machineTranslation: $machineTranslation, ')
+          ..write('mtLocale: $mtLocale, ')
+          ..write('imageId: $imageId, ')
+          ..write('savedAt: $savedAt, ')
+          ..write('matchedEntryId: $matchedEntryId')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$GanpanDatabase extends GeneratedDatabase {
   _$GanpanDatabase(QueryExecutor e) : super(e);
   $GanpanDatabaseManager get managers => $GanpanDatabaseManager(this);
@@ -3157,6 +5154,11 @@ abstract class _$GanpanDatabase extends GeneratedDatabase {
   late final $StopProgressTable stopProgress = $StopProgressTable(this);
   late final $ProfileTableTable profileTable = $ProfileTableTable(this);
   late final $SettingsTableTable settingsTable = $SettingsTableTable(this);
+  late final $CardImagesTable cardImages = $CardImagesTable(this);
+  late final $ImageAssetsTable imageAssets = $ImageAssetsTable(this);
+  late final $PriorityQueueTable priorityQueue = $PriorityQueueTable(this);
+  late final $QuizLogsTable quizLogs = $QuizLogsTable(this);
+  late final $UnknownSignsTable unknownSigns = $UnknownSignsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3170,6 +5172,11 @@ abstract class _$GanpanDatabase extends GeneratedDatabase {
     stopProgress,
     profileTable,
     settingsTable,
+    cardImages,
+    imageAssets,
+    priorityQueue,
+    quizLogs,
+    unknownSigns,
   ];
 }
 
@@ -4883,6 +6890,1081 @@ typedef $$SettingsTableTableProcessedTableManager =
       SettingRow,
       PrefetchHooks Function()
     >;
+typedef $$CardImagesTableCreateCompanionBuilder =
+    CardImagesCompanion Function({
+      Value<int> seq,
+      required String entryId,
+      required String imageId,
+      required DateTime addedAt,
+    });
+typedef $$CardImagesTableUpdateCompanionBuilder =
+    CardImagesCompanion Function({
+      Value<int> seq,
+      Value<String> entryId,
+      Value<String> imageId,
+      Value<DateTime> addedAt,
+    });
+
+class $$CardImagesTableFilterComposer
+    extends Composer<_$GanpanDatabase, $CardImagesTable> {
+  $$CardImagesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get seq => $composableBuilder(
+    column: $table.seq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entryId => $composableBuilder(
+    column: $table.entryId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get imageId => $composableBuilder(
+    column: $table.imageId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get addedAt =>
+      $composableBuilder(
+        column: $table.addedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$CardImagesTableOrderingComposer
+    extends Composer<_$GanpanDatabase, $CardImagesTable> {
+  $$CardImagesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get seq => $composableBuilder(
+    column: $table.seq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entryId => $composableBuilder(
+    column: $table.entryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get imageId => $composableBuilder(
+    column: $table.imageId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get addedAt => $composableBuilder(
+    column: $table.addedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CardImagesTableAnnotationComposer
+    extends Composer<_$GanpanDatabase, $CardImagesTable> {
+  $$CardImagesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get seq =>
+      $composableBuilder(column: $table.seq, builder: (column) => column);
+
+  GeneratedColumn<String> get entryId =>
+      $composableBuilder(column: $table.entryId, builder: (column) => column);
+
+  GeneratedColumn<String> get imageId =>
+      $composableBuilder(column: $table.imageId, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get addedAt =>
+      $composableBuilder(column: $table.addedAt, builder: (column) => column);
+}
+
+class $$CardImagesTableTableManager
+    extends
+        RootTableManager<
+          _$GanpanDatabase,
+          $CardImagesTable,
+          CardImageRow,
+          $$CardImagesTableFilterComposer,
+          $$CardImagesTableOrderingComposer,
+          $$CardImagesTableAnnotationComposer,
+          $$CardImagesTableCreateCompanionBuilder,
+          $$CardImagesTableUpdateCompanionBuilder,
+          (
+            CardImageRow,
+            BaseReferences<_$GanpanDatabase, $CardImagesTable, CardImageRow>,
+          ),
+          CardImageRow,
+          PrefetchHooks Function()
+        > {
+  $$CardImagesTableTableManager(_$GanpanDatabase db, $CardImagesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CardImagesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CardImagesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CardImagesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> seq = const Value.absent(),
+                Value<String> entryId = const Value.absent(),
+                Value<String> imageId = const Value.absent(),
+                Value<DateTime> addedAt = const Value.absent(),
+              }) => CardImagesCompanion(
+                seq: seq,
+                entryId: entryId,
+                imageId: imageId,
+                addedAt: addedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> seq = const Value.absent(),
+                required String entryId,
+                required String imageId,
+                required DateTime addedAt,
+              }) => CardImagesCompanion.insert(
+                seq: seq,
+                entryId: entryId,
+                imageId: imageId,
+                addedAt: addedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CardImagesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$GanpanDatabase,
+      $CardImagesTable,
+      CardImageRow,
+      $$CardImagesTableFilterComposer,
+      $$CardImagesTableOrderingComposer,
+      $$CardImagesTableAnnotationComposer,
+      $$CardImagesTableCreateCompanionBuilder,
+      $$CardImagesTableUpdateCompanionBuilder,
+      (
+        CardImageRow,
+        BaseReferences<_$GanpanDatabase, $CardImagesTable, CardImageRow>,
+      ),
+      CardImageRow,
+      PrefetchHooks Function()
+    >;
+typedef $$ImageAssetsTableCreateCompanionBuilder =
+    ImageAssetsCompanion Function({
+      required String id,
+      required String source,
+      Value<String?> license,
+      Value<String?> author,
+      Value<String?> sourceUrl,
+      Value<String?> attribution,
+      Value<String?> keywordBox,
+      required String path,
+      Value<int> rowid,
+    });
+typedef $$ImageAssetsTableUpdateCompanionBuilder =
+    ImageAssetsCompanion Function({
+      Value<String> id,
+      Value<String> source,
+      Value<String?> license,
+      Value<String?> author,
+      Value<String?> sourceUrl,
+      Value<String?> attribution,
+      Value<String?> keywordBox,
+      Value<String> path,
+      Value<int> rowid,
+    });
+
+class $$ImageAssetsTableFilterComposer
+    extends Composer<_$GanpanDatabase, $ImageAssetsTable> {
+  $$ImageAssetsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get license => $composableBuilder(
+    column: $table.license,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get author => $composableBuilder(
+    column: $table.author,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceUrl => $composableBuilder(
+    column: $table.sourceUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get attribution => $composableBuilder(
+    column: $table.attribution,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get keywordBox => $composableBuilder(
+    column: $table.keywordBox,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ImageAssetsTableOrderingComposer
+    extends Composer<_$GanpanDatabase, $ImageAssetsTable> {
+  $$ImageAssetsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get license => $composableBuilder(
+    column: $table.license,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get author => $composableBuilder(
+    column: $table.author,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceUrl => $composableBuilder(
+    column: $table.sourceUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attribution => $composableBuilder(
+    column: $table.attribution,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get keywordBox => $composableBuilder(
+    column: $table.keywordBox,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ImageAssetsTableAnnotationComposer
+    extends Composer<_$GanpanDatabase, $ImageAssetsTable> {
+  $$ImageAssetsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<String> get license =>
+      $composableBuilder(column: $table.license, builder: (column) => column);
+
+  GeneratedColumn<String> get author =>
+      $composableBuilder(column: $table.author, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceUrl =>
+      $composableBuilder(column: $table.sourceUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get attribution => $composableBuilder(
+    column: $table.attribution,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get keywordBox => $composableBuilder(
+    column: $table.keywordBox,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get path =>
+      $composableBuilder(column: $table.path, builder: (column) => column);
+}
+
+class $$ImageAssetsTableTableManager
+    extends
+        RootTableManager<
+          _$GanpanDatabase,
+          $ImageAssetsTable,
+          ImageAssetRow,
+          $$ImageAssetsTableFilterComposer,
+          $$ImageAssetsTableOrderingComposer,
+          $$ImageAssetsTableAnnotationComposer,
+          $$ImageAssetsTableCreateCompanionBuilder,
+          $$ImageAssetsTableUpdateCompanionBuilder,
+          (
+            ImageAssetRow,
+            BaseReferences<_$GanpanDatabase, $ImageAssetsTable, ImageAssetRow>,
+          ),
+          ImageAssetRow,
+          PrefetchHooks Function()
+        > {
+  $$ImageAssetsTableTableManager(_$GanpanDatabase db, $ImageAssetsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ImageAssetsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ImageAssetsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ImageAssetsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<String?> license = const Value.absent(),
+                Value<String?> author = const Value.absent(),
+                Value<String?> sourceUrl = const Value.absent(),
+                Value<String?> attribution = const Value.absent(),
+                Value<String?> keywordBox = const Value.absent(),
+                Value<String> path = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ImageAssetsCompanion(
+                id: id,
+                source: source,
+                license: license,
+                author: author,
+                sourceUrl: sourceUrl,
+                attribution: attribution,
+                keywordBox: keywordBox,
+                path: path,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String source,
+                Value<String?> license = const Value.absent(),
+                Value<String?> author = const Value.absent(),
+                Value<String?> sourceUrl = const Value.absent(),
+                Value<String?> attribution = const Value.absent(),
+                Value<String?> keywordBox = const Value.absent(),
+                required String path,
+                Value<int> rowid = const Value.absent(),
+              }) => ImageAssetsCompanion.insert(
+                id: id,
+                source: source,
+                license: license,
+                author: author,
+                sourceUrl: sourceUrl,
+                attribution: attribution,
+                keywordBox: keywordBox,
+                path: path,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ImageAssetsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$GanpanDatabase,
+      $ImageAssetsTable,
+      ImageAssetRow,
+      $$ImageAssetsTableFilterComposer,
+      $$ImageAssetsTableOrderingComposer,
+      $$ImageAssetsTableAnnotationComposer,
+      $$ImageAssetsTableCreateCompanionBuilder,
+      $$ImageAssetsTableUpdateCompanionBuilder,
+      (
+        ImageAssetRow,
+        BaseReferences<_$GanpanDatabase, $ImageAssetsTable, ImageAssetRow>,
+      ),
+      ImageAssetRow,
+      PrefetchHooks Function()
+    >;
+typedef $$PriorityQueueTableCreateCompanionBuilder =
+    PriorityQueueCompanion Function({
+      Value<int> seq,
+      required String entryId,
+      required DateTime addedAt,
+    });
+typedef $$PriorityQueueTableUpdateCompanionBuilder =
+    PriorityQueueCompanion Function({
+      Value<int> seq,
+      Value<String> entryId,
+      Value<DateTime> addedAt,
+    });
+
+class $$PriorityQueueTableFilterComposer
+    extends Composer<_$GanpanDatabase, $PriorityQueueTable> {
+  $$PriorityQueueTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get seq => $composableBuilder(
+    column: $table.seq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entryId => $composableBuilder(
+    column: $table.entryId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get addedAt =>
+      $composableBuilder(
+        column: $table.addedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$PriorityQueueTableOrderingComposer
+    extends Composer<_$GanpanDatabase, $PriorityQueueTable> {
+  $$PriorityQueueTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get seq => $composableBuilder(
+    column: $table.seq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entryId => $composableBuilder(
+    column: $table.entryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get addedAt => $composableBuilder(
+    column: $table.addedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PriorityQueueTableAnnotationComposer
+    extends Composer<_$GanpanDatabase, $PriorityQueueTable> {
+  $$PriorityQueueTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get seq =>
+      $composableBuilder(column: $table.seq, builder: (column) => column);
+
+  GeneratedColumn<String> get entryId =>
+      $composableBuilder(column: $table.entryId, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get addedAt =>
+      $composableBuilder(column: $table.addedAt, builder: (column) => column);
+}
+
+class $$PriorityQueueTableTableManager
+    extends
+        RootTableManager<
+          _$GanpanDatabase,
+          $PriorityQueueTable,
+          PriorityRow,
+          $$PriorityQueueTableFilterComposer,
+          $$PriorityQueueTableOrderingComposer,
+          $$PriorityQueueTableAnnotationComposer,
+          $$PriorityQueueTableCreateCompanionBuilder,
+          $$PriorityQueueTableUpdateCompanionBuilder,
+          (
+            PriorityRow,
+            BaseReferences<_$GanpanDatabase, $PriorityQueueTable, PriorityRow>,
+          ),
+          PriorityRow,
+          PrefetchHooks Function()
+        > {
+  $$PriorityQueueTableTableManager(
+    _$GanpanDatabase db,
+    $PriorityQueueTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PriorityQueueTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PriorityQueueTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PriorityQueueTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> seq = const Value.absent(),
+                Value<String> entryId = const Value.absent(),
+                Value<DateTime> addedAt = const Value.absent(),
+              }) => PriorityQueueCompanion(
+                seq: seq,
+                entryId: entryId,
+                addedAt: addedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> seq = const Value.absent(),
+                required String entryId,
+                required DateTime addedAt,
+              }) => PriorityQueueCompanion.insert(
+                seq: seq,
+                entryId: entryId,
+                addedAt: addedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PriorityQueueTableProcessedTableManager =
+    ProcessedTableManager<
+      _$GanpanDatabase,
+      $PriorityQueueTable,
+      PriorityRow,
+      $$PriorityQueueTableFilterComposer,
+      $$PriorityQueueTableOrderingComposer,
+      $$PriorityQueueTableAnnotationComposer,
+      $$PriorityQueueTableCreateCompanionBuilder,
+      $$PriorityQueueTableUpdateCompanionBuilder,
+      (
+        PriorityRow,
+        BaseReferences<_$GanpanDatabase, $PriorityQueueTable, PriorityRow>,
+      ),
+      PriorityRow,
+      PrefetchHooks Function()
+    >;
+typedef $$QuizLogsTableCreateCompanionBuilder =
+    QuizLogsCompanion Function({
+      Value<int> seq,
+      required String id,
+      required String entryId,
+      required bool correct,
+      required DateTime answeredAt,
+    });
+typedef $$QuizLogsTableUpdateCompanionBuilder =
+    QuizLogsCompanion Function({
+      Value<int> seq,
+      Value<String> id,
+      Value<String> entryId,
+      Value<bool> correct,
+      Value<DateTime> answeredAt,
+    });
+
+class $$QuizLogsTableFilterComposer
+    extends Composer<_$GanpanDatabase, $QuizLogsTable> {
+  $$QuizLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get seq => $composableBuilder(
+    column: $table.seq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entryId => $composableBuilder(
+    column: $table.entryId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get correct => $composableBuilder(
+    column: $table.correct,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get answeredAt =>
+      $composableBuilder(
+        column: $table.answeredAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$QuizLogsTableOrderingComposer
+    extends Composer<_$GanpanDatabase, $QuizLogsTable> {
+  $$QuizLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get seq => $composableBuilder(
+    column: $table.seq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entryId => $composableBuilder(
+    column: $table.entryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get correct => $composableBuilder(
+    column: $table.correct,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get answeredAt => $composableBuilder(
+    column: $table.answeredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$QuizLogsTableAnnotationComposer
+    extends Composer<_$GanpanDatabase, $QuizLogsTable> {
+  $$QuizLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get seq =>
+      $composableBuilder(column: $table.seq, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get entryId =>
+      $composableBuilder(column: $table.entryId, builder: (column) => column);
+
+  GeneratedColumn<bool> get correct =>
+      $composableBuilder(column: $table.correct, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get answeredAt =>
+      $composableBuilder(
+        column: $table.answeredAt,
+        builder: (column) => column,
+      );
+}
+
+class $$QuizLogsTableTableManager
+    extends
+        RootTableManager<
+          _$GanpanDatabase,
+          $QuizLogsTable,
+          QuizLogRow,
+          $$QuizLogsTableFilterComposer,
+          $$QuizLogsTableOrderingComposer,
+          $$QuizLogsTableAnnotationComposer,
+          $$QuizLogsTableCreateCompanionBuilder,
+          $$QuizLogsTableUpdateCompanionBuilder,
+          (
+            QuizLogRow,
+            BaseReferences<_$GanpanDatabase, $QuizLogsTable, QuizLogRow>,
+          ),
+          QuizLogRow,
+          PrefetchHooks Function()
+        > {
+  $$QuizLogsTableTableManager(_$GanpanDatabase db, $QuizLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$QuizLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$QuizLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$QuizLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> seq = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> entryId = const Value.absent(),
+                Value<bool> correct = const Value.absent(),
+                Value<DateTime> answeredAt = const Value.absent(),
+              }) => QuizLogsCompanion(
+                seq: seq,
+                id: id,
+                entryId: entryId,
+                correct: correct,
+                answeredAt: answeredAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> seq = const Value.absent(),
+                required String id,
+                required String entryId,
+                required bool correct,
+                required DateTime answeredAt,
+              }) => QuizLogsCompanion.insert(
+                seq: seq,
+                id: id,
+                entryId: entryId,
+                correct: correct,
+                answeredAt: answeredAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$QuizLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$GanpanDatabase,
+      $QuizLogsTable,
+      QuizLogRow,
+      $$QuizLogsTableFilterComposer,
+      $$QuizLogsTableOrderingComposer,
+      $$QuizLogsTableAnnotationComposer,
+      $$QuizLogsTableCreateCompanionBuilder,
+      $$QuizLogsTableUpdateCompanionBuilder,
+      (
+        QuizLogRow,
+        BaseReferences<_$GanpanDatabase, $QuizLogsTable, QuizLogRow>,
+      ),
+      QuizLogRow,
+      PrefetchHooks Function()
+    >;
+typedef $$UnknownSignsTableCreateCompanionBuilder =
+    UnknownSignsCompanion Function({
+      Value<int> seq,
+      required String id,
+      required String rawText,
+      required String normalized,
+      Value<String?> machineTranslation,
+      Value<String?> mtLocale,
+      Value<String?> imageId,
+      required DateTime savedAt,
+      Value<String?> matchedEntryId,
+    });
+typedef $$UnknownSignsTableUpdateCompanionBuilder =
+    UnknownSignsCompanion Function({
+      Value<int> seq,
+      Value<String> id,
+      Value<String> rawText,
+      Value<String> normalized,
+      Value<String?> machineTranslation,
+      Value<String?> mtLocale,
+      Value<String?> imageId,
+      Value<DateTime> savedAt,
+      Value<String?> matchedEntryId,
+    });
+
+class $$UnknownSignsTableFilterComposer
+    extends Composer<_$GanpanDatabase, $UnknownSignsTable> {
+  $$UnknownSignsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get seq => $composableBuilder(
+    column: $table.seq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rawText => $composableBuilder(
+    column: $table.rawText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get normalized => $composableBuilder(
+    column: $table.normalized,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get machineTranslation => $composableBuilder(
+    column: $table.machineTranslation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mtLocale => $composableBuilder(
+    column: $table.mtLocale,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get imageId => $composableBuilder(
+    column: $table.imageId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get savedAt =>
+      $composableBuilder(
+        column: $table.savedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get matchedEntryId => $composableBuilder(
+    column: $table.matchedEntryId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$UnknownSignsTableOrderingComposer
+    extends Composer<_$GanpanDatabase, $UnknownSignsTable> {
+  $$UnknownSignsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get seq => $composableBuilder(
+    column: $table.seq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rawText => $composableBuilder(
+    column: $table.rawText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get normalized => $composableBuilder(
+    column: $table.normalized,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get machineTranslation => $composableBuilder(
+    column: $table.machineTranslation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mtLocale => $composableBuilder(
+    column: $table.mtLocale,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get imageId => $composableBuilder(
+    column: $table.imageId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get savedAt => $composableBuilder(
+    column: $table.savedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get matchedEntryId => $composableBuilder(
+    column: $table.matchedEntryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$UnknownSignsTableAnnotationComposer
+    extends Composer<_$GanpanDatabase, $UnknownSignsTable> {
+  $$UnknownSignsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get seq =>
+      $composableBuilder(column: $table.seq, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get rawText =>
+      $composableBuilder(column: $table.rawText, builder: (column) => column);
+
+  GeneratedColumn<String> get normalized => $composableBuilder(
+    column: $table.normalized,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get machineTranslation => $composableBuilder(
+    column: $table.machineTranslation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get mtLocale =>
+      $composableBuilder(column: $table.mtLocale, builder: (column) => column);
+
+  GeneratedColumn<String> get imageId =>
+      $composableBuilder(column: $table.imageId, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get savedAt =>
+      $composableBuilder(column: $table.savedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get matchedEntryId => $composableBuilder(
+    column: $table.matchedEntryId,
+    builder: (column) => column,
+  );
+}
+
+class $$UnknownSignsTableTableManager
+    extends
+        RootTableManager<
+          _$GanpanDatabase,
+          $UnknownSignsTable,
+          UnknownSignRow,
+          $$UnknownSignsTableFilterComposer,
+          $$UnknownSignsTableOrderingComposer,
+          $$UnknownSignsTableAnnotationComposer,
+          $$UnknownSignsTableCreateCompanionBuilder,
+          $$UnknownSignsTableUpdateCompanionBuilder,
+          (
+            UnknownSignRow,
+            BaseReferences<
+              _$GanpanDatabase,
+              $UnknownSignsTable,
+              UnknownSignRow
+            >,
+          ),
+          UnknownSignRow,
+          PrefetchHooks Function()
+        > {
+  $$UnknownSignsTableTableManager(_$GanpanDatabase db, $UnknownSignsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UnknownSignsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$UnknownSignsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$UnknownSignsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> seq = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> rawText = const Value.absent(),
+                Value<String> normalized = const Value.absent(),
+                Value<String?> machineTranslation = const Value.absent(),
+                Value<String?> mtLocale = const Value.absent(),
+                Value<String?> imageId = const Value.absent(),
+                Value<DateTime> savedAt = const Value.absent(),
+                Value<String?> matchedEntryId = const Value.absent(),
+              }) => UnknownSignsCompanion(
+                seq: seq,
+                id: id,
+                rawText: rawText,
+                normalized: normalized,
+                machineTranslation: machineTranslation,
+                mtLocale: mtLocale,
+                imageId: imageId,
+                savedAt: savedAt,
+                matchedEntryId: matchedEntryId,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> seq = const Value.absent(),
+                required String id,
+                required String rawText,
+                required String normalized,
+                Value<String?> machineTranslation = const Value.absent(),
+                Value<String?> mtLocale = const Value.absent(),
+                Value<String?> imageId = const Value.absent(),
+                required DateTime savedAt,
+                Value<String?> matchedEntryId = const Value.absent(),
+              }) => UnknownSignsCompanion.insert(
+                seq: seq,
+                id: id,
+                rawText: rawText,
+                normalized: normalized,
+                machineTranslation: machineTranslation,
+                mtLocale: mtLocale,
+                imageId: imageId,
+                savedAt: savedAt,
+                matchedEntryId: matchedEntryId,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$UnknownSignsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$GanpanDatabase,
+      $UnknownSignsTable,
+      UnknownSignRow,
+      $$UnknownSignsTableFilterComposer,
+      $$UnknownSignsTableOrderingComposer,
+      $$UnknownSignsTableAnnotationComposer,
+      $$UnknownSignsTableCreateCompanionBuilder,
+      $$UnknownSignsTableUpdateCompanionBuilder,
+      (
+        UnknownSignRow,
+        BaseReferences<_$GanpanDatabase, $UnknownSignsTable, UnknownSignRow>,
+      ),
+      UnknownSignRow,
+      PrefetchHooks Function()
+    >;
 
 class $GanpanDatabaseManager {
   final _$GanpanDatabase _db;
@@ -4902,4 +7984,14 @@ class $GanpanDatabaseManager {
       $$ProfileTableTableTableManager(_db, _db.profileTable);
   $$SettingsTableTableTableManager get settingsTable =>
       $$SettingsTableTableTableManager(_db, _db.settingsTable);
+  $$CardImagesTableTableManager get cardImages =>
+      $$CardImagesTableTableManager(_db, _db.cardImages);
+  $$ImageAssetsTableTableManager get imageAssets =>
+      $$ImageAssetsTableTableManager(_db, _db.imageAssets);
+  $$PriorityQueueTableTableManager get priorityQueue =>
+      $$PriorityQueueTableTableManager(_db, _db.priorityQueue);
+  $$QuizLogsTableTableManager get quizLogs =>
+      $$QuizLogsTableTableManager(_db, _db.quizLogs);
+  $$UnknownSignsTableTableManager get unknownSigns =>
+      $$UnknownSignsTableTableManager(_db, _db.unknownSigns);
 }
