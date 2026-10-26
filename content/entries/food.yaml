@@ -111,7 +111,7 @@
   translations:
     en: { label: "Rice soup", meaning: "Hot soup with rice in it. Cheap, filling and often open late.", sentence: "One gukbap, please." }
     zh-Hans: { label: "汤饭", meaning: "加了米饭的热汤，便宜管饱，很多店营业到很晚。", sentence: "请给我一碗汤饭。" }
-  images: []
+  images: [img_gukbap_1]
   source: curated
   reviewStatus: unreviewed
 - id: naengmyeon
@@ -124,7 +124,7 @@
   translations:
     en: { label: "Cold noodles", meaning: "Thin buckwheat noodles in icy broth (물냉면) or with spicy sauce (비빔냉면). A summer favorite.", sentence: "One cold noodle soup, please." }
     zh-Hans: { label: "冷面", meaning: "荞麦细面，有冰汤的물냉면和拌辣酱的비빔냉면，夏天最受欢迎。", sentence: "请给我一碗水冷面。" }
-  images: []
+  images: [img_naengmyeon_1]
   source: curated
   reviewStatus: unreviewed
 - id: samgyeopsal
@@ -138,7 +138,7 @@
   translations:
     en: { label: "Pork belly BBQ", meaning: "Grilled pork belly cooked at your table. Usually ordered for two or more people.", sentence: "Pork belly for two, please." }
     zh-Hans: { label: "五花肉", meaning: "在桌上现烤的五花肉，通常两人份起点。", sentence: "请给我两人份五花肉。" }
-  images: []
+  images: [img_samgyeopsal_1]
   source: curated
   reviewStatus: unreviewed
 - id: kape
@@ -151,7 +151,7 @@
   translations:
     en: { label: "Café", meaning: "Café. Korea has cafés on almost every corner; iced Americano is the default order.", sentence: "One iced Americano, please." }
     zh-Hans: { label: "咖啡店", meaning: "咖啡店。韩国几乎每个街角都有，冰美式是最常点的。", sentence: "请给我一杯冰美式。" }
-  images: []
+  images: [img_kape_1]
   source: curated
   reviewStatus: unreviewed
 - id: ppangjip
@@ -233,7 +233,7 @@
   translations:
     en: { label: "Restaurant", meaning: "Restaurant. Usually follows the owner's or dish name, like 할매식당.", sentence: "Do you have a table for two?" }
     zh-Hans: { label: "餐馆", meaning: "餐馆。前面常是店主或菜名，比如“할매식당”。", sentence: "有两个人的位子吗？" }
-  images: []
+  images: [img_sikdang_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -261,7 +261,7 @@
   translations:
     en: { label: "Ribs", meaning: "Marinated beef or pork ribs grilled at the table. 돼지 = pork, 소 = beef.", sentence: "Two servings of ribs, please." }
     zh-Hans: { label: "排骨", meaning: "烤牛排骨或猪排骨。돼지是猪，소是牛。", sentence: "请给我两人份排骨。" }
-  images: []
+  images: [img_galbi_1]
   source: curated
   reviewStatus: unreviewed
 - id: bulgogi
@@ -274,7 +274,7 @@
   translations:
     en: { label: "Bulgogi", meaning: "Thin slices of sweet soy-marinated beef. Not spicy.", sentence: "A bulgogi set meal, please." }
     zh-Hans: { label: "韩式烤牛肉", meaning: "甜酱油腌的薄牛肉片，不辣。", sentence: "请给我一份烤牛肉套餐。" }
-  images: []
+  images: [img_bulgogi_1]
   source: curated
   reviewStatus: unreviewed
 - id: jjigae
@@ -368,7 +368,7 @@
   translations:
     en: { label: "Blood sausage", meaning: "Korean sausage of noodles and pig blood. Often sold with tteokbokki.", sentence: "One serving of sundae, please." }
     zh-Hans: { label: "血肠", meaning: "韩式血肠，里面是粉条和猪血，常和炒年糕一起卖。", sentence: "请给我一份血肠。" }
-  images: []
+  images: [img_sundae_1]
   source: curated
   reviewStatus: unreviewed
 - id: haejangguk
@@ -382,7 +382,7 @@
   translations:
     en: { label: "Hangover soup", meaning: "Hearty beef-bone soup eaten the morning after drinking. Many places open early or 24 hours.", sentence: "One hangover soup, please." }
     zh-Hans: { label: "解酒汤", meaning: "浓郁的骨头汤，常在喝酒后的早上吃，很多店很早开门或24小时营业。", sentence: "请给我一份解酒汤。" }
-  images: []
+  images: [img_haejangguk_1]
   source: curated
   reviewStatus: unreviewed
 - id: seolleongtang
@@ -460,7 +460,7 @@
   translations:
     en: { label: "Beer pub", meaning: "Beer pub, usually with fried chicken. 생맥주 is draft beer.", sentence: "Two draft beers, please." }
     zh-Hans: { label: "啤酒屋", meaning: "啤酒屋，通常配炸鸡。생맥주是生啤。", sentence: "请给我两杯生啤。" }
-  images: []
+  images: [img_hopeu_1]
   source: curated
   reviewStatus: unreviewed
 - id: suljip
@@ -487,7 +487,7 @@
   translations:
     en: { label: "Street pub", meaning: "Casual pub, from the old street-tent bars. Cheap soju and late-night snacks.", sentence: "One bottle of soju, please." }
     zh-Hans: { label: "大排档", meaning: "平价小酒馆，源自路边帐篷酒摊，烧酒便宜，适合夜宵。", sentence: "请给我一瓶烧酒。" }
-  images: []
+  images: [img_pocha_1]
   source: curated
   reviewStatus: unreviewed
 - id: bingsu
@@ -541,7 +541,7 @@
   translations:
     en: { label: "All-you-can-eat", meaning: "All-you-can-eat refills for one price, often with a time limit.", sentence: "Is there a time limit?" }
     zh-Hans: { label: "无限续吃", meaning: "一个价格无限续吃，常有时间限制。", sentence: "有时间限制吗？" }
-  images: []
+  images: [img_muhanripil_1]
   source: curated
   reviewStatus: unreviewed
 - id: jeomsimteukseon

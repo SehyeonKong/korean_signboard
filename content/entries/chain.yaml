@@ -145,7 +145,7 @@
   translations:
     en: { label: "Emart24", meaning: "Convenience store chain.", sentence: "Can I use the microwave?" }
     zh-Hans: { label: "emart24", meaning: "连锁便利店。", sentence: "可以用微波炉吗？" }
-  images: []
+  images: [img_imateu24_1]
   basic: true
   source: curated
   reviewStatus: unreviewed
@@ -277,7 +277,7 @@
   translations:
     en: { label: "McDonald's", meaning: "McDonald's. Order at the touch-screen kiosk; most have an English option.", sentence: "Do I order at the kiosk?" }
     zh-Hans: { label: "麦当劳", meaning: "麦当劳。用点餐机点餐，大多有英文。", sentence: "是在点餐机上点吗？" }
-  images: []
+  images: [img_maekdonaldeu_1]
   source: curated
   reviewStatus: unreviewed
 - id: lotteria

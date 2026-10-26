@@ -185,7 +185,7 @@
   translations:
     en: { label: "Ticket office", meaning: "Buy entry tickets here.", sentence: "Two adult tickets, please." }
     zh-Hans: { label: "售票处", meaning: "在这里买门票。", sentence: "请给我两张成人票。" }
-  images: []
+  images: [img_maepyoso_1]
   basic: true
   reviewStatus: unreviewed
 - id: hanbokdaeyeo
@@ -241,7 +241,7 @@
   translations:
     en: { label: "No entry", meaning: "Private homes and closed areas. Do not go in.", sentence: "Am I not allowed in here?" }
     zh-Hans: { label: "禁止入内", meaning: "私人住宅或封闭区域，不要进去。", sentence: "这里不能进吗？" }
-  images: []
+  images: [img_churipgeumji_1]
   basic: true
   reviewStatus: unreviewed
 - id: hanokstay
@@ -272,7 +272,7 @@
   translations:
     en: { label: "Traditional tea house", meaning: "Tea houses serving jujube, ginger and other Korean teas.", sentence: "One jujube tea, please." }
     zh-Hans: { label: "传统茶馆", meaning: "供应大枣茶、生姜茶等韩国传统茶的茶馆。", sentence: "请给我一杯大枣茶。" }
-  images: []
+  images: [img_chatjip_1]
   reviewStatus: unreviewed
 - id: gongyepum
   keyword: "공예품"
@@ -467,7 +467,7 @@
   translations:
     en: { label: "Takeout", meaning: "Ask this if you want to take food or drinks away.", sentence: "Can I get it to go?" }
     zh-Hans: { label: "打包", meaning: "想打包带走时用。", sentence: "可以打包吗？" }
-  images: []
+  images: [img_pojang_1]
   reviewStatus: unreviewed
 
 # ---- namsan ----
@@ -578,7 +578,7 @@
   translations:
     en: { label: "Karaoke room", meaning: "Private karaoke rooms, paid by the hour.", sentence: "How much per hour?" }
     zh-Hans: { label: "练歌房", meaning: "按小时收费的包间卡拉OK。", sentence: "一小时多少钱？" }
-  images: []
+  images: [img_noraebang_1]
   reviewStatus: unreviewed
 - id: hongdaeyeok
   keyword: "홍대입구"
@@ -677,7 +677,7 @@
   translations:
     en: { label: "Convenience store", meaning: "Riverside stores have instant-ramyeon cooking machines.", sentence: "Where is the ramyeon machine?" }
     zh-Hans: { label: "便利店", meaning: "江边便利店有煮拉面的机器。", sentence: "煮拉面的机器在哪里？" }
-  images: []
+  images: [img_pyeonuijeom_1]
   basic: true
   reviewStatus: unreviewed
 
@@ -818,7 +818,7 @@
   translations:
     en: { label: "Observatory", meaning: "Seoul Sky sits near the top of the tower.", sentence: "Where do I buy observatory tickets?" }
     zh-Hans: { label: "观景台", meaning: "首尔天空观景台在塔的顶部。", sentence: "观景台的票在哪里买？" }
-  images: []
+  images: [img_jeonmangdae_1]
   reviewStatus: unreviewed
 - id: seokchonhosu
   keyword: "석촌호수"
@@ -956,7 +956,7 @@
   translations:
     en: { label: "Dora Observatory", meaning: "Look into North Korea from here, on a tour.", sentence: "Is there a tour to Dora Observatory?" }
     zh-Hans: { label: "都罗瞭望台", meaning: "跟团在这里可以远眺朝鲜。", sentence: "有去都罗瞭望台的团吗？" }
-  images: []
+  images: [img_dorajeonmangdae_1]
   reviewStatus: unreviewed
 - id: imjingak
   keyword: "임진각"

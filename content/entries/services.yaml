@@ -64,7 +64,7 @@
   translations:
     en: { label: "Dry cleaner", meaning: "Dry cleaner. For self-service washing look for 코인빨래방.", sentence: "Please clean this." }
     zh-Hans: { label: "洗衣店", meaning: "干洗店。自助洗衣请找코인빨래방。", sentence: "请帮我洗这个。" }
-  images: []
+  images: [img_setakso_1]
   source: curated
   reviewStatus: unreviewed
 - id: miyongsil
@@ -264,7 +264,7 @@
   translations:
     en: { label: "Laundromat", meaning: "Self-service coin laundry. Detergent is sold from a machine inside.", sentence: "Where can I buy detergent?" }
     zh-Hans: { label: "洗衣房", meaning: "自助投币洗衣房，洗衣液在店里的机器上买。", sentence: "洗衣液在哪里买？" }
-  images: []
+  images: [img_ppallaebang_1]
   source: curated
   reviewStatus: unreviewed
 - id: sajingwan
@@ -410,7 +410,7 @@
   translations:
     en: { label: "Real estate", meaning: "Real estate agent. Listings are posted on the window.", sentence: "Are there rooms for rent nearby?" }
     zh-Hans: { label: "房产中介", meaning: "房产中介，房源贴在橱窗上。", sentence: "这附近有房子出租吗？" }
-  images: []
+  images: [img_budongsan_1]
   source: curated
   reviewStatus: unreviewed
 - id: taekbae
