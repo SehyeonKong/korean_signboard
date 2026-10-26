@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 기준 | PRD_SRS.md 10장 AC-01~61 (AC-34~36은 v1.2라 제외) |
-| 자동 | `cd packages/ganpan_core && dart test` · `cd app && flutter test` · `cd content/tools && dart test` (2026-10-26: 470 · 156 · 47 통과) |
+| 자동 | `cd packages/ganpan_core && dart test` · `cd app && flutter test` · `cd content/tools && dart test` (2026-10-26: 473 · 156 · 47 통과) |
 | 표기 | 🤖 자동 테스트가 확인 · 📱 실기기 확인 필요 · ✅ 실기기 확인함(날짜) · ⏳ 남음 |
 
 | AC | 내용(요약) | 확인 방법 | 상태 |
@@ -13,7 +13,7 @@
 | 03 | 29% 원위치·31% 날아감·햅틱 | `card_interaction` 🤖 + 📱 햅틱 | 🤖, 📱 ⏳ |
 | 04 | 뒷면 오른쪽 → Good·due 미래 | `study_usecases` 🤖 | 🤖 |
 | 05~10 | 왼쪽 밀기·다음 카드·Again 위치·↺·☆·위로 끌기 | `card_interaction`·`swipe_card_stack`·`round`·`study_usecases` 🤖 | 🤖 |
-| 11 | TalkBack 버튼만으로 회차 완료 | 📱 TalkBack | ⏳ |
+| 11 | TalkBack 버튼만으로 회차 완료 | 📱 TalkBack | ✅ 2026-10-26 노트8(사용자, 학습·카메라 화면 읽기) |
 | 12 | 회차 도중 껐다 켜면 이어하기, 10장 뒤 도착 | `trip_flow` 🤖 + 📱 | 🤖, 📱 ⏳ |
 | 13 | 카메라 권한 거부 화면 | `camera_session`·`camera_screen` 🤖 | 🤖 |
 | 14 | 0.4초 안정 → resolve·translate 1회 | `stable_line_tracker` 🤖 | 🤖 |
@@ -46,7 +46,7 @@
 ## 남은 실기기 확인(📱)
 
 0. 스와이프 손맛(AC-02·03 햅틱), 회차 이어하기(AC-12), 기울임·가로(AC-17), 원문 버튼(AC-41)
-1. AC-11 TalkBack으로 회차 끝까지(버튼만)
+1. ~~AC-11 TalkBack~~ ✅ 2026-10-26
 2. AC-25 비행기 모드로 새로 설치해 학습·카메라
 3. AC-29 백업·복원 — 기기의 학습 기록을 지웠다가 되살리는 시험이라 시작 전에 사용자 확인
 4. AC-30 네트워크 요청 확인
