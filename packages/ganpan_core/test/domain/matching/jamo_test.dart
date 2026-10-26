@@ -49,4 +49,28 @@ void main() {
       expect(Jamo.withinOne('', 'ab'), isFalse);
     });
   });
+
+  group('Jamo.ocrCost (D42: 글꼴이 비슷한 자모는 반만 센다, 반 단위 정수)', () {
+    int c(String a, String b, {int max = 9}) => Jamo.ocrCost(Jamo.decompose(a), Jamo.decompose(b), max: max);
+
+    test('같으면 0', () => expect(c('세탁소', '세탁소'), 0));
+
+    test('비슷한 짝 치환은 1: 받침 ㄲ/ㄱ(약굮), 모음 ㅐ/ㅔ(새탁소)', () {
+      expect(c('약굮', '약국'), 1);
+      expect(c('새탁소', '세탁소'), 1);
+    });
+
+    test('비슷하지 않은 치환·삽입·삭제는 2', () {
+      expect(c('붐식', '분식'), 2, reason: '받침 ㅁ/ㄴ');
+      expect(c('세타소', '세탁소'), 2, reason: 'ㄱ 받침 빠짐');
+    });
+
+    test('삼접살 → 삼겹살 = ㄱ→ㅈ(2) + ㅕ→ㅓ(1) = 3', () => expect(c('삼접살', '삼겹살'), 3));
+
+    test('초성과 받침은 같은 글자라도 짝이 아니다(자리가 다르면 2)', () {
+      expect(c('가', '각'), 2);
+    });
+
+    test('max를 넘으면 max + 1에서 멈춘다', () => expect(c('가나다', '라마바', max: 3), 4));
+  });
 }

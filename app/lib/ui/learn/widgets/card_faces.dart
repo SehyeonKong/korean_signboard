@@ -323,7 +323,9 @@ class VisaBack extends StatelessWidget {
   });
 
   final CardView view;
-  final int visaNo;
+
+  /// 회차 안 번호. 카메라 상세 시트처럼 번호가 없으면 null(번호·도장 생략).
+  final int? visaNo;
   final VoidCallback? onStar;
   final VoidCallback? onSpeakKeyword;
   final VoidCallback? onSpeakSentence;
@@ -353,7 +355,7 @@ class VisaBack extends StatelessWidget {
               Text('${l.visa.toUpperCase()} · ', style: GFonts.label(Colors.white)),
               Text('사증', style: GFonts.label(Colors.white).copyWith(locale: GFonts.ko)),
               const Spacer(),
-              Text('NO. ${visaNo.toString().padLeft(4, '0')}', style: GFonts.label(t.gold)),
+              if (visaNo != null) Text('NO. ${visaNo.toString().padLeft(4, '0')}', style: GFonts.label(t.gold)),
               StarButton(on: view.favorite, onTap: onStar, onBand: true),
             ]),
           ),
@@ -371,8 +373,10 @@ class VisaBack extends StatelessWidget {
                       Text(tr.label, style: TextStyle(fontSize: 22, color: t.ink, fontWeight: FontWeight.w700)),
                     ]),
                   ),
-                  const SizedBox(width: 8),
-                  RingStamp(center: '$visaNo'),
+                  if (visaNo != null) ...[
+                    const SizedBox(width: 8),
+                    RingStamp(center: '$visaNo'),
+                  ],
                 ]),
                 const SizedBox(height: 18),
                 _Section(

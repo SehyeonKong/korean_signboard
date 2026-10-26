@@ -1,0 +1,305 @@
+raw,expected,source
+# 평가 세트(설계서 12, PRD 9.4 FR-DICT-07). expected는 '그 간판이 실제로 무엇인지'(매처 결과가 아니라 정답). - = 어떤 항목에도 맞으면 안 됨.
+# 출처: synthetic = 사전에서 만든 상호·띄어쓰기·OCR식 오타, ocr-note8-2026-10-22 = 노트8 ML Kit이 실제로 읽은 줄(오타 그대로). D42에서 300건으로 늘렸다(사전 202항목 모두 1건 이상, 걸리면 안 되는 문구 28건).
+분식,bunsik,synthetic
+행복분식,bunsik,synthetic
+엄마손 분식집,bunsik,synthetic
+분식!,bunsik,synthetic
+호떡,hotteok,synthetic
+씨앗호떡,hotteok,synthetic
+김밥,gimbap,synthetic
+김밥천국,gimbapcheonguk,synthetic
+바르다김밥,gimbap,synthetic
+베이커리,bakery,synthetic
+하늘 베이커리,bakery,synthetic
+수제비,sujebi,synthetic
+항아리수제비,sujebi,synthetic
+다방,dabang,synthetic
+오뎅,odeng,synthetic
+부산오뎅,odeng,synthetic
+떡볶이,tteokbokki,synthetic
+신당동 떡볶이,tteokbokki,synthetic
+국밥,gukbap,synthetic
+돼지국밥,dwaejigukbap,synthetic
+냉면,naengmyeon,synthetic
+함흥냉면,naengmyeon,synthetic
+삼겹살,samgyeopsal,synthetic
+제주 삼겹살,samgyeopsal,synthetic
+카페,kape,synthetic
+카페 봄,kape,synthetic
+커피,kape,synthetic
+빽다방 커피,ppaekdabang,synthetic
+빵집,ppangjip,synthetic
+동네빵집,ppangjip,synthetic
+화장실,hwajangsil,synthetic
+공중화장실,hwajangsil,synthetic
+관광경찰,gwangwang,synthetic
+비상구,bisanggu,synthetic
+입구,ipgu,synthetic
+영업중,yeongeopjung,synthetic
+영업 중,yeongeopjung,synthetic
+당기세요,danggiseyo,synthetic
+미세요,miseyo,synthetic
+금연,geumyeon,synthetic
+금연구역,geumyeon,synthetic
+주차장,juchajang,synthetic
+공영주차장,juchajang,synthetic
+엘리베이터,elribeiteo,synthetic
+승강기,elribeiteo,synthetic
+약국,yakguk,synthetic
+온누리약국,yakguk,synthetic
+24시 약국,yakguk,synthetic
+약굮,yakguk,synthetic
+치과,chigwa,synthetic
+서울바른치과,chigwa,synthetic
+병원,byeongwon,synthetic
+제일병원,byeongwon,synthetic
+한의원,hanuiwon,synthetic
+경희한의원,hanuiwon,synthetic
+응급실,eunggeupsil,synthetic
+환전,hwanjeon,synthetic
+명동환전소,hwanjeon,synthetic
+찜질방,jjimjilbang,synthetic
+드래곤힐 찜질방,jjimjilbang,synthetic
+이용원,iyongwon,synthetic
+은행,eunhaeng,synthetic
+우리은행,eunhaeng,synthetic
+세탁소,setakso,synthetic
+크린토피아 세탁소,setakso,synthetic
+미용실,miyongsil,synthetic
+루나미용실,miyongsil,synthetic
+헤어샵,miyongsil,synthetic
+우체국,ucheguk,synthetic
+광화문우체국,ucheguk,synthetic
+입국장,ipgukjang,synthetic
+나가는 곳,naganeungot,synthetic
+나가는곳,naganeungot,synthetic
+출구,chulgu,synthetic
+3번 출구,chulgu,synthetic
+갈아타는 곳,garatanun,synthetic
+출발,chulbal,synthetic
+도착,dochak,synthetic
+타는 곳,taneungot,synthetic
+지하철,jihacheol,synthetic
+지하철역,jihacheol,synthetic
+교통카드 충전,gyotongkadeu,synthetic
+교통카드,gyotongkadeu,synthetic
+GS25,gs25,synthetic
+GS25 편의점,gs25,synthetic
+지에스25,gs25,synthetic
+한솥도시락,hansot,synthetic
+파리바게뜨,parisbaguette,synthetic
+PARIS BAGUETTE,parisbaguette,synthetic
+CU,cu,synthetic
+씨유,cu,synthetic
+다이소,daiso,synthetic
+DAISO,daiso,synthetic
+올리브영,oliveyoung,synthetic
+OLIVE YOUNG,oliveyoung,synthetic
+세탁방,-,synthetic
+빽다방,ppaekdabang,synthetic
+다방,dabang,synthetic
+국수,guksu,synthetic
+스마트폰 수리,suri,synthetic
+할매식당,sikdang,synthetic
+산부인과 의원,sanbuingwa,synthetic
+연세내과의원,naegwa,synthetic
+정형외과,jeonghyeongoegwa,synthetic
+이비인후과,ibiinhugwa,synthetic
+야간진료,yaganjillyo,synthetic
+오늘 휴진,hyujin,synthetic
+무한리필 고깃집,muhanripil,synthetic
+명동칼국수,kalguksu,synthetic
+할머니보쌈,bossam,synthetic
+원조족발,jokbal,synthetic
+중국집,jungsik,synthetic
+전통시장,sijang,synthetic
+마트,mateu,synthetic
+치과의원,chigwa,synthetic
+코인빨래방,ppallaebang,synthetic
+24시 코인빨래방,ppallaebang,synthetic
+하나사진관,sajingwan,synthetic
+네일샵,neil,synthetic
+발마사지,masaji,synthetic
+불가마사우나,sauna,synthetic
+목욕탕,mogyoktang,synthetic
+옷수선,suseon,synthetic
+열쇠,yeolsoe,synthetic
+복사 출력,boksa,synthetic
+PC방,pisibang,synthetic
+레전드 PC방,pisibang,synthetic
+짐보관,jimbogwan,synthetic
+행복부동산,budongsan,synthetic
+공인중개사사무소,budongsan,synthetic
+택배,taekbae,synthetic
+휴대폰 수리,hyudaepon,synthetic
+택시 타는 곳,taeksi,synthetic
+공항버스,gonghangbeoseu,synthetic
+고속버스터미널,gosokbeoseu,synthetic
+시외버스,sioebeoseu,synthetic
+3번 승강장,seunggangjang,synthetic
+환승,hwanseung,synthetic
+급행,geuphaeng,synthetic
+막차,makcha,synthetic
+노약자석,noyakjaseok,synthetic
+관광안내소,annaeso,synthetic
+유실물센터,yusilmulsenteo,synthetic
+주유소,juyuso,synthetic
+제주렌터카,renteoka,synthetic
+신라호텔,hotel,synthetic
+모텔,motel,synthetic
+게스트하우스,geseuteuhauseu,synthetic
+펜션,penseon,synthetic
+프론트,peureonteu,synthetic
+체크인,chekeuin,synthetic
+ATM,atm,synthetic
+현금인출기,atm,synthetic
+종로경찰서,gyeongchalseo,synthetic
+명동지구대,pachulso,synthetic
+강남구청,gucheong,synthetic
+흡연구역,heubyeonguyeok,synthetic
+무료 와이파이,waipai,synthetic
+물은 셀프,selpeu,synthetic
+현금만 가능,hyeongeum,synthetic
+브레이크타임,beureikeutaim,synthetic
+정기휴무,hyumu,synthetic
+지역 축제,-,synthetic
+이마트,imateu,synthetic
+emart,imateu,synthetic
+롯데마트,lottemateu,synthetic
+LOTTE MART,lottemateu,synthetic
+홈플러스 익스프레스,hompeulleoseu,synthetic
+7-ELEVEN,sebeunillebeun,synthetic
+세븐일레븐,sebeunillebeun,synthetic
+emart24,imateu24,synthetic
+STARBUCKS COFFEE,seutabeokseu,synthetic
+스타벅스,seutabeokseu,synthetic
+EDIYA COFFEE,idiya,synthetic
+A TWOSOME PLACE,tusseompeulleiseu,synthetic
+MEGA COFFEE,megakeopi,synthetic
+메가MGC커피,megakeopi,synthetic
+COMPOSE COFFEE,keompojeukeopi,synthetic
+TOUS les JOURS,ttureujureu,synthetic
+뚜레쥬르,ttureujureu,synthetic
+BASKIN ROBBINS,baeseukinrabinseu,synthetic
+DUNKIN',deonkin,synthetic
+McDonald's,maekdonaldeu,synthetic
+맥도날드,maekdonaldeu,synthetic
+롯데리아,lotteria,synthetic
+BURGER KING,beogeoking,synthetic
+MOM'S TOUCH,mamseuteochi,synthetic
+교촌치킨,gyochonchikin,synthetic
+BBQ치킨,bibikyu,synthetic
+bhc치킨,bieichissi,synthetic
+본죽,bonjuk,synthetic
+ISAAC TOAST,isaktoseuteu,synthetic
+영어학원,hagwon,synthetic
+사랑의교회,gyohoe,synthetic
+명동성당,seongdang,synthetic
+24시 헬스,helseujang,synthetic
+당구장,danggujang,synthetic
+철물점,cheolmuljeom,synthetic
+사주카페,saju,synthetic
+가죽공방,gongbang,synthetic
+스터디카페,seuteodikape,synthetic
+# 알려진 오탐: 별칭 헬스(거리의 "OO헬스" 체육관이 훨씬 흔해 유지)
+헬스케어 센터,-,synthetic
+삼겹살식당,samgyeopsal,ocr-note8-2026-10-22
+삼겹살식당|,samgyeopsal,ocr-note8-2026-10-22
+산겹살식당,samgyeopsal,ocr-note8-2026-10-22
+삼접살식당,samgyeopsal,ocr-note8-2026-10-22
+0삼겹살식항,samgyeopsal,ocr-note8-2026-10-22
+카페,kape,ocr-note8-2026-10-22
+카페간판 Size40x40am 스카시 간판제작 디.,kape,ocr-note8-2026-10-22
+BYTE COFFEE,kape,ocr-note8-2026-10-22
+한국은행 총재,eunhaeng,ocr-note8-2026-10-22
+한국은행 종재,eunhaeng,ocr-note8-2026-10-22
+천원,-,ocr-note8-2026-10-22
+한국,-,ocr-note8-2026-10-22
+수수국수,guksu,ocr-note8-2026-10-22
+태해장국,haejangguk,ocr-note8-2026-10-22
+밥밥장장살,-,ocr-note8-2026-10-22
+주점,-,ocr-note8-2026-10-22
+시장 놀이,sijang,ocr-note8-2026-10-22
+로풍이식당,sikdang,ocr-note8-2026-10-22
+금강대가,-,ocr-note8-2026-10-22
+한국예술학교산문,-,ocr-note8-2026-10-22
+학습관리시스템 (LMS),-,ocr-note8-2026-10-22
+간판 프로젝트,-,ocr-note8-2026-10-22
+조회수 4.8천회 2일 전,-,ocr-note8-2026-10-22
+구독,-,ocr-note8-2026-10-22
+더보기,-,ocr-note8-2026-10-22
+공유,-,ocr-note8-2026-10-22
+저장,-,ocr-note8-2026-10-22
+네이버 블로그,-,ocr-note8-2026-10-22
+그림제작소,-,ocr-note8-2026-10-22
+청춘,-,ocr-note8-2026-10-22
+# D42 추가(synthetic): 평가 케이스가 없던 사전 59항목 + 걸리면 안 되는 문구
+한식뷔페,hansik,synthetic
+정통일식 스시,ilsik,synthetic
+경양식 돈까스,yangsik,synthetic
+원조 고기집,gogitjip,synthetic
+돼지갈비,galbi,synthetic
+불고기 브라더스,bulgogi,synthetic
+김치찌개 전문,jjigae,synthetic
+손만두,mandu,synthetic
+병천순대,sundae,synthetic
+신선설농탕,seolleongtang,synthetic
+고려삼계탕,samgyetang,synthetic
+피자스쿨,pija,synthetic
+수제햄버거,haembeogeo,synthetic
+도시락 전문점,dosirak,synthetic
+생맥주 호프,hopeu,synthetic
+청춘 술집,suljip,synthetic
+실내포차,pocha,synthetic
+팥빙수,bingsu,synthetic
+방앗간 떡집,tteokjip,synthetic
+반찬가게,banchan,synthetic
+점심특선 7000원,jeomsimteukseon,synthetic
+배달 가능,baedal,synthetic
+SALE 세일 50%,seil,synthetic
+전품목 30% 할인,harin,synthetic
+119안전센터,sobangseo,synthetic
+서울출입국외국인청,churipguk,synthetic
+주한미국대사관,daesagwan,synthetic
+어린이공원,gongwon,synthetic
+전기차 충전소,chungjeon,synthetic
+에스컬래이터,eseukeolleiteo,synthetic
+계단 이용,gyedan,synthetic
+예약 필수,yeyak,synthetic
+연세의원,uiwon,synthetic
+서울외과,oegwa,synthetic
+우리소아청소년과,soagwa,synthetic
+밝은안과,angwa,synthetic
+피부과의원,pibugwa,synthetic
+청담성형외과,seonghyeongoegwa,synthetic
+종로구보건소,bogeonso,synthetic
+진료시간 안내,jillyosigan,synthetic
+처방전 받는 곳,cheobangjeon,synthetic
+외래 접수,jeopsu,synthetic
+수납 창구,sunap,synthetic
+24시 동물병원,dongmulbyeongwon,synthetic
+행복슈퍼,syupeo,synthetic
+보세 옷가게,otgage,synthetic
+명품 신발,sinbal,synthetic
+다비치안경,angyeong,synthetic
+동네서점,seojeom,synthetic
+알파문구,mungu,synthetic
+과일가게,gwail,synthetic
+한우 정육점,jeongyukjeom,synthetic
+플라워 꽃집,kkotjip,synthetic
+숙박 대실,sukbak,synthetic
+체크아웃 11:00,chekeuaut,synthetic
+객실 안내,gaeksil,synthetic
+종합터미널,teomineol,synthetic
+첫차 05:30,cheotcha,synthetic
+자전거 대여,jajeongeo,synthetic
+OPEN,-,synthetic
+010-1234-5678,-,synthetic
+영업시간 10:00~22:00,-,synthetic
+주차금지,-,synthetic
+사랑해요 대한민국,-,synthetic
+WELCOME,-,synthetic
+임대 문의,-,synthetic
+공사중,-,synthetic
+CCTV 녹화중,-,synthetic

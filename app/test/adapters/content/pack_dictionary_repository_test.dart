@@ -35,14 +35,15 @@ void main() {
           clips++;
         }
       }
-      expect(clips, 24);
+      expect(clips, 644, reason: 'D42: 팩 322항목 × 키워드·문장');
     });
 
     test('LocalDictionaryResolver로 실제 간판 문자열을 푼다', () async {
       final r = LocalDictionaryResolver(repo);
       expect((await r.resolve('OO약국'))!.entry.id, 'yakguk');
       expect((await r.resolve('GS25 편의점'))!.entry.id, 'gs25');
-      expect((await r.resolve('김밥천국'))!.entry.id, 'gimbap');
+      expect((await r.resolve('김밥천국'))!.entry.id, 'gimbapcheonguk', reason: 'D41 프랜차이즈 브랜드 항목');
+      expect((await r.resolve('엄마김밥'))!.entry.id, 'gimbap');
     });
   });
 

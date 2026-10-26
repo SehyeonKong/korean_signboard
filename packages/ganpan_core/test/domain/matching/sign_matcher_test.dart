@@ -118,7 +118,15 @@ void main() {
       expect((r.entry.id, r.span, r.matchedText), ('setakso', (3, 6), '새탁소'));
     });
 
-    test('자모 2개 이상 다르면 매칭 안 함(새타소)', () => expect(_id('새타소'), isNull));
+    test('비슷한 짝이 아닌 자모가 2개 다르면 매칭 안 함(세타손)', () => expect(_id('세타손'), isNull));
+
+    test('D42: 3음절 이상은 1개 + 비슷한 짝 1개까지(새타소 → setakso)', () => expect(_id('새타소'), 'setakso'));
+
+    test('D42: 2음절은 비슷한 짝 1개만(약굮 → yakguk, 붐식·약곡은 아님)', () {
+      expect(_id('약굮'), 'yakguk');
+      expect(_id('붐식'), isNull);
+      expect(_id('약곡'), isNull, reason: '모음 ㅜ/ㅗ는 짝이 아님');
+    });
 
     test('퍼지보다 부분 포함이 먼저: 편의점새탁소 → pyeonuijeom', () {
       expect(_m.match('편의점새탁소')!.kind, MatchKind.partial);
@@ -131,6 +139,49 @@ void main() {
     });
 
     test('나가는곳 오타(나가는곧) → naganeungot', () => expect(_id('나가는곧'), 'naganeungot'));
+
+    test('부분 포함 키워드보다 긴 키워드가 퍼지로 맞으면 퍼지(D39: 산겹살식당 → 삼겹살, 식당 아님)', () {
+      final m = SignMatcher.build([_e('samgyeopsal', '삼겹살'), _e('sikdang', '식당')]);
+      final r = m.match('산겹살식당')!;
+      expect((r.entry.id, r.kind, r.matchedText), ('samgyeopsal', MatchKind.fuzzy, '산겹살'));
+      expect(m.match('삼겹살식당')!.entry.id, 'samgyeopsal', reason: '바른 글자는 부분 포함(최장)');
+      expect(m.match('할매식당')!.entry.id, 'sikdang');
+    });
+
+    test('D42: 부분 포함 글자와 겹치는 퍼지 창은 버린다(어린이공원 → 공원, 이용원 아님)', () {
+      final m = SignMatcher.build([_e('iyongwon', '이용원'), _e('gongwon', '공원')]);
+      expect(m.match('어린이공원')!.entry.id, 'gongwon');
+      expect(m.match('이용원')!.entry.id, 'iyongwon');
+    });
+  });
+
+  test('라틴·숫자가 섞인 단어는 한글 조각으로 색인하지 않는다(D40: PC방의 "방"이 다방·세탁방에 걸림)', () {
+    final m = SignMatcher.build([
+      _e('pisibang', 'PC방', aliases: ['피시방'], type: MatchType.brand),
+      _e('gs25', 'GS25', aliases: ['지에스25'], type: MatchType.brand),
+      _e('dabang', '다방'),
+    ]);
+    expect(m.match('빽다방')!.entry.id, 'dabang');
+    expect(m.match('세탁방'), isNull);
+    expect(m.match('레전드 PC방')!.entry.id, 'pisibang');
+    expect(m.match('피시방')!.entry.id, 'pisibang');
+    expect(m.match('지에스25 편의점')!.entry.id, 'gs25');
+  });
+
+  test('D42: brand가 아닌 항목의 라틴·숫자 단어도 통째로 찾는다(119안전센터, COFFEE), 브랜드가 먼저', () {
+    final m = SignMatcher.build([
+      _e('sobangseo', '소방서', aliases: ['119안전센터']),
+      _e('baekpalgyedan', '108계단'),
+      _e('gyedan', '계단'),
+      _e('kape', '카페', aliases: ['COFFEE']),
+      _e('idiya', '이디야', aliases: ['EDIYA'], type: MatchType.brand),
+    ]);
+    expect((m.match('119안전센터')!.entry.id, m.match('119안전센터')!.kind), ('sobangseo', MatchKind.exact));
+    expect(m.match('108계단')!.entry.id, 'baekpalgyedan', reason: '한글 조각 "계단"보다 통째 단어가 먼저');
+    expect(m.match('계단 이용')!.entry.id, 'gyedan');
+    final r = m.match('BYTE COFFEE')!;
+    expect((r.entry.id, r.kind, r.matchedText), ('kape', MatchKind.partial, 'COFFEE'));
+    expect(m.match('EDIYA COFFEE')!.entry.id, 'idiya', reason: '키가 짧아도 브랜드가 먼저');
   });
 
   test('항목이 없으면 항상 null', () => expect(SignMatcher.build(const []).match('분식'), isNull));

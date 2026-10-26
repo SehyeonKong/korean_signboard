@@ -42,3 +42,8 @@ android {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // ML Kit 한국어 글자 인식 모델(번들: 설치 직후 오프라인으로 바로 동작, 설계서 6.1·AC-25)
+    implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+}

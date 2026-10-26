@@ -2,9 +2,9 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.7 |
-| 작성일 | 2026-10-07 (v1.7: 2026-10-21) |
-| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10 |
+| 문서 버전 | v1.7.4 |
+| 작성일 | 2026-10-07 (v1.7.4: 2026-10-26) |
+| 기준 문서 | [PRD_SRS.md](PRD_SRS.md) v0.10.3 |
 | 변경 | v1.1 (2026-10-07): 음성 3단계 대체 설계(15장) 추가, 포트·유스케이스·파이프라인·Worker·테스트 반영 |
 | 변경 | v1.2 (2026-10-20): 카메라를 번역 덮어쓰기로 재설계(3.5), 비슷한 간판(3.9), `TextTranslator` 포트와 ML Kit 번역 어댑터(6.9), 판 색 추출(6.10), Camera 화면(7.4), 테스트 반영 |
 | 변경 | v1.3 (2026-10-21): 회차(`Round`, `RoundPlanner`)와 여행 노선(`Trip`, 3.10), 카테고리 6개, 실제 발음·정거장 필드, Learn 화면(회차 티켓·도착·노선도, 7.2), 디자인 E 토큰과 라이트/다크(7.7), 콘텐츠 파이프라인의 정거장 데이터 |
@@ -14,6 +14,7 @@
 | 변경 | v1.5 (2026-10-21): 여행 노선을 정거장 id 기준으로 재설계(3.10) — 완주 후 자유 여행, `StopCatalog`(팩 `stops.json`, order 정렬·중간 삽입), 팩 갱신 시 `ReconcileTrip`, `ChooseStop`, `stop_progress` 테이블 |
 | 변경 | v1.6 (2026-10-21): 카테고리를 팩 데이터로 — `enum Category` 대신 `CategoryCatalog`(3.1), 학습 범위 `StudyScope`(3.3), 색 토큰을 팩에서(7.7), 덱·범위 시트(7.2·7.5), 검증과 테스트 |
 | 변경 | v1.7 (2026-10-21): M1 구현 반영 — `Card` → `StudyCard`(Flutter Card와 이름 충돌), `ReviewState.step`·`ReviewScheduler.assumeKnown`, 조기 복습 규칙(3.3), `Round.grade`는 난수 함수를 받음(domain은 포트를 모른다), `DictionaryRepository.categories()/stops()`, `TripProgress.begin`·NEW 기준(3.10), `SetVisitExperience`, 학습 탭은 상태로 세 화면 전환(7.1), food·medical 라이트 색 대비 맞춤(7.7), 이미지 id는 항목별·라이선스에 PD(3.7), 개발용 팩 빌드(12), 골든 기준 macOS(10·13) |
+| 변경 | v1.7.4 (2026-10-26): 노트8 번역 우선순위 재측정(6.1). v1.7.3: D42 — 매칭: brand가 아닌 항목의 라틴·숫자 단어 대조, OCR 오타 비용(비슷한 자모 짝 반값, 2음절도 짝 1개), 부분 포함과 겹치는 퍼지 창 제외(3.2). 평가 세트 300건 99.7%. v1.7.2: 앱 크기 목표 80MB와 항목별 예산, validate 예산 경고(6.1). v1.7.1 (2026-10-23): D41 — 음성 생성 도구 구현(15.7). D40 — 라틴 섞인 단어의 한글 조각 색인 제외, 별칭으로 우선순위 막기(3.2). D39 — 부분 포함보다 긴 퍼지 우선(3.2). D37 — 노트8 성능·앱 크기 실측과 번역 우선순위·동시 2줄, 모델 번들 결정(6.1). D38 — 평가 러너·signs.csv 형식·기준선(12). D36 — 플래시·일시정지·대기(7.4). D35 — SimilarSigns·FindSimilarSigns 구현 세부, 시트 안 이동(3.9). D34 — 상세·간단 시트(7.4). D33 — 판 레이어 구현(7.4), `PlateColorSampler` 포트. D31 — TextTranslator.close, TranslateLine·EnsureTranslationModel, CameraOverlayModel(6.9). D32 — PlateStyle·TextFit·RingSampler 구현 세부(3.5, 6.10). D30 — `Lru`, `ResolveSignText` 캐시 규칙, LinePicker 판 높이·잘린 줄, OverlayPlanner 입력 `MatchResult`(3.5, 5). D29 — StableLineTracker 구현 세부와 움직임 허용(`maxShift`·`maxSizeRatio`, 3.5). D28 — `ViewMapping.cover`·`isVisible`. D27 — `SignTextRecognizer.recognize(frame, timestamp)`, 백프레셔 `FrameGate`와 루프 `RecognizeFrames`(core), `NormRect`는 기존 사진 키워드 상자와 같은 형(x·y·w·h), `CameraFeed.frames`, 한국어 모델 번들(6.1). D26 — 카메라 권한 포트 `CameraPermission`(4), 프리뷰는 위젯이라 앱 UI 쪽 포트 `CameraFeed`, 상태 기계 `CameraSession`과 탭·앱 생명주기(7.4), 매니페스트 권한은 CAMERA만 |
 | 다음 문서 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
 
 이 문서는 PRD_SRS의 요구사항(FR, NFR, AC)을 **어떻게 구현할지** 정한다. 요구사항 자체는 PRD_SRS가 원본이다.
@@ -163,14 +164,17 @@ SignMatcher.match(String raw) → MatchResult?   // (entry, kind, matchedText, s
 ```
 
 1. **브랜드 선행 대조**: `raw`를 대소문자 무시, 공백 제거한 형태로 바꾸고 brand 항목의 별칭(라틴 포함)과 부분 포함 대조한다. 예: "GS25 편의점"이면 GS25가 걸린다.
+   - **낱말 대조(D42)**: brand가 아닌 항목의 라틴·숫자가 섞인 단어(`119안전센터`, `108계단`, `COFFEE`)도 같은 방식으로 통째로 대조한다. 브랜드가 하나라도 걸리면 브랜드가 먼저다("EDIYA COFFEE" → 이디야). 이런 단어의 한글 조각('안전센터', '계단')은 색인하지 않으므로(D40), 이 단계가 없으면 '119안전센터'가 아무것도 못 찾고 '108계단'이 '계단'으로 잡혔다. 결과 종류는 전체가 그 단어면 exact, 아니면 partial.
 2. **정규화**(`Normalizer`): NFC, 공백·기호 제거, 라틴·숫자 제거 → 한글 문자열 `h`.
 3. **정확 일치**: `h == keyword` 또는 `h == alias`.
 4. **부분 포함 최장 일치**: 모든 키워드와 한글 별칭으로 Aho-Corasick 오토마톤을 만든다. `h`에서 걸린 후보 중 다음 순서로 고른다. ① matchType 우선순위(brand > category > exact), ② 길이가 긴 것, ③ 뒤쪽에 나온 것(한국 간판은 업종이 상호 뒤에 붙는 경우가 많다. 예: "행복분식").
-5. **자모 퍼지**: 3음절 이상 키워드만 대상이다. `h`의 길이 k 슬라이딩 창(k = 키워드 음절 수)을 자모 열로 분해하고, 편집거리 ≤ 1인 첫 후보를 고른다. 편집거리는 밴드 1의 Levenshtein으로 계산한다.
+5. **자모 퍼지**: `h`의 길이 k 슬라이딩 창(k = 키워드 음절 수)을 자모 열로 분해하고, **OCR 오타 비용**(`Jamo.ocrCost`, 반 단위 정수)이 한도 안인 첫 후보를 고른다. 비용은 Levenshtein에서 치환만 차등: 획 하나 차이로 OCR이 헷갈리는 짝(ㄱ/ㄲ·ㄷ/ㄸ·ㅂ/ㅃ·ㅅ/ㅆ·ㅈ/ㅉ·ㄱ/ㅋ·ㄷ/ㅌ·ㅈ/ㅊ·ㅇ/ㅎ, ㅏ/ㅑ·ㅓ/ㅕ·ㅗ/ㅛ·ㅜ/ㅠ·ㅐ/ㅒ·ㅔ/ㅖ·ㅐ/ㅔ, 같은 자리끼리)은 1, 나머지 치환·삽입·삭제는 2. 한도는 **3음절 이상 3**(자모 1개 + 비슷한 짝 1개: 실제 OCR '삼접살' → 삼겹살), **2음절 1**(비슷한 짝 1개만: '약굮' → 약국, '붐식'·'식단'은 아님). ㅂ/ㅍ은 갈비/갈피처럼 낱말이 갈려 짝에서 뺀다. DP 전에 다른 음절이 3음절 이상은 2개, 2음절은 1개를 넘는 창은 버린다(D42 실측: 평가 300건 평균 0.29ms/줄, 최악 1.9ms — 퍼지를 넓히기 전 0.27ms·2.5ms). **4단계에서 후보가 있어도, 그보다 긴 키워드가 퍼지로 맞으면 퍼지를 고른다**(D39: '식당'을 넣자 OCR 오타 '산겹살식당'이 Restaurant로 바뀐 회귀 방지). 단, **4단계 후보의 글자와 겹치는 창은 보지 않는다**(D42: '어린이공원'의 '이공원'이 이용원으로 잡힘 — 바르게 읽힌 '공원'을 오타로 다시 읽지 않는다).
 6. 아무것도 없으면 `null`.
 
 - `Jamo.decompose`: 가(U+AC00)~힣(U+D7A3)을 초성 = (c − 0xAC00) ÷ 588, 중성 = (c − 0xAC00) % 588 ÷ 28, 종성 = (c − 0xAC00) % 28로 나눈다. 종성이 0이면 생략한다.
-- `exact` 유형은 3단계에서만 매칭한다(오탐 방지용. 예: 너무 일반적인 단어).
+- `exact` 유형은 3단계에서만 매칭한다(오탐 방지용. 예: 너무 일반적인 단어). 예: 마트('스마트폰' 안에 들어 있음, D39).
+- 라틴·숫자가 섞인 키워드·별칭(PC방, 지에스25)은 한글 조각을 3·4·5단계 색인에 넣지 않는다. '방' 같은 짧은 조각이 다방·세탁방에 걸리기 때문이다(D40). 그런 단어는 brand 유형으로 두고 1단계로만 찾는다.
+- 같은 길이·같은 순위면 뒤쪽을 고르므로, 업종 단어 뒤에 일반 단어가 붙는 간판은 긴 별칭으로 막는다(내과의원 → 내과, 택시 타는 곳 → 택시).
 - 규모: 항목 수천 개까지 메모리 색인으로 충분하다. 빌드는 앱 시작이나 팩 교체 때 한 번 한다(isolate 불필요, 200항목에서 10ms 미만 목표).
 
 ### 3.3 학습
@@ -272,11 +276,14 @@ final class FrameResult { Duration timestamp; List<RecognizedLine> lines; Size i
 | `iouThreshold` | 0.5 |
 | `lostAfter` | 1000ms |
 | `voteWindow` | 최근 5프레임 |
+| `maxShift` | 1.0 (IoU가 모자랄 때 중심 이동 한도 = 트랙 상자 긴 변 × 1.0, 픽셀 기준. 0이면 끔) |
+| `maxSizeRatio` | 1.5 (위 경우 가로·세로 크기 비 한도) |
 
 - `update(FrameResult)` → `List<TrackEvent>`. 이벤트: `TrackStarted`, `TrackMoved(quad)`, `StableReached(trackId, text)`, `TextChanged(trackId, text)`, `TrackLost(trackId)`.
-- 같은 트랙 판정: IoU ≥ 0.5 **그리고** (정규화 텍스트가 같음 **또는** 자모 편집거리 ≤ 1).
+- 같은 트랙 판정: (정규화 텍스트가 같음 **또는** 자모 편집거리 ≤ 1) **그리고** (IoU ≥ 0.5 **또는** 크기 비 ≤ 1.5이고 중심 이동 ≤ 긴 변 × `maxShift`). 짝짓기 점수는 IoU로 맞으면 1 + IoU, 거리로 맞으면 1 − 이동/한도라 겹침으로 맞는 쌍이 먼저다. 노트8에서 OCR 한 번에 0.2~0.5초라 폰을 돌리면 IoU만으로는 트랙이 자주 끊겼다(안정 23회에 lost 68회, PRD v0.10.2).
 - 트랙의 텍스트는 최근 5프레임 다수결이다. 다수결 결과가 바뀔 때만 `TextChanged`를 낸다(판 깜빡임 방지, FR-OVERLAY-07).
 - `StableReached`는 트랙마다 한 번만 낸다.
+- 구현 세부(D29): 정규화는 `Normalizer.brandKey`(공백·기호 제거, 소문자), 자모 비교는 트랙의 다수결 글자와 최근 글자 둘 다와 한다. 한 프레임에서 여러 줄이 한 트랙을 노리면 IoU가 큰 쌍부터 짝짓는다. `StableReached`는 그 줄이 보인 프레임에서만(첫 관측 후 `stableFor` 이상) 낸다. 다수결 동률이면 가장 최근 글자. `TextChanged`는 안정 뒤에만 낸다(안정 전 변화는 `StableReached`의 글자에 반영). 잃은 뒤 다시 보이면 새 트랙(id 새로)
 
 **ViewMapping**: `mapToView(Point p, Size image, Size view, BoxFit.cover) → Offset`(꼭짓점마다 적용)
 - `scale = max(view.w / image.w, view.h / image.h)`
@@ -288,18 +295,21 @@ final class FrameResult { Duration timestamp; List<RecognizedLine> lines; Size i
 1. 버린다: 한글이 한 글자도 없는 줄, 판 높이(화면 기준) < 화면 높이 × 2.5%.
 2. 점수 = 박스 넓이 × (1 − 화면 중앙까지 정규화 거리).
 3. 사전에 매칭된 줄을 먼저, 그다음 점수 순으로 최대 `maxLines`(10)개. 일시정지 프레임에서는 `maxLines = ∞`.
+4. 구현(D30): 판 높이 = 판의 두 변(윗·아랫변 평균, 왼·오른변 평균) 중 짧은 쪽(세로 간판이면 글자 폭). 화면 밖으로 잘린 줄(`ViewMapping.isVisible` 거짓)도 뺀다. 중앙과의 거리는 화면 대각선 절반으로 나눠 0~1로 자른다.
 
 **PlateStyle**(FR-OVERLAY-02, 순수)
 - 입력: 줄 quad 바깥의 고리 3개(줄의 짧은 변 대비 12% / 25% / 40% 떨어진 곳)에서 각각 뽑은 RGB 표본 최대 64개(6.10).
 - 고리마다 채널별 중앙값과 중앙 절대 편차를 구하고, **색이 가장 고른 고리**의 중앙값을 판 색으로 쓴다. 글자 테두리·그림자가 바로 옆 고리에 섞이는 간판(프로토타입의 '나도먹고너도먹고')에서 필요했다. 표본이 8개 미만이면 반투명 검정(#000000, 알파 0.72).
 - 표본은 화면에 보이는 색과 같은 sRGB로 변환한 값이어야 한다(Display P3 사진에서 값이 달라짐).
 - 글자 색 후보 `#111111`, `#FFFFFF` 중 판 색과 WCAG 대비가 큰 것. 둘 다 4.5 미만이면 판 색을 명도 방향으로 20%씩 옮겨 4.5 이상이 될 때까지 반복(최대 3회).
+- 구현(D32): 중앙값은 정렬 후 가운데(짝수면 위쪽) 값, 고름 = 채널별 중앙 절대 편차의 합. 명도 이동은 글자가 흰색이면 판을 ×0.8(어둡게), 어두운 글자면 흰색 쪽으로 20%.
 
 **TextFit**(FR-OVERLAY-03, 순수, 글자 폭 측정은 함수로 주입)
 - `fit(text, Size plate, double Function(String, double size) widthOf) → FitResult{size, lines, plate′, ellipsis}`
 - 가로 줄: 시작 크기 = 판 높이 × 0.8. ① 원래 폭 안에서 줄여 보되 판 높이 × 0.5(최소 11sp)까지만 줄인다. ② 그래도 넘치면 **판을 가운데 기준으로 최대 1.6배 넓혀** 같은 크기 범위에서 다시 맞춘다(번역문이 원문보다 긴 경우가 많아 글자를 지나치게 줄이지 않기 위해). ③ 그래도 넘치면 11sp까지 줄이고 두 줄로 나눠(단어 경계) 판 높이를 늘린다. 끝에 말줄임.
 - 세로 간판(높이 > 폭 × 1.5): 시작 크기 = 판 폭 × 0.6, 여러 줄 허용, 넓힐 때는 최대 2.2배.
 - 앱은 `TextPainter`로 `widthOf`를 만든다. core 테스트는 고정 폭(글자당 0.55em) 가짜를 쓴다.
+- 구현(D32, 프로토타입 `fitText`와 같은 수치): 여백 = max(2, 판 짧은 변 × 6%), 시작 크기 상한 64, 바닥 크기 = max(11, 판 높이(세로 간판은 폭) × 0.5), 줄 높이 1.12. ③단계는 판 높이를 1.5배까지 늘린다. 한 단어가 폭을 넘으면 CJK(띄어쓰기 없는 중국어 번역 등)는 글자 단위로 나누고 라틴 단어는 그 크기에서 실패로 본다. 말줄임은 11에서 글자 단위로 자르고 '…'.
 
 **OverlayPlanner**(FR-OVERLAY-04·05, 순수): 트랙마다 판에 쓸 내용을 정한다.
 
@@ -313,7 +323,8 @@ final class FrameResult { Duration timestamp; List<RecognizedLine> lines; Size i
 | 퀴즈 모드 | — | (덮지 않음) | 학습 간판만 "?" 배지 | 퀴즈 시트 |
 
 - 원문 보기(FR-OVERLAY-08) 중에는 planner 결과를 그대로 두고 레이어만 숨긴다.
-- 번역문이 원문과 같으면(예: 고유명사를 그대로 둔 경우) 덮지 않는다.
+- 번역문이 원문과 같으면(예: 고유명사를 그대로 둔 경우, 정규화 비교) 번역이 없는 것으로 본다. 빈 번역도 같다.
+- 구현(D30): 입력은 `MatchResult?`(domain이 application의 `Resolution`을 모르게). 부분 포함(`partial`)만 따로 다루고 brand·exact·fuzzy는 '정확·별칭 일치' 행. '원문 나머지'는 매칭 구간을 뺀 원문에서 앞뒤 공백·기호를 지운 것(비면 label만). 출력은 `NoPlate | TextPlate{text, source, tap, entry?, bookmark, underlineCategory?} | QuizMarker(entry)`.
 
 **보간**: 꼭짓점 위치는 지수 이동 평균(α = 0.35). `TrackLost` 후 1초 페이드아웃.
 
@@ -361,6 +372,7 @@ SimilarSigns.find({MatchResult? match, String raw, String? mtEn, List<ImageRef> 
 - 같은 entry는 가장 높은 점수 하나만 남긴다. 동점은 entryId 사전순(FR-SIMILAR-03).
 - ④는 앱 언어와 상관없이 **영어 번역**으로 대조한다. zh 사용자이면 `TextTranslator`로 ko → en을 한 번 더 부른다(캐시됨). 모델이 없으면 ④를 건너뛴다.
 - 항목마다 대표 사진 1장(사용자 사진 우선 → 팩 첫 사진)을 붙인다.
+- 구현(D35): ①은 사진마다 항목 하나(매칭 항목 자신, 사용자 사진 → 팩 사진 순), 나머지 단계는 매칭 항목을 빼고 항목당 최고 점수 하나. 단어 대조는 소문자 라틴 단어, 끝 s를 떼되 ss·ies는 그대로, label은 3글자 이상·meaning은 4글자 이상. `FindSimilarSigns`는 색인을 처음 쓸 때 만들고 팩 교체 때 버린다. 시트 안 이동은 페이지 스택(`DetailPage`·`MachinePage`, 비슷한 간판에서 연 상세는 키워드를 원문·정확 일치로 본다)과 Back 버튼.
 
 ### 3.10 여행 노선 (`Trip`, PRD FR-ROUTE, 순수)
 
@@ -456,9 +468,15 @@ abstract interface class ReviewScheduler {
 abstract interface class SettingsRepository { Future<Settings> load(); Future<void> save(Settings s); }
 
 // 카메라와 이미지
-abstract interface class SignTextRecognizer<F> { Future<FrameResult> recognize(F frame); Future<void> close(); }
-abstract interface class FrameColorSampler<F> {          // 판 색용 고리 표본(6.10)
-  List<Rgb> ring(F frame, Quad quad, {int maxSamples = 64});
+enum CameraPermissionStatus { granted, denied, permanentlyDenied }   // restricted·limited → permanentlyDenied
+abstract interface class CameraPermission {
+  Future<CameraPermissionStatus> status();
+  Future<CameraPermissionStatus> request();   // 영구 거부면 창 없이 바로 돌아온다
+  Future<bool> openSettings();
+}
+abstract interface class SignTextRecognizer<F> { Future<FrameResult> recognize(F frame, Duration timestamp); Future<void> close(); }  // timestamp = 카메라를 켠 뒤 지난 시간
+abstract interface class PlateColorSampler {             // 판 색용 고리 표본(6.10). 마지막 프레임을 든 인식기 어댑터가 함께 구현(D33)
+  List<List<Rgb>> ringsAt(Quad quad);                    // 고리 3개 × 최대 64색
 }
 abstract interface class TextTranslator {
   Future<ModelState> modelState(String targetLang);    // ready | missing | downloading(progress)
@@ -509,7 +527,7 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | `GradeCard` | (round, entryId, rating) → round′ | Study, Scheduler, Clock, IdGen, Random | 하나의 트랜잭션에서 로그 추가, 상태 갱신, 회차 저장. 상태가 없으면 initial부터 | SWIPE-07~09, SRS-01·06 |
 | `UndoLastGrade` | (round) → round′ | Study, Scheduler | 마지막 로그 undone=true → replay로 상태 재계산 → 회차 복원 | SWIPE-11 |
 | `ToggleFavorite` | (entryId) → bool | Study, Clock | 카드 행이 없으면 만든다(지연 생성). 학습 화면과 카메라 상세 시트에서 같은 유스케이스를 쓴다 | SWIPE-13, OVERLAY-06 |
-| `ResolveSignText` | (raw) → Resolution? | MeaningResolver | 세션 캐시(LRU 200)를 먼저 확인 | CAM-04·05, DICT |
+| `ResolveSignText` | (raw) → Resolution? | MeaningResolver | 세션 캐시(LRU 200, 키 = `Normalizer.brandKey`)를 먼저 확인. 없음(null)도 캐시하고 같은 글자 동시 요청은 한 번만 부른다. 팩 교체 때 `clear` | CAM-04·05, DICT |
 | `AddSignToDeck` | (entryId, jpegBytes?, fromQuizWrong) → AddResult{added / photoAdded} | Study, ImageStore, Clock | `streetAddedAt`이 이미 있으면 사진만 추가(SRS 상태 유지). 없으면 설정하고 `inDeck=true`. fromQuizWrong이면 priority 큐에 등록 | DECK-03·04, QUIZ-04 |
 | `BuildQuiz` / `AnswerQuiz` | entry → Quiz / (quiz, index) → 정오 | Dictionary, Random, Study | 퀴즈 로그만 남긴다 | QUIZ-02~04 |
 | `SaveUnknownSign` / `RematchUnknowns` | (raw, mt, jpeg) / () → 새로 매칭된 수 | Study, ImageStore, MeaningResolver | 팩 교체 이벤트에서 Rematch 실행 | OVERLAY-06, DECK-07 |
@@ -535,11 +553,17 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | 엔진 | `google_mlkit_text_recognition`, `TextRecognizer(script: TextRecognitionScript.korean)` |
 | 카메라 | `camera` 패키지, 후면 카메라, `ResolutionPreset.high`(약 1280×720), `imageFormatGroup: ImageFormatGroup.nv21` |
 | 출력 | `RecognizedText.blocks[].lines[]`를 펼쳐 `RecognizedLine`으로 만든다. `cornerPoints` 4개를 회전 후 크기로 나눠 `Quad`로 정규화 |
-| 회전 | `InputImageRotation`은 센서 방향(`sensorOrientation`)과 기기 방향으로 계산한다. ML Kit가 돌려주는 박스는 똑바로 세운 이미지 기준이다. 정규화할 때 회전 후 크기(90°/270°면 가로와 세로를 바꿈)로 나눈다 |
-| 백프레셔 | `_busy` 플래그로 처리 중 들어온 프레임은 버리고, 처리 간격은 최소 150ms로 둔다(최대 약 6.6회/초) |
+| 회전 | `InputImageRotation`은 센서 방향(`sensorOrientation`)과 기기 방향으로 계산한다(core `ocrRotation`). **ML Kit(Android)이 돌려주는 cornerPoints는 회전 전 프레임 좌표다**(노트8 실측 D27: 세로로 든 폰에서 x 0~1280, y 0~720, 가로 글줄이 y축을 따라감). core `toUpright`로 시계 방향 회전(90°: `(x, y) → (H − y, x)`)한 뒤 회전 후 크기(90°/270°면 가로와 세로를 바꿈)로 나눈다 |
+| 백프레셔 | 처리 중 들어온 프레임은 버리고, 처리 시작 간격은 최소 150ms로 둔다(최대 약 6.6회/초). 규칙은 core `FrameGate`, 프레임 구독·인식·연속 실패 집계는 core `RecognizeFrames<F>`(끌 때 진행 중인 OCR이 끝난 뒤 인식기를 닫는다). 앱은 `CameraFeed.frames`(구독하면 이미지 스트림 시작, 끊으면 멈춤)와 `SignTextRecognizer<Object>`를 짝지어 `CameraSession`에서 돌린다 |
 | 마지막 프레임 보관 | 덱 추가 크롭용으로 마지막 처리 프레임의 NV21 바이트와 메타를 1장만 보관한다 |
 | 계측 | 디버그 빌드에서 프레임별 OCR 시간, 번역 시간, 안정→판 표시 시간을 기록한다(NFR-PERF-01·04 측정용) |
-| 모델 배포 | 번들(앱 크기 증가, 즉시 사용)과 Play 서비스(설치 후 다운로드) 방식을 M2에서 측정해 정한다. 기본 후보는 번들(오프라인 첫 실행 보장, AC-25) |
+| 모델 배포 | 번들(앱 크기 증가, 즉시 사용)과 Play 서비스(설치 후 다운로드) 방식을 M2에서 측정해 정한다. 기본 후보는 번들(오프라인 첫 실행 보장, AC-25). D27: 번들 `com.google.mlkit:text-recognition-korean:16.0.1`로 시작 |
+| 노트8 실측(D27, 디버그 빌드) | 1280×720 NV21, 회전 90°, OCR 약 100~240ms, 처리 약 3.6회/초 |
+| 노트8 실측(D37, profile 빌드, 글자 많은 화면 1분) | OCR: 글자 있는 프레임 p50 692ms·p90 935ms(최대 46줄), 빈 프레임 약 150ms, 처리 2.2회/초(목표 5회/초는 기준 기기 2022 A5x급 기준, 노트8은 2017년 기기라 측정만). 안정→판 p90: 사전 105ms, 기계 번역 1.7초(46줄을 전부 직렬 큐에 넣어 작은 줄·사라진 줄이 앞을 막음) → 번역을 **동시 2줄, 이미지 기준 우선순위(`LinePicker.imagePriority`: 넓이 × 가운데 가까움, 글자 높이 2.5% 미만은 번역 안 함), 사전 풀이가 다 끝난 뒤 순서 결정**으로 바꿈. 해상도는 그대로(high) |
+| 노트8 재측정(D42, 같은 조건, 최대 40줄) | OCR: 글자 있는 프레임 p50 710ms·p90 812ms, 빈 프레임 약 160ms, 처리 약 1.3회/초(글자 프레임 비율이 높아서 D37보다 낮음, 프레임당 OCR 시간은 그대로). 안정→판: 사전 p50 19ms·p90 42ms, 기계 번역 p50 134ms·**p90 641ms**(D37 1.7초). 번역 호출 자체는 p90 382ms. 4초 안팎으로 늦은 판은 "제"처럼 작은 줄이 우선순위에서 밀려 기다린 경우라 의도대로 동작 |
+| 계측 로그 | `kPerfLog` = 디버그 빌드 또는 `--dart-define=GANPAN_PERF=true`(profile 실측용). `[ocr]` 프레임별, `[perf] plate #id Nms dictionary/machine`(안정→첫 판), `[mt] #id Nms`(대기 포함), `[ocr] stats`. 출시 빌드에는 넣지 않는다 |
+| 앱 크기(D37, 릴리스 arm64 APK) | **58.4MB**(당시 목표 60MB 이하 → D42에 80MB로, 아래 예산): 번역 네이티브 `libtranslate_jni.so` 16.4MB(모델과 별개로 늘 포함), 인식 엔진 `libmlkit_google_ocr_pipeline.so` 11.1MB + 모델 2.4MB(한국어 모델 자체는 약 1MB), Flutter 엔진 11.3MB, 앱 7.8MB, 글꼴 6.0MB, 팩 사진 2.8MB·음성 0.4MB. **결정: 한국어 인식 모델은 번들 유지** — 플러그인이 기본 라틴 인식(번들)을 늘 넣어 엔진 11MB가 그대로 남으므로 Play 서비스 방식으로 바꿔도 약 1MB만 줄고, 오프라인 첫 실행(AC-25)을 잃는다. 여유가 1.6MB뿐이라 실사진·음성 640클립이 들어가면 넘친다 → 출시 준비(D57~)에서 글꼴 부분집합(약 4MB 절약 예상)과 사진 크기 재검토. 릴리스 R8은 플러그인이 참조하는 다른 문자 체계 옵션 클래스를 `-dontwarn`(app/android/app/proguard-rules.pro) |
+| 크기 예산(D42, 목표 80MB) | 실측 68.3MB(음성 644클립 포함). 단위는 `flutter build` 출력과 같은 10진 MB, APK 안 압축 크기. 네이티브 엔진(번역·인식·Flutter·기타 .so) 현재 42.5 / 예산 43 · 앱 코드(libapp·dex·기타) 10.4 / 11.5 · **음성 10.1 / 11** · **사진 2.7 / 12** · 글꼴 2.2 / 1.5(D63 부분집합) · 팩 데이터 0.1 / 0.5 · 여유 0.5. **사진이 제일 큰 변수**: 지금 800px JPG 평균 128KB라 322장이면 41MB → 내장 팩 사진은 항목당 1장, 800px WebP로 평균 37KB 이하(D52·D53). 음성·사진 예산은 `validate`가 넘으면 경고(`content/tools/lib/src/size_budget.dart`), 전체는 D63 릴리스 빌드에서 확인 |
 
 ### 6.2 이미지 크롭: `Cropper`
 
@@ -621,18 +645,20 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 | 항목 | 설계 |
 |---|---|
 | 패키지 | `google_mlkit_translation`. `OnDeviceTranslator(sourceLanguage: korean, targetLanguage: english/chinese)` |
-| 모델 | `OnDeviceTranslatorModelManager`로 `isModelDownloaded`, `downloadModel(isWifiRequired)`, `deleteModel`. ko와 대상 언어 모델이 둘 다 있어야 ready. 크기는 언어당 약 30MB(공식 문서 기준, M2에서 실측) |
+| 모델 | `OnDeviceTranslatorModelManager`로 `isModelDownloaded`, `downloadModel(isWifiRequired)`, `deleteModel`. ko와 대상 언어 모델이 둘 다 있어야 ready. 크기는 언어당 약 30MB(공식 문서 기준). **실측(D31, 노트8): ko+en 약 50MB(no_backup/com.google.mlkit.translate.models/en_ko, 양방향+음역), Wi-Fi 19초**. zh 미측정 |
 | 번역기 수명 | 언어별 번역기 1개를 Camera 화면에 있는 동안만 유지하고 떠나면 `close()`(메모리 30~150MB를 차지할 수 있음) |
 | 동시성 | 번역 요청은 직렬 큐 하나로 처리한다. 새 프레임이 오면 아직 시작 안 한 오래된 요청은 버린다(백프레셔) |
 | 경유 | ML Kit는 영어를 거쳐 번역한다. ko → zh는 품질이 떨어질 수 있다(PRD O-11) |
 | 출처 표기 | 번역 판이 있을 때 화면 하단 왼쪽에 "powered by Google Translate"(PRD FR-MT-07, O-12) |
 | 계약 테스트 | 인메모리 `TableTranslator`(고정 표)와 같은 계약: 모델 없음 → null, download 후 ready, 빈 문자열 → 빈 문자열 |
+| 구현(D31) | 포트에 `close()` 추가(번역기만 닫고 모델은 남김, 카메라를 끌 때 호출). 대상 언어는 BCP-47 `en`·`zh`(앱 로케일 zh면 zh). 번역 요청은 Future 체인 하나로 직렬 처리. `TranslateLine`은 null(모델 없음·예외)을 캐시하지 않고, 한 프레임 새 번역 10개는 `newFrame()`으로 센다. 앱은 `CameraOverlayModel`(카메라를 켤 때마다 새로)이 추적 → 풀이 → 번역(사전에 없거나 부분 포함일 때만) → `OverlayPlanner`를 맡고, `CameraSession`은 생명주기와 모델 상태만. 모델을 받으면 이미 안정된 줄도 번역한다 |
 
 ### 6.10 판 색 추출: `RingSampler` (`FrameColorSampler<CameraImage>`)
 
 - NV21 프레임에서 quad 바깥 고리의 픽셀 좌표를 뽑아(둘레를 따라 고르게 최대 64점) 그 점들만 YUV → RGB로 바꾼다. 프레임 전체를 변환하지 않으므로 줄당 0.1ms 수준이다.
 - 줄이 안정될 때와 이후 1초마다만 다시 뽑는다(매 프레임 아님).
 - 일시정지 프레임은 같은 함수로 처리한다.
+- 구현(D32): 고리 계산·NV21 읽기·YUV→RGB(BT.601 전 범위)는 core 순수 함수(`RingSampler`, `Nv21Image`, `yuvToRgb`, `fromUpright`). 고리 = quad의 각 변을 바깥 법선으로 짧은 변 × 12/25/40%만큼 민 사각형, 둘레를 따라 64점, 이미지 밖 점은 버림. 세운 좌표를 `fromUpright`로 원래 프레임 좌표로 되돌려 읽는다.
 
 ---
 
@@ -680,14 +706,20 @@ abstract interface class SyncGateway { Future<SyncResult> push(SyncBatch b); Fut
 ### 7.4 Camera
 
 - **레이어**: `CameraPreview(cover)` → `PlateLayer`(판 최대 10개, `CustomPaint`) → 상단 바(Quiz 토글, 플래시, 일시정지) → 하단 바(**원문** 버튼, 안내 문구) → 하단 왼쪽 출처 표기 → (모델 없음) 상단 다운로드 배너.
-- **상태**: `permissionNeeded | initializing | running | paused(frozen frame) | idle(2분 무조작) | error`. 번역 모델 상태(`ready | missing | downloading`)는 따로 둔다.
+- **상태**: `permissionNeeded | initializing | running | paused(frozen frame) | idle(2분 무조작) | error`. (구현: paused는 단계가 아니라 running 안의 `paused` 값) 번역 모델 상태(`ready | missing | downloading`)는 따로 둔다.
 - **판**: 회전한 사각형(모서리 반경 = 판 높이의 8%)을 판 색으로 칠하고, 그 위에 `TextFit` 결과대로 번역문을 쓴다. 학습 간판은 판 아래 가장자리에 3dp 카테고리 색 밑줄과 오른쪽 위 작은 📖 원(16dp). 탭 영역은 판보다 상하 8dp 넓게.
 - **원문 버튼**: 누르고 있는 동안 `PlateLayer`의 불투명도를 0으로(120ms). 짧게 탭하면 토글로 동작하고 버튼이 강조된다.
 - **상세 시트**(학습 간판, `DraggableScrollableSheet`): 원문 → 키워드("행복**분식** → 분식"), 뒷면 정보, 🔊, ☆, "+ Add to deck"(또는 "In deck ✓ · Add photo"), **Similar signs** 가로 목록(썸네일 72dp, 키워드, label).
 - **간단 시트**(기계 번역): 원문, 기계 번역, "Machine translation · powered by Google Translate", 🔊(기기 음성), "Not in our dictionary yet", Similar signs(있으면), "Save for later".
 - **비슷한 간판 탭**: 같은 시트 안에서 그 항목의 상세로 바뀐다(뒤로 버튼으로 돌아옴).
+- **플래시·일시정지·대기(D36)**: 위 줄 오른쪽에 손전등(`CameraFeed.setTorch`, 지원 안 하면 꺼진 채)과 일시정지. 일시정지는 프리뷰 정지(`pausePreview`) + `RecognizeFrames.pause`(프레임은 받되 버림) + `CameraOverlayModel.freeze`(지금 줄을 `StableLineTracker.stabilizeAll`로 바로 안정, `TranslateLine(force)`로 한도 없이 번역, `LinePicker` 제한 없음). 2분 동안 화면에 손을 안 대면(`Listener` 포인터 다운으로 타이머 재시작) `goIdle` → 카메라를 닫고 `idle` 단계("Tap to resume"), 탭하면 `activate`. 카메라를 닫으면 일시정지·손전등은 꺼진다
+- **시트 구현(D34)**: `showModalBottomSheet`(화면 82%). 상세 시트는 학습 카드 뒷면 `VisaBack`을 번호 없이(`visaNo: null`) 그대로 쓰고, 원문과 키워드가 정규화해서 다르면 위에 "Read as: 원문 → 키워드". ☆는 `ToggleFavorite`, 🔊는 `SpeakText`(키워드·문장, 팩 음성 → 기기). 간단 시트는 원문 + 🔊(`SpeechKind.raw`, 기기 음성), 기계 번역, "Machine translation · powered by Google Translate", "Not in our dictionary yet" 설명, "Save for later"(저장은 M3 `SaveUnknownSign`, 지금은 다음 업데이트 안내). "+ Add to deck"·Similar signs는 D35 이후.
 - **퀴즈 시트**: 보기 4개 버튼 → 고르면 정답(✓ 초록)과 오답(✕ 빨강) 표시 → 뜻과 한 문장 공개 → "+ Add to deck"(틀렸으면 "Study first"라는 문구로).
 - **생명주기**: 탭을 떠나거나 앱이 백그라운드로 가면 카메라 컨트롤러와 번역기를 dispose하고, 돌아오면 다시 초기화한다.
+- **구현(D26)**: 프리뷰는 위젯이라 core가 아닌 `app/lib/ui/camera/camera_feed.dart`의 `CameraFeed{open, preview, close}`를 포트로 두고, `cameraFeedFactoryProvider`가 켤 때마다 새 피드를 만든다(어댑터 `PluginCameraFeed`). `CameraSession`(ChangeNotifier)이 `off → checking → permissionNeeded ⇄ requesting → initializing → running | error`를 맡는다. 화면이 보이는지는 go_router 탭의 `TickerMode`로, 앱이 앞에 있는지는 `AppLifecycleState.resumed`로 판단해 `activate/deactivate`한다. 권한 창이 떠 있는 동안(requesting)과 설명 화면(permissionNeeded)에서는 생명주기 변화로 상태를 바꾸지 않고, 설명 화면에서 앱으로 돌아오면 권한을 다시 확인한다(설정에서 켠 경우). 여는 도중 꺼지면 세대 번호로 늦게 끝난 결과를 버리고 피드를 닫는다.
+- **판 레이어 구현(D33)**: `PlateLayer`가 모델이 바뀔 때마다(프레임·풀이·번역) 안정 트랙의 `planFor` → `LinePicker`(사전 줄 먼저, 10개) → `TextFit`(`TextPainter`로 폭 측정, IBM Plex Sans KR Bold)로 판을 정하고, 화면 프레임마다 꼭짓점을 지수 이동 평균(α 0.35)으로 목표에 붙인다. 판은 `Positioned` + `Transform.rotate` 위젯(D34 시트 탭을 위해 CustomPaint 대신 위젯). 새 판은 0.22초 페이드인, 고르지 않게 된 판(추적 잃음·10개 밖)은 0.3초 페이드아웃(프로토타입 `.gone`). 판 색은 인식기 어댑터가 마지막 프레임을 들고 `PlateColorSampler.ringsAt(quad)`로 내주고, `CameraOverlayModel`이 안정된 트랙에 대해 처음과 이후 1초마다 `PlateStyle`을 다시 뽑는다(그전에는 반투명 검정). 원문 버튼은 0.25초 넘게 누르면 '누르고 있는 동안 숨김', 짧게 탭하면 토글. 출처 표기는 기계 번역 판이 하나라도 있을 때 아래 줄 왼쪽에 보인다(자리는 늘 차지해 원문 버튼이 움직이지 않게)
+- **권한 화면(FR-CAM-01, AC-13)**: 처음 = 설명 + "Allow camera". 이번 실행에서 거부 = "Camera access is off" + "Allow camera" + "Open settings". 영구 거부 = "Open settings"만. Android는 한 번도 안 물은 상태도 `denied`라 거부 이력은 세션이 기억한다. `permission_handler`는 12.x(13.x는 AGP 9 필요)
+- **매니페스트**: CAMERA만 선언하고 camera 플러그인이 넣는 RECORD_AUDIO·WRITE_EXTERNAL_STORAGE는 `tools:node="remove"`. `android.hardware.camera.any`는 required=false(카메라 없어도 학습 가능)
 
 ### 7.5 Deck
 
@@ -917,6 +949,7 @@ content/eval/signs.csv ─┘          │
 - 개발용: `dart run bin/ganpan_content.dart build --out ../../app/assets/pack`은 1·2·7·8단계만 한다(이미지 원본 그대로, 음성은 있는 클립만, 해시·manifest 없음). 검사는 YAML 형식 → core `PackValidator` 순서이고 경고(지역 카드 수 등)는 빌드를 막지 않는다(M1).
 - `cwebp`는 이 맥(Intel)에서 brew가 소스 빌드로 빠질 수 있으므로 Google의 사전 빌드 libwebp 바이너리를 쓴다. 경로는 `CWEBP` 환경변수로 받는다.
 - 평가 기준선은 `content/eval/baseline.json`에 성공률을 기록한다. 기준선보다 떨어지면 실패한다. 기준선은 의도적으로 갱신할 때만 바꾼다.
+- 구현(D38): `dart run bin/ganpan_content.dart evaluate [--update-baseline]`(CI content 작업에 포함). `signs.csv`는 머리줄 `raw,expected,source`, 큰따옴표 칸, `#` 주석, expected `-` = 어떤 항목에도 맞으면 안 됨(오탐 검사). expected는 매처 결과가 아니라 정답 기준이라 지금 틀리는 줄도 남긴다. 채점은 콘텐츠 원본을 `parseModels`로 읽어 앱과 같은 core `SignMatcher`로. 기준선은 성공률(소수 넷째 자리)·건수·날짜. 시작 세트 127건(synthetic 98 + 노트8 실제 OCR 29) 97.6%, 남은 실패: 키워드 안 자모 1 오타('약굮', '삼접살식당'), 라틴 'COFFEE' → D42 튜닝
 
 ---
 
@@ -1124,6 +1157,7 @@ for entry in entries:
 - `reviewed=false` 음성은 `validate`가 경고를 내고, `build --release`에서는 실패한다. 운영자가 들어보고 `reviewed=true`로 바꾼다.
 - `afconvert`는 macOS 기본 도구라 따로 설치할 필요가 없다. 음성 생성은 맥에서만 한다.
 - 프로토타입의 `prototype/tools/gen_audio.py`는 데모용이다. 실제 파이프라인은 위 Dart 도구로 다시 만든다.
+- 구현(D41): 공식 SDK `typecast_dart` 0.1.15(`TypecastClient(source: 'api-page', generatedBy: 'claude-code')`, `PresetPrompt(normal)`/`SmartPrompt(previousText: 맥락)`, `Output(wav, audioTempo 0.9, targetLufs −16)`). `content/voice.json`이 설정 원본. 캐시 키는 sha256 대신 구성 문자열 그대로(`provider|voiceId|model|tempo|lufs|kind|정규화 글자`, 새 패키지를 들이지 않으려고). `dart run bin/ganpan_content.dart voice`는 계획만 출력하고, `--yes`일 때만 생성(크레딧 사용), `--limit`·`--only`·`--delay-ms`(기본 1.5초, 무료 계정 차단 경험), 클립마다 index.json을 바로 써서 중간에 끊겨도 진행이 남는다. `--mark-reviewed`로 청취 검수 표시, `validate`는 검수 전 개수를 경고. 프로토타입 때 같은 설정·같은 글자로 만든 12항목(24클립)은 `--adopt-existing --only`로 등록. 남은 생성 계획: 620클립·4,676자(요금제 확인 O-09 뒤에 실행)
 
 ### 15.8 비용과 한도
 

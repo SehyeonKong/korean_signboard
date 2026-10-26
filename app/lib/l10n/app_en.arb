@@ -167,5 +167,38 @@
       }
     }
   },
-  "visitSaved": "Applies from your next round"
+  "visitSaved": "Applies from your next round",
+  "camPermTitle": "Read signs with your camera",
+  "camPermBody": "Point your phone at a Korean sign and its text is covered with a translation. Text is read on your phone, and camera images aren't saved or uploaded.",
+  "camPermDeniedTitle": "Camera access is off",
+  "camPermDeniedBody": "To translate signs, Ganpan needs the camera. You can turn it on in your phone's Settings → Apps → Ganpan → Permissions. Learning works without it.",
+  "camAllow": "Allow camera",
+  "camOpenSettings": "Open settings",
+  "camErrorTitle": "Couldn't start the camera",
+  "camErrorBody": "Another app may be using it. Learning still works.",
+  "camRetry": "Retry",
+  "camAim": "Point at a sign",
+  "@camPermBody": {
+    "description": "카메라 권한 설명 화면(FR-CAM-01). ML Kit는 기기 안에서 인식한다"
+  },
+  "camDlTitle": "Download translation (≈50 MB)",
+  "camDlBody": "Until then, only signs in our dictionary are translated.",
+  "camDlBtn": "Download",
+  "camDlBusy": "Downloading…",
+  "camDlDone": "Translation ready",
+  "camDlFailed": "Couldn't download. Check your connection and try again.",
+  "camOriginal": "Original",
+  "readAs": "Read as",
+  "mtLabel": "Machine translation",
+  "notIn": "Not in our dictionary yet",
+  "unknownDesc": "We can't explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.",
+  "saveLater": "Save for later",
+  "saveLaterSoon": "Saving arrives in the next update",
+  "similar": "Similar signs",
+  "back": "Back",
+  "camIdleTitle": "Camera paused to save battery",
+  "camIdleTap": "Tap to resume",
+  "camFlash": "Flash",
+  "camPause": "Pause",
+  "camResume": "Resume"
 }

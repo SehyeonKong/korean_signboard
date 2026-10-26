@@ -9,6 +9,7 @@ import 'package:ganpan/ui/providers.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
 import '../../../packages/ganpan_core/test/fakes/fakes.dart';
+import 'camera_fakes.dart';
 
 /// 실제 팩에서 [ids] 항목만 보이게 한다(사진·카테고리·정거장은 그대로).
 final class SubsetDictionary implements DictionaryRepository {
@@ -46,6 +47,13 @@ List<Override> testOverrides({
   ThemeMode? themeMode,
   RecordingPlayer? player,
   RecordingTts? tts,
+  FakeCameraPermission? cameraPermission,
+  FakeCameraFeeds? cameraFeeds,
+  FakeRecognizers? recognizers,
+  TableTranslator? translator,
+
+  /// 팩 음성 대신 쓸 것(예: 음성이 없는 팩). 없으면 내장 팩 음성.
+  SpeechSource? packAudio,
 
   /// 이 항목들만 쓰는 사전(순서대로). 없으면 팩 전체.
   List<String>? only,
@@ -63,9 +71,13 @@ List<Override> testOverrides({
     reviewSchedulerProvider.overrideWithValue(FixedIntervalScheduler()),
     packLocatorProvider.overrideWithValue(pack.locate),
     packTextProvider.overrideWithValue(pack.readText),
-    speechSourceProvider.overrideWithValue(PackAudioSource(dict, pack.locate)),
+    speechSourceProvider.overrideWithValue(packAudio ?? PackAudioSource(dict, pack.locate)),
     audioPlayerProvider.overrideWithValue(player ?? RecordingPlayer()),
     deviceTtsProvider.overrideWithValue(tts ?? RecordingTts()),
+    cameraPermissionProvider.overrideWithValue(cameraPermission ?? FakeCameraPermission(CameraPermissionStatus.granted)),
+    cameraFeedFactoryProvider.overrideWithValue((cameraFeeds ?? FakeCameraFeeds()).call),
+    signTextRecognizerFactoryProvider.overrideWithValue((recognizers ?? FakeRecognizers()).call),
+    textTranslatorProvider.overrideWithValue(translator ?? TableTranslator()),
     if (themeMode != null) themeModeProvider.overrideWithValue(themeMode),
   ];
 }

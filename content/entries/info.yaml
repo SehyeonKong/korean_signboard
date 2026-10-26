@@ -67,6 +67,7 @@
     en: { label: "Open", meaning: "Shown on doors when a shop is open. 준비중 means getting ready, not open yet.", sentence: "Are you open now?" }
     zh-Hans: { label: "营业中", meaning: "挂在门上表示正在营业。준비중表示还在准备，没开门。", sentence: "现在营业吗？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: danggiseyo
@@ -109,6 +110,7 @@
     en: { label: "No smoking", meaning: "No smoking. Smoking is banned in most indoor places and many streets; look for a 흡연구역 (smoking area).", sentence: "Can I smoke here?" }
     zh-Hans: { label: "禁烟", meaning: "禁止吸烟。大部分室内和很多街道都禁烟，请找흡연구역（吸烟区）。", sentence: "这里可以抽烟吗？" }
   images: []
+  basic: true
   source: curated
   reviewStatus: unreviewed
 - id: juchajang
@@ -134,6 +136,296 @@
   translations:
     en: { label: "Elevator", meaning: "Elevator. Official signs may say 승강기.", sentence: "Where is the elevator?" }
     zh-Hans: { label: "电梯", meaning: "电梯。正式标牌上也写作승강기。", sentence: "电梯在哪里？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+# D39 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 쇼핑 표지
+- id: seil
+  keyword: "세일"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "seil"
+  sentenceKo: "이것도 세일이에요?"
+  translations:
+    en: { label: "Sale", meaning: "Sale. Look for the % and the crossed-out price.", sentence: "Is this on sale too?" }
+    zh-Hans: { label: "打折", meaning: "打折促销，看百分比和划掉的原价。", sentence: "这个也打折吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: harin
+  keyword: "할인"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "harin"
+  pronunciation: "하린"
+  sentenceKo: "할인돼요?"
+  translations:
+    en: { label: "Discount", meaning: "Discount. 학생 할인 = student discount.", sentence: "Is there a discount?" }
+    zh-Hans: { label: "折扣", meaning: "折扣。학생 할인是学生折扣。", sentence: "可以打折吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+# D40 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 공공·안내
+- id: gyeongchalseo
+  keyword: "경찰서"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "gyeongchalseo"
+  pronunciation: "경찰써"
+  sentenceKo: "도와주세요."
+  translations:
+    en: { label: "Police station", meaning: "Police station. Call 112 in an emergency.", sentence: "Please help me." }
+    zh-Hans: { label: "警察局", meaning: "警察局。紧急情况拨打112。", sentence: "请帮帮我。" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: pachulso
+  keyword: "파출소"
+  aliases: ["지구대"]
+  matchType: category
+  category: info
+  romanization: "pachulso"
+  sentenceKo: "지갑을 잃어버렸어요."
+  translations:
+    en: { label: "Police box", meaning: "Small neighborhood police office (지구대 is the same).", sentence: "I lost my wallet." }
+    zh-Hans: { label: "派出所", meaning: "社区派出所（지구대也一样）。", sentence: "我的钱包丢了。" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: sobangseo
+  keyword: "소방서"
+  aliases: ["119안전센터"]
+  matchType: category
+  category: info
+  romanization: "sobangseo"
+  sentenceKo: "불이 났어요!"
+  translations:
+    en: { label: "Fire station", meaning: "Fire station. Call 119 for fire or an ambulance.", sentence: "There is a fire!" }
+    zh-Hans: { label: "消防站", meaning: "消防站。火灾或叫救护车拨打119。", sentence: "着火了！" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: gucheong
+  keyword: "구청"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "gucheong"
+  sentenceKo: "민원실은 어디예요?"
+  translations:
+    en: { label: "District office", meaning: "District office (city hall for a district).", sentence: "Where is the civil service desk?" }
+    zh-Hans: { label: "区政府", meaning: "区政府办公楼。", sentence: "办事大厅在哪里？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: churipguk
+  keyword: "출입국"
+  aliases: ["출입국외국인청"]
+  matchType: category
+  category: info
+  romanization: "churipguk"
+  pronunciation: "추립꾹"
+  sentenceKo: "비자 연장하러 왔어요."
+  translations:
+    en: { label: "Immigration office", meaning: "Immigration office for visas and residence cards.", sentence: "I am here to extend my visa." }
+    zh-Hans: { label: "出入境", meaning: "出入境管理处，办签证和外国人登录证。", sentence: "我来延长签证。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: daesagwan
+  keyword: "대사관"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "daesagwan"
+  sentenceKo: "여권을 잃어버렸어요."
+  translations:
+    en: { label: "Embassy", meaning: "Embassy.", sentence: "I lost my passport." }
+    zh-Hans: { label: "大使馆", meaning: "大使馆。", sentence: "我的护照丢了。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: gongwon
+  keyword: "공원"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "gongwon"
+  sentenceKo: "화장실 어디 있어요?"
+  translations:
+    en: { label: "Park", meaning: "Park.", sentence: "Where is the restroom?" }
+    zh-Hans: { label: "公园", meaning: "公园。", sentence: "洗手间在哪里？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: heubyeonguyeok
+  keyword: "흡연구역"
+  aliases: ["흡연실"]
+  matchType: category
+  category: info
+  romanization: "heubyeon guyeok"
+  pronunciation: "흐변구역"
+  sentenceKo: "담배 어디서 피워요?"
+  translations:
+    en: { label: "Smoking area", meaning: "Smoking area. Smoking elsewhere on the street can be fined.", sentence: "Where can I smoke?" }
+    zh-Hans: { label: "吸烟区", meaning: "吸烟区。在其他街道上吸烟可能被罚款。", sentence: "在哪里可以抽烟？" }
+  images: []
+  related: [geumyeon]
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: waipai
+  keyword: "와이파이"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "waipai"
+  sentenceKo: "와이파이 비밀번호 뭐예요?"
+  translations:
+    en: { label: "Wi-Fi", meaning: "Wi-Fi. 무료 = free.", sentence: "What is the Wi-Fi password?" }
+    zh-Hans: { label: "无线网", meaning: "无线网络。무료是免费。", sentence: "Wi-Fi密码是多少？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: chungjeon
+  keyword: "충전"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "chungjeon"
+  sentenceKo: "휴대폰 충전돼요?"
+  translations:
+    en: { label: "Charging", meaning: "Charging, for phones or for a transit card.", sentence: "Can I charge my phone?" }
+    zh-Hans: { label: "充电", meaning: "充电，手机充电或交通卡充值。", sentence: "可以给手机充电吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: eseukeolleiteo
+  keyword: "에스컬레이터"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "eseukeolleiteo"
+  sentenceKo: "에스컬레이터 어디 있어요?"
+  translations:
+    en: { label: "Escalator", meaning: "Escalator. Stand on the right is common but not a strict rule.", sentence: "Where is the escalator?" }
+    zh-Hans: { label: "自动扶梯", meaning: "自动扶梯。", sentence: "自动扶梯在哪里？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: gyedan
+  keyword: "계단"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "gyedan"
+  sentenceKo: "계단 조심하세요."
+  translations:
+    en: { label: "Stairs", meaning: "Stairs.", sentence: "Watch the stairs." }
+    zh-Hans: { label: "楼梯", meaning: "楼梯。", sentence: "小心台阶。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: selpeu
+  keyword: "셀프"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "selpeu"
+  sentenceKo: "물은 어디 있어요?"
+  translations:
+    en: { label: "Self-service", meaning: "Self-service. 물은 셀프 means water is self-service.", sentence: "Where is the water?" }
+    zh-Hans: { label: "自助", meaning: "自助。물은 셀프是水请自取。", sentence: "水在哪里？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: hyeongeum
+  keyword: "현금"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "hyeongeum"
+  sentenceKo: "카드 안 돼요?"
+  translations:
+    en: { label: "Cash", meaning: "Cash. 현금만 means cash only.", sentence: "You do not take cards?" }
+    zh-Hans: { label: "现金", meaning: "现金。현금만是只收现金。", sentence: "不能刷卡吗？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: yeyak
+  keyword: "예약"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "yeyak"
+  sentenceKo: "예약했어요."
+  translations:
+    en: { label: "Reservation", meaning: "Reservation. 예약석 means reserved seat.", sentence: "I have a reservation." }
+    zh-Hans: { label: "预约", meaning: "预约。예약석是预留座位。", sentence: "我有预约。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: beureikeutaim
+  keyword: "브레이크타임"
+  aliases: ["브레이크 타임"]
+  matchType: category
+  category: info
+  romanization: "beureikeu taim"
+  sentenceKo: "몇 시에 다시 열어요?"
+  translations:
+    en: { label: "Break time", meaning: "Afternoon break when the restaurant closes, often 3 to 5 p.m.", sentence: "What time do you reopen?" }
+    zh-Hans: { label: "休息时间", meaning: "餐厅下午的休息时间，常在三点到五点。", sentence: "几点重新开门？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: hyumu
+  keyword: "휴무"
+  aliases: ["정기휴무"]
+  matchType: category
+  category: info
+  romanization: "hyumu"
+  sentenceKo: "내일은 문 열어요?"
+  translations:
+    en: { label: "Closed day", meaning: "Closed. 정기휴무 is the regular day off, e.g. every Monday.", sentence: "Are you open tomorrow?" }
+    zh-Hans: { label: "休息日", meaning: "休息日。정기휴무是固定休息日，比如每周一。", sentence: "明天开门吗？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+# D41 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 나머지 업종
+- id: gyohoe
+  keyword: "교회"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "gyohoe"
+  sentenceKo: "예배 몇 시예요?"
+  translations:
+    en: { label: "Church", meaning: "Protestant church. The red neon crosses at night are churches.", sentence: "What time is the service?" }
+    zh-Hans: { label: "基督教堂", meaning: "基督教（新教）教堂，晚上看到的红色霓虹十字架就是教堂。", sentence: "礼拜几点？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: seongdang
+  keyword: "성당"
+  aliases: []
+  matchType: category
+  category: info
+  romanization: "seongdang"
+  sentenceKo: "미사 몇 시예요?"
+  translations:
+    en: { label: "Catholic church", meaning: "Catholic church or cathedral.", sentence: "What time is Mass?" }
+    zh-Hans: { label: "天主教堂", meaning: "天主教堂。", sentence: "弥撒几点？" }
   images: []
   source: curated
   reviewStatus: unreviewed

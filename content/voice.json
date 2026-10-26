@@ -1,0 +1,10 @@
+{
+  "provider": "typecast",
+  "voiceId": "tc_6568164fe05ddffee8b0e271",
+  "voiceName": "시연",
+  "model": "ssfm-v30",
+  "tempo": 0.9,
+  "targetLufs": -16,
+  "keywordPreset": "normal",
+  "sentenceContext": "가게에서 점원에게 공손하게 묻는다."
+}

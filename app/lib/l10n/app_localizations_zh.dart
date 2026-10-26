@@ -266,6 +266,97 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get visitSaved => '从下一轮开始生效';
+
+  @override
+  String get camPermTitle => '用相机读招牌';
+
+  @override
+  String get camPermBody => '把手机对准韩文招牌，文字上会显示译文。文字在手机上识别，相机画面不会保存或上传。';
+
+  @override
+  String get camPermDeniedTitle => '相机权限已关闭';
+
+  @override
+  String get camPermDeniedBody =>
+      '翻译招牌需要使用相机。可以在手机的 设置 → 应用 → Ganpan → 权限 中打开。不用相机也能继续学习。';
+
+  @override
+  String get camAllow => '允许使用相机';
+
+  @override
+  String get camOpenSettings => '打开设置';
+
+  @override
+  String get camErrorTitle => '无法启动相机';
+
+  @override
+  String get camErrorBody => '可能有其他应用正在使用相机。学习功能仍可使用。';
+
+  @override
+  String get camRetry => '重试';
+
+  @override
+  String get camAim => '对准招牌';
+
+  @override
+  String get camDlTitle => '下载翻译模型（约50 MB）';
+
+  @override
+  String get camDlBody => '下载前只翻译词典里有的招牌。';
+
+  @override
+  String get camDlBtn => '下载';
+
+  @override
+  String get camDlBusy => '正在下载…';
+
+  @override
+  String get camDlDone => '翻译已就绪';
+
+  @override
+  String get camDlFailed => '下载失败。请检查网络后重试。';
+
+  @override
+  String get camOriginal => '原文';
+
+  @override
+  String get readAs => '识别为';
+
+  @override
+  String get mtLabel => '机器翻译';
+
+  @override
+  String get notIn => '词典里还没有';
+
+  @override
+  String get unknownDesc => '暂时无法解释这个招牌。保存后，词典更新收录它时会自动匹配。';
+
+  @override
+  String get saveLater => '稍后再看';
+
+  @override
+  String get saveLaterSoon => '保存功能将在下次更新中提供';
+
+  @override
+  String get similar => '相似招牌';
+
+  @override
+  String get back => '返回';
+
+  @override
+  String get camIdleTitle => '为省电已暂停相机';
+
+  @override
+  String get camIdleTap => '点击继续';
+
+  @override
+  String get camFlash => '闪光灯';
+
+  @override
+  String get camPause => '暂停';
+
+  @override
+  String get camResume => '继续';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -530,4 +621,95 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get visitSaved => '从下一轮开始生效';
+
+  @override
+  String get camPermTitle => '用相机读招牌';
+
+  @override
+  String get camPermBody => '把手机对准韩文招牌，文字上会显示译文。文字在手机上识别，相机画面不会保存或上传。';
+
+  @override
+  String get camPermDeniedTitle => '相机权限已关闭';
+
+  @override
+  String get camPermDeniedBody =>
+      '翻译招牌需要使用相机。可以在手机的 设置 → 应用 → Ganpan → 权限 中打开。不用相机也能继续学习。';
+
+  @override
+  String get camAllow => '允许使用相机';
+
+  @override
+  String get camOpenSettings => '打开设置';
+
+  @override
+  String get camErrorTitle => '无法启动相机';
+
+  @override
+  String get camErrorBody => '可能有其他应用正在使用相机。学习功能仍可使用。';
+
+  @override
+  String get camRetry => '重试';
+
+  @override
+  String get camAim => '对准招牌';
+
+  @override
+  String get camDlTitle => '下载翻译模型（约50 MB）';
+
+  @override
+  String get camDlBody => '下载前只翻译词典里有的招牌。';
+
+  @override
+  String get camDlBtn => '下载';
+
+  @override
+  String get camDlBusy => '正在下载…';
+
+  @override
+  String get camDlDone => '翻译已就绪';
+
+  @override
+  String get camDlFailed => '下载失败。请检查网络后重试。';
+
+  @override
+  String get camOriginal => '原文';
+
+  @override
+  String get readAs => '识别为';
+
+  @override
+  String get mtLabel => '机器翻译';
+
+  @override
+  String get notIn => '词典里还没有';
+
+  @override
+  String get unknownDesc => '暂时无法解释这个招牌。保存后，词典更新收录它时会自动匹配。';
+
+  @override
+  String get saveLater => '稍后再看';
+
+  @override
+  String get saveLaterSoon => '保存功能将在下次更新中提供';
+
+  @override
+  String get similar => '相似招牌';
+
+  @override
+  String get back => '返回';
+
+  @override
+  String get camIdleTitle => '为省电已暂停相机';
+
+  @override
+  String get camIdleTap => '点击继续';
+
+  @override
+  String get camFlash => '闪光灯';
+
+  @override
+  String get camPause => '暂停';
+
+  @override
+  String get camResume => '继续';
 }

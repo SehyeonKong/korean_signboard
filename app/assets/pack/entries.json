@@ -9,7 +9,7 @@
    ],
    "matchType": "brand",
    "category": "chain",
-   "romanization": "ji-eseu iship-o",
+   "romanization": "jieseu isibo",
    "pronunciation": null,
    "stop": null,
    "basic": true,
@@ -144,8 +144,8 @@
    "related": [],
    "speechText": "씨유",
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/cu_kw.m4a",
+    "sentence": "audio/cu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -180,8 +180,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/daiso_kw.m4a",
+    "sentence": "audio/daiso_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -216,8 +216,884 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/oliveyoung_kw.m4a",
+    "sentence": "audio/oliveyoung_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "imateu",
+   "keyword": "이마트",
+   "aliases": [
+    "emart",
+    "E-MART"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "imateu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "카트 어디 있어요?",
+   "translations": {
+    "en": {
+     "label": "E-Mart",
+     "meaning": "Large supermarket chain with groceries and household goods.",
+     "sentence": "Where are the shopping carts?"
+    },
+    "zh-Hans": {
+     "label": "易买得",
+     "meaning": "大型连锁超市，卖食品和日用品。",
+     "sentence": "购物车在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/imateu_kw.m4a",
+    "sentence": "audio/imateu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "lottemateu",
+   "keyword": "롯데마트",
+   "aliases": [
+    "LOTTE MART"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "lotte mateu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "택스리펀드 돼요?",
+   "translations": {
+    "en": {
+     "label": "Lotte Mart",
+     "meaning": "Large supermarket chain. Big branches offer tax refunds for visitors.",
+     "sentence": "Can I get a tax refund?"
+    },
+    "zh-Hans": {
+     "label": "乐天玛特",
+     "meaning": "大型连锁超市，大店可以给游客退税。",
+     "sentence": "可以退税吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/lottemateu_kw.m4a",
+    "sentence": "audio/lottemateu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hompeulleoseu",
+   "keyword": "홈플러스",
+   "aliases": [
+    "Homeplus"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "hompeulleoseu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "계산대 어디예요?",
+   "translations": {
+    "en": {
+     "label": "Homeplus",
+     "meaning": "Large supermarket chain.",
+     "sentence": "Where is the checkout?"
+    },
+    "zh-Hans": {
+     "label": "Homeplus超市",
+     "meaning": "大型连锁超市。",
+     "sentence": "收银台在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/hompeulleoseu_kw.m4a",
+    "sentence": "audio/hompeulleoseu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sebeunillebeun",
+   "keyword": "세븐일레븐",
+   "aliases": [
+    "7-ELEVEN",
+    "7-Eleven"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "sebeun illebeun",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "봉투 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "7-Eleven",
+     "meaning": "Convenience store chain, open 24 hours.",
+     "sentence": "One bag, please."
+    },
+    "zh-Hans": {
+     "label": "7-11",
+     "meaning": "24小时连锁便利店。",
+     "sentence": "请给我一个袋子。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/sebeunillebeun_kw.m4a",
+    "sentence": "audio/sebeunillebeun_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "imateu24",
+   "keyword": "이마트24",
+   "aliases": [
+    "emart24"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "imateu isipsa",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "전자레인지 써도 돼요?",
+   "translations": {
+    "en": {
+     "label": "Emart24",
+     "meaning": "Convenience store chain.",
+     "sentence": "Can I use the microwave?"
+    },
+    "zh-Hans": {
+     "label": "emart24",
+     "meaning": "连锁便利店。",
+     "sentence": "可以用微波炉吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": "이마트 이십사",
+   "audio": {
+    "keyword": "audio/imateu24_kw.m4a",
+    "sentence": "audio/imateu24_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "seutabeokseu",
+   "keyword": "스타벅스",
+   "aliases": [
+    "STARBUCKS"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "seutabeokseu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "아이스 아메리카노 한 잔이요.",
+   "translations": {
+    "en": {
+     "label": "Starbucks",
+     "meaning": "Coffee chain. Order by size: tall, grande, venti.",
+     "sentence": "One iced Americano, please."
+    },
+    "zh-Hans": {
+     "label": "星巴克",
+     "meaning": "连锁咖啡店，按杯型点：中杯、大杯、超大杯。",
+     "sentence": "一杯冰美式。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/seutabeokseu_kw.m4a",
+    "sentence": "audio/seutabeokseu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "idiya",
+   "keyword": "이디야",
+   "aliases": [
+    "EDIYA",
+    "EDIYA COFFEE",
+    "이디야커피"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "idiya",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "따뜻한 라테 한 잔 주세요.",
+   "translations": {
+    "en": {
+     "label": "Ediya Coffee",
+     "meaning": "Budget coffee chain found in almost every neighborhood.",
+     "sentence": "One hot latte, please."
+    },
+    "zh-Hans": {
+     "label": "伊蒂雅",
+     "meaning": "平价连锁咖啡店，几乎每个街区都有。",
+     "sentence": "请给我一杯热拿铁。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/idiya_kw.m4a",
+    "sentence": "audio/idiya_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "tusseompeulleiseu",
+   "keyword": "투썸플레이스",
+   "aliases": [
+    "A TWOSOME PLACE",
+    "투썸"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "tusseom peulleiseu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "케이크 한 조각 포장해 주세요.",
+   "translations": {
+    "en": {
+     "label": "A Twosome Place",
+     "meaning": "Coffee chain known for cakes and desserts.",
+     "sentence": "One slice of cake to go, please."
+    },
+    "zh-Hans": {
+     "label": "A Twosome Place",
+     "meaning": "以蛋糕甜点出名的连锁咖啡店。",
+     "sentence": "请给我打包一块蛋糕。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/tusseompeulleiseu_kw.m4a",
+    "sentence": "audio/tusseompeulleiseu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "megakeopi",
+   "keyword": "메가커피",
+   "aliases": [
+    "MEGA COFFEE",
+    "메가MGC커피"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "mega keopi",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "제일 큰 사이즈로 주세요.",
+   "translations": {
+    "en": {
+     "label": "Mega Coffee",
+     "meaning": "Cheap coffee chain with very large cups. Mostly takeout.",
+     "sentence": "The biggest size, please."
+    },
+    "zh-Hans": {
+     "label": "Mega咖啡",
+     "meaning": "杯子很大的平价咖啡连锁，多为外带。",
+     "sentence": "请给我最大杯。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/megakeopi_kw.m4a",
+    "sentence": "audio/megakeopi_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "keompojeukeopi",
+   "keyword": "컴포즈커피",
+   "aliases": [
+    "COMPOSE COFFEE"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "keompojeu keopi",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "얼음 적게 주세요.",
+   "translations": {
+    "en": {
+     "label": "Compose Coffee",
+     "meaning": "Cheap takeout coffee chain.",
+     "sentence": "Less ice, please."
+    },
+    "zh-Hans": {
+     "label": "Compose咖啡",
+     "meaning": "平价外带咖啡连锁。",
+     "sentence": "请少放冰。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/keompojeukeopi_kw.m4a",
+    "sentence": "audio/keompojeukeopi_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "ppaekdabang",
+   "keyword": "빽다방",
+   "aliases": [
+    "PAIK'S COFFEE"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "ppaekdabang",
+   "pronunciation": "빽따방",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "달달한 거 추천해 주세요.",
+   "translations": {
+    "en": {
+     "label": "Paik's Coffee",
+     "meaning": "Cheap coffee chain with big, sweet drinks.",
+     "sentence": "Can you recommend something sweet?"
+    },
+    "zh-Hans": {
+     "label": "Paik's咖啡",
+     "meaning": "饮料便宜又甜、杯子大的咖啡连锁。",
+     "sentence": "推荐一个甜的。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/ppaekdabang_kw.m4a",
+    "sentence": "audio/ppaekdabang_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "ttureujureu",
+   "keyword": "뚜레쥬르",
+   "aliases": [
+    "TOUS les JOURS"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "ttureujureu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "이 빵 오늘 만든 거예요?",
+   "translations": {
+    "en": {
+     "label": "Tous les Jours",
+     "meaning": "Bakery chain: bread, cakes and sandwiches.",
+     "sentence": "Was this bread made today?"
+    },
+    "zh-Hans": {
+     "label": "多乐之日",
+     "meaning": "连锁面包店：面包、蛋糕、三明治。",
+     "sentence": "这个面包是今天做的吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/ttureujureu_kw.m4a",
+    "sentence": "audio/ttureujureu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "baeseukinrabinseu",
+   "keyword": "배스킨라빈스",
+   "aliases": [
+    "BASKIN ROBBINS",
+    "베라"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "baeseukin rabinseu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "싱글 레귤러 컵으로 주세요.",
+   "translations": {
+    "en": {
+     "label": "Baskin-Robbins",
+     "meaning": "Ice cream chain (Koreans call it 베라).",
+     "sentence": "A single regular in a cup, please."
+    },
+    "zh-Hans": {
+     "label": "芭斯罗缤",
+     "meaning": "冰淇淋连锁店（韩国人叫它베라）。",
+     "sentence": "单球常规杯装。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/baeseukinrabinseu_kw.m4a",
+    "sentence": "audio/baeseukinrabinseu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "deonkin",
+   "keyword": "던킨",
+   "aliases": [
+    "DUNKIN'",
+    "DUNKIN",
+    "던킨도너츠"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "deonkin",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "도넛 여섯 개 담아 주세요.",
+   "translations": {
+    "en": {
+     "label": "Dunkin'",
+     "meaning": "Donut and coffee chain.",
+     "sentence": "Six donuts in a box, please."
+    },
+    "zh-Hans": {
+     "label": "Dunkin'甜甜圈",
+     "meaning": "甜甜圈和咖啡连锁。",
+     "sentence": "请装六个甜甜圈。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/deonkin_kw.m4a",
+    "sentence": "audio/deonkin_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "maekdonaldeu",
+   "keyword": "맥도날드",
+   "aliases": [
+    "McDonald's",
+    "맥날"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "maekdonaldeu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "키오스크로 주문해요?",
+   "translations": {
+    "en": {
+     "label": "McDonald's",
+     "meaning": "McDonald's. Order at the touch-screen kiosk; most have an English option.",
+     "sentence": "Do I order at the kiosk?"
+    },
+    "zh-Hans": {
+     "label": "麦当劳",
+     "meaning": "麦当劳。用点餐机点餐，大多有英文。",
+     "sentence": "是在点餐机上点吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/maekdonaldeu_kw.m4a",
+    "sentence": "audio/maekdonaldeu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "lotteria",
+   "keyword": "롯데리아",
+   "aliases": [
+    "LOTTERIA"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "lotteria",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "불고기버거 세트 주세요.",
+   "translations": {
+    "en": {
+     "label": "Lotteria",
+     "meaning": "Korean burger chain. Try the bulgogi burger.",
+     "sentence": "A bulgogi burger set, please."
+    },
+    "zh-Hans": {
+     "label": "乐天利",
+     "meaning": "韩国汉堡连锁，可以试试烤肉汉堡。",
+     "sentence": "请给我烤肉汉堡套餐。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/lotteria_kw.m4a",
+    "sentence": "audio/lotteria_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "beogeoking",
+   "keyword": "버거킹",
+   "aliases": [
+    "BURGER KING"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "beogeoking",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "와퍼 세트 하나요.",
+   "translations": {
+    "en": {
+     "label": "Burger King",
+     "meaning": "Burger King.",
+     "sentence": "One Whopper set, please."
+    },
+    "zh-Hans": {
+     "label": "汉堡王",
+     "meaning": "汉堡王。",
+     "sentence": "一个皇堡套餐。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/beogeoking_kw.m4a",
+    "sentence": "audio/beogeoking_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "mamseuteochi",
+   "keyword": "맘스터치",
+   "aliases": [
+    "MOM'S TOUCH"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "mamseuteochi",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "싸이버거 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Mom's Touch",
+     "meaning": "Korean chicken burger chain.",
+     "sentence": "One Thigh Burger, please."
+    },
+    "zh-Hans": {
+     "label": "妈妈之手",
+     "meaning": "韩国鸡肉汉堡连锁。",
+     "sentence": "请给我一个鸡腿堡。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/mamseuteochi_kw.m4a",
+    "sentence": "audio/mamseuteochi_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gyochonchikin",
+   "keyword": "교촌치킨",
+   "aliases": [
+    "KYOCHON",
+    "교촌"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "gyochon chikin",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "반반으로 주세요.",
+   "translations": {
+    "en": {
+     "label": "Kyochon Chicken",
+     "meaning": "Fried chicken chain known for soy-garlic chicken.",
+     "sentence": "Half and half, please."
+    },
+    "zh-Hans": {
+     "label": "校村炸鸡",
+     "meaning": "以酱油蒜味炸鸡出名的连锁店。",
+     "sentence": "请给我半半。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gyochonchikin_kw.m4a",
+    "sentence": "audio/gyochonchikin_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "bibikyu",
+   "keyword": "비비큐",
+   "aliases": [
+    "BBQ",
+    "BBQ치킨"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "bibikyu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "황금올리브 한 마리 주세요.",
+   "translations": {
+    "en": {
+     "label": "BBQ Chicken",
+     "meaning": "Fried chicken chain (not barbecue).",
+     "sentence": "One Golden Olive chicken, please."
+    },
+    "zh-Hans": {
+     "label": "BBQ炸鸡",
+     "meaning": "炸鸡连锁店（不是烧烤）。",
+     "sentence": "请给我一只黄金橄榄炸鸡。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/bibikyu_kw.m4a",
+    "sentence": "audio/bibikyu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "bieichissi",
+   "keyword": "비에이치씨",
+   "aliases": [
+    "bhc",
+    "bhc치킨"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "bieichissi",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "뿌링클 한 마리 주세요.",
+   "translations": {
+    "en": {
+     "label": "bhc Chicken",
+     "meaning": "Fried chicken chain known for cheese-powder chicken (뿌링클).",
+     "sentence": "One Bburinkle chicken, please."
+    },
+    "zh-Hans": {
+     "label": "bhc炸鸡",
+     "meaning": "以芝士粉炸鸡（뿌링클）出名的连锁店。",
+     "sentence": "请给我一只芝士粉炸鸡。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/bieichissi_kw.m4a",
+    "sentence": "audio/bieichissi_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gimbapcheonguk",
+   "keyword": "김밥천국",
+   "aliases": [],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "gimbap cheonguk",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "라면이랑 김밥 주세요.",
+   "translations": {
+    "en": {
+     "label": "Gimbap Heaven",
+     "meaning": "Cheap all-day snack restaurant: gimbap, ramyeon, tteokbokki and simple meals.",
+     "sentence": "Ramyeon and gimbap, please."
+    },
+    "zh-Hans": {
+     "label": "紫菜包饭天国",
+     "meaning": "平价快餐店，全天卖紫菜包饭、拉面、炒年糕和家常饭。",
+     "sentence": "请给我拉面和紫菜包饭。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gimbapcheonguk_kw.m4a",
+    "sentence": "audio/gimbapcheonguk_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "bonjuk",
+   "keyword": "본죽",
+   "aliases": [
+    "BONJUK"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "bonjuk",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "전복죽 하나 포장해 주세요.",
+   "translations": {
+    "en": {
+     "label": "Bonjuk",
+     "meaning": "Rice porridge chain. Good when you feel unwell.",
+     "sentence": "One abalone porridge to go, please."
+    },
+    "zh-Hans": {
+     "label": "本粥",
+     "meaning": "粥品连锁店，身体不舒服时很适合。",
+     "sentence": "请打包一份鲍鱼粥。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/bonjuk_kw.m4a",
+    "sentence": "audio/bonjuk_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "isaktoseuteu",
+   "keyword": "이삭토스트",
+   "aliases": [
+    "ISAAC TOAST",
+    "이삭"
+   ],
+   "matchType": "brand",
+   "category": "chain",
+   "romanization": "isak toseuteu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "햄치즈 토스트 하나요.",
+   "translations": {
+    "en": {
+     "label": "Isaac Toast",
+     "meaning": "Breakfast toast sandwich chain with a sweet sauce.",
+     "sentence": "One ham and cheese toast, please."
+    },
+    "zh-Hans": {
+     "label": "Isaac吐司",
+     "meaning": "早餐吐司三明治连锁，带甜酱。",
+     "sentence": "一个火腿芝士吐司。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/isaktoseuteu_kw.m4a",
+    "sentence": "audio/isaktoseuteu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -252,8 +1128,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/bunsik_kw.m4a",
+    "sentence": "audio/bunsik_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -506,8 +1382,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/tteokbokki_kw.m4a",
+    "sentence": "audio/tteokbokki_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -540,8 +1416,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/gukbap_kw.m4a",
+    "sentence": "audio/gukbap_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -574,8 +1450,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/naengmyeon_kw.m4a",
+    "sentence": "audio/naengmyeon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -608,8 +1484,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/samgyeopsal_kw.m4a",
+    "sentence": "audio/samgyeopsal_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -619,7 +1495,9 @@
    "id": "kape",
    "keyword": "카페",
    "aliases": [
-    "커피"
+    "커피",
+    "CAFE",
+    "COFFEE"
    ],
    "matchType": "category",
    "category": "food",
@@ -644,8 +1522,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/kape_kw.m4a",
+    "sentence": "audio/kape_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -678,8 +1556,1036 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/ppangjip_kw.m4a",
+    "sentence": "audio/ppangjip_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hansik",
+   "keyword": "한식",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "hansik",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "여기 뭐가 맛있어요?",
+   "translations": {
+    "en": {
+     "label": "Korean food",
+     "meaning": "Korean restaurant: rice, soup and side dishes. Many places offer a set meal (정식).",
+     "sentence": "What is good here?"
+    },
+    "zh-Hans": {
+     "label": "韩餐",
+     "meaning": "韩式餐厅：米饭、汤和小菜。很多店有套餐（정식）。",
+     "sentence": "这里什么好吃？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/hansik_kw.m4a",
+    "sentence": "audio/hansik_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jungsik",
+   "keyword": "중식",
+   "aliases": [
+    "중국집"
+   ],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "jungsik",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "짬뽕 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Chinese food",
+     "meaning": "Korean-style Chinese restaurant: jajangmyeon, jjamppong and sweet-and-sour pork. Most deliver.",
+     "sentence": "One jjamppong, please."
+    },
+    "zh-Hans": {
+     "label": "中餐",
+     "meaning": "韩式中餐馆：炸酱面、炒码面、糖醋肉，大多可以外卖。",
+     "sentence": "请给我一份炒码面。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/jungsik_kw.m4a",
+    "sentence": "audio/jungsik_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "ilsik",
+   "keyword": "일식",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "ilsik",
+   "pronunciation": "일씩",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "초밥 세트 있어요?",
+   "translations": {
+    "en": {
+     "label": "Japanese food",
+     "meaning": "Japanese restaurant: sushi, ramen, tonkatsu or udon.",
+     "sentence": "Do you have a sushi set?"
+    },
+    "zh-Hans": {
+     "label": "日料",
+     "meaning": "日式餐厅：寿司、拉面、炸猪排、乌冬面。",
+     "sentence": "有寿司套餐吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/ilsik_kw.m4a",
+    "sentence": "audio/ilsik_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "yangsik",
+   "keyword": "양식",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "yangsik",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "파스타 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Western food",
+     "meaning": "Western-style restaurant: pasta, steak or cutlet.",
+     "sentence": "One pasta, please."
+    },
+    "zh-Hans": {
+     "label": "西餐",
+     "meaning": "西式餐厅：意面、牛排、炸猪排。",
+     "sentence": "请给我一份意面。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/yangsik_kw.m4a",
+    "sentence": "audio/yangsik_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sikdang",
+   "keyword": "식당",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "sikdang",
+   "pronunciation": "식땅",
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "두 명 자리 있어요?",
+   "translations": {
+    "en": {
+     "label": "Restaurant",
+     "meaning": "Restaurant. Usually follows the owner's or dish name, like 할매식당.",
+     "sentence": "Do you have a table for two?"
+    },
+    "zh-Hans": {
+     "label": "餐馆",
+     "meaning": "餐馆。前面常是店主或菜名，比如“할매식당”。",
+     "sentence": "有两个人的位子吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/sikdang_kw.m4a",
+    "sentence": "audio/sikdang_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gogitjip",
+   "keyword": "고깃집",
+   "aliases": [
+    "고기집"
+   ],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "gogitjip",
+   "pronunciation": "고기찝",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "돼지갈비 2인분 주세요.",
+   "translations": {
+    "en": {
+     "label": "Korean BBQ",
+     "meaning": "Korean barbecue: you grill meat at your table. Orders are usually for two or more (2인분).",
+     "sentence": "Two servings of pork ribs, please."
+    },
+    "zh-Hans": {
+     "label": "烤肉店",
+     "meaning": "韩式烤肉店，在桌上自己烤。通常至少点两人份（2인분）。",
+     "sentence": "请给我两人份猪排骨。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gogitjip_kw.m4a",
+    "sentence": "audio/gogitjip_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "galbi",
+   "keyword": "갈비",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "galbi",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "갈비 2인분 주세요.",
+   "translations": {
+    "en": {
+     "label": "Ribs",
+     "meaning": "Marinated beef or pork ribs grilled at the table. 돼지 = pork, 소 = beef.",
+     "sentence": "Two servings of ribs, please."
+    },
+    "zh-Hans": {
+     "label": "排骨",
+     "meaning": "烤牛排骨或猪排骨。돼지是猪，소是牛。",
+     "sentence": "请给我两人份排骨。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/galbi_kw.m4a",
+    "sentence": "audio/galbi_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "bulgogi",
+   "keyword": "불고기",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "bulgogi",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "불고기 정식 주세요.",
+   "translations": {
+    "en": {
+     "label": "Bulgogi",
+     "meaning": "Thin slices of sweet soy-marinated beef. Not spicy.",
+     "sentence": "A bulgogi set meal, please."
+    },
+    "zh-Hans": {
+     "label": "韩式烤牛肉",
+     "meaning": "甜酱油腌的薄牛肉片，不辣。",
+     "sentence": "请给我一份烤牛肉套餐。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/bulgogi_kw.m4a",
+    "sentence": "audio/bulgogi_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jjigae",
+   "keyword": "찌개",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "jjigae",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "김치찌개 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Stew",
+     "meaning": "Hearty stew served bubbling with rice. 김치찌개 and 된장찌개 are the classics.",
+     "sentence": "One kimchi stew, please."
+    },
+    "zh-Hans": {
+     "label": "炖汤",
+     "meaning": "热腾腾的炖菜配米饭，泡菜汤和大酱汤最常见。",
+     "sentence": "请给我一份泡菜汤。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/jjigae_kw.m4a",
+    "sentence": "audio/jjigae_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "guksu",
+   "keyword": "국수",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "guksu",
+   "pronunciation": "국쑤",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "잔치국수 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Noodles",
+     "meaning": "Noodle shop. 잔치국수 is a light anchovy-broth noodle soup.",
+     "sentence": "One banquet noodle soup, please."
+    },
+    "zh-Hans": {
+     "label": "面条",
+     "meaning": "面馆。잔치국수是清淡的鳀鱼汤面。",
+     "sentence": "请给我一份喜面。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/guksu_kw.m4a",
+    "sentence": "audio/guksu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "kalguksu",
+   "keyword": "칼국수",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "kalguksu",
+   "pronunciation": "칼국쑤",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "칼국수 두 그릇 주세요.",
+   "translations": {
+    "en": {
+     "label": "Knife noodles",
+     "meaning": "Hand-cut wheat noodles in a warm broth, often with clams.",
+     "sentence": "Two bowls of knife-cut noodles, please."
+    },
+    "zh-Hans": {
+     "label": "刀切面",
+     "meaning": "手切面条配热汤，常放蛤蜊。",
+     "sentence": "请给我两碗刀切面。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/kalguksu_kw.m4a",
+    "sentence": "audio/kalguksu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "mandu",
+   "keyword": "만두",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "mandu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "만두 포장돼요?",
+   "translations": {
+    "en": {
+     "label": "Dumplings",
+     "meaning": "Dumplings, steamed or fried. Often sold by the box to take away.",
+     "sentence": "Can I get dumplings to go?"
+    },
+    "zh-Hans": {
+     "label": "饺子",
+     "meaning": "蒸饺或煎饺，常整盒外带。",
+     "sentence": "饺子可以打包吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/mandu_kw.m4a",
+    "sentence": "audio/mandu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jokbal",
+   "keyword": "족발",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "jokbal",
+   "pronunciation": "족빨",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "족발 작은 거 주세요.",
+   "translations": {
+    "en": {
+     "label": "Pig trotters",
+     "meaning": "Braised pig trotters, sliced and eaten wrapped in lettuce. A popular late-night order.",
+     "sentence": "A small pig trotters, please."
+    },
+    "zh-Hans": {
+     "label": "猪蹄",
+     "meaning": "酱猪蹄切片，用生菜包着吃，常当夜宵。",
+     "sentence": "请给我小份猪蹄。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/jokbal_kw.m4a",
+    "sentence": "audio/jokbal_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "bossam",
+   "keyword": "보쌈",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "bossam",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "보쌈 소자 주세요.",
+   "translations": {
+    "en": {
+     "label": "Boiled pork",
+     "meaning": "Boiled pork belly wrapped with kimchi and lettuce.",
+     "sentence": "A small boiled pork, please."
+    },
+    "zh-Hans": {
+     "label": "白切肉",
+     "meaning": "白煮五花肉，配泡菜和生菜包着吃。",
+     "sentence": "请给我小份白切肉。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/bossam_kw.m4a",
+    "sentence": "audio/bossam_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sundae",
+   "keyword": "순대",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "sundae",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "순대 1인분 주세요.",
+   "translations": {
+    "en": {
+     "label": "Blood sausage",
+     "meaning": "Korean sausage of noodles and pig blood. Often sold with tteokbokki.",
+     "sentence": "One serving of sundae, please."
+    },
+    "zh-Hans": {
+     "label": "血肠",
+     "meaning": "韩式血肠，里面是粉条和猪血，常和炒年糕一起卖。",
+     "sentence": "请给我一份血肠。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/sundae_kw.m4a",
+    "sentence": "audio/sundae_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "haejangguk",
+   "keyword": "해장국",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "haejangguk",
+   "pronunciation": "해장꾹",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "해장국 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Hangover soup",
+     "meaning": "Hearty beef-bone soup eaten the morning after drinking. Many places open early or 24 hours.",
+     "sentence": "One hangover soup, please."
+    },
+    "zh-Hans": {
+     "label": "解酒汤",
+     "meaning": "浓郁的骨头汤，常在喝酒后的早上吃，很多店很早开门或24小时营业。",
+     "sentence": "请给我一份解酒汤。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/haejangguk_kw.m4a",
+    "sentence": "audio/haejangguk_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "seolleongtang",
+   "keyword": "설렁탕",
+   "aliases": [
+    "설농탕"
+   ],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "seolleongtang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "설렁탕 두 그릇이요.",
+   "translations": {
+    "en": {
+     "label": "Ox bone soup",
+     "meaning": "Milky ox-bone soup. Add salt and green onion yourself at the table.",
+     "sentence": "Two ox bone soups, please."
+    },
+    "zh-Hans": {
+     "label": "牛骨汤",
+     "meaning": "奶白色的牛骨汤，盐和葱在桌上自己加。",
+     "sentence": "两碗牛骨汤。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/seolleongtang_kw.m4a",
+    "sentence": "audio/seolleongtang_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "samgyetang",
+   "keyword": "삼계탕",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "samgyetang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "삼계탕 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Ginseng chicken",
+     "meaning": "A whole young chicken stuffed with rice and ginseng, served in broth.",
+     "sentence": "One ginseng chicken soup, please."
+    },
+    "zh-Hans": {
+     "label": "参鸡汤",
+     "meaning": "整只小鸡塞糯米和人参炖的汤。",
+     "sentence": "请给我一份参鸡汤。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/samgyetang_kw.m4a",
+    "sentence": "audio/samgyetang_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "pija",
+   "keyword": "피자",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "pija",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "한 조각도 팔아요?",
+   "translations": {
+    "en": {
+     "label": "Pizza",
+     "meaning": "Pizza place. Korean pizzas often have sweet potato or bulgogi toppings.",
+     "sentence": "Do you sell it by the slice?"
+    },
+    "zh-Hans": {
+     "label": "披萨",
+     "meaning": "披萨店。韩式披萨常有红薯或烤肉口味。",
+     "sentence": "可以按块卖吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/pija_kw.m4a",
+    "sentence": "audio/pija_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "haembeogeo",
+   "keyword": "햄버거",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "haembeogeo",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "세트로 주세요.",
+   "translations": {
+    "en": {
+     "label": "Burgers",
+     "meaning": "Burger shop. 세트 means a meal with fries and a drink.",
+     "sentence": "Make it a set, please."
+    },
+    "zh-Hans": {
+     "label": "汉堡",
+     "meaning": "汉堡店。세트是配薯条和饮料的套餐。",
+     "sentence": "请给我套餐。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/haembeogeo_kw.m4a",
+    "sentence": "audio/haembeogeo_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "dosirak",
+   "keyword": "도시락",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "dosirak",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "데워 주세요.",
+   "translations": {
+    "en": {
+     "label": "Lunch box",
+     "meaning": "Packed meal in a box. Shops and convenience stores will microwave it for you.",
+     "sentence": "Please heat it up."
+    },
+    "zh-Hans": {
+     "label": "便当",
+     "meaning": "盒饭。店里或便利店可以帮你加热。",
+     "sentence": "请帮我加热。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/dosirak_kw.m4a",
+    "sentence": "audio/dosirak_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hopeu",
+   "keyword": "호프",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "hopeu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "생맥주 두 잔 주세요.",
+   "translations": {
+    "en": {
+     "label": "Beer pub",
+     "meaning": "Beer pub, usually with fried chicken. 생맥주 is draft beer.",
+     "sentence": "Two draft beers, please."
+    },
+    "zh-Hans": {
+     "label": "啤酒屋",
+     "meaning": "啤酒屋，通常配炸鸡。생맥주是生啤。",
+     "sentence": "请给我两杯生啤。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/hopeu_kw.m4a",
+    "sentence": "audio/hopeu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "suljip",
+   "keyword": "술집",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "suljip",
+   "pronunciation": "술찝",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "안주 추천해 주세요.",
+   "translations": {
+    "en": {
+     "label": "Bar",
+     "meaning": "Bar or pub. You are expected to order food (안주) with your drinks.",
+     "sentence": "Can you recommend a dish to go with drinks?"
+    },
+    "zh-Hans": {
+     "label": "酒馆",
+     "meaning": "酒馆。点酒时一般也要点下酒菜（안주）。",
+     "sentence": "请推荐一个下酒菜。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/suljip_kw.m4a",
+    "sentence": "audio/suljip_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "pocha",
+   "keyword": "포차",
+   "aliases": [
+    "포장마차"
+   ],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "pocha",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "소주 한 병 주세요.",
+   "translations": {
+    "en": {
+     "label": "Street pub",
+     "meaning": "Casual pub, from the old street-tent bars. Cheap soju and late-night snacks.",
+     "sentence": "One bottle of soju, please."
+    },
+    "zh-Hans": {
+     "label": "大排档",
+     "meaning": "平价小酒馆，源自路边帐篷酒摊，烧酒便宜，适合夜宵。",
+     "sentence": "请给我一瓶烧酒。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/pocha_kw.m4a",
+    "sentence": "audio/pocha_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "bingsu",
+   "keyword": "빙수",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "bingsu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "팥빙수 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Shaved ice",
+     "meaning": "Shaved ice dessert with sweet red beans, fruit or mango. Big enough to share.",
+     "sentence": "One red bean shaved ice, please."
+    },
+    "zh-Hans": {
+     "label": "刨冰",
+     "meaning": "刨冰甜品，配红豆、水果或芒果，分量够分着吃。",
+     "sentence": "请给我一份红豆刨冰。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/bingsu_kw.m4a",
+    "sentence": "audio/bingsu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "tteokjip",
+   "keyword": "떡집",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "tteokjip",
+   "pronunciation": "떡찝",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "이 떡 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Rice cake shop",
+     "meaning": "Shop selling fresh Korean rice cakes (떡), best early in the day.",
+     "sentence": "One of these rice cakes, please."
+    },
+    "zh-Hans": {
+     "label": "年糕店",
+     "meaning": "卖新鲜韩式年糕的店，早上最新鲜。",
+     "sentence": "请给我一个这个年糕。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/tteokjip_kw.m4a",
+    "sentence": "audio/tteokjip_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "banchan",
+   "keyword": "반찬",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "banchan",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "이거 조금만 주세요.",
+   "translations": {
+    "en": {
+     "label": "Side dishes",
+     "meaning": "Side dish shop: kimchi and small dishes sold by weight or by the box.",
+     "sentence": "Just a little of this, please."
+    },
+    "zh-Hans": {
+     "label": "小菜",
+     "meaning": "小菜店：泡菜和各种小菜按重量或按盒卖。",
+     "sentence": "这个请给我一点点。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/banchan_kw.m4a",
+    "sentence": "audio/banchan_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "muhanripil",
+   "keyword": "무한리필",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "muhan ripil",
+   "pronunciation": "무할리필",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "시간 제한 있어요?",
+   "translations": {
+    "en": {
+     "label": "All-you-can-eat",
+     "meaning": "All-you-can-eat refills for one price, often with a time limit.",
+     "sentence": "Is there a time limit?"
+    },
+    "zh-Hans": {
+     "label": "无限续吃",
+     "meaning": "一个价格无限续吃，常有时间限制。",
+     "sentence": "有时间限制吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/muhanripil_kw.m4a",
+    "sentence": "audio/muhanripil_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jeomsimteukseon",
+   "keyword": "점심특선",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "jeomsim teukseon",
+   "pronunciation": "점심특썬",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "점심특선 몇 시까지예요?",
+   "translations": {
+    "en": {
+     "label": "Lunch special",
+     "meaning": "Cheaper lunch menu on weekdays, usually until about 2 or 3 p.m.",
+     "sentence": "Until what time is the lunch special?"
+    },
+    "zh-Hans": {
+     "label": "午餐特价",
+     "meaning": "工作日午餐特价，一般到下午两三点。",
+     "sentence": "午餐特价到几点？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/jeomsimteukseon_kw.m4a",
+    "sentence": "audio/jeomsimteukseon_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "baedal",
+   "keyword": "배달",
+   "aliases": [],
+   "matchType": "category",
+   "category": "food",
+   "romanization": "baedal",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "여기로 배달돼요?",
+   "translations": {
+    "en": {
+     "label": "Delivery",
+     "meaning": "Delivery. 배달 가능 means they deliver.",
+     "sentence": "Can you deliver here?"
+    },
+    "zh-Hans": {
+     "label": "外卖",
+     "meaning": "外卖。배달 가능就是可以送餐。",
+     "sentence": "可以送到这里吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/baedal_kw.m4a",
+    "sentence": "audio/baedal_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -714,8 +2620,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hwajangsil_kw.m4a",
+    "sentence": "audio/hwajangsil_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -750,8 +2656,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/gwangwang_kw.m4a",
+    "sentence": "audio/gwangwang_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -784,8 +2690,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/bisanggu_kw.m4a",
+    "sentence": "audio/bisanggu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -818,8 +2724,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/ipgu_kw.m4a",
+    "sentence": "audio/ipgu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -836,7 +2742,7 @@
    "romanization": "yeongeopjung",
    "pronunciation": "영업쭝",
    "stop": null,
-   "basic": false,
+   "basic": true,
    "sentenceKo": "지금 영업해요?",
    "translations": {
     "en": {
@@ -854,8 +2760,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/yeongeopjung_kw.m4a",
+    "sentence": "audio/yeongeopjung_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -888,8 +2794,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/danggiseyo_kw.m4a",
+    "sentence": "audio/danggiseyo_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -922,8 +2828,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/miseyo_kw.m4a",
+    "sentence": "audio/miseyo_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -938,7 +2844,7 @@
    "romanization": "geumyeon",
    "pronunciation": "그면",
    "stop": null,
-   "basic": false,
+   "basic": true,
    "sentenceKo": "여기서 담배 피워도 돼요?",
    "translations": {
     "en": {
@@ -956,8 +2862,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/geumyeon_kw.m4a",
+    "sentence": "audio/geumyeon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -990,8 +2896,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/juchajang_kw.m4a",
+    "sentence": "audio/juchajang_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1008,7 +2914,7 @@
    "romanization": "ellibeiteo",
    "pronunciation": null,
    "stop": null,
-   "basic": false,
+   "basic": true,
    "sentenceKo": "엘리베이터가 어디예요?",
    "translations": {
     "en": {
@@ -1026,8 +2932,736 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/elribeiteo_kw.m4a",
+    "sentence": "audio/elribeiteo_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "seil",
+   "keyword": "세일",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "seil",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "이것도 세일이에요?",
+   "translations": {
+    "en": {
+     "label": "Sale",
+     "meaning": "Sale. Look for the % and the crossed-out price.",
+     "sentence": "Is this on sale too?"
+    },
+    "zh-Hans": {
+     "label": "打折",
+     "meaning": "打折促销，看百分比和划掉的原价。",
+     "sentence": "这个也打折吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/seil_kw.m4a",
+    "sentence": "audio/seil_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "harin",
+   "keyword": "할인",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "harin",
+   "pronunciation": "하린",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "할인돼요?",
+   "translations": {
+    "en": {
+     "label": "Discount",
+     "meaning": "Discount. 학생 할인 = student discount.",
+     "sentence": "Is there a discount?"
+    },
+    "zh-Hans": {
+     "label": "折扣",
+     "meaning": "折扣。학생 할인是学生折扣。",
+     "sentence": "可以打折吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/harin_kw.m4a",
+    "sentence": "audio/harin_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gyeongchalseo",
+   "keyword": "경찰서",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "gyeongchalseo",
+   "pronunciation": "경찰써",
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "도와주세요.",
+   "translations": {
+    "en": {
+     "label": "Police station",
+     "meaning": "Police station. Call 112 in an emergency.",
+     "sentence": "Please help me."
+    },
+    "zh-Hans": {
+     "label": "警察局",
+     "meaning": "警察局。紧急情况拨打112。",
+     "sentence": "请帮帮我。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gyeongchalseo_kw.m4a",
+    "sentence": "audio/gyeongchalseo_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "pachulso",
+   "keyword": "파출소",
+   "aliases": [
+    "지구대"
+   ],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "pachulso",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "지갑을 잃어버렸어요.",
+   "translations": {
+    "en": {
+     "label": "Police box",
+     "meaning": "Small neighborhood police office (지구대 is the same).",
+     "sentence": "I lost my wallet."
+    },
+    "zh-Hans": {
+     "label": "派出所",
+     "meaning": "社区派出所（지구대也一样）。",
+     "sentence": "我的钱包丢了。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/pachulso_kw.m4a",
+    "sentence": "audio/pachulso_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sobangseo",
+   "keyword": "소방서",
+   "aliases": [
+    "119안전센터"
+   ],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "sobangseo",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "불이 났어요!",
+   "translations": {
+    "en": {
+     "label": "Fire station",
+     "meaning": "Fire station. Call 119 for fire or an ambulance.",
+     "sentence": "There is a fire!"
+    },
+    "zh-Hans": {
+     "label": "消防站",
+     "meaning": "消防站。火灾或叫救护车拨打119。",
+     "sentence": "着火了！"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/sobangseo_kw.m4a",
+    "sentence": "audio/sobangseo_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gucheong",
+   "keyword": "구청",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "gucheong",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "민원실은 어디예요?",
+   "translations": {
+    "en": {
+     "label": "District office",
+     "meaning": "District office (city hall for a district).",
+     "sentence": "Where is the civil service desk?"
+    },
+    "zh-Hans": {
+     "label": "区政府",
+     "meaning": "区政府办公楼。",
+     "sentence": "办事大厅在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gucheong_kw.m4a",
+    "sentence": "audio/gucheong_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "churipguk",
+   "keyword": "출입국",
+   "aliases": [
+    "출입국외국인청"
+   ],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "churipguk",
+   "pronunciation": "추립꾹",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "비자 연장하러 왔어요.",
+   "translations": {
+    "en": {
+     "label": "Immigration office",
+     "meaning": "Immigration office for visas and residence cards.",
+     "sentence": "I am here to extend my visa."
+    },
+    "zh-Hans": {
+     "label": "出入境",
+     "meaning": "出入境管理处，办签证和外国人登录证。",
+     "sentence": "我来延长签证。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/churipguk_kw.m4a",
+    "sentence": "audio/churipguk_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "daesagwan",
+   "keyword": "대사관",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "daesagwan",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "여권을 잃어버렸어요.",
+   "translations": {
+    "en": {
+     "label": "Embassy",
+     "meaning": "Embassy.",
+     "sentence": "I lost my passport."
+    },
+    "zh-Hans": {
+     "label": "大使馆",
+     "meaning": "大使馆。",
+     "sentence": "我的护照丢了。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/daesagwan_kw.m4a",
+    "sentence": "audio/daesagwan_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gongwon",
+   "keyword": "공원",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "gongwon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "화장실 어디 있어요?",
+   "translations": {
+    "en": {
+     "label": "Park",
+     "meaning": "Park.",
+     "sentence": "Where is the restroom?"
+    },
+    "zh-Hans": {
+     "label": "公园",
+     "meaning": "公园。",
+     "sentence": "洗手间在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gongwon_kw.m4a",
+    "sentence": "audio/gongwon_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "heubyeonguyeok",
+   "keyword": "흡연구역",
+   "aliases": [
+    "흡연실"
+   ],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "heubyeon guyeok",
+   "pronunciation": "흐변구역",
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "담배 어디서 피워요?",
+   "translations": {
+    "en": {
+     "label": "Smoking area",
+     "meaning": "Smoking area. Smoking elsewhere on the street can be fined.",
+     "sentence": "Where can I smoke?"
+    },
+    "zh-Hans": {
+     "label": "吸烟区",
+     "meaning": "吸烟区。在其他街道上吸烟可能被罚款。",
+     "sentence": "在哪里可以抽烟？"
+    }
+   },
+   "imageIds": [],
+   "related": [
+    "geumyeon"
+   ],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/heubyeonguyeok_kw.m4a",
+    "sentence": "audio/heubyeonguyeok_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "waipai",
+   "keyword": "와이파이",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "waipai",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "와이파이 비밀번호 뭐예요?",
+   "translations": {
+    "en": {
+     "label": "Wi-Fi",
+     "meaning": "Wi-Fi. 무료 = free.",
+     "sentence": "What is the Wi-Fi password?"
+    },
+    "zh-Hans": {
+     "label": "无线网",
+     "meaning": "无线网络。무료是免费。",
+     "sentence": "Wi-Fi密码是多少？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/waipai_kw.m4a",
+    "sentence": "audio/waipai_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "chungjeon",
+   "keyword": "충전",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "chungjeon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "휴대폰 충전돼요?",
+   "translations": {
+    "en": {
+     "label": "Charging",
+     "meaning": "Charging, for phones or for a transit card.",
+     "sentence": "Can I charge my phone?"
+    },
+    "zh-Hans": {
+     "label": "充电",
+     "meaning": "充电，手机充电或交通卡充值。",
+     "sentence": "可以给手机充电吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/chungjeon_kw.m4a",
+    "sentence": "audio/chungjeon_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "eseukeolleiteo",
+   "keyword": "에스컬레이터",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "eseukeolleiteo",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "에스컬레이터 어디 있어요?",
+   "translations": {
+    "en": {
+     "label": "Escalator",
+     "meaning": "Escalator. Stand on the right is common but not a strict rule.",
+     "sentence": "Where is the escalator?"
+    },
+    "zh-Hans": {
+     "label": "自动扶梯",
+     "meaning": "自动扶梯。",
+     "sentence": "自动扶梯在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/eseukeolleiteo_kw.m4a",
+    "sentence": "audio/eseukeolleiteo_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gyedan",
+   "keyword": "계단",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "gyedan",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "계단 조심하세요.",
+   "translations": {
+    "en": {
+     "label": "Stairs",
+     "meaning": "Stairs.",
+     "sentence": "Watch the stairs."
+    },
+    "zh-Hans": {
+     "label": "楼梯",
+     "meaning": "楼梯。",
+     "sentence": "小心台阶。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gyedan_kw.m4a",
+    "sentence": "audio/gyedan_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "selpeu",
+   "keyword": "셀프",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "selpeu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "물은 어디 있어요?",
+   "translations": {
+    "en": {
+     "label": "Self-service",
+     "meaning": "Self-service. 물은 셀프 means water is self-service.",
+     "sentence": "Where is the water?"
+    },
+    "zh-Hans": {
+     "label": "自助",
+     "meaning": "自助。물은 셀프是水请自取。",
+     "sentence": "水在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/selpeu_kw.m4a",
+    "sentence": "audio/selpeu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hyeongeum",
+   "keyword": "현금",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "hyeongeum",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "카드 안 돼요?",
+   "translations": {
+    "en": {
+     "label": "Cash",
+     "meaning": "Cash. 현금만 means cash only.",
+     "sentence": "You do not take cards?"
+    },
+    "zh-Hans": {
+     "label": "现金",
+     "meaning": "现金。현금만是只收现金。",
+     "sentence": "不能刷卡吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/hyeongeum_kw.m4a",
+    "sentence": "audio/hyeongeum_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "yeyak",
+   "keyword": "예약",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "yeyak",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "예약했어요.",
+   "translations": {
+    "en": {
+     "label": "Reservation",
+     "meaning": "Reservation. 예약석 means reserved seat.",
+     "sentence": "I have a reservation."
+    },
+    "zh-Hans": {
+     "label": "预约",
+     "meaning": "预约。예약석是预留座位。",
+     "sentence": "我有预约。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/yeyak_kw.m4a",
+    "sentence": "audio/yeyak_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "beureikeutaim",
+   "keyword": "브레이크타임",
+   "aliases": [
+    "브레이크 타임"
+   ],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "beureikeu taim",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "몇 시에 다시 열어요?",
+   "translations": {
+    "en": {
+     "label": "Break time",
+     "meaning": "Afternoon break when the restaurant closes, often 3 to 5 p.m.",
+     "sentence": "What time do you reopen?"
+    },
+    "zh-Hans": {
+     "label": "休息时间",
+     "meaning": "餐厅下午的休息时间，常在三点到五点。",
+     "sentence": "几点重新开门？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/beureikeutaim_kw.m4a",
+    "sentence": "audio/beureikeutaim_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hyumu",
+   "keyword": "휴무",
+   "aliases": [
+    "정기휴무"
+   ],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "hyumu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "내일은 문 열어요?",
+   "translations": {
+    "en": {
+     "label": "Closed day",
+     "meaning": "Closed. 정기휴무 is the regular day off, e.g. every Monday.",
+     "sentence": "Are you open tomorrow?"
+    },
+    "zh-Hans": {
+     "label": "休息日",
+     "meaning": "休息日。정기휴무是固定休息日，比如每周一。",
+     "sentence": "明天开门吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/hyumu_kw.m4a",
+    "sentence": "audio/hyumu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gyohoe",
+   "keyword": "교회",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "gyohoe",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "예배 몇 시예요?",
+   "translations": {
+    "en": {
+     "label": "Church",
+     "meaning": "Protestant church. The red neon crosses at night are churches.",
+     "sentence": "What time is the service?"
+    },
+    "zh-Hans": {
+     "label": "基督教堂",
+     "meaning": "基督教（新教）教堂，晚上看到的红色霓虹十字架就是教堂。",
+     "sentence": "礼拜几点？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gyohoe_kw.m4a",
+    "sentence": "audio/gyohoe_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "seongdang",
+   "keyword": "성당",
+   "aliases": [],
+   "matchType": "category",
+   "category": "info",
+   "romanization": "seongdang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "미사 몇 시예요?",
+   "translations": {
+    "en": {
+     "label": "Catholic church",
+     "meaning": "Catholic church or cathedral.",
+     "sentence": "What time is Mass?"
+    },
+    "zh-Hans": {
+     "label": "天主教堂",
+     "meaning": "天主教堂。",
+     "sentence": "弥撒几点？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/seongdang_kw.m4a",
+    "sentence": "audio/seongdang_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1060,8 +3694,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/ipguksimsa_kw.m4a",
+    "sentence": "audio/ipguksimsa_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1094,8 +3728,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/suhamul_kw.m4a",
+    "sentence": "audio/suhamul_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1128,8 +3762,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/arex_kw.m4a",
+    "sentence": "audio/arex_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1162,8 +3796,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/jjajangmyeon_kw.m4a",
+    "sentence": "audio/jjajangmyeon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1196,8 +3830,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/tangsuyuk_kw.m4a",
+    "sentence": "audio/tangsuyuk_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1230,8 +3864,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/incheonyeok_kw.m4a",
+    "sentence": "audio/incheonyeok_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1264,8 +3898,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/myeonsejeom_kw.m4a",
+    "sentence": "audio/myeonsejeom_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1298,8 +3932,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hwajangpum_kw.m4a",
+    "sentence": "audio/hwajangpum_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1332,8 +3966,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/gilgeori_kw.m4a",
+    "sentence": "audio/gilgeori_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1358,7 +3992,7 @@
     },
     "zh-Hans": {
      "label": "崇礼门",
-     "meaning": "首尔的南大门，也叫南大门。",
+     "meaning": "首尔的南大门，崇礼门是它的正式名称。",
      "sentence": "崇礼门在哪里？"
     }
    },
@@ -1366,8 +4000,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/sungnyemun_kw.m4a",
+    "sentence": "audio/sungnyemun_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1400,8 +4034,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/galchijorim_kw.m4a",
+    "sentence": "audio/galchijorim_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1434,8 +4068,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/domae_kw.m4a",
+    "sentence": "audio/domae_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1468,8 +4102,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/maepyoso_kw.m4a",
+    "sentence": "audio/maepyoso_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1502,8 +4136,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hanbokdaeyeo_kw.m4a",
+    "sentence": "audio/hanbokdaeyeo_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1527,17 +4161,17 @@
      "sentence": "What time is the guard ceremony?"
     },
     "zh-Hans": {
-     "label": "守门将交接仪式",
+     "label": "守门将换岗仪式",
      "meaning": "宫门前的王宫守卫换岗仪式。",
-     "sentence": "交接仪式几点开始？"
+     "sentence": "换岗仪式几点开始？"
     }
    },
    "imageIds": [],
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/gyodaesik_kw.m4a",
+    "sentence": "audio/gyodaesik_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1570,8 +4204,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/joyonghi_kw.m4a",
+    "sentence": "audio/joyonghi_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1604,8 +4238,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/churipgeumji_kw.m4a",
+    "sentence": "audio/churipgeumji_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1638,8 +4272,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hanokstay_kw.m4a",
+    "sentence": "audio/hanokstay_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1672,8 +4306,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/chatjip_kw.m4a",
+    "sentence": "audio/chatjip_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1706,8 +4340,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/gongyepum_kw.m4a",
+    "sentence": "audio/gongyepum_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1731,17 +4365,17 @@
      "sentence": "Where is Ssamziegil?"
     },
     "zh-Hans": {
-     "label": "Ssamziegil",
-     "meaning": "螺旋形的小店购物街。",
-     "sentence": "Ssamziegil在哪里？"
+     "label": "人人广场",
+     "meaning": "螺旋形的小店购物街，入口的ㅆ像“人人”，所以叫人人广场。",
+     "sentence": "人人广场在哪里？"
     }
    },
    "imageIds": [],
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/ssamzigil_kw.m4a",
+    "sentence": "audio/ssamzigil_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1774,8 +4408,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/huwon_kw.m4a",
+    "sentence": "audio/huwon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1808,8 +4442,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/gwallamsigan_kw.m4a",
+    "sentence": "audio/gwallamsigan_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1842,8 +4476,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/haeseol_kw.m4a",
+    "sentence": "audio/haeseol_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1876,8 +4510,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/bindaetteok_kw.m4a",
+    "sentence": "audio/bindaetteok_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1910,8 +4544,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/yukhoe_kw.m4a",
+    "sentence": "audio/yukhoe_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1944,8 +4578,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/mayakgimbap_kw.m4a",
+    "sentence": "audio/mayakgimbap_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -1978,8 +4612,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/ddpchulgu_kw.m4a",
+    "sentence": "audio/ddpchulgu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2012,8 +4646,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/yasijang_kw.m4a",
+    "sentence": "audio/yasijang_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2046,8 +4680,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/pittingrum_kw.m4a",
+    "sentence": "audio/pittingrum_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2080,8 +4714,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hanokkape_kw.m4a",
+    "sentence": "audio/hanokkape_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2114,8 +4748,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/weiting_kw.m4a",
+    "sentence": "audio/weiting_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2148,8 +4782,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/pojang_kw.m4a",
+    "sentence": "audio/pojang_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2182,8 +4816,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/keibeulka_kw.m4a",
+    "sentence": "audio/keibeulka_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2216,8 +4850,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/jamulsoe_kw.m4a",
+    "sentence": "audio/jamulsoe_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2250,8 +4884,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/sunhwanbeoseu_kw.m4a",
+    "sentence": "audio/sunhwanbeoseu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2284,8 +4918,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hallal_kw.m4a",
+    "sentence": "audio/hallal_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2318,8 +4952,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/rupeutap_kw.m4a",
+    "sentence": "audio/rupeutap_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2352,8 +4986,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/beureonchi_kw.m4a",
+    "sentence": "audio/beureonchi_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2386,8 +5020,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/beoseuking_kw.m4a",
+    "sentence": "audio/beoseuking_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2420,8 +5054,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/noraebang_kw.m4a",
+    "sentence": "audio/noraebang_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2454,8 +5088,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hongdaeyeok_kw.m4a",
+    "sentence": "audio/hongdaeyeok_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2488,8 +5122,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/supgil_kw.m4a",
+    "sentence": "audio/supgil_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2522,8 +5156,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/sopumsyap_kw.m4a",
+    "sentence": "audio/sopumsyap_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2556,8 +5190,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/ballyeogyeon_kw.m4a",
+    "sentence": "audio/ballyeogyeon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2590,8 +5224,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/chikin_kw.m4a",
+    "sentence": "audio/chikin_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2624,8 +5258,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/ttareungi_kw.m4a",
+    "sentence": "audio/ttareungi_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2658,8 +5292,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/pyeonuijeom_kw.m4a",
+    "sentence": "audio/pyeonuijeom_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2672,7 +5306,7 @@
    "matchType": "category",
    "category": "services",
    "romanization": "pabeop seutoeo",
-   "pronunciation": "파법쓰토어",
+   "pronunciation": "파법스토어",
    "stop": "seongsu",
    "basic": false,
    "sentenceKo": "예약해야 들어갈 수 있어요?",
@@ -2692,8 +5326,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/papeop_kw.m4a",
+    "sentence": "audio/papeop_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2726,8 +5360,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/sujehwa_kw.m4a",
+    "sentence": "audio/sujehwa_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2760,8 +5394,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/kapegeori_kw.m4a",
+    "sentence": "audio/kapegeori_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2794,8 +5428,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/doseogwan_kw.m4a",
+    "sentence": "audio/doseogwan_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2828,8 +5462,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/koekseu_kw.m4a",
+    "sentence": "audio/koekseu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2862,8 +5496,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/akuarium_kw.m4a",
+    "sentence": "audio/akuarium_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2896,8 +5530,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/iyonggwon_kw.m4a",
+    "sentence": "audio/iyonggwon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2930,8 +5564,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/daegisigan_kw.m4a",
+    "sentence": "audio/daegisigan_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2964,8 +5598,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/kijehan_kw.m4a",
+    "sentence": "audio/kijehan_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -2998,8 +5632,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/jeonmangdae_kw.m4a",
+    "sentence": "audio/jeonmangdae_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3032,8 +5666,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/seokchonhosu_kw.m4a",
+    "sentence": "audio/seokchonhosu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3066,8 +5700,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/jamsilyeok_kw.m4a",
+    "sentence": "audio/jamsilyeok_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3100,8 +5734,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/haenggung_kw.m4a",
+    "sentence": "audio/haenggung_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3134,8 +5768,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/seonggwakgil_kw.m4a",
+    "sentence": "audio/seonggwakgil_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3168,8 +5802,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/wanggalbi_kw.m4a",
+    "sentence": "audio/wanggalbi_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3202,8 +5836,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/pandawoldeu_kw.m4a",
+    "sentence": "audio/pandawoldeu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3236,8 +5870,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/syeoteul_kw.m4a",
+    "sentence": "audio/syeoteul_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3270,8 +5904,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/pereideu_kw.m4a",
+    "sentence": "audio/pereideu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3295,7 +5929,7 @@
      "sentence": "Can't I go in from here?"
     },
     "zh-Hans": {
-     "label": "禁止出入",
+     "label": "出入管制",
      "meaning": "军事区域，出入受管制。",
      "sentence": "从这里开始不能进吗？"
     }
@@ -3304,8 +5938,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/churiptongje_kw.m4a",
+    "sentence": "audio/churiptongje_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3338,8 +5972,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/dorajeonmangdae_kw.m4a",
+    "sentence": "audio/dorajeonmangdae_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3372,8 +6006,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/imjingak_kw.m4a",
+    "sentence": "audio/imjingak_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3406,8 +6040,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/seonchakjang_kw.m4a",
+    "sentence": "audio/seonchakjang_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3440,8 +6074,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/jipwaieo_kw.m4a",
+    "sentence": "audio/jipwaieo_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3474,8 +6108,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/dakgalbi_kw.m4a",
+    "sentence": "audio/dakgalbi_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3508,8 +6142,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/deungsanno_kw.m4a",
+    "sentence": "audio/deungsanno_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3542,8 +6176,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/tambangannaeso_kw.m4a",
+    "sentence": "audio/tambangannaeso_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3576,8 +6210,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/dakgangjeong_kw.m4a",
+    "sentence": "audio/dakgangjeong_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3610,8 +6244,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/keopigeori_kw.m4a",
+    "sentence": "audio/keopigeori_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3644,8 +6278,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/haesuyokjang_kw.m4a",
+    "sentence": "audio/haesuyokjang_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3678,8 +6312,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/sundubu_kw.m4a",
+    "sentence": "audio/sundubu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3712,8 +6346,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hahoetal_kw.m4a",
+    "sentence": "audio/hahoetal_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3746,8 +6380,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/jjimdak_kw.m4a",
+    "sentence": "audio/jjimdak_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3780,8 +6414,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/minbak_kw.m4a",
+    "sentence": "audio/minbak_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3814,8 +6448,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/bibimbap_kw.m4a",
+    "sentence": "audio/bibimbap_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3848,8 +6482,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/gyeonggijeon_kw.m4a",
+    "sentence": "audio/gyeonggijeon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3882,8 +6516,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/kongnamulgukbap_kw.m4a",
+    "sentence": "audio/kongnamulgukbap_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3916,8 +6550,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/iljumun_kw.m4a",
+    "sentence": "audio/iljumun_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3950,8 +6584,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/dabotap_kw.m4a",
+    "sentence": "audio/dabotap_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -3984,8 +6618,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/tempeulseutei_kw.m4a",
+    "sentence": "audio/tempeulseutei_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4018,8 +6652,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hwangnidangil_kw.m4a",
+    "sentence": "audio/hwangnidangil_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4052,8 +6686,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/gyeongjuppang_kw.m4a",
+    "sentence": "audio/gyeongjuppang_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4086,8 +6720,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/daereungwon_kw.m4a",
+    "sentence": "audio/daereungwon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4120,8 +6754,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/parasol_kw.m4a",
+    "sentence": "audio/parasol_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4154,8 +6788,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/haeundaeyeok_kw.m4a",
+    "sentence": "audio/haeundaeyeok_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4188,8 +6822,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/seukaikaepsul_kw.m4a",
+    "sentence": "audio/seukaikaepsul_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4222,8 +6856,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/gwangandaegyo_kw.m4a",
+    "sentence": "audio/gwangandaegyo_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4256,8 +6890,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/deuronsyo_kw.m4a",
+    "sentence": "audio/deuronsyo_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4290,8 +6924,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hoetjip_kw.m4a",
+    "sentence": "audio/hoetjip_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4324,8 +6958,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/dwaejigukbap_kw.m4a",
+    "sentence": "audio/dwaejigukbap_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4358,8 +6992,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/jihasangga_kw.m4a",
+    "sentence": "audio/jihasangga_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4392,8 +7026,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/seomyeonyeok_kw.m4a",
+    "sentence": "audio/seomyeonyeok_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4426,8 +7060,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/eorinwangja_kw.m4a",
+    "sentence": "audio/eorinwangja_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4460,8 +7094,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/seutaempeu_kw.m4a",
+    "sentence": "audio/seutaempeu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4494,8 +7128,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/maeulbeoseu_kw.m4a",
+    "sentence": "audio/maeulbeoseu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4528,8 +7162,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hwareo_kw.m4a",
+    "sentence": "audio/hwareo_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4562,8 +7196,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/chojangjip_kw.m4a",
+    "sentence": "audio/chojangjip_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4596,8 +7230,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/nampodong_kw.m4a",
+    "sentence": "audio/nampodong_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4630,8 +7264,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/baekpalgyedan_kw.m4a",
+    "sentence": "audio/baekpalgyedan_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4664,8 +7298,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/sowon_kw.m4a",
+    "sentence": "audio/sowon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4698,8 +7332,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/jeongnyujang_kw.m4a",
+    "sentence": "audio/jeongnyujang_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4723,7 +7357,7 @@
      "sentence": "One haemul samhap, please."
     },
     "zh-Hans": {
-     "label": "浪漫布帐马车",
+     "label": "浪漫大排档",
      "meaning": "夜里港口边的海鲜大排档。",
      "sentence": "请给我一份海鲜三合。"
     }
@@ -4732,8 +7366,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/nangmanpocha_kw.m4a",
+    "sentence": "audio/nangmanpocha_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4766,8 +7400,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/haesangkeibeulka_kw.m4a",
+    "sentence": "audio/haesangkeibeulka_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4800,8 +7434,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/gatkimchi_kw.m4a",
+    "sentence": "audio/gatkimchi_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4834,8 +7468,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/ilchul_kw.m4a",
+    "sentence": "audio/ilchul_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4868,8 +7502,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/haenyeo_kw.m4a",
+    "sentence": "audio/haenyeo_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4902,8 +7536,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/tambangno_kw.m4a",
+    "sentence": "audio/tambangno_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4936,8 +7570,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/ttangkong_kw.m4a",
+    "sentence": "audio/ttangkong_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -4970,8 +7604,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/jeongijajeongeo_kw.m4a",
+    "sentence": "audio/jeongijajeongeo_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5004,8 +7638,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/dohangseon_kw.m4a",
+    "sentence": "audio/dohangseon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5038,8 +7672,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/seongpanak_kw.m4a",
+    "sentence": "audio/seongpanak_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5072,8 +7706,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/tambangyeyak_kw.m4a",
+    "sentence": "audio/tambangyeyak_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5106,8 +7740,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/gamgyul_kw.m4a",
+    "sentence": "audio/gamgyul_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5155,7 +7789,9 @@
   {
    "id": "chigwa",
    "keyword": "치과",
-   "aliases": [],
+   "aliases": [
+    "치과의원"
+   ],
    "matchType": "category",
    "category": "medical",
    "romanization": "chigwa",
@@ -5215,8 +7851,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/byeongwon_kw.m4a",
+    "sentence": "audio/byeongwon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5249,8 +7885,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hanuiwon_kw.m4a",
+    "sentence": "audio/hanuiwon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5283,8 +7919,641 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/eunggeupsil_kw.m4a",
+    "sentence": "audio/eunggeupsil_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "uiwon",
+   "keyword": "의원",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "uiwon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "진료 받을 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Clinic",
+     "meaning": "Small doctor's clinic. The word before it tells you the specialty, like 내과.",
+     "sentence": "Can I see a doctor?"
+    },
+    "zh-Hans": {
+     "label": "诊所",
+     "meaning": "小诊所，前面的词说明科室，比如내과（内科）。",
+     "sentence": "可以看病吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [
+    "byeongwon"
+   ],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/uiwon_kw.m4a",
+    "sentence": "audio/uiwon_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "naegwa",
+   "keyword": "내과",
+   "aliases": [
+    "내과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "naegwa",
+   "pronunciation": "내꽈",
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "감기 때문에 왔어요.",
+   "translations": {
+    "en": {
+     "label": "Internal medicine",
+     "meaning": "Internal medicine: colds, fever and stomach problems. A good first stop.",
+     "sentence": "I am here for a cold."
+    },
+    "zh-Hans": {
+     "label": "内科",
+     "meaning": "内科：感冒、发烧、肠胃问题，生病先来这里。",
+     "sentence": "我感冒了来看病。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/naegwa_kw.m4a",
+    "sentence": "audio/naegwa_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "oegwa",
+   "keyword": "외과",
+   "aliases": [
+    "외과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "oegwa",
+   "pronunciation": "외꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "다쳐서 왔어요.",
+   "translations": {
+    "en": {
+     "label": "Surgery",
+     "meaning": "Surgery clinic for cuts and injuries.",
+     "sentence": "I got hurt."
+    },
+    "zh-Hans": {
+     "label": "外科",
+     "meaning": "外科，处理伤口和外伤。",
+     "sentence": "我受伤了。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/oegwa_kw.m4a",
+    "sentence": "audio/oegwa_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "soagwa",
+   "keyword": "소아과",
+   "aliases": [
+    "소아청소년과",
+    "소아과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "soagwa",
+   "pronunciation": "소아꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "아이가 열이 나요.",
+   "translations": {
+    "en": {
+     "label": "Pediatrics",
+     "meaning": "Children's doctor. Newer signs say 소아청소년과.",
+     "sentence": "My child has a fever."
+    },
+    "zh-Hans": {
+     "label": "儿科",
+     "meaning": "儿科，新招牌写作소아청소년과。",
+     "sentence": "孩子发烧了。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/soagwa_kw.m4a",
+    "sentence": "audio/soagwa_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "ibiinhugwa",
+   "keyword": "이비인후과",
+   "aliases": [
+    "이비인후과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "ibiinhugwa",
+   "pronunciation": "이비인후꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "목이 아파요.",
+   "translations": {
+    "en": {
+     "label": "ENT doctor",
+     "meaning": "Ear, nose and throat clinic. Also treats colds and sore throats.",
+     "sentence": "I have a sore throat."
+    },
+    "zh-Hans": {
+     "label": "耳鼻喉科",
+     "meaning": "耳鼻喉科，也看感冒和嗓子疼。",
+     "sentence": "我嗓子疼。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/ibiinhugwa_kw.m4a",
+    "sentence": "audio/ibiinhugwa_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "angwa",
+   "keyword": "안과",
+   "aliases": [
+    "안과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "angwa",
+   "pronunciation": "안꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "눈이 아파요.",
+   "translations": {
+    "en": {
+     "label": "Eye doctor",
+     "meaning": "Eye clinic.",
+     "sentence": "My eye hurts."
+    },
+    "zh-Hans": {
+     "label": "眼科",
+     "meaning": "眼科。",
+     "sentence": "我眼睛疼。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/angwa_kw.m4a",
+    "sentence": "audio/angwa_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "pibugwa",
+   "keyword": "피부과",
+   "aliases": [
+    "피부과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "pibugwa",
+   "pronunciation": "피부꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "피부에 뭐가 났어요.",
+   "translations": {
+    "en": {
+     "label": "Dermatology",
+     "meaning": "Skin clinic. Many also offer cosmetic care.",
+     "sentence": "I have a rash."
+    },
+    "zh-Hans": {
+     "label": "皮肤科",
+     "meaning": "皮肤科，很多也做美容护理。",
+     "sentence": "皮肤上长东西了。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/pibugwa_kw.m4a",
+    "sentence": "audio/pibugwa_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jeonghyeongoegwa",
+   "keyword": "정형외과",
+   "aliases": [
+    "정형외과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "jeonghyeong oegwa",
+   "pronunciation": "정형외꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "발목을 삐었어요.",
+   "translations": {
+    "en": {
+     "label": "Orthopedics",
+     "meaning": "Bone and joint clinic: sprains, back pain, fractures.",
+     "sentence": "I sprained my ankle."
+    },
+    "zh-Hans": {
+     "label": "骨科",
+     "meaning": "骨科：扭伤、腰疼、骨折。",
+     "sentence": "我脚踝扭了。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/jeonghyeongoegwa_kw.m4a",
+    "sentence": "audio/jeonghyeongoegwa_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sanbuingwa",
+   "keyword": "산부인과",
+   "aliases": [
+    "산부인과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "sanbuingwa",
+   "pronunciation": "산부인꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "진료 예약하고 싶어요.",
+   "translations": {
+    "en": {
+     "label": "Women's clinic",
+     "meaning": "Obstetrics and gynecology.",
+     "sentence": "I would like to book an appointment."
+    },
+    "zh-Hans": {
+     "label": "妇产科",
+     "meaning": "妇产科。",
+     "sentence": "我想预约看诊。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/sanbuingwa_kw.m4a",
+    "sentence": "audio/sanbuingwa_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "seonghyeongoegwa",
+   "keyword": "성형외과",
+   "aliases": [
+    "성형외과의원"
+   ],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "seonghyeong oegwa",
+   "pronunciation": "성형외꽈",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "상담 받고 싶어요.",
+   "translations": {
+    "en": {
+     "label": "Plastic surgery",
+     "meaning": "Plastic surgery clinic. Common around Gangnam.",
+     "sentence": "I would like a consultation."
+    },
+    "zh-Hans": {
+     "label": "整形外科",
+     "meaning": "整形外科，江南一带很多。",
+     "sentence": "我想咨询一下。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/seonghyeongoegwa_kw.m4a",
+    "sentence": "audio/seonghyeongoegwa_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "bogeonso",
+   "keyword": "보건소",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "bogeonso",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "예방접종 할 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Health center",
+     "meaning": "Public health center run by the district. Cheap basic care and vaccinations.",
+     "sentence": "Can I get a vaccination here?"
+    },
+    "zh-Hans": {
+     "label": "保健所",
+     "meaning": "区政府的公共卫生中心，基本诊疗和疫苗接种很便宜。",
+     "sentence": "这里能打疫苗吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/bogeonso_kw.m4a",
+    "sentence": "audio/bogeonso_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "yaganjillyo",
+   "keyword": "야간진료",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "yagan jillyo",
+   "pronunciation": "야간질료",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "지금 진료돼요?",
+   "translations": {
+    "en": {
+     "label": "Night clinic",
+     "meaning": "Open in the evening after normal hours. Check the hours below the sign.",
+     "sentence": "Are you seeing patients now?"
+    },
+    "zh-Hans": {
+     "label": "夜间门诊",
+     "meaning": "晚上也看诊，营业时间写在招牌下面。",
+     "sentence": "现在可以看病吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/yaganjillyo_kw.m4a",
+    "sentence": "audio/yaganjillyo_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jillyosigan",
+   "keyword": "진료시간",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "jillyo sigan",
+   "pronunciation": "질료시간",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "몇 시까지 진료해요?",
+   "translations": {
+    "en": {
+     "label": "Opening hours",
+     "meaning": "Clinic hours. 점심시간 is the lunch break when they are closed.",
+     "sentence": "Until what time are you open?"
+    },
+    "zh-Hans": {
+     "label": "门诊时间",
+     "meaning": "门诊时间。점심시간是午休，不看诊。",
+     "sentence": "看诊到几点？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/jillyosigan_kw.m4a",
+    "sentence": "audio/jillyosigan_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "cheobangjeon",
+   "keyword": "처방전",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "cheobangjeon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "처방전 여기 있어요.",
+   "translations": {
+    "en": {
+     "label": "Prescription",
+     "meaning": "Prescription. Clinics give you one to take to a pharmacy nearby.",
+     "sentence": "Here is my prescription."
+    },
+    "zh-Hans": {
+     "label": "处方",
+     "meaning": "处方。诊所开好后拿到附近药店取药。",
+     "sentence": "这是我的处方。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/cheobangjeon_kw.m4a",
+    "sentence": "audio/cheobangjeon_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jeopsu",
+   "keyword": "접수",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "jeopsu",
+   "pronunciation": "접쑤",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "처음 왔어요.",
+   "translations": {
+    "en": {
+     "label": "Reception",
+     "meaning": "Reception or check-in desk. Bring your passport.",
+     "sentence": "It is my first visit."
+    },
+    "zh-Hans": {
+     "label": "挂号",
+     "meaning": "挂号处，带上护照。",
+     "sentence": "我是第一次来。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/jeopsu_kw.m4a",
+    "sentence": "audio/jeopsu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hyujin",
+   "keyword": "휴진",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "hyujin",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "언제 문 열어요?",
+   "translations": {
+    "en": {
+     "label": "Closed today",
+     "meaning": "The clinic is closed (no consultations). The sign usually says until when.",
+     "sentence": "When do you open?"
+    },
+    "zh-Hans": {
+     "label": "停诊",
+     "meaning": "停诊，招牌上一般写着停到什么时候。",
+     "sentence": "什么时候开门？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/hyujin_kw.m4a",
+    "sentence": "audio/hyujin_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sunap",
+   "keyword": "수납",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "sunap",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "카드로 계산할게요.",
+   "translations": {
+    "en": {
+     "label": "Payment desk",
+     "meaning": "Payment desk at a hospital or clinic.",
+     "sentence": "I will pay by card."
+    },
+    "zh-Hans": {
+     "label": "收费处",
+     "meaning": "医院或诊所的收费处。",
+     "sentence": "我刷卡付款。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/sunap_kw.m4a",
+    "sentence": "audio/sunap_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "dongmulbyeongwon",
+   "keyword": "동물병원",
+   "aliases": [],
+   "matchType": "category",
+   "category": "medical",
+   "romanization": "dongmul byeongwon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "강아지가 아파요.",
+   "translations": {
+    "en": {
+     "label": "Vet",
+     "meaning": "Animal hospital (veterinarian).",
+     "sentence": "My dog is sick."
+    },
+    "zh-Hans": {
+     "label": "动物医院",
+     "meaning": "宠物医院。",
+     "sentence": "我的狗生病了。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/dongmulbyeongwon_kw.m4a",
+    "sentence": "audio/dongmulbyeongwon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5308,7 +8577,7 @@
      "sentence": "Please change dollars into won."
     },
     "zh-Hans": {
-     "label": "换钱",
+     "label": "换汇",
      "meaning": "货币兑换。机场方便，但市区的汇率通常更好。",
      "sentence": "请把美元换成韩元。"
     }
@@ -5319,8 +8588,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/hwanjeon_kw.m4a",
+    "sentence": "audio/hwanjeon_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5355,8 +8624,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/jjimjilbang_kw.m4a",
+    "sentence": "audio/jjimjilbang_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5407,17 +8676,17 @@
    "romanization": "eunhaeng",
    "pronunciation": "으냉",
    "stop": null,
-   "basic": false,
+   "basic": true,
    "sentenceKo": "ATM이 어디예요?",
    "translations": {
     "en": {
      "label": "Bank",
-     "meaning": "Bank. ATMs marked Global or 외국 카드 accept foreign cards.",
+     "meaning": "Bank. ATMs marked Global or 해외 카드 accept foreign cards.",
      "sentence": "Where is the ATM?"
     },
     "zh-Hans": {
      "label": "银行",
-     "meaning": "银行。标着Global或외국 카드的ATM可以用外国卡。",
+     "meaning": "银行。标着Global或해외 카드的ATM可以用外国卡。",
      "sentence": "ATM在哪里？"
     }
    },
@@ -5425,8 +8694,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/eunhaeng_kw.m4a",
+    "sentence": "audio/eunhaeng_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5459,8 +8728,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/setakso_kw.m4a",
+    "sentence": "audio/setakso_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5495,8 +8764,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/miyongsil_kw.m4a",
+    "sentence": "audio/miyongsil_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5529,8 +8798,1504 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/ucheguk_kw.m4a",
+    "sentence": "audio/ucheguk_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "mateu",
+   "keyword": "마트",
+   "aliases": [],
+   "matchType": "exact",
+   "category": "services",
+   "romanization": "mateu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "봉투 하나 주세요.",
+   "translations": {
+    "en": {
+     "label": "Supermarket",
+     "meaning": "Supermarket. Bags cost extra, so bring your own or ask for one.",
+     "sentence": "One bag, please."
+    },
+    "zh-Hans": {
+     "label": "超市",
+     "meaning": "超市。购物袋要另外付钱，可以自带或向店员要。",
+     "sentence": "请给我一个袋子。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/mateu_kw.m4a",
+    "sentence": "audio/mateu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "syupeo",
+   "keyword": "슈퍼",
+   "aliases": [
+    "슈퍼마켓"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "syupeo",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "생수 어디 있어요?",
+   "translations": {
+    "en": {
+     "label": "Corner store",
+     "meaning": "Small neighborhood grocery store.",
+     "sentence": "Where is the bottled water?"
+    },
+    "zh-Hans": {
+     "label": "小超市",
+     "meaning": "社区小超市。",
+     "sentence": "矿泉水在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/syupeo_kw.m4a",
+    "sentence": "audio/syupeo_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sijang",
+   "keyword": "시장",
+   "aliases": [
+    "전통시장"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "sijang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "이거 얼마예요?",
+   "translations": {
+    "en": {
+     "label": "Market",
+     "meaning": "Traditional market with food stalls. Some stalls take cash only.",
+     "sentence": "How much is this?"
+    },
+    "zh-Hans": {
+     "label": "市场",
+     "meaning": "传统市场，有很多小吃摊，有些摊位只收现金。",
+     "sentence": "这个多少钱？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/sijang_kw.m4a",
+    "sentence": "audio/sijang_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "otgage",
+   "keyword": "옷가게",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "otgage",
+   "pronunciation": "옫까게",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "입어 봐도 돼요?",
+   "translations": {
+    "en": {
+     "label": "Clothing store",
+     "meaning": "Clothing store.",
+     "sentence": "Can I try this on?"
+    },
+    "zh-Hans": {
+     "label": "服装店",
+     "meaning": "服装店。",
+     "sentence": "可以试穿吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/otgage_kw.m4a",
+    "sentence": "audio/otgage_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sinbal",
+   "keyword": "신발",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "sinbal",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "더 큰 사이즈 있어요?",
+   "translations": {
+    "en": {
+     "label": "Shoes",
+     "meaning": "Shoe store. Sizes are in millimeters, like 250.",
+     "sentence": "Do you have a bigger size?"
+    },
+    "zh-Hans": {
+     "label": "鞋",
+     "meaning": "鞋店。尺码按毫米算，比如250。",
+     "sentence": "有大一号的吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/sinbal_kw.m4a",
+    "sentence": "audio/sinbal_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "angyeong",
+   "keyword": "안경",
+   "aliases": [
+    "안경점"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "an-gyeong",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "안경 수리돼요?",
+   "translations": {
+    "en": {
+     "label": "Glasses",
+     "meaning": "Optician. Glasses are often made the same day.",
+     "sentence": "Can you fix my glasses?"
+    },
+    "zh-Hans": {
+     "label": "眼镜",
+     "meaning": "眼镜店，常常当天就能配好。",
+     "sentence": "眼镜能修吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/angyeong_kw.m4a",
+    "sentence": "audio/angyeong_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "seojeom",
+   "keyword": "서점",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "seojeom",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "여행 책 어디 있어요?",
+   "translations": {
+    "en": {
+     "label": "Bookstore",
+     "meaning": "Bookstore.",
+     "sentence": "Where are the travel books?"
+    },
+    "zh-Hans": {
+     "label": "书店",
+     "meaning": "书店。",
+     "sentence": "旅游书在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/seojeom_kw.m4a",
+    "sentence": "audio/seojeom_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "mungu",
+   "keyword": "문구",
+   "aliases": [
+    "문방구"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "mungu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "볼펜 어디 있어요?",
+   "translations": {
+    "en": {
+     "label": "Stationery",
+     "meaning": "Stationery shop: pens, notebooks and small gifts.",
+     "sentence": "Where are the pens?"
+    },
+    "zh-Hans": {
+     "label": "文具",
+     "meaning": "文具店：笔、本子和小礼物。",
+     "sentence": "圆珠笔在哪里？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/mungu_kw.m4a",
+    "sentence": "audio/mungu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hyudaepon",
+   "keyword": "휴대폰",
+   "aliases": [
+    "핸드폰"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "hyudaepon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "유심 살 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Phone shop",
+     "meaning": "Mobile phone shop. Some sell SIM cards (유심) for visitors.",
+     "sentence": "Can I buy a SIM card here?"
+    },
+    "zh-Hans": {
+     "label": "手机店",
+     "meaning": "手机店，有的卖给游客用的SIM卡（유심）。",
+     "sentence": "这里能买SIM卡吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/hyudaepon_kw.m4a",
+    "sentence": "audio/hyudaepon_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gwail",
+   "keyword": "과일",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "gwail",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "한 개도 팔아요?",
+   "translations": {
+    "en": {
+     "label": "Fruit",
+     "meaning": "Fruit shop or stall. Prices are often per basket.",
+     "sentence": "Do you sell just one?"
+    },
+    "zh-Hans": {
+     "label": "水果",
+     "meaning": "水果店或水果摊，常按一筐标价。",
+     "sentence": "可以只买一个吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gwail_kw.m4a",
+    "sentence": "audio/gwail_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jeongyukjeom",
+   "keyword": "정육점",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "jeongyukjeom",
+   "pronunciation": "정육쩜",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "구이용으로 주세요.",
+   "translations": {
+    "en": {
+     "label": "Butcher",
+     "meaning": "Butcher shop. Some let you grill the meat you buy at a restaurant next door.",
+     "sentence": "For grilling, please."
+    },
+    "zh-Hans": {
+     "label": "肉铺",
+     "meaning": "肉铺。有的可以把买的肉拿到旁边的餐厅烤。",
+     "sentence": "请给我烤肉用的。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/jeongyukjeom_kw.m4a",
+    "sentence": "audio/jeongyukjeom_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "kkotjip",
+   "keyword": "꽃집",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "kkotjip",
+   "pronunciation": "꼳찝",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "꽃다발 만들어 주세요.",
+   "translations": {
+    "en": {
+     "label": "Flower shop",
+     "meaning": "Florist.",
+     "sentence": "Could you make a bouquet?"
+    },
+    "zh-Hans": {
+     "label": "花店",
+     "meaning": "花店。",
+     "sentence": "请帮我包一束花。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/kkotjip_kw.m4a",
+    "sentence": "audio/kkotjip_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "ppallaebang",
+   "keyword": "빨래방",
+   "aliases": [
+    "코인빨래방"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "ppallaebang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "세제는 어디서 사요?",
+   "translations": {
+    "en": {
+     "label": "Laundromat",
+     "meaning": "Self-service coin laundry. Detergent is sold from a machine inside.",
+     "sentence": "Where can I buy detergent?"
+    },
+    "zh-Hans": {
+     "label": "洗衣房",
+     "meaning": "自助投币洗衣房，洗衣液在店里的机器上买。",
+     "sentence": "洗衣液在哪里买？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/ppallaebang_kw.m4a",
+    "sentence": "audio/ppallaebang_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sajingwan",
+   "keyword": "사진관",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "sajingwan",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "증명사진 찍을 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Photo studio",
+     "meaning": "Photo studio. They take passport and ID photos, often ready in minutes.",
+     "sentence": "Can I get ID photos taken?"
+    },
+    "zh-Hans": {
+     "label": "照相馆",
+     "meaning": "照相馆，可以拍护照和证件照，几分钟就能取。",
+     "sentence": "可以拍证件照吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/sajingwan_kw.m4a",
+    "sentence": "audio/sajingwan_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "neil",
+   "keyword": "네일",
+   "aliases": [
+    "네일샵"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "neil",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "예약 안 했는데 돼요?",
+   "translations": {
+    "en": {
+     "label": "Nail salon",
+     "meaning": "Nail salon.",
+     "sentence": "I have no booking. Is that okay?"
+    },
+    "zh-Hans": {
+     "label": "美甲",
+     "meaning": "美甲店。",
+     "sentence": "没预约可以吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/neil_kw.m4a",
+    "sentence": "audio/neil_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "masaji",
+   "keyword": "마사지",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "masaji",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "한 시간 코스 얼마예요?",
+   "translations": {
+    "en": {
+     "label": "Massage",
+     "meaning": "Massage shop. Prices are usually by course length.",
+     "sentence": "How much is the one-hour course?"
+    },
+    "zh-Hans": {
+     "label": "按摩",
+     "meaning": "按摩店，一般按时长定价。",
+     "sentence": "一小时的多少钱？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/masaji_kw.m4a",
+    "sentence": "audio/masaji_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sauna",
+   "keyword": "사우나",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "sauna",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "수건 주세요.",
+   "translations": {
+    "en": {
+     "label": "Sauna",
+     "meaning": "Sauna and bathhouse, often in the same building as a 찜질방.",
+     "sentence": "A towel, please."
+    },
+    "zh-Hans": {
+     "label": "桑拿",
+     "meaning": "桑拿浴室，常和汗蒸房在同一栋楼。",
+     "sentence": "请给我毛巾。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/sauna_kw.m4a",
+    "sentence": "audio/sauna_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "mogyoktang",
+   "keyword": "목욕탕",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "mogyoktang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "입장료 얼마예요?",
+   "translations": {
+    "en": {
+     "label": "Bathhouse",
+     "meaning": "Public bathhouse. Bathing is nude and separated by gender.",
+     "sentence": "How much is entry?"
+    },
+    "zh-Hans": {
+     "label": "澡堂",
+     "meaning": "公共澡堂，男女分开，需要裸浴。",
+     "sentence": "门票多少钱？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/mogyoktang_kw.m4a",
+    "sentence": "audio/mogyoktang_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "suseon",
+   "keyword": "수선",
+   "aliases": [
+    "옷수선"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "suseon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "바지 길이 줄여 주세요.",
+   "translations": {
+    "en": {
+     "label": "Alterations",
+     "meaning": "Clothing alterations and repairs.",
+     "sentence": "Please shorten these trousers."
+    },
+    "zh-Hans": {
+     "label": "改衣",
+     "meaning": "改衣服、修补衣物。",
+     "sentence": "请帮我把裤子改短。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/suseon_kw.m4a",
+    "sentence": "audio/suseon_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "yeolsoe",
+   "keyword": "열쇠",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "yeolsoe",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "열쇠 복사돼요?",
+   "translations": {
+    "en": {
+     "label": "Locksmith",
+     "meaning": "Key cutting and lock service.",
+     "sentence": "Can you copy this key?"
+    },
+    "zh-Hans": {
+     "label": "配钥匙",
+     "meaning": "配钥匙、开锁服务。",
+     "sentence": "可以配钥匙吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/yeolsoe_kw.m4a",
+    "sentence": "audio/yeolsoe_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "boksa",
+   "keyword": "복사",
+   "aliases": [
+    "출력"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "boksa",
+   "pronunciation": "복싸",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "한 장 출력해 주세요.",
+   "translations": {
+    "en": {
+     "label": "Copy and print",
+     "meaning": "Copy and print shop.",
+     "sentence": "Please print one page."
+    },
+    "zh-Hans": {
+     "label": "复印",
+     "meaning": "复印打印店。",
+     "sentence": "请帮我打印一张。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/boksa_kw.m4a",
+    "sentence": "audio/boksa_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "pisibang",
+   "keyword": "PC방",
+   "aliases": [
+    "피시방"
+   ],
+   "matchType": "brand",
+   "category": "services",
+   "romanization": "pisibang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "한 시간 얼마예요?",
+   "translations": {
+    "en": {
+     "label": "Internet cafe",
+     "meaning": "Gaming internet cafe, open late or 24 hours. You pay by the hour.",
+     "sentence": "How much is one hour?"
+    },
+    "zh-Hans": {
+     "label": "网吧",
+     "meaning": "网吧，营业到很晚或24小时，按小时收费。",
+     "sentence": "一个小时多少钱？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": "피시방",
+   "audio": {
+    "keyword": "audio/pisibang_kw.m4a",
+    "sentence": "audio/pisibang_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jimbogwan",
+   "keyword": "짐보관",
+   "aliases": [
+    "짐 보관"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "jim bogwan",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "짐 맡길 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Luggage storage",
+     "meaning": "Luggage storage, found near big stations and tourist areas.",
+     "sentence": "Can I leave my bags here?"
+    },
+    "zh-Hans": {
+     "label": "行李寄存",
+     "meaning": "行李寄存，大车站和景点附近有。",
+     "sentence": "可以寄存行李吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/jimbogwan_kw.m4a",
+    "sentence": "audio/jimbogwan_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "budongsan",
+   "keyword": "부동산",
+   "aliases": [
+    "공인중개사"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "budongsan",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "이 근처 방 있어요?",
+   "translations": {
+    "en": {
+     "label": "Real estate",
+     "meaning": "Real estate agent. Listings are posted on the window.",
+     "sentence": "Are there rooms for rent nearby?"
+    },
+    "zh-Hans": {
+     "label": "房产中介",
+     "meaning": "房产中介，房源贴在橱窗上。",
+     "sentence": "这附近有房子出租吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/budongsan_kw.m4a",
+    "sentence": "audio/budongsan_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "taekbae",
+   "keyword": "택배",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "taekbae",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "해외로 보낼 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Parcel service",
+     "meaning": "Parcel delivery. Convenience stores also take parcels.",
+     "sentence": "Can I send this abroad?"
+    },
+    "zh-Hans": {
+     "label": "快递",
+     "meaning": "快递，便利店也可以寄。",
+     "sentence": "可以寄到国外吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/taekbae_kw.m4a",
+    "sentence": "audio/taekbae_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "suri",
+   "keyword": "수리",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "suri",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "오늘 고칠 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Repairs",
+     "meaning": "Repair shop. The word before it says what they fix, like 휴대폰 수리.",
+     "sentence": "Can you fix it today?"
+    },
+    "zh-Hans": {
+     "label": "维修",
+     "meaning": "维修店，前面的词说明修什么，比如휴대폰 수리（修手机）。",
+     "sentence": "今天能修好吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/suri_kw.m4a",
+    "sentence": "audio/suri_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hotel",
+   "keyword": "호텔",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "hotel",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "체크인하려고요.",
+   "translations": {
+    "en": {
+     "label": "Hotel",
+     "meaning": "Hotel.",
+     "sentence": "I would like to check in."
+    },
+    "zh-Hans": {
+     "label": "酒店",
+     "meaning": "酒店。",
+     "sentence": "我要办理入住。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/hotel_kw.m4a",
+    "sentence": "audio/hotel_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "motel",
+   "keyword": "모텔",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "motel",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "하룻밤 얼마예요?",
+   "translations": {
+    "en": {
+     "label": "Motel",
+     "meaning": "Budget motel, often with neon signs. Fine for a cheap night.",
+     "sentence": "How much for one night?"
+    },
+    "zh-Hans": {
+     "label": "汽车旅馆",
+     "meaning": "经济型旅馆，常有霓虹招牌，适合便宜住一晚。",
+     "sentence": "住一晚多少钱？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/motel_kw.m4a",
+    "sentence": "audio/motel_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "geseuteuhauseu",
+   "keyword": "게스트하우스",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "geseuteu hauseu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "아침 식사 포함이에요?",
+   "translations": {
+    "en": {
+     "label": "Guesthouse",
+     "meaning": "Guesthouse with dorms or small rooms, popular with backpackers.",
+     "sentence": "Is breakfast included?"
+    },
+    "zh-Hans": {
+     "label": "旅舍",
+     "meaning": "青年旅舍式民宿，有多人间或小房间，背包客常住。",
+     "sentence": "含早餐吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/geseuteuhauseu_kw.m4a",
+    "sentence": "audio/geseuteuhauseu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sukbak",
+   "keyword": "숙박",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "sukbak",
+   "pronunciation": "숙빡",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "오늘 빈방 있어요?",
+   "translations": {
+    "en": {
+     "label": "Lodging",
+     "meaning": "Lodging. Signs may add 대실 for short daytime stays.",
+     "sentence": "Do you have a room tonight?"
+    },
+    "zh-Hans": {
+     "label": "住宿",
+     "meaning": "住宿。招牌上的대실是白天短时间休息。",
+     "sentence": "今天有空房吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/sukbak_kw.m4a",
+    "sentence": "audio/sukbak_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "penseon",
+   "keyword": "펜션",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "penseon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "바비큐 할 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Holiday cottage",
+     "meaning": "Countryside rental cottage, often with a barbecue area.",
+     "sentence": "Can we have a barbecue?"
+    },
+    "zh-Hans": {
+     "label": "度假屋",
+     "meaning": "郊外的度假小屋，常有烧烤区。",
+     "sentence": "可以烧烤吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/penseon_kw.m4a",
+    "sentence": "audio/penseon_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "peureonteu",
+   "keyword": "프런트",
+   "aliases": [
+    "프론트"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "peureonteu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "수건 더 주세요.",
+   "translations": {
+    "en": {
+     "label": "Front desk",
+     "meaning": "Front desk or reception at a hotel.",
+     "sentence": "More towels, please."
+    },
+    "zh-Hans": {
+     "label": "前台",
+     "meaning": "酒店前台。",
+     "sentence": "请再给我几条毛巾。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/peureonteu_kw.m4a",
+    "sentence": "audio/peureonteu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "chekeuin",
+   "keyword": "체크인",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "chekeuin",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "몇 시부터 체크인돼요?",
+   "translations": {
+    "en": {
+     "label": "Check-in",
+     "meaning": "Check-in.",
+     "sentence": "What time is check-in?"
+    },
+    "zh-Hans": {
+     "label": "入住",
+     "meaning": "办理入住。",
+     "sentence": "几点可以入住？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/chekeuin_kw.m4a",
+    "sentence": "audio/chekeuin_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "chekeuaut",
+   "keyword": "체크아웃",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "chekeuaut",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "체크아웃 후에 짐 맡겨도 돼요?",
+   "translations": {
+    "en": {
+     "label": "Check-out",
+     "meaning": "Check-out.",
+     "sentence": "Can I leave my bags after check-out?"
+    },
+    "zh-Hans": {
+     "label": "退房",
+     "meaning": "退房。",
+     "sentence": "退房后可以寄存行李吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/chekeuaut_kw.m4a",
+    "sentence": "audio/chekeuaut_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gaeksil",
+   "keyword": "객실",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "gaeksil",
+   "pronunciation": "객씰",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "방 바꿀 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Guest rooms",
+     "meaning": "Guest rooms. Signs point to floors or room numbers.",
+     "sentence": "Can I change rooms?"
+    },
+    "zh-Hans": {
+     "label": "客房",
+     "meaning": "客房，指示牌标出楼层或房号。",
+     "sentence": "可以换房间吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gaeksil_kw.m4a",
+    "sentence": "audio/gaeksil_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "atm",
+   "keyword": "ATM",
+   "aliases": [
+    "현금인출기"
+   ],
+   "matchType": "brand",
+   "category": "services",
+   "romanization": "ei-ti-em",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "외국 카드 돼요?",
+   "translations": {
+    "en": {
+     "label": "ATM",
+     "meaning": "Cash machine. Look for 해외 카드 or Global ATM for foreign cards.",
+     "sentence": "Does it take foreign cards?"
+    },
+    "zh-Hans": {
+     "label": "取款机",
+     "meaning": "自动取款机。外国卡找写着해외 카드或Global ATM的机器。",
+     "sentence": "外国卡能用吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": "에이티엠",
+   "audio": {
+    "keyword": "audio/atm_kw.m4a",
+    "sentence": "audio/atm_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hagwon",
+   "keyword": "학원",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "hagwon",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "수업 상담 받고 싶어요.",
+   "translations": {
+    "en": {
+     "label": "Academy",
+     "meaning": "Private after-school academy: English, math, art or music.",
+     "sentence": "I would like to ask about classes."
+    },
+    "zh-Hans": {
+     "label": "补习班",
+     "meaning": "私立补习班：英语、数学、美术或音乐。",
+     "sentence": "我想咨询一下课程。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/hagwon_kw.m4a",
+    "sentence": "audio/hagwon_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "helseujang",
+   "keyword": "헬스장",
+   "aliases": [
+    "헬스",
+    "휘트니스"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "helseujang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "하루 이용권 있어요?",
+   "translations": {
+    "en": {
+     "label": "Gym",
+     "meaning": "Gym.",
+     "sentence": "Do you have a day pass?"
+    },
+    "zh-Hans": {
+     "label": "健身房",
+     "meaning": "健身房。",
+     "sentence": "有一日票吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/helseujang_kw.m4a",
+    "sentence": "audio/helseujang_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "danggujang",
+   "keyword": "당구장",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "danggujang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "한 시간 얼마예요?",
+   "translations": {
+    "en": {
+     "label": "Billiards",
+     "meaning": "Billiards hall.",
+     "sentence": "How much is one hour?"
+    },
+    "zh-Hans": {
+     "label": "台球厅",
+     "meaning": "台球厅。",
+     "sentence": "一个小时多少钱？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/danggujang_kw.m4a",
+    "sentence": "audio/danggujang_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "cheolmuljeom",
+   "keyword": "철물점",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "cheolmuljeom",
+   "pronunciation": "철물쩜",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "건전지 있어요?",
+   "translations": {
+    "en": {
+     "label": "Hardware store",
+     "meaning": "Hardware store: tools, batteries and small repairs.",
+     "sentence": "Do you have batteries?"
+    },
+    "zh-Hans": {
+     "label": "五金店",
+     "meaning": "五金店：工具、电池、小修理。",
+     "sentence": "有电池吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/cheolmuljeom_kw.m4a",
+    "sentence": "audio/cheolmuljeom_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "saju",
+   "keyword": "사주",
+   "aliases": [
+    "사주카페",
+    "타로"
+   ],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "saju",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "사주 봐 주세요.",
+   "translations": {
+    "en": {
+     "label": "Fortune telling",
+     "meaning": "Fortune telling by your birth date and time. 사주카페 does readings over tea.",
+     "sentence": "Please read my fortune."
+    },
+    "zh-Hans": {
+     "label": "算命",
+     "meaning": "根据生辰八字算命。사주카페可以边喝茶边算。",
+     "sentence": "请帮我算一下命。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/saju_kw.m4a",
+    "sentence": "audio/saju_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gongbang",
+   "keyword": "공방",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "gongbang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "체험 수업 있어요?",
+   "translations": {
+    "en": {
+     "label": "Craft workshop",
+     "meaning": "Craft studio. Many offer one-day classes (원데이 클래스).",
+     "sentence": "Do you have a trial class?"
+    },
+    "zh-Hans": {
+     "label": "手工坊",
+     "meaning": "手工工作室，很多有一日体验课（원데이 클래스）。",
+     "sentence": "有体验课吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gongbang_kw.m4a",
+    "sentence": "audio/gongbang_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "seuteodikape",
+   "keyword": "스터디카페",
+   "aliases": [],
+   "matchType": "category",
+   "category": "services",
+   "romanization": "seuteodi kape",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "하루 이용권 있어요?",
+   "translations": {
+    "en": {
+     "label": "Study cafe",
+     "meaning": "Quiet paid study room open long hours. Not a place to chat.",
+     "sentence": "Do you have a day pass?"
+    },
+    "zh-Hans": {
+     "label": "自习咖啡厅",
+     "meaning": "安静的付费自习室，营业时间长，不适合聊天。",
+     "sentence": "有一日票吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/seuteodikape_kw.m4a",
+    "sentence": "audio/seuteodikape_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5567,8 +10332,8 @@
    ],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/ipgukjang_kw.m4a",
+    "sentence": "audio/ipgukjang_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5607,8 +10372,8 @@
    ],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/naganeungot_kw.m4a",
+    "sentence": "audio/naganeungot_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5643,8 +10408,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/chulgu_kw.m4a",
+    "sentence": "audio/chulgu_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5682,8 +10447,8 @@
    ],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/garatanun_kw.m4a",
+    "sentence": "audio/garatanun_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5720,8 +10485,8 @@
    ],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/chulbal_kw.m4a",
+    "sentence": "audio/chulbal_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5746,7 +10511,7 @@
     },
     "zh-Hans": {
      "label": "到达",
-     "meaning": "到达。写着도착的屏幕显示到达航班，这个词也是“到达”的意思。",
+     "meaning": "到达。机场屏幕上写着도착的是到达航班。",
      "sentence": "几点到？"
     }
    },
@@ -5759,8 +10524,8 @@
    ],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/dochak_kw.m4a",
+    "sentence": "audio/dochak_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5793,8 +10558,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/taneungot_kw.m4a",
+    "sentence": "audio/taneungot_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5829,8 +10594,8 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/jihacheol_kw.m4a",
+    "sentence": "audio/jihacheol_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",
@@ -5865,8 +10630,565 @@
    "related": [],
    "speechText": null,
    "audio": {
-    "keyword": null,
-    "sentence": null
+    "keyword": "audio/gyotongkadeu_kw.m4a",
+    "sentence": "audio/gyotongkadeu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "taeksi",
+   "keyword": "택시",
+   "aliases": [
+    "택시 타는 곳",
+    "택시승강장"
+   ],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "taeksi",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "이 주소로 가 주세요.",
+   "translations": {
+    "en": {
+     "label": "Taxi",
+     "meaning": "Taxi stand. Show the address on your phone to the driver.",
+     "sentence": "Please take me to this address."
+    },
+    "zh-Hans": {
+     "label": "出租车",
+     "meaning": "出租车站，把手机上的地址给司机看。",
+     "sentence": "请去这个地址。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/taeksi_kw.m4a",
+    "sentence": "audio/taeksi_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gonghangbeoseu",
+   "keyword": "공항버스",
+   "aliases": [],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "gonghang beoseu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "인천공항 가는 버스 어디서 타요?",
+   "translations": {
+    "en": {
+     "label": "Airport bus",
+     "meaning": "Airport limousine bus. Buy tickets at the booth or pay by card.",
+     "sentence": "Where do I catch the bus to Incheon Airport?"
+    },
+    "zh-Hans": {
+     "label": "机场巴士",
+     "meaning": "机场大巴，在售票亭买票或刷卡。",
+     "sentence": "去仁川机场的巴士在哪里坐？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gonghangbeoseu_kw.m4a",
+    "sentence": "audio/gonghangbeoseu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "gosokbeoseu",
+   "keyword": "고속버스",
+   "aliases": [],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "gosok beoseu",
+   "pronunciation": "고속뻐스",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "부산 가는 표 한 장 주세요.",
+   "translations": {
+    "en": {
+     "label": "Express bus",
+     "meaning": "Express intercity bus to other cities.",
+     "sentence": "One ticket to Busan, please."
+    },
+    "zh-Hans": {
+     "label": "高速巴士",
+     "meaning": "去其他城市的高速大巴。",
+     "sentence": "请给我一张去釜山的票。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/gosokbeoseu_kw.m4a",
+    "sentence": "audio/gosokbeoseu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "sioebeoseu",
+   "keyword": "시외버스",
+   "aliases": [],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "sioe beoseu",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "이 버스 춘천 가요?",
+   "translations": {
+    "en": {
+     "label": "Intercity bus",
+     "meaning": "Intercity bus to nearby towns, slower than the express bus.",
+     "sentence": "Does this bus go to Chuncheon?"
+    },
+    "zh-Hans": {
+     "label": "市外巴士",
+     "meaning": "开往周边城镇的市外巴士，比高速巴士慢。",
+     "sentence": "这辆车去春川吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/sioebeoseu_kw.m4a",
+    "sentence": "audio/sioebeoseu_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "teomineol",
+   "keyword": "터미널",
+   "aliases": [],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "teomineol",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "터미널 어떻게 가요?",
+   "translations": {
+    "en": {
+     "label": "Bus terminal",
+     "meaning": "Bus terminal.",
+     "sentence": "How do I get to the terminal?"
+    },
+    "zh-Hans": {
+     "label": "客运站",
+     "meaning": "汽车客运站。",
+     "sentence": "客运站怎么走？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/teomineol_kw.m4a",
+    "sentence": "audio/teomineol_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "seunggangjang",
+   "keyword": "승강장",
+   "aliases": [],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "seunggangjang",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "몇 번 승강장이에요?",
+   "translations": {
+    "en": {
+     "label": "Platform",
+     "meaning": "Platform or boarding bay. The number shows where to wait.",
+     "sentence": "Which platform is it?"
+    },
+    "zh-Hans": {
+     "label": "站台",
+     "meaning": "站台或上车处，号码表示在哪里等。",
+     "sentence": "是几号站台？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/seunggangjang_kw.m4a",
+    "sentence": "audio/seunggangjang_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "hwanseung",
+   "keyword": "환승",
+   "aliases": [],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "hwanseung",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "여기서 환승돼요?",
+   "translations": {
+    "en": {
+     "label": "Transfer",
+     "meaning": "Transfer. Tapping the same transit card gives a free or cheap transfer.",
+     "sentence": "Can I transfer here?"
+    },
+    "zh-Hans": {
+     "label": "换乘",
+     "meaning": "换乘。用同一张交通卡刷卡可免费或优惠换乘。",
+     "sentence": "这里可以换乘吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [
+    "garatanun"
+   ],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/hwanseung_kw.m4a",
+    "sentence": "audio/hwanseung_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "geuphaeng",
+   "keyword": "급행",
+   "aliases": [],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "geuphaeng",
+   "pronunciation": "그팽",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "이거 급행이에요?",
+   "translations": {
+    "en": {
+     "label": "Express",
+     "meaning": "Express train or bus that skips some stops.",
+     "sentence": "Is this the express?"
+    },
+    "zh-Hans": {
+     "label": "快车",
+     "meaning": "快车，有些站不停。",
+     "sentence": "这是快车吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/geuphaeng_kw.m4a",
+    "sentence": "audio/geuphaeng_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "makcha",
+   "keyword": "막차",
+   "aliases": [],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "makcha",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "막차 몇 시예요?",
+   "translations": {
+    "en": {
+     "label": "Last train",
+     "meaning": "Last train or bus of the day, usually around midnight.",
+     "sentence": "What time is the last train?"
+    },
+    "zh-Hans": {
+     "label": "末班车",
+     "meaning": "当天的末班车，一般在午夜前后。",
+     "sentence": "末班车几点？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/makcha_kw.m4a",
+    "sentence": "audio/makcha_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "cheotcha",
+   "keyword": "첫차",
+   "aliases": [],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "cheotcha",
+   "pronunciation": "첟차",
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "첫차 몇 시예요?",
+   "translations": {
+    "en": {
+     "label": "First train",
+     "meaning": "First train or bus of the day, usually around 5:30 a.m.",
+     "sentence": "What time is the first train?"
+    },
+    "zh-Hans": {
+     "label": "首班车",
+     "meaning": "当天的首班车，一般早上五点半左右。",
+     "sentence": "首班车几点？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/cheotcha_kw.m4a",
+    "sentence": "audio/cheotcha_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "noyakjaseok",
+   "keyword": "노약자석",
+   "aliases": [
+    "교통약자석"
+   ],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "noyakjaseok",
+   "pronunciation": "노약짜석",
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "여기 앉으세요.",
+   "translations": {
+    "en": {
+     "label": "Priority seats",
+     "meaning": "Seats for elderly, pregnant or disabled passengers. Leave them free.",
+     "sentence": "Please take this seat."
+    },
+    "zh-Hans": {
+     "label": "爱心座",
+     "meaning": "老弱病孕专座，请空着让给需要的人。",
+     "sentence": "请坐这里。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/noyakjaseok_kw.m4a",
+    "sentence": "audio/noyakjaseok_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "annaeso",
+   "keyword": "안내소",
+   "aliases": [
+    "관광안내소"
+   ],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "annaeso",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "지도 있어요?",
+   "translations": {
+    "en": {
+     "label": "Information",
+     "meaning": "Information desk. Tourist ones (관광안내소) have English maps.",
+     "sentence": "Do you have a map?"
+    },
+    "zh-Hans": {
+     "label": "咨询处",
+     "meaning": "咨询处。旅游咨询处有英文地图。",
+     "sentence": "有地图吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/annaeso_kw.m4a",
+    "sentence": "audio/annaeso_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "yusilmulsenteo",
+   "keyword": "유실물센터",
+   "aliases": [
+    "분실물센터"
+   ],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "yusilmul senteo",
+   "pronunciation": null,
+   "stop": null,
+   "basic": true,
+   "sentenceKo": "가방을 잃어버렸어요.",
+   "translations": {
+    "en": {
+     "label": "Lost and found",
+     "meaning": "Lost and found office.",
+     "sentence": "I lost my bag."
+    },
+    "zh-Hans": {
+     "label": "失物招领",
+     "meaning": "失物招领处。",
+     "sentence": "我的包丢了。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/yusilmulsenteo_kw.m4a",
+    "sentence": "audio/yusilmulsenteo_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "jajeongeo",
+   "keyword": "자전거",
+   "aliases": [],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "jajeongeo",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "자전거 빌릴 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Bicycles",
+     "meaning": "Bicycles: rental, parking or a bike lane.",
+     "sentence": "Can I rent a bike?"
+    },
+    "zh-Hans": {
+     "label": "自行车",
+     "meaning": "自行车：租车、停车处或自行车道。",
+     "sentence": "可以租自行车吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/jajeongeo_kw.m4a",
+    "sentence": "audio/jajeongeo_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "juyuso",
+   "keyword": "주유소",
+   "aliases": [],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "juyuso",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "가득 넣어 주세요.",
+   "translations": {
+    "en": {
+     "label": "Gas station",
+     "meaning": "Gas station. 셀프 means self-service.",
+     "sentence": "Fill it up, please."
+    },
+    "zh-Hans": {
+     "label": "加油站",
+     "meaning": "加油站。셀프是自助加油。",
+     "sentence": "请加满。"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/juyuso_kw.m4a",
+    "sentence": "audio/juyuso_ko.m4a"
+   },
+   "source": "curated",
+   "reviewStatus": "unreviewed",
+   "updatedInPack": 0
+  },
+  {
+   "id": "renteoka",
+   "keyword": "렌터카",
+   "aliases": [
+    "렌트카"
+   ],
+   "matchType": "category",
+   "category": "transit",
+   "romanization": "renteoka",
+   "pronunciation": null,
+   "stop": null,
+   "basic": false,
+   "sentenceKo": "내일 차 빌릴 수 있어요?",
+   "translations": {
+    "en": {
+     "label": "Car rental",
+     "meaning": "Car rental. You need an international driving permit.",
+     "sentence": "Can I rent a car tomorrow?"
+    },
+    "zh-Hans": {
+     "label": "租车",
+     "meaning": "租车行，需要国际驾照。",
+     "sentence": "明天可以租车吗？"
+    }
+   },
+   "imageIds": [],
+   "related": [],
+   "speechText": null,
+   "audio": {
+    "keyword": "audio/renteoka_kw.m4a",
+    "sentence": "audio/renteoka_ko.m4a"
    },
    "source": "curated",
    "reviewStatus": "unreviewed",

@@ -572,6 +572,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Applies from your next round'**
   String get visitSaved;
+
+  /// No description provided for @camPermTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read signs with your camera'**
+  String get camPermTitle;
+
+  /// 카메라 권한 설명 화면(FR-CAM-01). ML Kit는 기기 안에서 인식한다
+  ///
+  /// In en, this message translates to:
+  /// **'Point your phone at a Korean sign and its text is covered with a translation. Text is read on your phone, and camera images aren\'t saved or uploaded.'**
+  String get camPermBody;
+
+  /// No description provided for @camPermDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off'**
+  String get camPermDeniedTitle;
+
+  /// No description provided for @camPermDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To translate signs, Ganpan needs the camera. You can turn it on in your phone\'s Settings → Apps → Ganpan → Permissions. Learning works without it.'**
+  String get camPermDeniedBody;
+
+  /// No description provided for @camAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera'**
+  String get camAllow;
+
+  /// No description provided for @camOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get camOpenSettings;
+
+  /// No description provided for @camErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start the camera'**
+  String get camErrorTitle;
+
+  /// No description provided for @camErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Another app may be using it. Learning still works.'**
+  String get camErrorBody;
+
+  /// No description provided for @camRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get camRetry;
+
+  /// No description provided for @camAim.
+  ///
+  /// In en, this message translates to:
+  /// **'Point at a sign'**
+  String get camAim;
+
+  /// No description provided for @camDlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download translation (≈50 MB)'**
+  String get camDlTitle;
+
+  /// No description provided for @camDlBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Until then, only signs in our dictionary are translated.'**
+  String get camDlBody;
+
+  /// No description provided for @camDlBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get camDlBtn;
+
+  /// No description provided for @camDlBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get camDlBusy;
+
+  /// No description provided for @camDlDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation ready'**
+  String get camDlDone;
+
+  /// No description provided for @camDlFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t download. Check your connection and try again.'**
+  String get camDlFailed;
+
+  /// No description provided for @camOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get camOriginal;
+
+  /// No description provided for @readAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Read as'**
+  String get readAs;
+
+  /// No description provided for @mtLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine translation'**
+  String get mtLabel;
+
+  /// No description provided for @notIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in our dictionary yet'**
+  String get notIn;
+
+  /// No description provided for @unknownDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'We can\'t explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.'**
+  String get unknownDesc;
+
+  /// No description provided for @saveLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Save for later'**
+  String get saveLater;
+
+  /// No description provided for @saveLaterSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving arrives in the next update'**
+  String get saveLaterSoon;
+
+  /// No description provided for @similar.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar signs'**
+  String get similar;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @camIdleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera paused to save battery'**
+  String get camIdleTitle;
+
+  /// No description provided for @camIdleTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to resume'**
+  String get camIdleTap;
+
+  /// No description provided for @camFlash.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get camFlash;
+
+  /// No description provided for @camPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get camPause;
+
+  /// No description provided for @camResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get camResume;
 }
 
 class _AppLocalizationsDelegate

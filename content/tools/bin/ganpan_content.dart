@@ -11,6 +11,12 @@ const _usage = '''
   validate                        categories.yaml, entries/*.yaml, images/images.yaml 검사
   build --out <디렉터리> [--version N]
                                   개발용 내장 팩(entries·categories·images JSON + 사진·음성 복사)
+  evaluate [--update-baseline]    eval/signs.csv를 앱과 같은 매처로 채점, eval/baseline.json보다 낮으면 실패
+  voice [--yes] [--limit N] [--only id,id] [--delay-ms 1500]
+                                  바뀐 팩 음성만 계획(기본: 출력만). --yes면 Typecast로 생성 → audio/*.m4a, audio/index.json
+  voice --mark-reviewed all|id,id 청취 검수한 클립을 reviewed로
+  voice --adopt-existing --only id,id
+                                  같은 설정·같은 글자로 이미 만든 파일을 index.json에 등록(다시 만들지 않게)
 ''';
 
 Future<void> main(List<String> args) async {
@@ -30,6 +36,10 @@ Future<void> main(List<String> args) async {
     switch (args.first) {
       case 'validate':
         exit(_validate(root));
+      case 'voice':
+        exit(await _voice(root, args));
+      case 'evaluate':
+        exit(_evaluate(root, update: args.contains('--update-baseline')));
       case 'build':
         final out = opt('--out');
         if (out == null) {
@@ -72,6 +82,10 @@ ContentSource? _load(Directory root) {
   );
 }
 
+List<File> _files(Directory d, List<String> exts) => d.existsSync()
+    ? d.listSync().whereType<File>().where((f) => exts.any(f.path.toLowerCase().endsWith)).toList()
+    : const [];
+
 Set<String> _names(Directory d) =>
     d.existsSync() ? {for (final f in d.listSync().whereType<File>()) f.uri.pathSegments.last} : const {};
 
@@ -83,6 +97,18 @@ int _validate(Directory root) {
   final warnings = all.where((i) => i.warning).toList();
   final count = src.entryFiles.values.whereType<List<Object?>>().fold(0, (n, l) => n + l.length);
   if (warnings.isNotEmpty) stdout.writeln('! 경고 ${warnings.length}개 (예: ${warnings.first})');
+  final voiceIndex = readVoiceIndex(File('${root.path}/audio/index.json'));
+  final unreviewed = voiceIndex.values.where((r) => !r.reviewed).length;
+  if (unreviewed > 0) stdout.writeln('! 청취 검수 전 음성 $unreviewed개(voice --mark-reviewed, 출시 빌드 전에 0이어야 한다)');
+  final audio = _files(Directory('${root.path}/audio'), const ['.m4a']);
+  final images = _files(Directory('${root.path}/images'), const ['.jpg', '.jpeg', '.png', '.webp']);
+  for (final w in sizeBudgetWarnings(
+    audioBytes: audio.fold(0, (n, f) => n + f.lengthSync()),
+    imageBytes: images.fold(0, (n, f) => n + f.lengthSync()),
+    imageCount: images.length,
+  )) {
+    stdout.writeln('! 크기 예산 초과: $w');
+  }
   if (errors.isEmpty) {
     stdout.writeln('✓ validate 통과: 항목 $count개, 파일 ${src.entryFiles.length}개');
     return 0;
@@ -115,5 +141,140 @@ int _build(Directory root, Directory out, int version) {
     File('${root.path}/$from').copySync(f.path);
   }
   stdout.writeln('✓ build: ${out.path} (JSON ${pack.json.length}개, 파일 ${pack.copies.length}개, version $version)');
+  return 0;
+}
+
+int _evaluate(Directory root, {required bool update}) {
+  final src = _load(root);
+  if (src == null) return 66;
+  final csv = File('${root.path}/eval/signs.csv');
+  if (!csv.existsSync()) {
+    stderr.writeln('${csv.path}가 없다');
+    return 66;
+  }
+  final List<EvalCase> cases;
+  try {
+    cases = parseEvalCsv(csv.readAsStringSync());
+  } on FormatException catch (e) {
+    stderr.writeln('✗ signs.csv: ${e.message}');
+    return 1;
+  }
+  final report = evaluate(parseModels(src).entries, cases);
+  final pct = (report.rate * 100).toStringAsFixed(1);
+  for (final f in report.failures) {
+    stdout.writeln('  ✗ $f');
+  }
+  final baseFile = File('${root.path}/eval/baseline.json');
+  if (update) {
+    final today = DateTime.now().toIso8601String().substring(0, 10);
+    final b = Baseline(rate: double.parse(report.rate.toStringAsFixed(4)), total: report.total, updated: today);
+    baseFile.writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(b.toJson())}\n');
+    stdout.writeln('✓ 기준선 갱신: $pct% (${report.correct}/${report.total})');
+    return 0;
+  }
+  if (!baseFile.existsSync()) {
+    stderr.writeln('${baseFile.path}가 없다(처음이면 --update-baseline)');
+    return 66;
+  }
+  final base = Baseline.fromJson(jsonDecode(baseFile.readAsStringSync()) as Map<String, Object?>);
+  final basePct = (base.rate * 100).toStringAsFixed(1);
+  if (!base.passes(report)) {
+    stderr.writeln('✗ 성공률 $pct% (${report.correct}/${report.total}) < 기준선 $basePct%');
+    return 1;
+  }
+  stdout.writeln('✓ evaluate: $pct% (${report.correct}/${report.total}), 기준선 $basePct%');
+  return 0;
+}
+
+Future<int> _voice(Directory root, List<String> args) async {
+  String? opt(String name) {
+    final i = args.indexOf(name);
+    return i >= 0 && i + 1 < args.length ? args[i + 1] : null;
+  }
+
+  final src = _load(root);
+  if (src == null) return 66;
+  final cfg = VoiceConfig.fromJson(jsonDecode(File('${root.path}/voice.json').readAsStringSync()) as Map<String, Object?>);
+  final audioDir = Directory('${root.path}/audio')..createSync(recursive: true);
+  final indexFile = File('${audioDir.path}/index.json');
+  final index = readVoiceIndex(indexFile);
+
+  final mark = opt('--mark-reviewed');
+  if (mark != null) {
+    final ids = mark == 'all' ? null : mark.split(',').toSet();
+    var n = 0;
+    for (final k in index.keys.toList()) {
+      final r = index[k]!;
+      if (r.reviewed || (ids != null && !ids.contains(k.substring(0, k.lastIndexOf('_'))))) continue;
+      index[k] = VoiceRecord(key: r.key, chars: r.chars, generatedAt: r.generatedAt, reviewed: true);
+      n++;
+    }
+    writeVoiceIndex(indexFile, index);
+    stdout.writeln('✓ reviewed로 표시: $n개');
+    return 0;
+  }
+
+  final only = opt('--only')?.split(',').toSet();
+  final entries = parseModels(src).entries.where((e) => only == null || only.contains(e.id)).toList();
+  final files = _names(audioDir);
+  var jobs = planVoice(cfg, entries, index, files);
+  final limit = int.tryParse(opt('--limit') ?? '');
+  if (limit != null && jobs.length > limit) jobs = jobs.sublist(0, limit);
+  if (args.contains('--adopt-existing')) {
+    if (only == null) {
+      stderr.writeln('--adopt-existing은 --only로 글자를 확인한 항목만 지정한다');
+      return 64;
+    }
+    var n = 0;
+    for (final j in jobs.where((j) => files.contains(j.file))) {
+      index[j.file] = VoiceRecord(key: j.key, chars: j.text.runes.length, generatedAt: 'adopted', reviewed: false);
+      n++;
+    }
+    writeVoiceIndex(indexFile, index);
+    stdout.writeln('✓ 기존 파일 등록: $n개');
+    return 0;
+  }
+  final chars = jobs.fold(0, (n, j) => n + j.text.runes.length);
+  stdout.writeln('계획: 클립 ${jobs.length}개, $chars자 (목소리 ${cfg.voiceId}, ${cfg.model})');
+  for (final j in jobs.take(10)) {
+    stdout.writeln('  $j');
+  }
+  if (jobs.length > 10) stdout.writeln('  … 외 ${jobs.length - 10}개');
+  if (!args.contains('--yes')) {
+    stdout.writeln('(출력만 함. 생성하려면 --yes — 크레딧을 쓴다)');
+    return 0;
+  }
+  if (jobs.isEmpty) return 0;
+
+  final key = typecastKey(root.parent);
+  if (key == null) {
+    stderr.writeln('TYPECAST_API_KEY(환경변수 또는 저장소 루트 .env.local)가 없다');
+    return 66;
+  }
+  final delay = Duration(milliseconds: int.tryParse(opt('--delay-ms') ?? '') ?? 1500);
+  final synth = TypecastSynth(cfg, apiKey: key);
+  final encoder = AfconvertEncoder();
+  var done = 0;
+  try {
+    for (final j in jobs) {
+      done += await runVoiceJobs(
+        [j],
+        synth: synth,
+        encoder: encoder,
+        write: (f, b) async => File('${audioDir.path}/$f').writeAsBytesSync(b),
+        onDone: (f, r) {
+          index[f] = r;
+          writeVoiceIndex(indexFile, index); // 중간에 끊겨도 진행이 남게
+        },
+        now: () => DateTime.now().toUtc().toIso8601String(),
+      );
+      stdout.writeln('  ✓ ${j.file}');
+      if (done < jobs.length) await Future<void>.delayed(delay);
+    }
+  } catch (e) {
+    stderr.writeln('✗ $done/${jobs.length}개 만들고 멈춤: $e');
+    return 1;
+  }
+  stdout.writeln('✓ voice: $done개 생성(reviewed=false → 청취 검수 후 --mark-reviewed)');
   return 0;
 }

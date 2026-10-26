@@ -268,4 +268,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visitSaved => 'Applies from your next round';
+
+  @override
+  String get camPermTitle => 'Read signs with your camera';
+
+  @override
+  String get camPermBody =>
+      'Point your phone at a Korean sign and its text is covered with a translation. Text is read on your phone, and camera images aren\'t saved or uploaded.';
+
+  @override
+  String get camPermDeniedTitle => 'Camera access is off';
+
+  @override
+  String get camPermDeniedBody =>
+      'To translate signs, Ganpan needs the camera. You can turn it on in your phone\'s Settings → Apps → Ganpan → Permissions. Learning works without it.';
+
+  @override
+  String get camAllow => 'Allow camera';
+
+  @override
+  String get camOpenSettings => 'Open settings';
+
+  @override
+  String get camErrorTitle => 'Couldn\'t start the camera';
+
+  @override
+  String get camErrorBody =>
+      'Another app may be using it. Learning still works.';
+
+  @override
+  String get camRetry => 'Retry';
+
+  @override
+  String get camAim => 'Point at a sign';
+
+  @override
+  String get camDlTitle => 'Download translation (≈50 MB)';
+
+  @override
+  String get camDlBody =>
+      'Until then, only signs in our dictionary are translated.';
+
+  @override
+  String get camDlBtn => 'Download';
+
+  @override
+  String get camDlBusy => 'Downloading…';
+
+  @override
+  String get camDlDone => 'Translation ready';
+
+  @override
+  String get camDlFailed =>
+      'Couldn\'t download. Check your connection and try again.';
+
+  @override
+  String get camOriginal => 'Original';
+
+  @override
+  String get readAs => 'Read as';
+
+  @override
+  String get mtLabel => 'Machine translation';
+
+  @override
+  String get notIn => 'Not in our dictionary yet';
+
+  @override
+  String get unknownDesc =>
+      'We can\'t explain this sign yet. Save it and it will be matched automatically when a dictionary update includes it.';
+
+  @override
+  String get saveLater => 'Save for later';
+
+  @override
+  String get saveLaterSoon => 'Saving arrives in the next update';
+
+  @override
+  String get similar => 'Similar signs';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get camIdleTitle => 'Camera paused to save battery';
+
+  @override
+  String get camIdleTap => 'Tap to resume';
+
+  @override
+  String get camFlash => 'Flash';
+
+  @override
+  String get camPause => 'Pause';
+
+  @override
+  String get camResume => 'Resume';
 }

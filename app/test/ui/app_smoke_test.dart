@@ -20,11 +20,13 @@ void main() {
     await _pump(t, testApp());
     expect(find.text('Got it'), findsOneWidget);
 
-    for (final tab in ['CAMERA', 'DECK']) {
-      await t.tap(_tab(tab));
-      await t.pump(const Duration(milliseconds: 600));
-      expect(find.widgetWithText(AppBar, tab[0] + tab.substring(1).toLowerCase()), findsOneWidget, reason: tab);
-    }
+    await t.tap(_tab('CAMERA'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text('Point at a sign'), findsOneWidget);
+    await t.tap(_tab('DECK'));
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.widgetWithText(AppBar, 'Deck'), findsOneWidget);
     await t.tap(_tab('SETTINGS'));
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
     await t.pump(const Duration(milliseconds: 600));

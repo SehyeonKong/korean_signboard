@@ -80,7 +80,7 @@
   sentenceKo: "몇 시에 도착해요?"
   translations:
     en: { label: "Arrivals", meaning: "Arrivals. Boards marked 도착 list incoming flights; the word also means \"to arrive\".", sentence: "What time does it arrive?" }
-    zh-Hans: { label: "到达", meaning: "到达。写着도착的屏幕显示到达航班，这个词也是“到达”的意思。", sentence: "几点到？" }
+    zh-Hans: { label: "到达", meaning: "到达。机场屏幕上写着도착的是到达航班。", sentence: "几点到？" }
   images: [img_dochak_1]
   related: [chulbal, ipgukjang]
   basic: true
@@ -127,5 +127,227 @@
     zh-Hans: { label: "交通卡充值", meaning: "给T-money交通卡充值的地方。车站的机器收现金，便利店也能充。", sentence: "我想给交通卡充值。" }
   images: []
   basic: true
+  source: curated
+  reviewStatus: unreviewed
+# D40 초안(Claude, 2026-10-23): 사진은 실사진 수집(D47) 때, zh-Hans는 검수(D42) 전 — 교통
+- id: taeksi
+  keyword: "택시"
+  aliases: ["택시 타는 곳", "택시승강장"]
+  matchType: category
+  category: transit
+  romanization: "taeksi"
+  sentenceKo: "이 주소로 가 주세요."
+  translations:
+    en: { label: "Taxi", meaning: "Taxi stand. Show the address on your phone to the driver.", sentence: "Please take me to this address." }
+    zh-Hans: { label: "出租车", meaning: "出租车站，把手机上的地址给司机看。", sentence: "请去这个地址。" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: gonghangbeoseu
+  keyword: "공항버스"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "gonghang beoseu"
+  sentenceKo: "인천공항 가는 버스 어디서 타요?"
+  translations:
+    en: { label: "Airport bus", meaning: "Airport limousine bus. Buy tickets at the booth or pay by card.", sentence: "Where do I catch the bus to Incheon Airport?" }
+    zh-Hans: { label: "机场巴士", meaning: "机场大巴，在售票亭买票或刷卡。", sentence: "去仁川机场的巴士在哪里坐？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: gosokbeoseu
+  keyword: "고속버스"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "gosok beoseu"
+  pronunciation: "고속뻐스"
+  sentenceKo: "부산 가는 표 한 장 주세요."
+  translations:
+    en: { label: "Express bus", meaning: "Express intercity bus to other cities.", sentence: "One ticket to Busan, please." }
+    zh-Hans: { label: "高速巴士", meaning: "去其他城市的高速大巴。", sentence: "请给我一张去釜山的票。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: sioebeoseu
+  keyword: "시외버스"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "sioe beoseu"
+  sentenceKo: "이 버스 춘천 가요?"
+  translations:
+    en: { label: "Intercity bus", meaning: "Intercity bus to nearby towns, slower than the express bus.", sentence: "Does this bus go to Chuncheon?" }
+    zh-Hans: { label: "市外巴士", meaning: "开往周边城镇的市外巴士，比高速巴士慢。", sentence: "这辆车去春川吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: teomineol
+  keyword: "터미널"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "teomineol"
+  sentenceKo: "터미널 어떻게 가요?"
+  translations:
+    en: { label: "Bus terminal", meaning: "Bus terminal.", sentence: "How do I get to the terminal?" }
+    zh-Hans: { label: "客运站", meaning: "汽车客运站。", sentence: "客运站怎么走？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: seunggangjang
+  keyword: "승강장"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "seunggangjang"
+  sentenceKo: "몇 번 승강장이에요?"
+  translations:
+    en: { label: "Platform", meaning: "Platform or boarding bay. The number shows where to wait.", sentence: "Which platform is it?" }
+    zh-Hans: { label: "站台", meaning: "站台或上车处，号码表示在哪里等。", sentence: "是几号站台？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: hwanseung
+  keyword: "환승"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "hwanseung"
+  sentenceKo: "여기서 환승돼요?"
+  translations:
+    en: { label: "Transfer", meaning: "Transfer. Tapping the same transit card gives a free or cheap transfer.", sentence: "Can I transfer here?" }
+    zh-Hans: { label: "换乘", meaning: "换乘。用同一张交通卡刷卡可免费或优惠换乘。", sentence: "这里可以换乘吗？" }
+  images: []
+  related: [garatanun]
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: geuphaeng
+  keyword: "급행"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "geuphaeng"
+  pronunciation: "그팽"
+  sentenceKo: "이거 급행이에요?"
+  translations:
+    en: { label: "Express", meaning: "Express train or bus that skips some stops.", sentence: "Is this the express?" }
+    zh-Hans: { label: "快车", meaning: "快车，有些站不停。", sentence: "这是快车吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: makcha
+  keyword: "막차"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "makcha"
+  sentenceKo: "막차 몇 시예요?"
+  translations:
+    en: { label: "Last train", meaning: "Last train or bus of the day, usually around midnight.", sentence: "What time is the last train?" }
+    zh-Hans: { label: "末班车", meaning: "当天的末班车，一般在午夜前后。", sentence: "末班车几点？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: cheotcha
+  keyword: "첫차"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "cheotcha"
+  pronunciation: "첟차"
+  sentenceKo: "첫차 몇 시예요?"
+  translations:
+    en: { label: "First train", meaning: "First train or bus of the day, usually around 5:30 a.m.", sentence: "What time is the first train?" }
+    zh-Hans: { label: "首班车", meaning: "当天的首班车，一般早上五点半左右。", sentence: "首班车几点？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: noyakjaseok
+  keyword: "노약자석"
+  aliases: ["교통약자석"]
+  matchType: category
+  category: transit
+  romanization: "noyakjaseok"
+  pronunciation: "노약짜석"
+  sentenceKo: "여기 앉으세요."
+  translations:
+    en: { label: "Priority seats", meaning: "Seats for elderly, pregnant or disabled passengers. Leave them free.", sentence: "Please take this seat." }
+    zh-Hans: { label: "爱心座", meaning: "老弱病孕专座，请空着让给需要的人。", sentence: "请坐这里。" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: annaeso
+  keyword: "안내소"
+  aliases: ["관광안내소"]
+  matchType: category
+  category: transit
+  romanization: "annaeso"
+  sentenceKo: "지도 있어요?"
+  translations:
+    en: { label: "Information", meaning: "Information desk. Tourist ones (관광안내소) have English maps.", sentence: "Do you have a map?" }
+    zh-Hans: { label: "咨询处", meaning: "咨询处。旅游咨询处有英文地图。", sentence: "有地图吗？" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: yusilmulsenteo
+  keyword: "유실물센터"
+  aliases: ["분실물센터"]
+  matchType: category
+  category: transit
+  romanization: "yusilmul senteo"
+  sentenceKo: "가방을 잃어버렸어요."
+  translations:
+    en: { label: "Lost and found", meaning: "Lost and found office.", sentence: "I lost my bag." }
+    zh-Hans: { label: "失物招领", meaning: "失物招领处。", sentence: "我的包丢了。" }
+  images: []
+  basic: true
+  source: curated
+  reviewStatus: unreviewed
+- id: jajeongeo
+  keyword: "자전거"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "jajeongeo"
+  sentenceKo: "자전거 빌릴 수 있어요?"
+  translations:
+    en: { label: "Bicycles", meaning: "Bicycles: rental, parking or a bike lane.", sentence: "Can I rent a bike?" }
+    zh-Hans: { label: "自行车", meaning: "自行车：租车、停车处或自行车道。", sentence: "可以租自行车吗？" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: juyuso
+  keyword: "주유소"
+  aliases: []
+  matchType: category
+  category: transit
+  romanization: "juyuso"
+  sentenceKo: "가득 넣어 주세요."
+  translations:
+    en: { label: "Gas station", meaning: "Gas station. 셀프 means self-service.", sentence: "Fill it up, please." }
+    zh-Hans: { label: "加油站", meaning: "加油站。셀프是自助加油。", sentence: "请加满。" }
+  images: []
+  source: curated
+  reviewStatus: unreviewed
+- id: renteoka
+  keyword: "렌터카"
+  aliases: ["렌트카"]
+  matchType: category
+  category: transit
+  romanization: "renteoka"
+  sentenceKo: "내일 차 빌릴 수 있어요?"
+  translations:
+    en: { label: "Car rental", meaning: "Car rental. You need an international driving permit.", sentence: "Can I rent a car tomorrow?" }
+    zh-Hans: { label: "租车", meaning: "租车行，需要国际驾照。", sentence: "明天可以租车吗？" }
+  images: []
   source: curated
   reviewStatus: unreviewed

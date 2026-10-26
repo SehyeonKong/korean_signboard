@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
+import 'camera/camera_feed.dart';
+
 /// 포트 프로바이더. 기본값은 throw이고 실제 구현은 bootstrap.dart에서 주입한다
 /// (테스트에서는 가짜로 덮어쓴다). UI는 어댑터를 직접 import하지 않는다.
 Never _inject(String name) => throw UnimplementedError('$name: bootstrap에서 주입');
@@ -24,9 +26,42 @@ final speechSourceProvider = Provider<SpeechSource>((ref) => _inject('SpeechSour
 final audioPlayerProvider = Provider<AudioPlayer>((ref) => _inject('AudioPlayer'));
 final deviceTtsProvider = Provider<DeviceTts>((ref) => _inject('DeviceTts'));
 
+final cameraPermissionProvider = Provider<CameraPermission>((ref) => _inject('CameraPermission'));
+
+/// 카메라를 켤 때마다 새 피드를 만든다(설계서 7.4 생명주기).
+final cameraFeedFactoryProvider = Provider<CameraFeedFactory>((ref) => _inject('CameraFeedFactory'));
+
+/// 카메라를 켤 때마다 새 인식기를 만든다(끌 때 닫는다). 프레임 형식은 [CameraFeed.frames]와 짝.
+final signTextRecognizerFactoryProvider =
+    Provider<SignTextRecognizer<Object> Function()>((ref) => _inject('SignTextRecognizer'));
+
 // ---- 유스케이스(포트로 조립) ----
 
 /// 음성은 앱 전체에서 한 인스턴스(요청 토큰을 공유해야 이전 소리가 멈춘다).
+/// 간판 글자 → 풀이(사전 → v1.2 LLM).
+final meaningResolverProvider = Provider<MeaningResolver>((ref) {
+  final local = LocalDictionaryResolver(ref.watch(dictionaryProvider));
+  ref.onDispose(local.dispose);
+  return ResolverChain([local]);
+});
+
+final textTranslatorProvider = Provider<TextTranslator>((ref) => _inject('TextTranslator'));
+
+/// 기계 번역 캐시(LRU 500)를 둔 번역. 앱 전체에서 하나.
+final translateLineProvider = Provider((ref) => TranslateLine(ref.watch(textTranslatorProvider)));
+
+final ensureTranslationModelProvider = Provider((ref) => EnsureTranslationModel(ref.watch(textTranslatorProvider)));
+
+/// 시트의 비슷한 간판(색인은 팩이 바뀌면 다시 만든다).
+final findSimilarSignsProvider = Provider((ref) {
+  final f = FindSimilarSigns(ref.watch(dictionaryProvider), ref.watch(translateLineProvider));
+  ref.onDispose(f.dispose);
+  return f;
+});
+
+/// 카메라 세션 캐시(LRU 200)를 둔 풀이. 앱 전체에서 하나.
+final resolveSignTextProvider = Provider((ref) => ResolveSignText(ref.watch(meaningResolverProvider)));
+
 final speakTextProvider = Provider((ref) => SpeakText(
       pack: ref.watch(speechSourceProvider),
       player: ref.watch(audioPlayerProvider),

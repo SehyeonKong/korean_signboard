@@ -143,7 +143,7 @@
   sentenceKo: "숭례문이 어디예요?"
   translations:
     en: { label: "Sungnyemun Gate", meaning: "Seoul's Great South Gate, also called Namdaemun.", sentence: "Where is Sungnyemun Gate?" }
-    zh-Hans: { label: "崇礼门", meaning: "首尔的南大门，也叫南大门。", sentence: "崇礼门在哪里？" }
+    zh-Hans: { label: "崇礼门", meaning: "首尔的南大门，崇礼门是它的正式名称。", sentence: "崇礼门在哪里？" }
   images: []
   reviewStatus: unreviewed
 - id: galchijorim
@@ -211,7 +211,7 @@
   sentenceKo: "교대식은 몇 시에 해요?"
   translations:
     en: { label: "Guard ceremony", meaning: "The royal gate-guard ceremony at the palace gate.", sentence: "What time is the guard ceremony?" }
-    zh-Hans: { label: "守门将交接仪式", meaning: "宫门前的王宫守卫换岗仪式。", sentence: "交接仪式几点开始？" }
+    zh-Hans: { label: "守门将换岗仪式", meaning: "宫门前的王宫守卫换岗仪式。", sentence: "换岗仪式几点开始？" }
   images: []
   reviewStatus: unreviewed
 
@@ -297,7 +297,7 @@
   sentenceKo: "쌈지길이 어디예요?"
   translations:
     en: { label: "Ssamziegil", meaning: "A spiral shopping lane of small craft shops.", sentence: "Where is Ssamziegil?" }
-    zh-Hans: { label: "Ssamziegil", meaning: "螺旋形的小店购物街。", sentence: "Ssamziegil在哪里？" }
+    zh-Hans: { label: "人人广场", meaning: "螺旋形的小店购物街，入口的ㅆ像“人人”，所以叫人人广场。", sentence: "人人广场在哪里？" }
   images: []
   reviewStatus: unreviewed
 
@@ -688,7 +688,7 @@
   matchType: category
   category: services
   romanization: "pabeop seutoeo"
-  pronunciation: "파법쓰토어"
+  pronunciation: "파법스토어"
   stop: seongsu
   sentenceKo: "예약해야 들어갈 수 있어요?"
   translations:
@@ -942,7 +942,7 @@
   sentenceKo: "여기서부터 못 들어가요?"
   translations:
     en: { label: "Restricted area", meaning: "Military area. Entry is controlled.", sentence: "Can't I go in from here?" }
-    zh-Hans: { label: "禁止出入", meaning: "军事区域，出入受管制。", sentence: "从这里开始不能进吗？" }
+    zh-Hans: { label: "出入管制", meaning: "军事区域，出入受管制。", sentence: "从这里开始不能进吗？" }
   images: []
   reviewStatus: unreviewed
 - id: dorajeonmangdae
@@ -1531,7 +1531,7 @@
   sentenceKo: "해물삼합 하나 주세요."
   translations:
     en: { label: "Romantic street tents", meaning: "Seafood tents along the harbour at night.", sentence: "One haemul samhap, please." }
-    zh-Hans: { label: "浪漫布帐马车", meaning: "夜里港口边的海鲜大排档。", sentence: "请给我一份海鲜三合。" }
+    zh-Hans: { label: "浪漫大排档", meaning: "夜里港口边的海鲜大排档。", sentence: "请给我一份海鲜三合。" }
   images: []
   reviewStatus: unreviewed
 - id: haesangkeibeulka

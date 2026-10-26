@@ -30,3 +30,10 @@ node_modules/
 
 # local secrets
 .env.local
+
+# 골든 비교 실패 시 생기는 차이 이미지
+app/test/golden/failures/
+
+# iCloud 동기화 제외용 빌드 폴더(build는 이 폴더로 가는 링크)
+*.nosync/
+app/build

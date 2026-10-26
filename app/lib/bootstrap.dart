@@ -2,13 +2,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/misc.dart';
 
+import 'adapters/camera/camera_adapters.dart';
 import 'adapters/content/pack_dictionary_repository.dart';
 import 'adapters/content/pack_reader.dart';
 import 'adapters/db/database.dart';
 import 'adapters/db/drift_settings_repository.dart';
 import 'adapters/db/drift_study_repository.dart';
+import 'adapters/ocr/mlkit_sign_text_recognizer.dart';
 import 'adapters/srs/fsrs_review_scheduler.dart';
 import 'adapters/system/system_adapters.dart';
+import 'adapters/translate/mlkit_text_translator.dart';
 import 'adapters/voice/voice_adapters.dart';
 import 'ui/providers.dart';
 
@@ -30,6 +33,10 @@ List<Override> bootstrap() {
     speechSourceProvider.overrideWithValue(PackAudioSource(dictionary, dictionary.locate)),
     audioPlayerProvider.overrideWithValue(JustAudioPlayer()),
     deviceTtsProvider.overrideWithValue(FlutterDeviceTts()),
+    cameraPermissionProvider.overrideWithValue(const PluginCameraPermission()),
+    cameraFeedFactoryProvider.overrideWithValue(PluginCameraFeed.new),
+    signTextRecognizerFactoryProvider.overrideWithValue(MlKitSignTextRecognizer.new),
+    textTranslatorProvider.overrideWithValue(MlKitTextTranslator()),
   ];
 }
 
