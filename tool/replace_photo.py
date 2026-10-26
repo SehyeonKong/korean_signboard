@@ -99,7 +99,7 @@ def replace(eid, photo, author, license, source_url, box_arg):
         rec.append(f'  sourceUrl: {yq(source_url)}')
     if box:
         rec.append('  keywordBox: { x: %.3f, y: %.3f, w: %.3f, h: %.3f }' % (box['x'], box['y'], box['w'], box['h']))
-    drawn = re.search(r'^- id: (img_' + re.escape(eid) + r'_\d+)\n(?:  .*\n)*?  source: (?:drawn|ai)\n(?:  .*\n)*', yml, re.M)
+    drawn = re.search(r'^- id: (img_' + re.escape(eid) + r'_\d+)\n(?:  .*\n)*?  source: (?:drawn|ai|edited)\n(?:  .*\n)*', yml, re.M)
     if drawn:
         img_id = drawn.group(1)
         old_file = re.search(r'^  file: (\S+)$', drawn.group(0), re.M).group(1)

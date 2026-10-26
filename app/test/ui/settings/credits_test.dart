@@ -16,14 +16,14 @@ Future<void> _settle(WidgetTester t) async {
 }
 
 void main() {
-  testWidgets('AC-24: 설정 → Photo credits에 팩의 모든 cc 사진(같은 파일은 한 번)이 저작자 표시와 함께 나온다', (t) async {
+  testWidgets('AC-24: 설정 → Photo credits에 팩의 모든 cc·edited 사진(같은 파일은 한 번)이 저작자 표시와 함께 나온다', (t) async {
     final pack = PackDictionaryRepository(BundledPackReader());
     final expected = (await t.runAsync(() async {
       final paths = <String, ImageAsset>{};
       for (final e in await pack.all()) {
         for (final id in e.imageIds) {
           final img = await pack.image(id);
-          if (img != null && img.source == ImageSource.cc) paths.putIfAbsent(img.path, () => img);
+          if (img != null && (img.source == ImageSource.cc || img.source == ImageSource.edited)) paths.putIfAbsent(img.path, () => img);
         }
       }
       return paths.values.toList();

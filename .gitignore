@@ -45,3 +45,4 @@ content/photos_inbox/*
 
 # AI 간판 원본(tool/ai_signs.py)
 content/.ai_raw/
+__pycache__/

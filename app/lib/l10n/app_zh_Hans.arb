@@ -201,5 +201,6 @@
   "statsCopy": "复制",
   "statsCopied": "已复制为 JSON",
   "drawnNote": "示意图 · 实拍照片即将更新",
-  "aiNote": "AI 生成图片 · 实拍照片即将更新"
+  "aiNote": "AI 生成图片 · 实拍照片即将更新",
+  "editedNote": "招牌文字为学习而修改"
 }

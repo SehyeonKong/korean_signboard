@@ -660,4 +660,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiNote => 'AI-generated image · real photo coming soon';
+
+  @override
+  String get editedNote => 'sign text edited for learning';
 }

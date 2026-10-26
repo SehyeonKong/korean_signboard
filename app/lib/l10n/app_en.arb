@@ -327,5 +327,6 @@
   "statsCopy": "Copy",
   "statsCopied": "Copied as JSON",
   "drawnNote": "Drawn sign · real photo coming soon",
-  "aiNote": "AI-generated image · real photo coming soon"
+  "aiNote": "AI-generated image · real photo coming soon",
+  "editedNote": "sign text edited for learning"
 }

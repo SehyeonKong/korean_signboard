@@ -3,7 +3,7 @@ import '../common/json_read.dart';
 /// cc = Commons 등 CC 사진, own = 운영자가 찍은 사진, user = 앱 사용자 사진(기기 안),
 /// drawn = 실사진을 구하기 전 임시 그린 간판(PRD 9.2 v0.11, 나중에 own·cc로 바꾼다).
 /// ai = 생성형 AI(Gemini)로 만든 임시 간판 이미지(v1.0.1, 실사진으로 바꿀 때까지).
-enum ImageSource { cc, own, user, drawn, ai }
+enum ImageSource { cc, own, user, drawn, ai, edited }
 
 /// 0~1로 정규화한 사각형(사진의 키워드 위치, 카메라 줄의 외접 사각형).
 final class NormRect {

@@ -70,6 +70,12 @@ void main() {
             reason: '$src');
       }
     });
+    test('간판 글자를 바꾼 실사진(edited)은 저작자 표시가 있어야 하고, 있으면 경고만', () {
+      final ok = _validate(images: [img('CC0-1.0', source: ImageSource.edited)]);
+      expect(_errors(ok), isEmpty);
+      expect(ok.where((i) => i.level == IssueLevel.warning).map((i) => i.message), contains(contains('글자를 바꾼')));
+      expect(_errors(_validate(images: [img('CC0-1.0', source: ImageSource.edited, attribution: null)])), contains(contains('저작자')));
+    });
     test('cc 사진은 저작자 표시가 있어야 하고, user 출처는 팩에 못 넣는다', () {
       expect(_errors(_validate(images: [img('CC-BY-4.0', attribution: ' ')])), contains(contains('저작자')));
       expect(_errors(_validate(images: [img('own', source: ImageSource.user)])), contains(contains('user')));

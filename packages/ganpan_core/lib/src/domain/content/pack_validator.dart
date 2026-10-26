@@ -124,9 +124,12 @@ abstract final class PackValidator {
         continue;
       }
       if (!licenses.contains(img.license)) err(w, "라이선스 '${img.license}'는 허용 목록에 없다");
-      if (img.source == ImageSource.cc && (img.attribution ?? '').trim().isEmpty) err(w, 'cc 사진에 저작자 표시가 없다');
+      if ((img.source == ImageSource.cc || img.source == ImageSource.edited) && (img.attribution ?? '').trim().isEmpty) {
+        err(w, '${img.source.name} 사진에 저작자 표시가 없다');
+      }
       if (img.source == ImageSource.drawn) warn(w, '그린 간판(임시) — 실사진으로 바꿀 것');
       if (img.source == ImageSource.ai) warn(w, 'AI 생성 이미지(임시) — 실사진으로 바꿀 것');
+      if (img.source == ImageSource.edited) warn(w, '간판 글자를 바꾼 실사진(임시) — 그 간판 실사진으로 바꿀 것');
     }
     for (final s in stops) {
       final n = perStop[s.id] ?? 0;
