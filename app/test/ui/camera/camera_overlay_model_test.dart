@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ganpan/ui/camera/camera_overlay_model.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
+import '../../../../packages/ganpan_core/test/builders/builders.dart';
 import '../../../../packages/ganpan_core/test/fakes/fakes.dart';
 
 /// 번역 요청을 기록하고, 테스트가 [release]할 때까지 붙잡아 두는 번역기.
@@ -94,5 +95,79 @@ void main() {
     mt.releaseAll();
     await pumpEventQueue();
     expect(mt.calls, ['첫째가게', '둘째가게']);
+  });
+
+  group('가만히 들고 있을 때 판이 바뀌지 않는다(노트8 기록, 사용자 보고 10/27)', () {
+    // 노트8 OCR은 약 0.42초마다 한 프레임
+    const gap = 420;
+    final sign = line('한솥', 0.3, 0.4, 0.3, 0.08);
+    final misread = line('한슬', 0.3, 0.4, 0.3, 0.08);
+    CameraOverlayModel model({TextTranslator? mt}) => CameraOverlayModel(
+          resolve: ResolveSignText(LocalDictionaryResolver(InMemoryDictionary(entries: [
+            SignEntryBuilder()
+                .id('hansot')
+                .keyword('한솥')
+                .matchType(MatchType.brand)
+                .translations(const {'en': Translation(label: 'Hansot', meaning: 'Lunch box chain.', sentence: 'One, please.')})
+                .build(),
+          ]))),
+          translate: TranslateLine(mt ?? TableTranslator(table: {('한슬', 'en'): 'Hanseul'}, models: {'en'})),
+          lang: 'en',
+          modelReady: () => true,
+        );
+    String? shown(CameraOverlayModel m) => switch (m.planFor(m.tracks.single)) { TextPlate(:final text) => text, _ => null };
+
+    test('사전에 맞은 줄은 사전에 없는 글자로 잘못 읽혀도 판을 바꾸지 않는다', () async {
+      final m = model();
+      for (var i = 0; i < 3; i++) {
+        m.onFrame(frame(i * gap, [sign]));
+        await pumpEventQueue();
+      }
+      expect(shown(m), 'Hansot');
+      for (var i = 3; i < 15; i++) {
+        m.onFrame(frame(i * gap, [misread]));
+        await pumpEventQueue();
+        expect(shown(m), 'Hansot', reason: '${i * gap}ms');
+      }
+    });
+
+    test('기계 번역 줄의 글자가 바뀌면 새 번역이 올 때까지 이전 번역을 보여준다', () async {
+      final mt = GatedTranslator();
+      final m = model(mt: mt);
+      final a = line('가나다라마', 0.3, 0.4, 0.3, 0.08), b = line('가나다라바', 0.3, 0.4, 0.3, 0.08);
+      for (var i = 0; i < 3; i++) {
+        m.onFrame(frame(i * gap, [a]));
+        await pumpEventQueue();
+      }
+      mt.releaseAll();
+      await pumpEventQueue();
+      expect(shown(m), '[en] 가나다라마');
+      for (var i = 3; i < 12; i++) {
+        m.onFrame(frame(i * gap, [b]));
+        await pumpEventQueue();
+        expect(shown(m), isNotNull, reason: '${i * gap}ms 판이 비면 안 된다');
+      }
+      mt.releaseAll();
+      await pumpEventQueue();
+      expect(shown(m), '[en] 가나다라바');
+    });
+
+    test('잠깐(1.3초) 안 읽혔다 다시 읽히면 같은 줄이라 판이 바로 다시 나온다. 안 보이는 동안(1초 넘게)은 판을 숨긴다', () async {
+      final m = model();
+      for (var i = 0; i < 3; i++) {
+        m.onFrame(frame(i * gap, [sign]));
+        await pumpEventQueue();
+      }
+      final id = m.tracks.single.id;
+      for (var i = 3; i < 6; i++) {
+        m.onFrame(frame(i * gap, []));
+        await pumpEventQueue();
+      }
+      expect(m.tracks.where((t) => t.id == id).map(m.planFor), [isA<NoPlate>()]);
+      m.onFrame(frame(6 * gap, [sign]));
+      await pumpEventQueue();
+      expect(m.tracks.single.id, id);
+      expect(shown(m), 'Hansot');
+    });
   });
 }

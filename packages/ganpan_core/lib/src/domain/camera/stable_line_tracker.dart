@@ -79,6 +79,7 @@ final class StableLineTracker {
     this.maxSizeRatio = 1.5,
     this.holdFor = const Duration(milliseconds: 800),
     this.sameSpotIou = 0.7,
+    this.sameSpotWithin = const Duration(milliseconds: 1000),
   });
 
   final Duration stableFor;
@@ -99,6 +100,9 @@ final class StableLineTracker {
   /// 글자가 (한 자모 넘게) 달라도 이만큼 겹치면 같은 줄의 다른 읽기로 보고 다수결에 넣는다(같은 자리에 판 두 장 방지).
   final double sameSpotIou;
 
+  /// [sameSpotIou] 규칙은 이 안에 본 줄에만 쓴다. 더 오래 안 보인 자리에 다른 글자가 보이면 새로 비춘 간판이다.
+  final Duration sameSpotWithin;
+
   final _tracks = <TrackedLine>[];
   int _nextId = 1;
 
@@ -115,9 +119,8 @@ final class StableLineTracker {
       for (final t in _tracks) {
         final prev = t.quad.bounds;
         if (!_sameText(l.text, t)) {
-          // 잃기 직전(1초 넘게 안 보인) 줄에는 붙이지 않는다: 그 자리에 새로 비춘 다른 간판이다
           final o = iou(l.box, prev);
-          if (o >= sameSpotIou && now - t.lastSeen < lostAfter) pairs.add((o, i, t));
+          if (o >= sameSpotIou && now - t.lastSeen < sameSpotWithin) pairs.add((o, i, t));
           continue;
         }
         final o = iou(l.box, prev);

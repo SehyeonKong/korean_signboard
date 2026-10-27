@@ -208,7 +208,12 @@ void main() {
       expect(m.resolutions[yak.id]!.entry.id, 'yakguk');
       expect(m.planFor(yak), isA<TextPlate>().having((p) => p.text, 'text', 'Pharmacy'));
 
+      // 1초 넘게 안 보이면 판은 숨기고, 2.5초가 지나야 줄(과 풀이)을 지운다(노트8 OCR 간격, 10/27)
       await Future<void>.delayed(const Duration(milliseconds: 1100));
+      feeds.last.push('세탁소');
+      await pumpEventQueue();
+      expect(m.planFor(m.tracks.firstWhere((t) => t.id == yak.id)), isA<NoPlate>());
+      await Future<void>.delayed(const Duration(milliseconds: 1500));
       feeds.last.push('세탁소');
       await pumpEventQueue();
       expect(m.resolutions.containsKey(yak.id), isFalse);

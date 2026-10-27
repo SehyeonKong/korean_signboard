@@ -89,7 +89,7 @@ class _PlateLayerState extends ConsumerState<PlateLayer> with SingleTickerProvid
       final plan = m.planFor(t);
       if (plan is NoPlate) continue;
       plans[t.id] = plan;
-      candidates.add(PickCandidate(t.id, t.text, t.quad, matched: m.resolutions[t.id] != null));
+      candidates.add(PickCandidate(t.id, m.rawFor(t), t.quad, matched: m.resolutions[t.id] != null));
     }
     final picked = LinePicker.pick(candidates, view, maxLines: widget.paused ? null : 10);
     final keep = <int>{};
