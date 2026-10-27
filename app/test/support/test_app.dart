@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:ganpan/adapters/content/pack_dictionary_repository.dart';
 import 'package:ganpan/adapters/content/pack_reader.dart';
 import 'package:ganpan/adapters/voice/voice_adapters.dart';
