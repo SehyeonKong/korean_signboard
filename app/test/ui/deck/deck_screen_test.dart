@@ -100,6 +100,20 @@ void main() {
     expect(find.byKey(const ValueKey('photo-img-1')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('photo-delete-img-1')));
     await _settle(t);
+    // 바로 지우지 않고 '되돌리기'를 준다(QA L1). 되돌리면 그대로
+    expect(find.byKey(const ValueKey('photo-img-1')), findsNothing);
+    await t.tap(find.text('Undo'));
+    await _settle(t);
+    await _settle(t);
+    expect(find.byKey(const ValueKey('photo-img-1')), findsOneWidget);
+    expect(await t.runAsync(() => study.cardImages('yakguk')), hasLength(1));
+    // 다시 지우고 알림이 사라지면 실제로 지운다
+    await t.tap(find.byKey(const ValueKey('photo-delete-img-1')));
+    await _settle(t);
+    await t.pump(const Duration(seconds: 5));
+    await t.pump(const Duration(seconds: 1));
+    await _settle(t);
+    await _settle(t);
     expect(await t.runAsync(() => study.cardImages('yakguk')), isEmpty);
     expect(images.ids, isEmpty);
   });
@@ -120,6 +134,17 @@ void main() {
     expect(find.text('✓ Now in our dictionary · 약국'), findsOneWidget);
 
     await t.tap(find.byKey(const ValueKey('unknown-delete-u-1')));
+    await _settle(t);
+    expect(find.text('루나헤어'), findsNothing);
+    await t.tap(find.text('Undo'));
+    await _settle(t);
+    await _settle(t);
+    expect(find.text('루나헤어'), findsOneWidget, reason: '되돌리기(QA L1)');
+    await t.tap(find.byKey(const ValueKey('unknown-delete-u-1')));
+    await _settle(t);
+    await t.pump(const Duration(seconds: 5));
+    await t.pump(const Duration(seconds: 1));
+    await _settle(t);
     await _settle(t);
     expect(find.text('루나헤어'), findsNothing);
     expect((await t.runAsync(() => study.unknowns()))!.map((u) => u.rawText), ['약국']);

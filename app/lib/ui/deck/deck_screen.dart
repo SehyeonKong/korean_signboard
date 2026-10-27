@@ -16,6 +16,7 @@ import '../common/typography.dart';
 import '../learn/learn_controller.dart';
 import '../providers.dart';
 import 'deck_data.dart';
+import 'undo_delete.dart';
 
 enum DeckTab { decks, favs, street, unknown }
 
@@ -508,14 +509,12 @@ class _UnknownRow extends ConsumerWidget {
               IconButton(
                 key: ValueKey('unknown-delete-${sign.id}'),
                 tooltip: l.deleteItem,
-                onPressed: () async {
-                  await ref.read(deleteUnknownSignProvider)(sign.id);
-                  ref.invalidate(deckDataProvider);
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context)
-                      ..hideCurrentSnackBar()
-                      ..showSnackBar(SnackBar(content: Text(l.deleted), duration: const Duration(seconds: 2)));
-                  }
+                onPressed: () {
+                  final container = ProviderScope.containerOf(context);
+                  deleteWithUndo(context, sign.id, () async {
+                    await container.read(deleteUnknownSignProvider)(sign.id);
+                    container.invalidate(deckDataProvider);
+                  });
                 },
                 icon: Icon(Icons.delete_outline, color: t.inkSoft),
               ),

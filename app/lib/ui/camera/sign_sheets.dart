@@ -9,6 +9,7 @@ import '../common/sign_photo.dart';
 import '../common/tokens.dart';
 import '../common/typography.dart';
 import '../deck/deck_data.dart';
+import '../deck/undo_delete.dart';
 import '../learn/learn_controller.dart';
 import '../learn/widgets/card_faces.dart';
 import '../providers.dart';
@@ -599,11 +600,14 @@ class _PhotoStrip extends ConsumerWidget {
                   tooltip: l.deletePhoto,
                   visualDensity: VisualDensity.compact,
                   style: IconButton.styleFrom(backgroundColor: const Color(0x99000000)),
-                  onPressed: () async {
-                    await ref.read(removeCardPhotoProvider)(item.entry.id, p.id);
-                    ref
-                      ..invalidate(deckDataProvider)
-                      ..invalidate(cardViewProvider(item.entry.id));
+                  onPressed: () {
+                    final container = ProviderScope.containerOf(context);
+                    deleteWithUndo(context, p.id, () async {
+                      await container.read(removeCardPhotoProvider)(item.entry.id, p.id);
+                      container
+                        ..invalidate(deckDataProvider)
+                        ..invalidate(cardViewProvider(item.entry.id));
+                    });
                   },
                   icon: const Icon(Icons.close, size: 16, color: Colors.white),
                 ),
