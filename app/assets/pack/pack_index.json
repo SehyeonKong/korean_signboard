@@ -2586,7 +2586,7 @@
    "bytes": 291669
   },
   "images.json": {
-   "sha256": "cb37552fa7a54752af3005f83c8de3124c661e541dc99002da50e96654da7641",
+   "sha256": "80cc1160355f5e76f374f50a5cdc109f8fa7d4609fd231433e1c7707f2bf8845",
    "bytes": 111900
   },
   "images/akuarium_ed.webp": {
@@ -3726,8 +3726,8 @@
    "bytes": 32330
   },
   "images/sungnyemun_drawn.webp": {
-   "sha256": "42aaaccd49302eceb9a1a7eaf582e012ad109c53e2ac66370ecaf7fa3fd58106",
-   "bytes": 4974
+   "sha256": "90ceff8b0f1ae2e98824d19f288dfa93153c7e7069a99fe9782b1affdd8ce10d",
+   "bytes": 5658
   },
   "images/sunhwanbeoseu_drawn.webp": {
    "sha256": "316fdd5a9d1da516ee78fc88bafd05120eea599115e501852f5c1b75fd342bfd",

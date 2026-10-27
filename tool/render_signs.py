@@ -12,6 +12,7 @@ swap_signs.py(실사진 글자 바꾸기)는 배경 사진 하나를 한 번만 
                               위층 창·실외기·전선·화분·입간판(글자 없음), 양옆 가게(흐릿, 글자 없음), 보도블록
   교통(transit): 도로 안내판(녹색) · 지하철 안내판(천장 매달림) · 정류장 기둥 표지
   안내(info): 벽 명판(금속·아크릴) · 공원 안내판 · 유리문 시트 · 표지석
+  이름난 곳(SPECIAL): 숭례문 — 뒤에 그 문이 보이는 갈색 관광지 안내판
 그다음 카메라처럼: 원근(비스듬히), 간판에서 먼 곳 흐림, 렌즈 부드러움, 색감, 비네팅, 센서 노이즈, JPEG → 720×540 WebP(q50).
 글자는 키워드만(영어·로고·사람 얼굴 없음). Vision으로 키워드가 읽히는지 확인하고, 안 읽히면 다른 장면으로 다시(최대 4번).
 """
@@ -470,7 +471,65 @@ def info(r, kw):
     return ''.join(g), box
 
 
+# ---- 이름난 곳(그 장소가 뒤에 보이는 관광 안내판) ----
+def gate(r, kw):
+    """숭례문: 도심 빌딩 앞 석축(홍예문) 위 2층 문루, 앞에 갈색 관광지 안내판."""
+    font = r.choice(FONTS[:2])
+    g = [defs(r), sky(r, 0, H * 0.75)]
+    blds = ''.join(f'<rect x="{x}" y="{r.randint(60, 260)}" width="{r.randint(110, 200)}" height="{H}" fill="{r.choice(["#9aa3ab", "#b4bac0", "#7f8a94", "#c3c7ca"])}"/>'
+                   for x in range(-40, W, 150))
+    g.append(f'<g filter="url(#b6)" opacity="0.85">{blds}</g>')
+    g.append(trees(r, H * 0.62, 9, 14))
+    gx = W * 0.6 + r.randint(-30, 30)
+    t = []
+    # 석축과 홍예(무지개 문)
+    t.append(f'<path d="M{gx - 400} 720 L{gx - 370} 450 L{gx + 370} 450 L{gx + 400} 720 Z" fill="#b8b2a6" filter="url(#rough)"/>')
+    for yy in range(470, 720, 36):
+        off = 0 if (yy // 36) % 2 else 40
+        t.append(f'<line x1="{gx - 395}" y1="{yy}" x2="{gx + 395}" y2="{yy}" stroke="#8c867b" stroke-width="2"/>')
+        for xx in range(int(gx - 400 + off), int(gx + 400), 80):
+            t.append(f'<line x1="{xx}" y1="{yy}" x2="{xx}" y2="{yy + 36}" stroke="#8c867b" stroke-width="2"/>')
+    t.append(f'<path d="M{gx - 70} 720 L{gx - 70} 600 A70 70 0 0 1 {gx + 70} 600 L{gx + 70} 720 Z" fill="#2a2622" stroke="#9c958a" stroke-width="10"/>')
+    # 1층 문루
+    t.append(f'<rect x="{gx - 330}" y="380" width="660" height="70" fill="#7e2b20"/>')
+    for xx in range(int(gx - 320), int(gx + 330), 82):
+        t.append(f'<rect x="{xx}" y="380" width="14" height="70" fill="#5c1d15"/>')
+    t.append(f'<rect x="{gx - 340}" y="360" width="680" height="22" fill="#2f7d6d"/><rect x="{gx - 340}" y="372" width="680" height="5" fill="#c9433a"/>')
+    roof = '#3b3d40'
+    t.append(f'<path d="M{gx - 470} 330 Q{gx - 420} 352 {gx - 330} 350 L{gx + 330} 350 Q{gx + 420} 352 {gx + 470} 330 '
+             f'Q{gx + 400} 318 {gx + 300} 262 L{gx - 300} 262 Q{gx - 400} 318 {gx - 470} 330 Z" fill="{roof}" filter="url(#fine)"/>')
+    t.append(f'<path d="M{gx - 455} 334 Q{gx - 415} 360 {gx - 330} 362 L{gx + 330} 362 Q{gx + 415} 360 {gx + 455} 334" fill="none" stroke="#e8e2d4" stroke-width="5"/>')
+    # 2층 문루
+    t.append(f'<rect x="{gx - 250}" y="200" width="500" height="64" fill="#7e2b20"/>')
+    for xx in range(int(gx - 240), int(gx + 250), 80):
+        t.append(f'<rect x="{xx}" y="200" width="12" height="64" fill="#5c1d15"/>')
+    t.append(f'<rect x="{gx - 260}" y="182" width="520" height="20" fill="#2f7d6d"/><rect x="{gx - 260}" y="192" width="520" height="4" fill="#c9433a"/>')
+    t.append(f'<rect x="{gx - 42}" y="206" width="84" height="54" fill="#2b2118" stroke="#c9a96a" stroke-width="4"/>')
+    t.append(f'<path d="M{gx - 390} 158 Q{gx - 345} 180 {gx - 260} 178 L{gx + 260} 178 Q{gx + 345} 180 {gx + 390} 158 '
+             f'Q{gx + 320} 140 {gx + 200} 70 L{gx - 200} 70 Q{gx - 320} 140 {gx - 390} 158 Z" fill="{roof}" filter="url(#fine)"/>')
+    t.append(f'<path d="M{gx - 375} 162 Q{gx - 335} 188 {gx - 260} 190 L{gx + 260} 190 Q{gx + 335} 188 {gx + 375} 162" fill="none" stroke="#e8e2d4" stroke-width="5"/>')
+    t.append(f'<rect x="{gx - 210}" y="62" width="420" height="14" rx="6" fill="#2a2c2e"/>')
+    g.append(f'<g filter="url(#b2)" transform="translate({gx} 720) scale(0.8) translate({-gx} -720)">' + ''.join(t) + '</g>')
+    g.append(f'<rect x="0" y="{H * 0.75:.0f}" width="{W}" height="{H * 0.25:.0f}" fill="#8d8f91" filter="url(#rough)"/>')
+    g.append(f'<rect x="0" y="{H * 0.75:.0f}" width="{W}" height="18" fill="#6f7276"/>')
+    # 갈색 관광지 안내판
+    x0, x1, y0, y1 = 90 + r.randint(0, 50), 640 + r.randint(0, 60), 470 + r.randint(-20, 20), 690
+    for xx in (x0 + 70, x1 - 70):
+        g.append(f'<rect x="{xx - 14}" y="{y1 - 10}" width="28" height="{H}" fill="url(#alu)"/>')
+    g.append(f'<rect x="{x0 + 10}" y="{y0 + 14}" width="{x1 - x0}" height="{y1 - y0}" fill="#000" opacity="0.35" filter="url(#b6)"/>')
+    g.append(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="10" fill="#6e4126" stroke="#d9d2c5" stroke-width="6"/>')
+    g.append(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="10" fill="url(#hl)"/>')
+    g.append(arrow(x1 - 70, (y0 + y1) / 2, 34, 'r', '#ffffff', 12))
+    fs = fit(kw, (x1 - x0 - 150) * 0.9, 130)
+    cx, base = (x0 + x1 - 110) / 2, (y0 + y1) / 2 + fs * 0.36
+    g.append(label(kw, cx, base, fs, '#ffffff', font))
+    box = kwbox(kw, cx, base, fs)
+    g.append(f'<rect width="{W}" height="{H}" fill="url(#sun)"/>')
+    return ''.join(g), box
+
+
 SCENES = {'food': store, 'services': store, 'medical': store, 'transit': transit, 'info': info}
+SPECIAL = {'sungnyemun': gate}  # 그 장소 자체가 보여야 자연스러운 항목
 
 
 def render(svg_body, png):
@@ -519,7 +578,7 @@ def camera(png, box, r):
 
 def scene_for(e, attempt):
     r = random.Random(int(hashlib.md5(f"{e['id']}#{attempt}".encode()).hexdigest(), 16))
-    body, box = SCENES.get(e['category'], store)(r, e['keyword'])
+    body, box = (SPECIAL.get(e['id']) or SCENES.get(e['category'], store))(r, e['keyword'])
     png = os.path.join(TMP, f"{e['id']}_raw.png")
     render(body, png)
     return camera(png, box, r)
