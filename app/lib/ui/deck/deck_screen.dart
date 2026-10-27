@@ -253,7 +253,7 @@ class _Seg<T> extends StatelessWidget {
                     height: 34,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: k == value ? t.navy : Colors.transparent,
+                      color: k == value ? t.sel : Colors.transparent,
                       borderRadius: BorderRadius.circular(18),
                     ),
                     child: FittedBox(
@@ -262,7 +262,7 @@ class _Seg<T> extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         child: Text(
                           label.toUpperCase(),
-                          style: GFonts.label(k == value ? Colors.white : t.inkSoft, size: 11),
+                          style: GFonts.label(k == value ? t.selInk : t.inkSoft, size: 11),
                         ),
                       ),
                     ),

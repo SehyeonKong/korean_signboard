@@ -8,7 +8,7 @@ final class Settings {
   const Settings({
     this.studyScope = const ScopeAll(),
     this.themeMode = AppThemeMode.system,
-    this.autoPlay = true,
+    this.autoPlay = false,
     this.deviceVoiceNoticeShown = false,
     this.dataSaver = false,
     this.uiLanguage,

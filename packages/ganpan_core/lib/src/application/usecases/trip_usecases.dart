@@ -179,10 +179,11 @@ final class ChooseStop {
     final stops = await dictionary.stops();
     return study.transaction(() async {
       final trip = await study.trip();
-      if (trip == null || !trip.isComplete) return const ChooseRejected('완주 전');
+      if (trip == null) return const ChooseRejected('여행 전');
       if (stops.byId(stopId) == null) return const ChooseRejected('없는 정거장');
+      if (!trip.canChoose(stopId, stops)) return const ChooseRejected('아직 가지 않은 정거장');
+      // 하던 회차는 닫는다. 채점한 카드의 복습 기록은 남고 그 회차의 별만 없다.
       final open = await study.openRound();
-      if (open != null && open.firstPass.isNotEmpty) return const ChooseRejected('회차 진행 중');
       if (open != null) await study.closeRound(open.id, clock.now());
       final next = trip.chooseStop(stopId, stops);
       await study.saveTrip(next);

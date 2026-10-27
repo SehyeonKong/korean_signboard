@@ -23,7 +23,7 @@ final class _NoPackAudio implements SpeechSource {
 const _ids = ['hansot', 'parisbaguette', 'hotteok', 'bunsik'];
 
 void main() {
-  testWidgets('뒷면이 보이면 팩 음성 자동 재생, 문장 버튼은 문장 음성 (AC-31)', (t) async {
+  testWidgets('뒤집어도 소리 없음(기본), 🔊는 팩 음성, 문장 버튼은 문장 음성 (AC-31, FR-SWIPE-15)', (t) async {
     final player = RecordingPlayer();
     await t.pumpWidget(testApp(overrides: testOverrides(player: player, only: _ids)));
     await _settle(t);
@@ -32,6 +32,10 @@ void main() {
     await t.tap(find.byKey(const ValueKey('swipe-card')));
     await _settle(t);
     expect(find.text('Lunch box shop'), findsOneWidget);
+    expect(player.played, isEmpty);
+
+    await t.tap(find.bySemanticsLabel('Play pronunciation'));
+    await _settle(t);
     expect(player.played, [const FileClip('assets/pack/audio/hansot_kw.m4a')]);
 
     await t.tap(find.bySemanticsLabel('Play sentence'));
@@ -63,6 +67,19 @@ void main() {
     await _settle(t);
     expect(find.text('Lunch box shop'), findsOneWidget); // 한솥 뒷면
     expect(player.played, isEmpty);
+    await t.tap(find.bySemanticsLabel('Play pronunciation'));
+    await _settle(t);
     expect(find.textContaining('No Korean voice'), findsOneWidget);
+  });
+
+  testWidgets('설정에서 자동 재생을 켜면 뒷면이 보일 때 키워드를 읽는다 (FR-SWIPE-15)', (t) async {
+    final player = RecordingPlayer();
+    final settings = InMemorySettingsRepository();
+    await t.runAsync(() => settings.save(const Settings(autoPlay: true)));
+    await t.pumpWidget(testApp(overrides: testOverrides(player: player, settings: settings, only: _ids)));
+    await _settle(t);
+    await t.tap(find.byKey(const ValueKey('swipe-card')));
+    await _settle(t);
+    expect(player.played, [const FileClip('assets/pack/audio/hansot_kw.m4a')]);
   });
 }

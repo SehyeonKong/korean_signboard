@@ -36,7 +36,8 @@ abstract final class Schema {
   static const imageRequired = {'id', 'file', 'source', 'license'};
   static const imageOptional = {'author', 'sourceUrl', 'keywordBox', 'attribution'};
   /// drawn = 실사진 전 임시 그린 간판(라이선스 own, PRD 9.2 v0.11).
-  static const imageSources = {'cc', 'own', 'drawn'};
+  /// ai = 생성형 AI로 만든 임시 간판 이미지(라이선스 own, tool/ai_signs.py).
+  static const imageSources = {'cc', 'own', 'drawn', 'ai', 'edited'};
 
   /// 허용 라이선스(설계서 3.7) → 표시 이름. PD = 퍼블릭 도메인.
   static const licenses = {

@@ -285,7 +285,7 @@ class _FlipPage extends ConsumerWidget {
           ),
         ),
         chips: [
-          (const Alignment(0, -0.92), l.ob2Flip, t.navy, Colors.white),
+          (const Alignment(0, -0.92), l.ob2Flip, t.navy, Theme.of(context).colorScheme.onPrimary),
           (const Alignment(-1, 0.55), l.ob2Again, t.accent, Colors.white),
           (const Alignment(1, 0.8), l.ob2Got, t.good, Colors.white),
         ],
@@ -335,7 +335,7 @@ class _RoutePage extends StatelessWidget {
             ]),
           ),
         ),
-        chips: [(const Alignment(0.95, 0.35), '10 × ✓ = ✈', t.navy, Colors.white)],
+        chips: [(const Alignment(0.95, 0.35), '10 × ✓ = ✈', t.navy, Theme.of(context).colorScheme.onPrimary)],
       ),
     );
   }
@@ -359,7 +359,7 @@ class _CameraPage extends ConsumerWidget {
           color: Colors.black,
           child: img == null ? const SizedBox.expand() : _PhotoWithPlate(image: packImage(img.path), box: box, plate: l.ob4Plate),
         ),
-        chips: [(const Alignment(0, 0.92), '📷 → ${l.ob4Plate}', t.navy, Colors.white)],
+        chips: [(const Alignment(0, 0.92), '📷 → ${l.ob4Plate}', t.navy, Theme.of(context).colorScheme.onPrimary)],
       ),
     );
   }

@@ -18,14 +18,14 @@ final class PhotoCredit {
   final List<String> keywords;
 }
 
-/// 팩의 cc 사진 전부(같은 파일은 한 번, 팩 순서). PRD FR-IMG-03, AC-24.
+/// 팩의 cc·edited 사진 전부(같은 파일은 한 번, 팩 순서). PRD FR-IMG-03, AC-24.
 final photoCreditsProvider = FutureProvider.autoDispose<List<PhotoCredit>>((ref) async {
   final dict = ref.watch(dictionaryProvider);
   final byPath = <String, (ImageAsset, List<String>)>{};
   for (final e in await dict.all()) {
     for (final id in e.imageIds) {
       final img = await dict.image(id);
-      if (img == null || img.source != ImageSource.cc) continue;
+      if (img == null || (img.source != ImageSource.cc && img.source != ImageSource.edited)) continue;
       final slot = byPath.putIfAbsent(img.path, () => (img, <String>[]));
       if (!slot.$2.contains(e.keyword)) slot.$2.add(e.keyword);
     }

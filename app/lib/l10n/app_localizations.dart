@@ -1304,6 +1304,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drawn sign · real photo coming soon'**
   String get drawnNote;
+
+  /// No description provided for @aiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'AI-generated image · real photo coming soon'**
+  String get aiNote;
+
+  /// No description provided for @editedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'sign text edited for learning'**
+  String get editedNote;
 }
 
 class _AppLocalizationsDelegate

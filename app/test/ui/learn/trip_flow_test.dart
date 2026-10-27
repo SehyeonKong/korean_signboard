@@ -112,4 +112,40 @@ void main() {
     await _settle(t);
     expect((await t.runAsync(study.openRound))!.stopId, 'myeongdong');
   });
+
+  testWidgets('완주 전에도 회차 도중 노선도에서 별 받은 정거장을 다시 고른다', (t) async {
+    final study = InMemoryStudyRepository();
+    final dict = PackDictionaryRepository(BundledPackReader());
+    final stops = (await t.runAsync(dict.stops))!.ordered;
+    final t0 = DateTime.utc(2026, 10, 1);
+    await t.runAsync(
+      () => study.saveTrip(
+        TripProgress(
+          currentStopId: stops[3].id,
+          roundNo: 3,
+          records: {
+            for (final (i, s) in stops.indexed)
+              s.id: StopRecord(
+                bestStars: i < 3 ? 2 : 0,
+                clearedAt: i < 3 ? t0 : null,
+                firstSeenAt: t0,
+                visitedAt: i < 3 ? t0 : null,
+              ),
+          },
+        ),
+      ),
+    );
+    await t.pumpWidget(testApp(overrides: testOverrides(study: study)));
+    await _settle(t);
+    await t.tap(find.text('Got it')); // 회차 시작(채점 1장)
+    await _settle(t);
+    await t.tap(find.bySemanticsLabel(RegExp('^Route map')));
+    await _settle(t);
+
+    await t.scrollUntilVisible(find.text('Incheon Airport'), -300, scrollable: find.byType(Scrollable).first);
+    await t.tap(find.text('Incheon Airport'));
+    await _settle(t, frames: 12);
+    expect((await t.runAsync(study.trip))!.currentStopId, stops.first.id);
+    expect((await t.runAsync(study.openRound)), isNull, reason: '하던 회차는 닫힘');
+  });
 }

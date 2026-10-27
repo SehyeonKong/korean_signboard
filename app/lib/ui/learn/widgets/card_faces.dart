@@ -58,7 +58,7 @@ class PostcardFront extends StatelessWidget {
                                   : SignPhoto(image: view.photo ?? packImage(view.image!.path), box: view.image!.keywordBox),
                             ),
                             Positioned(left: 10, top: 12, child: _CategoryTag(view.category.nameFor(locale))),
-                            if (view.image?.source == ImageSource.cc)
+                            if (view.image?.source == ImageSource.cc || view.image?.source == ImageSource.edited)
                               Positioned(
                                 right: 4,
                                 bottom: 4,
@@ -446,7 +446,9 @@ class VisaBack extends StatelessWidget {
                       ? '${l.photo}: ${l.yourPhoto}'
                       : img.source == ImageSource.drawn
                       ? l.drawnNote
-                      : '${l.photo}: ${[img.author, licenseLabel(img.license)].nonNulls.where((x) => x.isNotEmpty).join(' · ')}',
+                      : img.source == ImageSource.ai
+                      ? l.aiNote
+                      : '${l.photo}: ${[img.author, licenseLabel(img.license), if (img.source == ImageSource.edited) l.editedNote].nonNulls.where((x) => x.isNotEmpty).join(' · ')}',
                       style: TextStyle(fontSize: 11, color: t.inkSoft)),
               ]),
             ),

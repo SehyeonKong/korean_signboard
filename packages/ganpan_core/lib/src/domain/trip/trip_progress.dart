@@ -152,10 +152,20 @@ final class TripProgress {
     return currentStopId;
   }
 
-  /// 자유 여행에서 정거장 고르기. 완주 전에는 노선 순서대로라 거부한다.
+  /// 별 받은 정거장을 다시 하는 중(완주 후 자유 여행 포함). 회차에 그 정거장의 본 카드도 넣는다.
+  bool get revisiting => isComplete || _cleared(currentStopId);
+
+  /// 노선 순서상 아직 별을 못 받은 맨 앞 정거장. 다시 하기 중이면 돌아갈 곳.
+  String? frontier(StopCatalog catalog) => _cleared(currentStopId) ? nextStop(catalog)?.id : currentStopId;
+
+  /// 고를 수 있는 정거장: 완주 후에는 전부, 완주 전에는 별 받은 곳과 [frontier].
+  bool canChoose(String stopId, StopCatalog catalog) =>
+      catalog.byId(stopId) != null && (isComplete || _cleared(stopId) || stopId == frontier(catalog));
+
+  /// 노선도에서 정거장 고르기(FR-ROUTE-08). 안 간 정거장은 거부한다.
   TripProgress chooseStop(String stopId, StopCatalog catalog) {
-    if (!isComplete) throw StateError('완주 전에는 정거장을 고를 수 없다');
     if (catalog.byId(stopId) == null) throw ArgumentError.value(stopId, 'stopId', '카탈로그에 없는 정거장');
+    if (!canChoose(stopId, catalog)) throw StateError('아직 가지 않은 정거장');
     return copyWith(currentStopId: stopId);
   }
 
@@ -186,10 +196,12 @@ final class TripProgress {
     );
   }
 
-  StopState stateOf(String stopId) {
+  /// [catalog]를 주면 다시 하기 중 돌아갈 정거장([frontier])도 open이다.
+  StopState stateOf(String stopId, {StopCatalog? catalog}) {
     if (stopId == currentStopId) return StopState.current;
     if (_cleared(stopId)) return StopState.cleared;
-    return isComplete ? StopState.open : StopState.locked;
+    if (isComplete || (catalog != null && stopId == frontier(catalog))) return StopState.open;
+    return StopState.locked;
   }
 
   TripProgress copyWith({

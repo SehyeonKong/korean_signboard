@@ -185,7 +185,11 @@ class _RouteMapViewState extends ConsumerState<RouteMapView> with SingleTickerPr
       final ids = m.stops.ids;
       final cur = ids.indexOf(trip.currentStopId);
       final from = widget.flyFrom == null ? -1 : ids.indexOf(widget.flyFrom!);
-      final flownUpTo = free ? lay.points.length - 1 : (_flying && from >= 0 ? from : cur);
+      // 지난 정거장을 다시 할 때도 이미 지나온 길은 그대로 그린다.
+      final lastCleared = ids.lastIndexWhere((id) => trip.stateOf(id) == StopState.cleared);
+      final flownUpTo = free
+          ? lay.points.length - 1
+          : math.max(lastCleared, _flying && from >= 0 && from < cur ? from : cur);
       return Stack(children: [
         Positioned.fill(
           child: SingleChildScrollView(
@@ -296,11 +300,13 @@ class _RouteMapViewState extends ConsumerState<RouteMapView> with SingleTickerPr
                       child: _Station(
                         stopId: st.id,
                         no: i + 1,
-                        state: trip.stateOf(st.id),
+                        state: trip.stateOf(st.id, catalog: m.stops),
                         stars: trip.records[st.id]?.bestStars ?? 0,
                         isNew: trip.isNew(st.id),
                         landing: _flying && i == cur,
-                        onTap: free && st.id != trip.currentStopId && !_flying ? () => widget.onPick(st.id) : null,
+                        onTap: trip.canChoose(st.id, m.stops) && st.id != trip.currentStopId && !_flying
+                            ? () => widget.onPick(st.id)
+                            : null,
                       ),
                     ),
                   if (_flying && _leg != null)

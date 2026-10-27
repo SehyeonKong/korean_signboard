@@ -818,27 +818,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.35,
+    "y": 0.345,
+    "w": 0.304,
+    "h": 0.218
    },
    "path": "images/bunsik_drawn.webp"
   },
   {
    "id": "img_akuarium_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ansan_Park_(beind_the_city_hall)_012.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.239,
-    "y": 0.243,
-    "w": 0.572,
-    "h": 0.169
+    "x": 0.356,
+    "y": 0.353,
+    "w": 0.32,
+    "h": 0.089
    },
-   "path": "images/akuarium_drawn.webp"
+   "path": "images/akuarium_ed.webp"
   },
   {
    "id": "img_daiso_1",
@@ -1202,18 +1202,18 @@
   },
   {
    "id": "img_tteokbokki_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_164454_things_places_in_south_korea_IMG_9607.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.351,
+    "y": 0.207,
+    "w": 0.32,
+    "h": 0.155
    },
-   "path": "images/tteokbokki_drawn.webp"
+   "path": "images/tteokbokki_ed.webp"
   },
   {
    "id": "img_ppangjip_1",
@@ -1223,10 +1223,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.378,
+    "y": 0.279,
+    "w": 0.266,
+    "h": 0.195
    },
    "path": "images/ppangjip_drawn.webp"
   },
@@ -1238,10 +1238,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.365,
+    "y": 0.324,
+    "w": 0.302,
+    "h": 0.218
    },
    "path": "images/hansik_drawn.webp"
   },
@@ -1254,9 +1254,9 @@
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
     "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "y": 0.253,
+    "w": 0.282,
+    "h": 0.209
    },
    "path": "images/jungsik_drawn.webp"
   },
@@ -1269,9 +1269,9 @@
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
     "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "y": 0.33,
+    "w": 0.242,
+    "h": 0.179
    },
    "path": "images/ilsik_drawn.webp"
   },
@@ -1283,10 +1283,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.375,
+    "y": 0.283,
+    "w": 0.274,
+    "h": 0.199
    },
    "path": "images/yangsik_drawn.webp"
   },
@@ -1298,10 +1298,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.297,
+    "y": 0.319,
+    "w": 0.368,
+    "h": 0.183
    },
    "path": "images/gogitjip_drawn.webp"
   },
@@ -1313,10 +1313,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.367,
+    "y": 0.273,
+    "w": 0.289,
+    "h": 0.213
    },
    "path": "images/jjigae_drawn.webp"
   },
@@ -1328,10 +1328,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.371,
+    "y": 0.259,
+    "w": 0.262,
+    "h": 0.192
    },
    "path": "images/guksu_drawn.webp"
   },
@@ -1343,10 +1343,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.302,
+    "y": 0.321,
+    "w": 0.415,
+    "h": 0.212
    },
    "path": "images/kalguksu_drawn.webp"
   },
@@ -1358,10 +1358,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.326,
+    "y": 0.298,
+    "w": 0.301,
+    "h": 0.218
    },
    "path": "images/mandu_drawn.webp"
   },
@@ -1373,10 +1373,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.402,
+    "y": 0.321,
+    "w": 0.231,
+    "h": 0.169
    },
    "path": "images/jokbal_drawn.webp"
   },
@@ -1388,10 +1388,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.351,
+    "y": 0.287,
+    "w": 0.304,
+    "h": 0.222
    },
    "path": "images/bossam_drawn.webp"
   },
@@ -1403,10 +1403,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.297,
+    "y": 0.288,
+    "w": 0.369,
+    "h": 0.185
    },
    "path": "images/seolleongtang_drawn.webp"
   },
@@ -1418,10 +1418,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.356,
+    "y": 0.304,
+    "w": 0.381,
+    "h": 0.197
    },
    "path": "images/samgyetang_drawn.webp"
   },
@@ -1433,10 +1433,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.365,
+    "y": 0.337,
+    "w": 0.277,
+    "h": 0.205
    },
    "path": "images/pija_drawn.webp"
   },
@@ -1448,10 +1448,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.339,
+    "y": 0.335,
+    "w": 0.364,
+    "h": 0.184
    },
    "path": "images/haembeogeo_drawn.webp"
   },
@@ -1463,10 +1463,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.375,
+    "y": 0.338,
+    "w": 0.355,
+    "h": 0.177
    },
    "path": "images/dosirak_drawn.webp"
   },
@@ -1478,10 +1478,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.408,
+    "y": 0.28,
+    "w": 0.248,
+    "h": 0.185
    },
    "path": "images/suljip_drawn.webp"
   },
@@ -1493,10 +1493,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.457,
+    "y": 0.317,
+    "w": 0.231,
+    "h": 0.169
    },
    "path": "images/bingsu_drawn.webp"
   },
@@ -1508,10 +1508,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.325,
+    "y": 0.332,
+    "w": 0.253,
+    "h": 0.179
    },
    "path": "images/tteokjip_drawn.webp"
   },
@@ -1523,27 +1523,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.394,
+    "y": 0.317,
+    "w": 0.298,
+    "h": 0.217
    },
    "path": "images/banchan_drawn.webp"
   },
   {
    "id": "img_jeomsimteukseon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165316_things_places_in_south_korea_IMG_9630.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.184,
-    "y": 0.142,
-    "w": 0.633,
-    "h": 0.23
+    "x": 0.199,
+    "y": 0.292,
+    "w": 0.498,
+    "h": 0.177
    },
-   "path": "images/jeomsimteukseon_drawn.webp"
+   "path": "images/jeomsimteukseon_ed.webp"
   },
   {
    "id": "img_baedal_1",
@@ -1553,10 +1553,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.352,
+    "y": 0.352,
+    "w": 0.301,
+    "h": 0.218
    },
    "path": "images/baedal_drawn.webp"
   },
@@ -1568,10 +1568,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.346,
+    "y": 0.453,
+    "w": 0.405,
+    "h": 0.202
    },
    "path": "images/bisanggu_drawn.webp"
   },
@@ -1583,27 +1583,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.358,
+    "y": 0.534,
+    "w": 0.346,
+    "h": 0.169
    },
    "path": "images/yeongeopjung_drawn.webp"
   },
   {
    "id": "img_danggiseyo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_sign,_Store_and_Busstop_in_Front_of_the_ROKA_306th_Replacement_Battalion.jpg",
+   "attribution": "Photo by Comiritaries, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.21,
-    "y": 0.368,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.14,
+    "w": 0.32,
+    "h": 0.111
    },
-   "path": "images/danggiseyo_drawn.webp"
+   "path": "images/danggiseyo_ed.webp"
   },
   {
    "id": "img_miseyo_1",
@@ -1613,10 +1613,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.244,
+    "y": 0.424,
+    "w": 0.339,
+    "h": 0.169
    },
    "path": "images/miseyo_drawn.webp"
   },
@@ -1628,10 +1628,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.302,
+    "y": 0.436,
+    "w": 0.272,
+    "h": 0.204
    },
    "path": "images/geumyeon_drawn.webp"
   },
@@ -1643,10 +1643,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.332,
+    "y": 0.342,
+    "w": 0.364,
+    "h": 0.187
    },
    "path": "images/juchajang_drawn.webp"
   },
@@ -1658,10 +1658,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.331,
+    "y": 0.287,
+    "w": 0.316,
+    "h": 0.229
    },
    "path": "images/seil_drawn.webp"
   },
@@ -1673,10 +1673,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.408,
+    "y": 0.454,
+    "w": 0.256,
+    "h": 0.181
    },
    "path": "images/harin_drawn.webp"
   },
@@ -1688,10 +1688,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.317,
+    "y": 0.286,
+    "w": 0.446,
+    "h": 0.23
    },
    "path": "images/gyeongchalseo_drawn.webp"
   },
@@ -1703,10 +1703,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.292,
+    "y": 0.403,
+    "w": 0.374,
+    "h": 0.186
    },
    "path": "images/pachulso_drawn.webp"
   },
@@ -1718,10 +1718,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.334,
+    "y": 0.367,
+    "w": 0.433,
+    "h": 0.216
    },
    "path": "images/sobangseo_drawn.webp"
   },
@@ -1733,10 +1733,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.371,
+    "y": 0.336,
+    "w": 0.295,
+    "h": 0.214
    },
    "path": "images/gucheong_drawn.webp"
   },
@@ -1748,10 +1748,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.304,
+    "y": 0.461,
+    "w": 0.406,
+    "h": 0.2
    },
    "path": "images/churipguk_drawn.webp"
   },
@@ -1763,10 +1763,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.277,
-    "y": 0.368,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.228,
+    "y": 0.445,
+    "w": 0.398,
+    "h": 0.204
    },
    "path": "images/daesagwan_drawn.webp"
   },
@@ -1778,27 +1778,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.373,
+    "y": 0.524,
+    "w": 0.235,
+    "h": 0.172
    },
    "path": "images/gongwon_drawn.webp"
   },
   {
    "id": "img_heubyeonguyeok_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-2.0",
+   "author": "oatsy40",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Take_Care._Floor_Slippery_in_Korean_(15410333237).jpg",
+   "attribution": "Photo by oatsy40, CC-BY-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.21,
-    "y": 0.368,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.27,
+    "y": 0.144,
+    "w": 0.32,
+    "h": 0.113
    },
-   "path": "images/heubyeonguyeok_drawn.webp"
+   "path": "images/heubyeonguyeok_ed.webp"
   },
   {
    "id": "img_waipai_1",
@@ -1808,10 +1808,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.21,
-    "y": 0.368,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.333,
+    "y": 0.528,
+    "w": 0.454,
+    "h": 0.17
    },
    "path": "images/waipai_drawn.webp"
   },
@@ -1823,27 +1823,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.354,
+    "y": 0.457,
+    "w": 0.278,
+    "h": 0.196
    },
    "path": "images/chungjeon_drawn.webp"
   },
   {
    "id": "img_eseukeolleiteo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Lesmilitaribulsse",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ROKA_1st_Infantry_Division_HQ_-_Warning_sign.jpg",
+   "attribution": "Photo by Lesmilitaribulsse, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.176,
-    "y": 0.391,
-    "w": 0.649,
-    "h": 0.161
+    "x": 0.248,
+    "y": 0.479,
+    "w": 0.466,
+    "h": 0.109
    },
-   "path": "images/eseukeolleiteo_drawn.webp"
+   "path": "images/eseukeolleiteo_ed.webp"
   },
   {
    "id": "img_gyedan_1",
@@ -1853,10 +1853,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.319,
+    "y": 0.287,
+    "w": 0.32,
+    "h": 0.23
    },
    "path": "images/gyedan_drawn.webp"
   },
@@ -1868,10 +1868,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.397,
+    "y": 0.431,
+    "w": 0.254,
+    "h": 0.185
    },
    "path": "images/selpeu_drawn.webp"
   },
@@ -1883,10 +1883,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.326,
+    "w": 0.253,
+    "h": 0.184
    },
    "path": "images/hyeongeum_drawn.webp"
   },
@@ -1898,27 +1898,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.398,
+    "y": 0.46,
+    "w": 0.276,
+    "h": 0.196
    },
    "path": "images/yeyak_drawn.webp"
   },
   {
    "id": "img_beureikeutaim_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Christian Bolz (크리스티안 볼츠)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gyeonguiseon_Forest_Trail_Park_and_Ttaeng-ttaeng_Street_in_Seoul_(near_Hongdae,_4).jpg",
+   "attribution": "Photo by Christian Bolz (크리스티안 볼츠), CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.176,
-    "y": 0.391,
-    "w": 0.649,
-    "h": 0.161
+    "x": 0.445,
+    "y": 0.344,
+    "w": 0.32,
+    "h": 0.075
    },
-   "path": "images/beureikeutaim_drawn.webp"
+   "path": "images/beureikeutaim_ed.webp"
   },
   {
    "id": "img_hyumu_1",
@@ -1928,10 +1928,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.315,
+    "y": 0.468,
+    "w": 0.279,
+    "h": 0.196
    },
    "path": "images/hyumu_drawn.webp"
   },
@@ -1943,57 +1943,57 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.345,
-    "y": 0.368,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.439,
+    "y": 0.458,
+    "w": 0.275,
+    "h": 0.199
    },
    "path": "images/seongdang_drawn.webp"
   },
   {
    "id": "img_ipguksimsa_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Route_4_Okcheon-ro_Road_Seojeong_Intersection_Sign_20240731.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.296,
-    "w": 0.411,
-    "h": 0.149
+    "x": 0.34,
+    "y": 0.325,
+    "w": 0.32,
+    "h": 0.111
    },
-   "path": "images/ipguksimsa_drawn.webp"
+   "path": "images/ipguksimsa_ed.webp"
   },
   {
    "id": "img_suhamul_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "Nesnad at English Wikipedia",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doorwarning-seoulsubway.jpg",
+   "attribution": "Photo by Nesnad at English Wikipedia, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.32,
-    "y": 0.319,
-    "w": 0.535,
-    "h": 0.12
+    "x": 0.198,
+    "y": 0.104,
+    "w": 0.606,
+    "h": 0.129
    },
-   "path": "images/suhamul_drawn.webp"
+   "path": "images/suhamul_ed.webp"
   },
   {
    "id": "img_arex_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Cheongbuk_IC_sign_20240729.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.326,
-    "y": 0.329,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.328,
+    "w": 0.321,
+    "h": 0.11
    },
-   "path": "images/arex_drawn.webp"
+   "path": "images/arex_ed.webp"
   },
   {
    "id": "img_jjajangmyeon_1",
@@ -2003,10 +2003,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.323,
+    "y": 0.331,
+    "w": 0.429,
+    "h": 0.218
    },
    "path": "images/jjajangmyeon_drawn.webp"
   },
@@ -2018,10 +2018,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.306,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.32,
+    "y": 0.288,
+    "w": 0.416,
+    "h": 0.208
    },
    "path": "images/tangsuyuk_drawn.webp"
   },
@@ -2033,10 +2033,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.4,
+    "y": 0.288,
+    "w": 0.283,
+    "h": 0.145
    },
    "path": "images/incheonyeok_drawn.webp"
   },
@@ -2048,10 +2048,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.284,
+    "y": 0.288,
+    "w": 0.437,
+    "h": 0.218
    },
    "path": "images/myeonsejeom_drawn.webp"
   },
@@ -2063,27 +2063,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.298,
+    "y": 0.278,
+    "w": 0.334,
+    "h": 0.171
    },
    "path": "images/hwajangpum_drawn.webp"
   },
   {
    "id": "img_gilgeori_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kookmin_Bank_Sanbon_Intersection_Branch_20240722.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.154,
-    "y": 0.333,
-    "w": 0.693,
-    "h": 0.192
+    "x": 0.34,
+    "y": 0.27,
+    "w": 0.32,
+    "h": 0.085
    },
-   "path": "images/gilgeori_drawn.webp"
+   "path": "images/gilgeori_ed.webp"
   },
   {
    "id": "img_sungnyemun_1",
@@ -2093,27 +2093,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.054,
+    "y": 0.542,
+    "w": 0.306,
+    "h": 0.152
    },
    "path": "images/sungnyemun_drawn.webp"
   },
   {
    "id": "img_galchijorim_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171122_things_places_in_south_korea_IMG_9680.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.247,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.384,
+    "y": 0.31,
+    "w": 0.394,
+    "h": 0.14
    },
-   "path": "images/galchijorim_drawn.webp"
+   "path": "images/galchijorim_ed.webp"
   },
   {
    "id": "img_domae_1",
@@ -2123,42 +2123,42 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.336,
-    "y": 0.309,
-    "w": 0.328,
-    "h": 0.222
+    "x": 0.399,
+    "y": 0.323,
+    "w": 0.249,
+    "h": 0.18
    },
    "path": "images/domae_drawn.webp"
   },
   {
    "id": "img_hanbokdaeyeo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9693.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.16,
-    "y": 0.22,
-    "w": 0.681,
-    "h": 0.23
+    "x": 0.213,
+    "y": 0.255,
+    "w": 0.552,
+    "h": 0.181
    },
-   "path": "images/hanbokdaeyeo_drawn.webp"
+   "path": "images/hanbokdaeyeo_ed.webp"
   },
   {
    "id": "img_gyodaesik_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "Dalgial",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naedong_Anglican_Church_7.JPG",
+   "attribution": "Photo by Dalgial, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.253,
-    "y": 0.275,
-    "w": 0.544,
-    "h": 0.128
+    "x": 0.288,
+    "y": 0.591,
+    "w": 0.425,
+    "h": 0.095
    },
-   "path": "images/gyodaesik_drawn.webp"
+   "path": "images/gyodaesik_ed.webp"
   },
   {
    "id": "img_joyonghi_1",
@@ -2168,27 +2168,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.314,
-    "y": 0.412,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.386,
+    "y": 0.438,
+    "w": 0.34,
+    "h": 0.171
    },
    "path": "images/joyonghi_drawn.webp"
   },
   {
    "id": "img_hanokstay_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171606_things_places_in_south_korea_IMG_9694.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.253,
-    "y": 0.231,
-    "w": 0.545,
-    "h": 0.184
+    "x": 0.452,
+    "y": 0.602,
+    "w": 0.357,
+    "h": 0.118
    },
-   "path": "images/hanokstay_drawn.webp"
+   "path": "images/hanokstay_ed.webp"
   },
   {
    "id": "img_gongyepum_1",
@@ -2198,10 +2198,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.325,
+    "y": 0.312,
+    "w": 0.389,
+    "h": 0.199
    },
    "path": "images/gongyepum_drawn.webp"
   },
@@ -2213,10 +2213,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.315,
+    "y": 0.5,
+    "w": 0.344,
+    "h": 0.176
    },
    "path": "images/ssamzigil_drawn.webp"
   },
@@ -2228,27 +2228,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.389,
-    "y": 0.231,
-    "w": 0.271,
-    "h": 0.184
+    "x": 0.348,
+    "y": 0.512,
+    "w": 0.236,
+    "h": 0.174
    },
    "path": "images/huwon_drawn.webp"
   },
   {
    "id": "img_gwallamsigan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "김지섭",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%BD%A9%EB%B0%AD%ED%98%84%EC%88%98%EB%A7%89.jpg",
+   "attribution": "Photo by 김지섭, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.24,
-    "y": 0.412,
-    "w": 0.52,
-    "h": 0.176
+    "x": 0.274,
+    "y": 0.261,
+    "w": 0.462,
+    "h": 0.148
    },
-   "path": "images/gwallamsigan_drawn.webp"
+   "path": "images/gwallamsigan_ed.webp"
   },
   {
    "id": "img_haeseol_1",
@@ -2258,10 +2258,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.389,
-    "y": 0.231,
-    "w": 0.271,
-    "h": 0.184
+    "x": 0.274,
+    "y": 0.465,
+    "w": 0.278,
+    "h": 0.199
    },
    "path": "images/haeseol_drawn.webp"
   },
@@ -2273,10 +2273,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.265,
-    "y": 0.309,
-    "w": 0.47,
-    "h": 0.222
+    "x": 0.263,
+    "y": 0.278,
+    "w": 0.403,
+    "h": 0.204
    },
    "path": "images/bindaetteok_drawn.webp"
   },
@@ -2288,27 +2288,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.364,
-    "y": 0.231,
-    "w": 0.271,
-    "h": 0.184
+    "x": 0.35,
+    "y": 0.292,
+    "w": 0.284,
+    "h": 0.208
    },
    "path": "images/yukhoe_drawn.webp"
   },
   {
    "id": "img_mayakgimbap_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165044_things_places_in_south_korea_IMG_9623.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.194,
-    "y": 0.309,
-    "w": 0.612,
-    "h": 0.222
+    "x": 0.341,
+    "y": 0.327,
+    "w": 0.32,
+    "h": 0.11
    },
-   "path": "images/mayakgimbap_drawn.webp"
+   "path": "images/mayakgimbap_ed.webp"
   },
   {
    "id": "img_ddpchulgu_1",
@@ -2318,10 +2318,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.448,
-    "y": 0.329,
-    "w": 0.241,
-    "h": 0.176
+    "x": 0.45,
+    "y": 0.262,
+    "w": 0.226,
+    "h": 0.174
    },
    "path": "images/ddpchulgu_drawn.webp"
   },
@@ -2333,10 +2333,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.265,
-    "y": 0.309,
-    "w": 0.47,
-    "h": 0.222
+    "x": 0.283,
+    "y": 0.356,
+    "w": 0.43,
+    "h": 0.214
    },
    "path": "images/yasijang_drawn.webp"
   },
@@ -2348,27 +2348,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.273,
+    "y": 0.281,
+    "w": 0.384,
+    "h": 0.192
    },
    "path": "images/pittingrum_drawn.webp"
   },
   {
    "id": "img_hanokkape_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "HaeYoon",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beautiful_Store.jpg",
+   "attribution": "Photo by HaeYoon, CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.16,
-    "y": 0.22,
-    "w": 0.681,
-    "h": 0.23
+    "x": 0.341,
+    "y": 0.142,
+    "w": 0.32,
+    "h": 0.105
    },
-   "path": "images/hanokkape_drawn.webp"
+   "path": "images/hanokkape_ed.webp"
   },
   {
    "id": "img_weiting_1",
@@ -2378,10 +2378,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.314,
-    "y": 0.412,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.348,
+    "y": 0.462,
+    "w": 0.402,
+    "h": 0.197
    },
    "path": "images/weiting_drawn.webp"
   },
@@ -2393,10 +2393,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.338,
+    "y": 0.275,
+    "w": 0.448,
+    "h": 0.173
    },
    "path": "images/keibeulka_drawn.webp"
   },
@@ -2408,10 +2408,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.314,
-    "y": 0.412,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.354,
+    "y": 0.342,
+    "w": 0.347,
+    "h": 0.175
    },
    "path": "images/jamulsoe_drawn.webp"
   },
@@ -2423,10 +2423,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.326,
-    "y": 0.329,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.24,
+    "y": 0.23,
+    "w": 0.634,
+    "h": 0.25
    },
    "path": "images/sunhwanbeoseu_drawn.webp"
   },
@@ -2438,10 +2438,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.22,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.322,
+    "y": 0.305,
+    "w": 0.274,
+    "h": 0.203
    },
    "path": "images/hallal_drawn.webp"
   },
@@ -2453,10 +2453,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.329,
+    "y": 0.322,
+    "w": 0.351,
+    "h": 0.177
    },
    "path": "images/rupeutap_drawn.webp"
   },
@@ -2468,10 +2468,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.306,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.3,
+    "y": 0.329,
+    "w": 0.438,
+    "h": 0.221
    },
    "path": "images/beureonchi_drawn.webp"
   },
@@ -2483,10 +2483,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.314,
-    "y": 0.412,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.334,
+    "y": 0.371,
+    "w": 0.374,
+    "h": 0.187
    },
    "path": "images/beoseuking_drawn.webp"
   },
@@ -2498,27 +2498,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.27,
-    "y": 0.329,
-    "w": 0.598,
-    "h": 0.176
+    "x": 0.286,
+    "y": 0.284,
+    "w": 0.468,
+    "h": 0.181
    },
    "path": "images/hongdaeyeok_drawn.webp"
   },
   {
    "id": "img_supgil_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "슐라",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itaewon_history_park_01.jpg",
+   "attribution": "Photo by 슐라, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.239,
-    "y": 0.243,
-    "w": 0.572,
-    "h": 0.169
+    "x": 0.275,
+    "y": 0.42,
+    "w": 0.32,
+    "h": 0.09
    },
-   "path": "images/supgil_drawn.webp"
+   "path": "images/supgil_ed.webp"
   },
   {
    "id": "img_sopumsyap_1",
@@ -2528,27 +2528,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.328,
+    "y": 0.328,
+    "w": 0.338,
+    "h": 0.172
    },
    "path": "images/sopumsyap_drawn.webp"
   },
   {
    "id": "img_ballyeogyeon_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "슐라",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itaewon_history_park_02.jpg",
+   "attribution": "Photo by 슐라, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.24,
-    "y": 0.437,
-    "w": 0.52,
-    "h": 0.144
+    "x": 0.286,
+    "y": 0.746,
+    "w": 0.384,
+    "h": 0.101
    },
-   "path": "images/ballyeogyeon_drawn.webp"
+   "path": "images/ballyeogyeon_ed.webp"
   },
   {
    "id": "img_chikin_1",
@@ -2558,10 +2558,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.22,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.372,
+    "y": 0.346,
+    "w": 0.297,
+    "h": 0.216
    },
    "path": "images/chikin_drawn.webp"
   },
@@ -2573,27 +2573,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.473,
+    "y": 0.29,
+    "w": 0.34,
+    "h": 0.172
    },
    "path": "images/ttareungi_drawn.webp"
   },
   {
    "id": "img_papeop_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-3.0",
+   "author": "米田賢一",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%8B%91%E6%B4%9E%E3%82%AB%E3%83%AB%E3%83%94_-_panoramio.jpg",
+   "attribution": "Photo by 米田賢一, CC-BY-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.11,
-    "y": 0.22,
-    "w": 0.78,
-    "h": 0.23
+    "x": 0.281,
+    "y": 0.344,
+    "w": 0.368,
+    "h": 0.103
    },
-   "path": "images/papeop_drawn.webp"
+   "path": "images/papeop_ed.webp"
   },
   {
    "id": "img_sujehwa_1",
@@ -2603,10 +2603,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.341,
+    "y": 0.316,
+    "w": 0.394,
+    "h": 0.2
    },
    "path": "images/sujehwa_drawn.webp"
   },
@@ -2618,10 +2618,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.208,
+    "y": 0.275,
+    "w": 0.56,
+    "h": 0.218
    },
    "path": "images/kapegeori_drawn.webp"
   },
@@ -2633,10 +2633,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.314,
-    "y": 0.412,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.296,
+    "y": 0.418,
+    "w": 0.375,
+    "h": 0.187
    },
    "path": "images/doseogwan_drawn.webp"
   },
@@ -2648,10 +2648,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.341,
+    "y": 0.261,
+    "w": 0.464,
+    "h": 0.232
    },
    "path": "images/koekseu_drawn.webp"
   },
@@ -2663,10 +2663,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.265,
+    "y": 0.432,
+    "w": 0.435,
+    "h": 0.215
    },
    "path": "images/iyonggwon_drawn.webp"
   },
@@ -2678,10 +2678,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.412,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.27,
+    "y": 0.489,
+    "w": 0.452,
+    "h": 0.17
    },
    "path": "images/daegisigan_drawn.webp"
   },
@@ -2693,10 +2693,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.295,
-    "y": 0.412,
-    "w": 0.409,
-    "h": 0.176
+    "x": 0.317,
+    "y": 0.382,
+    "w": 0.415,
+    "h": 0.187
    },
    "path": "images/kijehan_drawn.webp"
   },
@@ -2708,10 +2708,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.291,
+    "y": 0.441,
+    "w": 0.484,
+    "h": 0.185
    },
    "path": "images/seokchonhosu_drawn.webp"
   },
@@ -2723,10 +2723,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.396,
+    "y": 0.275,
+    "w": 0.247,
+    "h": 0.181
    },
    "path": "images/jamsilyeok_drawn.webp"
   },
@@ -2738,10 +2738,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.169,
+    "y": 0.416,
+    "w": 0.569,
+    "h": 0.213
    },
    "path": "images/haenggung_drawn.webp"
   },
@@ -2753,27 +2753,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.282,
+    "y": 0.409,
+    "w": 0.432,
+    "h": 0.215
    },
    "path": "images/seonggwakgil_drawn.webp"
   },
   {
    "id": "img_wanggalbi_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "lumoplank",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hongdae,_Seoul-_Part_II_-_Hongdae2237.jpg",
+   "attribution": "Photo by lumoplank, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.129,
-    "y": 0.239,
-    "w": 0.742,
-    "h": 0.206
+    "x": 0.341,
+    "y": 0.339,
+    "w": 0.32,
+    "h": 0.085
    },
-   "path": "images/wanggalbi_drawn.webp"
+   "path": "images/wanggalbi_ed.webp"
   },
   {
    "id": "img_pandawoldeu_1",
@@ -2783,10 +2783,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.247,
+    "y": 0.388,
+    "w": 0.482,
+    "h": 0.189
    },
    "path": "images/pandawoldeu_drawn.webp"
   },
@@ -2798,10 +2798,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.326,
-    "y": 0.329,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.288,
+    "y": 0.308,
+    "w": 0.473,
+    "h": 0.184
    },
    "path": "images/syeoteul_drawn.webp"
   },
@@ -2813,10 +2813,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.412,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.247,
+    "y": 0.406,
+    "w": 0.567,
+    "h": 0.218
    },
    "path": "images/pereideu_drawn.webp"
   },
@@ -2828,10 +2828,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.412,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.207,
+    "y": 0.261,
+    "w": 0.592,
+    "h": 0.234
    },
    "path": "images/churiptongje_drawn.webp"
   },
@@ -2843,10 +2843,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.318,
+    "y": 0.274,
+    "w": 0.44,
+    "h": 0.226
    },
    "path": "images/imjingak_drawn.webp"
   },
@@ -2858,10 +2858,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.361,
+    "y": 0.269,
+    "w": 0.399,
+    "h": 0.204
    },
    "path": "images/seonchakjang_drawn.webp"
   },
@@ -2873,10 +2873,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.263,
+    "y": 0.495,
+    "w": 0.457,
+    "h": 0.175
    },
    "path": "images/jipwaieo_drawn.webp"
   },
@@ -2888,10 +2888,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.301,
+    "y": 0.26,
+    "w": 0.4,
+    "h": 0.203
    },
    "path": "images/dakgalbi_drawn.webp"
   },
@@ -2903,27 +2903,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.35,
+    "y": 0.409,
+    "w": 0.422,
+    "h": 0.217
    },
    "path": "images/deungsanno_drawn.webp"
   },
   {
    "id": "img_tambangannaeso_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanyang_University_-_ERICA_campus_in_Ansan_(spring_2013)_2_01.jpg",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.239,
-    "y": 0.243,
-    "w": 0.572,
-    "h": 0.169
+    "x": 0.34,
+    "y": 0.261,
+    "w": 0.444,
+    "h": 0.124
    },
-   "path": "images/tambangannaeso_drawn.webp"
+   "path": "images/tambangannaeso_ed.webp"
   },
   {
    "id": "img_dakgangjeong_1",
@@ -2933,10 +2933,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.265,
-    "y": 0.309,
-    "w": 0.47,
-    "h": 0.222
+    "x": 0.315,
+    "y": 0.272,
+    "w": 0.404,
+    "h": 0.203
    },
    "path": "images/dakgangjeong_drawn.webp"
   },
@@ -2948,10 +2948,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.18,
+    "y": 0.243,
+    "w": 0.553,
+    "h": 0.218
    },
    "path": "images/keopigeori_drawn.webp"
   },
@@ -2963,27 +2963,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.184,
+    "y": 0.27,
+    "w": 0.573,
+    "h": 0.228
    },
    "path": "images/haesuyokjang_drawn.webp"
   },
   {
    "id": "img_sundubu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170638_things_places_in_south_korea_IMG_9667.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.11,
-    "y": 0.22,
-    "w": 0.78,
-    "h": 0.23
+    "x": 0.27,
+    "y": 0.337,
+    "w": 0.32,
+    "h": 0.089
    },
-   "path": "images/sundubu_drawn.webp"
+   "path": "images/sundubu_ed.webp"
   },
   {
    "id": "img_hahoetal_1",
@@ -2993,10 +2993,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.317,
+    "y": 0.289,
+    "w": 0.447,
+    "h": 0.23
    },
    "path": "images/hahoetal_drawn.webp"
   },
@@ -3008,10 +3008,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.184,
-    "y": 0.22,
-    "w": 0.633,
-    "h": 0.23
+    "x": 0.189,
+    "y": 0.264,
+    "w": 0.583,
+    "h": 0.223
    },
    "path": "images/jjimdak_drawn.webp"
   },
@@ -3023,10 +3023,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.37,
-    "y": 0.412,
-    "w": 0.26,
-    "h": 0.176
+    "x": 0.304,
+    "y": 0.256,
+    "w": 0.298,
+    "h": 0.22
    },
    "path": "images/minbak_drawn.webp"
   },
@@ -3038,10 +3038,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.336,
+    "y": 0.277,
+    "w": 0.375,
+    "h": 0.188
    },
    "path": "images/bibimbap_drawn.webp"
   },
@@ -3053,27 +3053,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.284,
+    "y": 0.413,
+    "w": 0.423,
+    "h": 0.215
    },
    "path": "images/gyeonggijeon_drawn.webp"
   },
   {
    "id": "img_kongnamulgukbap_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_171222_things_places_in_south_korea_IMG_9684.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.188,
-    "y": 0.231,
-    "w": 0.624,
-    "h": 0.184
+    "x": 0.279,
+    "y": 0.261,
+    "w": 0.458,
+    "h": 0.127
    },
-   "path": "images/kongnamulgukbap_drawn.webp"
+   "path": "images/kongnamulgukbap_ed.webp"
   },
   {
    "id": "img_iljumun_1",
@@ -3083,10 +3083,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.359,
+    "y": 0.385,
+    "w": 0.428,
+    "h": 0.214
    },
    "path": "images/iljumun_drawn.webp"
   },
@@ -3098,27 +3098,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.385,
+    "y": 0.525,
+    "w": 0.346,
+    "h": 0.169
    },
    "path": "images/dabotap_drawn.webp"
   },
   {
    "id": "img_tempeulseutei_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_170636_things_places_in_south_korea_IMG_9666.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.239,
-    "y": 0.243,
-    "w": 0.572,
-    "h": 0.169
+    "x": 0.32,
+    "y": 0.208,
+    "w": 0.452,
+    "h": 0.129
    },
-   "path": "images/tempeulseutei_drawn.webp"
+   "path": "images/tempeulseutei_ed.webp"
   },
   {
    "id": "img_hwangnidangil_1",
@@ -3128,10 +3128,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.254,
+    "y": 0.385,
+    "w": 0.496,
+    "h": 0.19
    },
    "path": "images/hwangnidangil_drawn.webp"
   },
@@ -3143,10 +3143,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.329,
+    "y": 0.251,
+    "w": 0.406,
+    "h": 0.209
    },
    "path": "images/gyeongjuppang_drawn.webp"
   },
@@ -3158,27 +3158,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.302,
+    "y": 0.33,
+    "w": 0.431,
+    "h": 0.218
    },
    "path": "images/daereungwon_drawn.webp"
   },
   {
    "id": "img_parasol_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-2.0",
+   "author": "Tarkowski from Poland",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:-seoul_(22217934581).jpg",
+   "attribution": "Photo by Tarkowski from Poland, CC-BY-SA-2.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.154,
-    "y": 0.333,
-    "w": 0.693,
-    "h": 0.192
+    "x": 0.379,
+    "y": 0.028,
+    "w": 0.536,
+    "h": 0.142
    },
-   "path": "images/parasol_drawn.webp"
+   "path": "images/parasol_ed.webp"
   },
   {
    "id": "img_haeundaeyeok_1",
@@ -3188,27 +3188,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.326,
-    "y": 0.329,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.211,
+    "y": 0.244,
+    "w": 0.596,
+    "h": 0.239
    },
    "path": "images/haeundaeyeok_drawn.webp"
   },
   {
    "id": "img_seukaikaepsul_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Mado_JC_Sign_20240729.jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.239,
-    "y": 0.243,
-    "w": 0.572,
-    "h": 0.169
+    "x": 0.469,
+    "y": 0.337,
+    "w": 0.32,
+    "h": 0.089
    },
-   "path": "images/seukaikaepsul_drawn.webp"
+   "path": "images/seukaikaepsul_ed.webp"
   },
   {
    "id": "img_gwangandaegyo_1",
@@ -3218,10 +3218,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.281,
+    "y": 0.401,
+    "w": 0.476,
+    "h": 0.189
    },
    "path": "images/gwangandaegyo_drawn.webp"
   },
@@ -3233,10 +3233,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.314,
-    "y": 0.412,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.264,
+    "y": 0.344,
+    "w": 0.42,
+    "h": 0.217
    },
    "path": "images/deuronsyo_drawn.webp"
   },
@@ -3248,10 +3248,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.22,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.354,
+    "y": 0.286,
+    "w": 0.291,
+    "h": 0.211
    },
    "path": "images/hoetjip_drawn.webp"
   },
@@ -3263,10 +3263,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.184,
-    "y": 0.22,
-    "w": 0.633,
-    "h": 0.23
+    "x": 0.265,
+    "y": 0.277,
+    "w": 0.476,
+    "h": 0.185
    },
    "path": "images/dwaejigukbap_drawn.webp"
   },
@@ -3278,10 +3278,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.326,
-    "y": 0.329,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.223,
+    "y": 0.254,
+    "w": 0.564,
+    "h": 0.222
    },
    "path": "images/jihasangga_drawn.webp"
   },
@@ -3293,10 +3293,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.441,
+    "y": 0.318,
+    "w": 0.215,
+    "h": 0.156
    },
    "path": "images/seomyeonyeok_drawn.webp"
   },
@@ -3308,27 +3308,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.231,
-    "w": 0.506,
-    "h": 0.184
+    "x": 0.208,
+    "y": 0.458,
+    "w": 0.528,
+    "h": 0.199
    },
    "path": "images/eorinwangja_drawn.webp"
   },
   {
    "id": "img_seutaempeu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-3.0",
+   "author": "myself (User:Piotrus)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jirisan_(summer_2013)_03.JPG",
+   "attribution": "Photo by myself (User:Piotrus), CC-BY-SA-3.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.253,
-    "y": 0.257,
-    "w": 0.544,
-    "h": 0.151
+    "x": 0.102,
+    "y": 0.298,
+    "w": 0.62,
+    "h": 0.165
    },
-   "path": "images/seutaempeu_drawn.webp"
+   "path": "images/seutaempeu_ed.webp"
   },
   {
    "id": "img_maeulbeoseu_1",
@@ -3338,10 +3338,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.326,
-    "y": 0.329,
-    "w": 0.485,
-    "h": 0.176
+    "x": 0.238,
+    "y": 0.271,
+    "w": 0.564,
+    "h": 0.219
    },
    "path": "images/maeulbeoseu_drawn.webp"
   },
@@ -3353,10 +3353,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.336,
-    "y": 0.309,
-    "w": 0.328,
-    "h": 0.222
+    "x": 0.404,
+    "y": 0.316,
+    "w": 0.295,
+    "h": 0.215
    },
    "path": "images/hwareo_drawn.webp"
   },
@@ -3368,10 +3368,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.22,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.27,
+    "y": 0.284,
+    "w": 0.413,
+    "h": 0.208
    },
    "path": "images/chojangjip_drawn.webp"
   },
@@ -3383,27 +3383,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.266,
+    "y": 0.295,
+    "w": 0.493,
+    "h": 0.247
    },
    "path": "images/nampodong_drawn.webp"
   },
   {
    "id": "img_baekpalgyedan_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Bongsun",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EA%B0%9C%EA%B3%B5%EC%A7%8020200605.jpg",
+   "attribution": "Photo by Bongsun, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.281,
-    "y": 0.231,
-    "w": 0.487,
-    "h": 0.184
+    "x": 0.262,
+    "y": 0.322,
+    "w": 0.326,
+    "h": 0.117
    },
-   "path": "images/baekpalgyedan_drawn.webp"
+   "path": "images/baekpalgyedan_ed.webp"
   },
   {
    "id": "img_sowon_1",
@@ -3413,27 +3413,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.37,
-    "y": 0.412,
-    "w": 0.26,
-    "h": 0.176
+    "x": 0.336,
+    "y": 0.44,
+    "w": 0.258,
+    "h": 0.181
    },
    "path": "images/sowon_drawn.webp"
   },
   {
    "id": "img_jeongnyujang_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Comiritaries",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ROK_Army_7th_Infantry_Division_HQ_-_Entrance_sign.jpg",
+   "attribution": "Photo by Comiritaries, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.278,
-    "y": 0.34,
-    "w": 0.581,
-    "h": 0.161
+    "x": 0.113,
+    "y": 0.255,
+    "w": 0.782,
+    "h": 0.205
    },
-   "path": "images/jeongnyujang_drawn.webp"
+   "path": "images/jeongnyujang_ed.webp"
   },
   {
    "id": "img_nangmanpocha_1",
@@ -3443,42 +3443,42 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.194,
-    "y": 0.309,
-    "w": 0.612,
-    "h": 0.222
+    "x": 0.325,
+    "y": 0.343,
+    "w": 0.482,
+    "h": 0.184
    },
    "path": "images/nangmanpocha_drawn.webp"
   },
   {
    "id": "img_haesangkeibeulka_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-4.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maju_Bridge_Sign_20240720.jpg",
+   "attribution": "Photo by LandAndTree, CC-BY-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.242,
-    "y": 0.265,
-    "w": 0.566,
-    "h": 0.14
+    "x": 0.27,
+    "y": 0.377,
+    "w": 0.334,
+    "h": 0.077
    },
-   "path": "images/haesangkeibeulka_drawn.webp"
+   "path": "images/haesangkeibeulka_ed.webp"
   },
   {
    "id": "img_gatkimchi_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Choi Kwang-mo",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200806_165504_things_places_in_south_korea_IMG_9634.jpg",
+   "attribution": "Photo by Choi Kwang-mo, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.129,
-    "y": 0.239,
-    "w": 0.742,
-    "h": 0.206
+    "x": 0.279,
+    "y": 0.18,
+    "w": 0.562,
+    "h": 0.151
    },
-   "path": "images/gatkimchi_drawn.webp"
+   "path": "images/gatkimchi_ed.webp"
   },
   {
    "id": "img_ilchul_1",
@@ -3488,10 +3488,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.389,
-    "y": 0.231,
-    "w": 0.271,
-    "h": 0.184
+    "x": 0.391,
+    "y": 0.471,
+    "w": 0.28,
+    "h": 0.195
    },
    "path": "images/ilchul_drawn.webp"
   },
@@ -3503,10 +3503,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.389,
-    "y": 0.231,
-    "w": 0.271,
-    "h": 0.184
+    "x": 0.438,
+    "y": 0.393,
+    "w": 0.288,
+    "h": 0.211
    },
    "path": "images/haenyeo_drawn.webp"
   },
@@ -3518,42 +3518,42 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.331,
-    "y": 0.231,
-    "w": 0.389,
-    "h": 0.184
+    "x": 0.312,
+    "y": 0.447,
+    "w": 0.399,
+    "h": 0.202
    },
    "path": "images/tambangno_drawn.webp"
   },
   {
    "id": "img_ttangkong_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gunpo_Credit_Union_Sanbon_Station_Branch_20240722_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.116,
-    "y": 0.271,
-    "w": 0.767,
-    "h": 0.164
+    "x": 0.22,
+    "y": 0.342,
+    "w": 0.32,
+    "h": 0.064
    },
-   "path": "images/ttangkong_drawn.webp"
+   "path": "images/ttangkong_ed.webp"
   },
   {
    "id": "img_jeongijajeongeo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "LandAndTree",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Interchange_of_Exit_to_Songsan_and_Mado_Sign_20240729_(01).jpg",
+   "attribution": "Photo by LandAndTree, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.136,
-    "y": 0.315,
-    "w": 0.728,
-    "h": 0.215
+    "x": 0.342,
+    "y": 0.49,
+    "w": 0.373,
+    "h": 0.105
    },
-   "path": "images/jeongijajeongeo_drawn.webp"
+   "path": "images/jeongijajeongeo_ed.webp"
   },
   {
    "id": "img_dohangseon_1",
@@ -3563,10 +3563,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.358,
+    "y": 0.262,
+    "w": 0.356,
+    "h": 0.184
    },
    "path": "images/dohangseon_drawn.webp"
   },
@@ -3578,27 +3578,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.382,
-    "y": 0.329,
-    "w": 0.373,
-    "h": 0.176
+    "x": 0.316,
+    "y": 0.284,
+    "w": 0.425,
+    "h": 0.215
    },
    "path": "images/seongpanak_drawn.webp"
   },
   {
    "id": "img_tambangyeyak_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "최광모",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20150331%EC%B5%9C%EA%B4%91%EB%AA%A8185.jpg",
+   "attribution": "Photo by 최광모, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.24,
-    "y": 0.412,
-    "w": 0.52,
-    "h": 0.176
+    "x": 0.239,
+    "y": 0.461,
+    "w": 0.522,
+    "h": 0.17
    },
-   "path": "images/tambangyeyak_drawn.webp"
+   "path": "images/tambangyeyak_ed.webp"
   },
   {
    "id": "img_gamgyul_1",
@@ -3608,10 +3608,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.336,
-    "y": 0.309,
-    "w": 0.328,
-    "h": 0.222
+    "x": 0.343,
+    "y": 0.307,
+    "w": 0.287,
+    "h": 0.216
    },
    "path": "images/gamgyul_drawn.webp"
   },
@@ -3623,10 +3623,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.348,
+    "y": 0.321,
+    "w": 0.268,
+    "h": 0.196
    },
    "path": "images/byeongwon_drawn.webp"
   },
@@ -3638,10 +3638,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.34,
-    "y": 0.168,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.287,
+    "y": 0.306,
+    "w": 0.39,
+    "h": 0.202
    },
    "path": "images/eunggeupsil_drawn.webp"
   },
@@ -3653,10 +3653,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.333,
+    "y": 0.308,
+    "w": 0.237,
+    "h": 0.174
    },
    "path": "images/uiwon_drawn.webp"
   },
@@ -3668,10 +3668,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.402,
+    "y": 0.331,
+    "w": 0.24,
+    "h": 0.174
    },
    "path": "images/naegwa_drawn.webp"
   },
@@ -3683,10 +3683,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.472,
+    "y": 0.292,
+    "w": 0.267,
+    "h": 0.193
    },
    "path": "images/oegwa_drawn.webp"
   },
@@ -3698,10 +3698,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.34,
-    "y": 0.168,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.276,
+    "y": 0.334,
+    "w": 0.36,
+    "h": 0.181
    },
    "path": "images/soagwa_drawn.webp"
   },
@@ -3713,10 +3713,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.384,
+    "y": 0.354,
+    "w": 0.246,
+    "h": 0.175
    },
    "path": "images/angwa_drawn.webp"
   },
@@ -3728,10 +3728,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.34,
-    "y": 0.168,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.28,
+    "y": 0.336,
+    "w": 0.384,
+    "h": 0.197
    },
    "path": "images/pibugwa_drawn.webp"
   },
@@ -3743,10 +3743,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.168,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.305,
+    "y": 0.266,
+    "w": 0.503,
+    "h": 0.197
    },
    "path": "images/jeonghyeongoegwa_drawn.webp"
   },
@@ -3758,10 +3758,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.168,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.235,
+    "y": 0.292,
+    "w": 0.536,
+    "h": 0.21
    },
    "path": "images/sanbuingwa_drawn.webp"
   },
@@ -3773,10 +3773,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.168,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.183,
+    "y": 0.313,
+    "w": 0.553,
+    "h": 0.212
    },
    "path": "images/seonghyeongoegwa_drawn.webp"
   },
@@ -3788,10 +3788,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.34,
-    "y": 0.168,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.398,
+    "y": 0.336,
+    "w": 0.347,
+    "h": 0.176
    },
    "path": "images/bogeonso_drawn.webp"
   },
@@ -3803,10 +3803,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.168,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.155,
+    "y": 0.266,
+    "w": 0.576,
+    "h": 0.224
    },
    "path": "images/yaganjillyo_drawn.webp"
   },
@@ -3818,10 +3818,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.168,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.251,
+    "y": 0.259,
+    "w": 0.494,
+    "h": 0.197
    },
    "path": "images/jillyosigan_drawn.webp"
   },
@@ -3833,10 +3833,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.34,
-    "y": 0.168,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.2,
+    "y": 0.281,
+    "w": 0.419,
+    "h": 0.216
    },
    "path": "images/cheobangjeon_drawn.webp"
   },
@@ -3848,10 +3848,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.34,
+    "y": 0.267,
+    "w": 0.27,
+    "h": 0.2
    },
    "path": "images/jeopsu_drawn.webp"
   },
@@ -3863,10 +3863,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.306,
+    "y": 0.298,
+    "w": 0.268,
+    "h": 0.198
    },
    "path": "images/hyujin_drawn.webp"
   },
@@ -3878,10 +3878,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.407,
-    "y": 0.168,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.328,
+    "y": 0.273,
+    "w": 0.275,
+    "h": 0.2
    },
    "path": "images/sunap_drawn.webp"
   },
@@ -3893,10 +3893,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.272,
-    "y": 0.168,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.258,
+    "y": 0.273,
+    "w": 0.429,
+    "h": 0.174
    },
    "path": "images/dongmulbyeongwon_drawn.webp"
   },
@@ -3908,10 +3908,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.342,
+    "y": 0.322,
+    "w": 0.27,
+    "h": 0.199
    },
    "path": "images/eunhaeng_drawn.webp"
   },
@@ -3923,10 +3923,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.358,
+    "y": 0.318,
+    "w": 0.368,
+    "h": 0.186
    },
    "path": "images/miyongsil_drawn.webp"
   },
@@ -3938,10 +3938,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.285,
+    "y": 0.293,
+    "w": 0.382,
+    "h": 0.193
    },
    "path": "images/ucheguk_drawn.webp"
   },
@@ -3953,10 +3953,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.367,
+    "y": 0.298,
+    "w": 0.278,
+    "h": 0.202
    },
    "path": "images/mateu_drawn.webp"
   },
@@ -3968,10 +3968,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.403,
+    "y": 0.336,
+    "w": 0.286,
+    "h": 0.214
    },
    "path": "images/syupeo_drawn.webp"
   },
@@ -3983,10 +3983,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.365,
+    "y": 0.262,
+    "w": 0.28,
+    "h": 0.204
    },
    "path": "images/sijang_drawn.webp"
   },
@@ -3998,10 +3998,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.268,
+    "y": 0.349,
+    "w": 0.384,
+    "h": 0.194
    },
    "path": "images/otgage_drawn.webp"
   },
@@ -4013,10 +4013,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.39,
+    "y": 0.279,
+    "w": 0.283,
+    "h": 0.207
    },
    "path": "images/sinbal_drawn.webp"
   },
@@ -4028,10 +4028,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.401,
+    "y": 0.273,
+    "w": 0.265,
+    "h": 0.197
    },
    "path": "images/angyeong_drawn.webp"
   },
@@ -4043,10 +4043,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.386,
+    "y": 0.32,
+    "w": 0.228,
+    "h": 0.171
    },
    "path": "images/seojeom_drawn.webp"
   },
@@ -4058,10 +4058,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.309,
+    "y": 0.291,
+    "w": 0.303,
+    "h": 0.221
    },
    "path": "images/mungu_drawn.webp"
   },
@@ -4073,10 +4073,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.27,
+    "y": 0.304,
+    "w": 0.422,
+    "h": 0.211
    },
    "path": "images/hyudaepon_drawn.webp"
   },
@@ -4088,10 +4088,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.411,
+    "y": 0.274,
+    "w": 0.258,
+    "h": 0.187
    },
    "path": "images/gwail_drawn.webp"
   },
@@ -4103,10 +4103,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.301,
+    "y": 0.288,
+    "w": 0.394,
+    "h": 0.198
    },
    "path": "images/jeongyukjeom_drawn.webp"
   },
@@ -4118,10 +4118,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.405,
+    "y": 0.36,
+    "w": 0.305,
+    "h": 0.218
    },
    "path": "images/kkotjip_drawn.webp"
   },
@@ -4133,10 +4133,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.352,
+    "y": 0.317,
+    "w": 0.37,
+    "h": 0.19
    },
    "path": "images/sajingwan_drawn.webp"
   },
@@ -4148,10 +4148,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.331,
+    "y": 0.325,
+    "w": 0.294,
+    "h": 0.22
    },
    "path": "images/neil_drawn.webp"
   },
@@ -4163,10 +4163,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.368,
+    "y": 0.313,
+    "w": 0.336,
+    "h": 0.172
    },
    "path": "images/masaji_drawn.webp"
   },
@@ -4178,10 +4178,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.301,
+    "y": 0.306,
+    "w": 0.361,
+    "h": 0.18
    },
    "path": "images/sauna_drawn.webp"
   },
@@ -4193,10 +4193,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.248,
+    "y": 0.33,
+    "w": 0.438,
+    "h": 0.216
    },
    "path": "images/mogyoktang_drawn.webp"
   },
@@ -4208,10 +4208,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.316,
+    "y": 0.242,
+    "w": 0.222,
+    "h": 0.166
    },
    "path": "images/suseon_drawn.webp"
   },
@@ -4223,10 +4223,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.328,
+    "y": 0.28,
+    "w": 0.278,
+    "h": 0.204
    },
    "path": "images/yeolsoe_drawn.webp"
   },
@@ -4238,10 +4238,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.364,
+    "y": 0.299,
+    "w": 0.263,
+    "h": 0.194
    },
    "path": "images/boksa_drawn.webp"
   },
@@ -4268,10 +4268,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.316,
+    "y": 0.267,
+    "w": 0.385,
+    "h": 0.195
    },
    "path": "images/jimbogwan_drawn.webp"
   },
@@ -4283,10 +4283,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.445,
+    "y": 0.355,
+    "w": 0.232,
+    "h": 0.167
    },
    "path": "images/taekbae_drawn.webp"
   },
@@ -4298,10 +4298,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.331,
+    "y": 0.307,
+    "w": 0.297,
+    "h": 0.213
    },
    "path": "images/suri_drawn.webp"
   },
@@ -4313,10 +4313,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.415,
+    "y": 0.252,
+    "w": 0.252,
+    "h": 0.187
    },
    "path": "images/hotel_drawn.webp"
   },
@@ -4328,27 +4328,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.413,
+    "y": 0.333,
+    "w": 0.283,
+    "h": 0.207
    },
    "path": "images/motel_drawn.webp"
   },
   {
    "id": "img_geseuteuhauseu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Seefooddiet",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naeho_Naengmyeon_01.jpg",
+   "attribution": "Photo by Seefooddiet, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.137,
-    "y": 0.165,
-    "w": 0.726,
-    "h": 0.18
+    "x": 0.235,
+    "y": 0.441,
+    "w": 0.549,
+    "h": 0.126
    },
-   "path": "images/geseuteuhauseu_drawn.webp"
+   "path": "images/geseuteuhauseu_ed.webp"
   },
   {
    "id": "img_sukbak_1",
@@ -4358,10 +4358,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.41,
+    "y": 0.28,
+    "w": 0.302,
+    "h": 0.219
    },
    "path": "images/sukbak_drawn.webp"
   },
@@ -4373,10 +4373,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.41,
+    "y": 0.288,
+    "w": 0.231,
+    "h": 0.169
    },
    "path": "images/penseon_drawn.webp"
   },
@@ -4388,10 +4388,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.375,
+    "y": 0.278,
+    "w": 0.355,
+    "h": 0.181
    },
    "path": "images/peureonteu_drawn.webp"
   },
@@ -4403,10 +4403,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.295,
+    "y": 0.286,
+    "w": 0.409,
+    "h": 0.21
    },
    "path": "images/chekeuin_drawn.webp"
   },
@@ -4418,10 +4418,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.184,
-    "y": 0.142,
-    "w": 0.633,
-    "h": 0.23
+    "x": 0.276,
+    "y": 0.343,
+    "w": 0.47,
+    "h": 0.182
    },
    "path": "images/chekeuaut_drawn.webp"
   },
@@ -4433,10 +4433,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.439,
+    "y": 0.285,
+    "w": 0.221,
+    "h": 0.166
    },
    "path": "images/gaeksil_drawn.webp"
   },
@@ -4463,10 +4463,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.365,
+    "y": 0.279,
+    "w": 0.274,
+    "h": 0.202
    },
    "path": "images/hagwon_drawn.webp"
   },
@@ -4493,10 +4493,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.275,
+    "y": 0.264,
+    "w": 0.433,
+    "h": 0.219
    },
    "path": "images/danggujang_drawn.webp"
   },
@@ -4508,10 +4508,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.257,
-    "y": 0.142,
-    "w": 0.486,
-    "h": 0.23
+    "x": 0.312,
+    "y": 0.312,
+    "w": 0.356,
+    "h": 0.178
    },
    "path": "images/cheolmuljeom_drawn.webp"
   },
@@ -4523,10 +4523,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.449,
+    "y": 0.324,
+    "w": 0.276,
+    "h": 0.204
    },
    "path": "images/saju_drawn.webp"
   },
@@ -4538,10 +4538,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.33,
-    "y": 0.142,
-    "w": 0.339,
-    "h": 0.23
+    "x": 0.427,
+    "y": 0.326,
+    "w": 0.246,
+    "h": 0.18
    },
    "path": "images/gongbang_drawn.webp"
   },
@@ -4553,10 +4553,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.13,
-    "y": 0.147,
-    "w": 0.741,
-    "h": 0.218
+    "x": 0.176,
+    "y": 0.316,
+    "w": 0.596,
+    "h": 0.189
    },
    "path": "images/seuteodikape_drawn.webp"
   },
@@ -4568,10 +4568,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.305,
-    "y": 0.318,
-    "w": 0.49,
-    "h": 0.211
+    "x": 0.25,
+    "y": 0.274,
+    "w": 0.523,
+    "h": 0.238
    },
    "path": "images/taneungot_drawn.webp"
   },
@@ -4583,27 +4583,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.279,
+    "y": 0.285,
+    "w": 0.462,
+    "h": 0.23
    },
    "path": "images/jihacheol_drawn.webp"
   },
   {
    "id": "img_gyotongkadeu_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC0-1.0",
+   "author": "Monotaxism",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heatwave_Shelter_Sign_in_Sungmun-gil_in_South_Korea.jpg",
+   "attribution": "Photo by Monotaxism, CC0-1.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.249,
-    "y": 0.35,
-    "w": 0.601,
-    "h": 0.142
+    "x": 0.345,
+    "y": 0.34,
+    "w": 0.366,
+    "h": 0.081
    },
-   "path": "images/gyotongkadeu_drawn.webp"
+   "path": "images/gyotongkadeu_ed.webp"
   },
   {
    "id": "img_taeksi_1",
@@ -4613,10 +4613,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.395,
-    "y": 0.318,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.387,
+    "y": 0.297,
+    "w": 0.3,
+    "h": 0.216
    },
    "path": "images/taeksi_drawn.webp"
   },
@@ -4628,10 +4628,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.26,
-    "y": 0.318,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.258,
+    "y": 0.267,
+    "w": 0.454,
+    "h": 0.179
    },
    "path": "images/gonghangbeoseu_drawn.webp"
   },
@@ -4643,10 +4643,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.26,
-    "y": 0.318,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.207,
+    "y": 0.28,
+    "w": 0.576,
+    "h": 0.221
    },
    "path": "images/gosokbeoseu_drawn.webp"
   },
@@ -4658,10 +4658,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.26,
-    "y": 0.318,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.36,
+    "y": 0.261,
+    "w": 0.442,
+    "h": 0.173
    },
    "path": "images/sioebeoseu_drawn.webp"
   },
@@ -4673,10 +4673,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.232,
+    "y": 0.23,
+    "w": 0.495,
+    "h": 0.248
    },
    "path": "images/teomineol_drawn.webp"
   },
@@ -4688,10 +4688,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.363,
+    "y": 0.292,
+    "w": 0.312,
+    "h": 0.159
    },
    "path": "images/seunggangjang_drawn.webp"
   },
@@ -4703,10 +4703,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.395,
-    "y": 0.318,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.444,
+    "y": 0.259,
+    "w": 0.234,
+    "h": 0.172
    },
    "path": "images/hwanseung_drawn.webp"
   },
@@ -4718,10 +4718,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.395,
-    "y": 0.318,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.341,
+    "y": 0.276,
+    "w": 0.289,
+    "h": 0.209
    },
    "path": "images/geuphaeng_drawn.webp"
   },
@@ -4733,10 +4733,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.395,
-    "y": 0.318,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.286,
+    "y": 0.261,
+    "w": 0.23,
+    "h": 0.17
    },
    "path": "images/makcha_drawn.webp"
   },
@@ -4748,10 +4748,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.395,
-    "y": 0.318,
-    "w": 0.311,
-    "h": 0.211
+    "x": 0.436,
+    "y": 0.26,
+    "w": 0.23,
+    "h": 0.17
    },
    "path": "images/cheotcha_drawn.webp"
   },
@@ -4763,10 +4763,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.26,
-    "y": 0.318,
-    "w": 0.58,
-    "h": 0.211
+    "x": 0.267,
+    "y": 0.278,
+    "w": 0.53,
+    "h": 0.204
    },
    "path": "images/noyakjaseok_drawn.webp"
   },
@@ -4778,27 +4778,27 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.358,
+    "y": 0.262,
+    "w": 0.365,
+    "h": 0.185
    },
    "path": "images/annaeso_drawn.webp"
   },
   {
    "id": "img_yusilmulsenteo_1",
-   "source": "drawn",
-   "license": "own",
-   "author": "Ganpan",
-   "sourceUrl": null,
-   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
+   "source": "edited",
+   "license": "CC-BY-SA-4.0",
+   "author": "Holiakim",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_the_seoul_grand_park_station.jpg",
+   "attribution": "Photo by Holiakim, CC-BY-SA-4.0 · sign text edited by Ganpan",
    "keywordBox": {
-    "x": 0.244,
-    "y": 0.332,
-    "w": 0.611,
-    "h": 0.18
+    "x": 0.205,
+    "y": 0.233,
+    "w": 0.414,
+    "h": 0.117
    },
-   "path": "images/yusilmulsenteo_drawn.webp"
+   "path": "images/yusilmulsenteo_ed.webp"
   },
   {
    "id": "img_jajeongeo_1",
@@ -4808,10 +4808,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.399,
+    "y": 0.32,
+    "w": 0.359,
+    "h": 0.179
    },
    "path": "images/jajeongeo_drawn.webp"
   },
@@ -4823,10 +4823,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.375,
+    "y": 0.265,
+    "w": 0.368,
+    "h": 0.184
    },
    "path": "images/juyuso_drawn.webp"
   },
@@ -4838,10 +4838,10 @@
    "sourceUrl": null,
    "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.327,
-    "y": 0.318,
-    "w": 0.445,
-    "h": 0.211
+    "x": 0.365,
+    "y": 0.298,
+    "w": 0.312,
+    "h": 0.157
    },
    "path": "images/renteoka_drawn.webp"
   }

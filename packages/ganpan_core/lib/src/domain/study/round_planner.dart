@@ -25,7 +25,7 @@ abstract final class RoundPlanner {
     List<String> priority = const [],
     VisitExperience visit = VisitExperience.once,
 
-    /// 완주 후 자유 여행(FR-ROUTE-08a): ②에 고른 정거장의 본 카드도 넣는다.
+    /// 다시 하기(완주 후 자유 여행 포함, FR-ROUTE-08a): ②에 고른 정거장의 본 카드도 넣는다.
     bool freeTravel = false,
   }) {
     // 팩에서 사라진 카테고리 범위는 All처럼 본다.
