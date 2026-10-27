@@ -59,12 +59,16 @@ void main() {
     await t.tap(find.byKey(const ValueKey('deck-cell-yakguk')));
     await _settle(t);
     expect(find.byType(BottomSheet), findsOneWidget);
-    await t.ensureVisible(find.byKey(const ValueKey('deck-in-out')));
+    // 시트가 통째로 스크롤된다: 버튼을 가운데로(아래 끝이면 스낵바에 가린다)
+    await t.runAsync(() => Scrollable.ensureVisible(t.element(find.byKey(const ValueKey('deck-in-out'))), alignment: .3));
+    await t.pump();
     await t.tap(find.byKey(const ValueKey('deck-in-out')));
     await _settle(t);
     expect((await t.runAsync(() => study.card('yakguk')))!.inDeck, isFalse);
     expect(find.text('Put back in deck'), findsOneWidget);
     expect(find.text('Not in deck'), findsOneWidget);
+    await t.runAsync(() => Scrollable.ensureVisible(t.element(find.byKey(const ValueKey('deck-in-out'))), alignment: .3));
+    await t.pump();
     await t.tap(find.byKey(const ValueKey('deck-in-out')));
     await _settle(t);
     expect((await t.runAsync(() => study.card('yakguk')))!.inDeck, isTrue);

@@ -94,7 +94,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     child: TextButton(
                       key: const ValueKey('ob-skip'),
                       onPressed: _finishing ? null : (_onQuestion ? () => _finish(null) : _skip),
-                      style: TextButton.styleFrom(foregroundColor: t.gMuted),
+                      // 다크 바탕 아래쪽은 밝은 노을색이라 남색 글자(QA M5)
+                      style: TextButton.styleFrom(
+                        foregroundColor: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF14213D) : t.gMuted,
+                      ),
                       child: Text(l.obSkip),
                     ),
                   ),

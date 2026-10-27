@@ -314,7 +314,8 @@ void main() {
       await openAndShow(t, '약국', study: study);
       await t.tap(find.text('Pharmacy'));
       await settleSheet(t);
-      await t.ensureVisible(find.byKey(const ValueKey('add-to-deck')));
+      await t.runAsync(() => Scrollable.ensureVisible(t.element(find.byKey(const ValueKey('add-to-deck'))), alignment: .3));
+      await t.pump();
       expect(find.text('+ Add to deck'), findsOneWidget);
       await t.tap(find.byKey(const ValueKey('add-to-deck')));
       await settleSheet(t);
@@ -327,6 +328,8 @@ void main() {
       expect(find.text('Added to My Street'), findsOneWidget);
       expect(find.text('In deck ✓ · Add photo'), findsOneWidget);
 
+      await t.runAsync(() => Scrollable.ensureVisible(t.element(find.byKey(const ValueKey('add-to-deck'))), alignment: .3));
+      await t.pump();
       await t.tap(find.byKey(const ValueKey('add-to-deck')));
       await settleSheet(t);
       expect((await t.runAsync(() => study.cardImages('yakguk')))!, hasLength(2));

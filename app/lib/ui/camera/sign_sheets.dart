@@ -171,7 +171,8 @@ class SignDetailSheet extends ConsumerWidget {
     final readAs = Normalizer.brandKey(raw) != Normalizer.brandKey(e.keyword);
     SpeechRequest req(SpeechKind k) =>
         SpeechRequest(text: k == SpeechKind.keyword ? (e.speechText ?? e.keyword) : e.sentenceKo, kind: k, entryId: e.id);
-    return Padding(
+    // 시트 전체를 한 번에 스크롤한다(카드를 고정 높이로 자르지 않게, QA M7).
+    return SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (readAs)
@@ -187,14 +188,13 @@ class SignDetailSheet extends ConsumerWidget {
                 ]),
               ),
             ),
-          Expanded(
-            child: VisaBack(
-              view: view,
-              visaNo: null,
-              onStar: () => toggleFavorite(ref, entryId),
-              onSpeakKeyword: () => _speak(ref, context, req(SpeechKind.keyword)),
-              onSpeakSentence: () => _speak(ref, context, req(SpeechKind.sentence)),
-            ),
+          VisaBack(
+            view: view,
+            visaNo: null,
+            fill: false,
+            onStar: () => toggleFavorite(ref, entryId),
+            onSpeakKeyword: () => _speak(ref, context, req(SpeechKind.keyword)),
+            onSpeakSentence: () => _speak(ref, context, req(SpeechKind.sentence)),
           ),
           const SizedBox(height: 12),
           AddToDeckButton(entryId: entryId, photo: photo),
@@ -493,24 +493,23 @@ class DeckCardSheet extends ConsumerWidget {
     final inDeck = item?.card.inDeck ?? true;
     SpeechRequest req(SpeechKind k) =>
         SpeechRequest(text: k == SpeechKind.keyword ? (e.speechText ?? e.keyword) : e.sentenceKo, kind: k, entryId: e.id);
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (item != null && item.photos.length > 1) ...[
           _PhotoStrip(item: item),
           const SizedBox(height: 10),
         ],
-        Expanded(
-          child: VisaBack(
-            view: view,
-            visaNo: null,
-            onStar: () async {
-              await toggleFavorite(ref, entryId);
-              ref.invalidate(deckDataProvider);
-            },
-            onSpeakKeyword: () => _speak(ref, context, req(SpeechKind.keyword)),
-            onSpeakSentence: () => _speak(ref, context, req(SpeechKind.sentence)),
-          ),
+        VisaBack(
+          view: view,
+          visaNo: null,
+          fill: false,
+          onStar: () async {
+            await toggleFavorite(ref, entryId);
+            ref.invalidate(deckDataProvider);
+          },
+          onSpeakKeyword: () => _speak(ref, context, req(SpeechKind.keyword)),
+          onSpeakSentence: () => _speak(ref, context, req(SpeechKind.sentence)),
         ),
         const SizedBox(height: 12),
         _BusyButton(

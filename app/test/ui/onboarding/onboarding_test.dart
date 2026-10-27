@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/ui/common/tokens.dart';
 import 'package:ganpan/ui/onboarding/onboarding_screen.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
@@ -121,6 +122,22 @@ void main() {
       expectReadable('10 × ✓ = ✈');
       await _next(t);
       expectReadable('📷 → Pharmacy');
+    });
+  }
+
+  for (final mode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('Skip 글자는 아래쪽 바탕과 대비 4.5:1 이상(${mode.name}, QA M5)', (t) async {
+      await t.pumpWidget(testApp(overrides: testOverrides(onboarding: true, themeMode: mode)));
+      await _settle(t);
+      final ctx = t.element(find.byKey(const ValueKey('ob-skip')));
+      final fg = TextButton.styleFrom().merge(t.widget<TextButton>(find.byKey(const ValueKey('ob-skip'))).style)
+          .foregroundColor!
+          .resolve({})!;
+      final bottom = ctx.tokens.ground.last;
+      double lum(Color c) => c.computeLuminance();
+      final hi = lum(fg) > lum(bottom) ? lum(fg) : lum(bottom);
+      final lo = lum(fg) > lum(bottom) ? lum(bottom) : lum(fg);
+      expect((hi + 0.05) / (lo + 0.05), greaterThanOrEqualTo(4.5));
     });
   }
 }
