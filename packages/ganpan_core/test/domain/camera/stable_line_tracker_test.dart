@@ -284,4 +284,15 @@ void main() {
     }
     expect((tracker.tracks.single.text, tracker.tracks.single.support), ('약국', 2));
   });
+
+  test('띄어쓰기만 다른 읽기는 같은 글자로 센다: 글자 바꾸기 없음, support에 들어감(노트8 10/28 지점·전화 줄)', () {
+    final reads = ['대전대청동 일점 042.933. 9995', '대전대청동일점 042.933.9995', '대전대청동 일점 042.933.9995'];
+    final changed = <TextChanged>[];
+    for (var i = 0; i < 30; i++) {
+      changed.addAll(only<TextChanged>(tracker.update(frame(i * 420, [line(reads[i % 3], 0.2, 0.66, 0.56, 0.06)]))));
+    }
+    expect(changed, isEmpty);
+    expect(tracker.tracks.single.support, 5);
+  });
 }
+

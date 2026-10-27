@@ -194,4 +194,61 @@ void main() {
       expect(shown(m), 'Hansot');
     });
   });
+
+  group('노트8 기록 10/28(한솥 간판 13초): 남은 엉뚱한 기계 번역 판', () {
+    const gap = 420;
+    CameraOverlayModel model(TableTranslator mt) => CameraOverlayModel(
+          resolve: ResolveSignText(LocalDictionaryResolver(InMemoryDictionary(entries: const []))),
+          translate: TranslateLine(mt),
+          lang: 'en',
+          modelReady: () => true,
+        );
+    List<String> shown(CameraOverlayModel m) =>
+        [for (final t in m.tracks) if (m.planFor(t) case TextPlate(:final text)) text];
+
+    test('같은 자리가 프레임마다 다르게 읽히면(체중감량 → 제중·레감람·KO·캐중) 기계 번역 판을 띄우지 않는다', () async {
+      final mt = TableTranslator(table: {('제중', 'en'): 'Removal', ('제중감람', 'en'): 'During the'}, models: {'en'});
+      final m = model(mt);
+      // logcat 00:36:50~55의 왼쪽 위 자리(그 사이 '제중'이 세 번 읽혀 'Removal' 판이 1.5초 떴다)
+      final frames = <List<RecognizedLine>>[
+        [line('제중감람', 0.00, 0.26, 0.84, 0.14)],
+        [line('제중', 0.00, 0.29, 0.34, 0.11)],
+        [],
+        [line('제중', 0.00, 0.29, 0.33, 0.11)],
+        [line('레감람', 0.00, 0.25, 0.90, 0.15)],
+        [line('제중', 0.00, 0.29, 0.32, 0.11)],
+        [line('KO', 0.10, 0.30, 0.13, 0.08)],
+        [],
+        [line('캐중', 0.00, 0.29, 0.30, 0.11)],
+        [],
+      ];
+      for (var i = 0; i < frames.length; i++) {
+        m.onFrame(frame(i * gap, frames[i]));
+        await pumpEventQueue();
+        expect(shown(m), isNot(contains('Removal')), reason: 'frame $i');
+      }
+    });
+
+    test('같은 자리가 매번 같게 읽히면 기계 번역 판을 띄운다(띄어쓰기만 다른 건 같게 본다)', () async {
+      final mt = TableTranslator(table: {('체중 감량', 'en'): 'Weight loss', ('체중감량', 'en'): 'Weight loss'}, models: {'en'});
+      final m = model(mt);
+      for (final (i, text) in ['체중 감량', '체중감량', '체중 감량', '체중 감량'].indexed) {
+        m.onFrame(frame(i * gap, [line(text, 0.1, 0.3, 0.6, 0.1)]));
+        await pumpEventQueue();
+      }
+      expect(shown(m), ['Weight loss']);
+    });
+
+    test('전화번호가 든 줄(지점명·전화)은 기계 번역하지 않는다 — "Daejeon Daejeon Bronze, 042.933. 9995"', () async {
+      final mt = TableTranslator(models: {'en'});
+      final m = model(mt);
+      for (final (i, text) in ['대전대청동 일점 042.933. 9995', '대전대청동일점 042.933.9995', '대전대청동일점 042.933.9995', '대전대청동일점 042.933.9995', '본점 1588-1234', '본점 1588-1234', '본점 1588-1234'].indexed) {
+        m.onFrame(frame(i * gap, [line(text, 0.2, 0.66, 0.56, 0.06)]));
+        await pumpEventQueue();
+      }
+      expect(mt.calls, isEmpty);
+      expect(shown(m), isEmpty);
+    });
+  });
 }
+

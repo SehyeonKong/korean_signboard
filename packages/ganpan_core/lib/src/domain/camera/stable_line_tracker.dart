@@ -67,8 +67,12 @@ final class TrackedLine {
   /// 최근 [StableLineTracker.voteWindow]프레임 다수결 글자. 안정 뒤에는 보여준 글자(바꾸기는 [TextChanged]로).
   String get text => _text;
 
-  /// 최근 창에서 [text]를 읽은 횟수. 한두 번만 그렇게 읽힌 줄(잘못 읽기)은 낮다.
-  int get support => _votes.where((v) => v == _text).length;
+  /// 최근 창에서 [text]를 읽은 횟수(띄어쓰기만 다른 읽기 포함). 한두 번만 그렇게 읽힌 줄(잘못 읽기)은 낮다.
+  int get support => _votes.where((v) => voteKey(v) == voteKey(_text)).length;
+
+  /// 다수결에서 같은 글자로 보는 기준: 띄어쓰기만 다른 읽기('일점 042.933. 9995' · '일점042.933.9995')는 같다.
+  static String voteKey(String s) => s.replaceAll(_space, '');
+  static final _space = RegExp(r'\s');
 }
 
 /// 줄 단위 추적(PRD FR-CAM-03·04, 설계서 3.5). 순수: 시간은 [FrameResult.timestamp]로만 받는다.
@@ -209,22 +213,23 @@ final class StableLineTracker {
     return false;
   }
 
-  /// 최근 [voteWindow]개 다수결. 동률이면 가장 최근에 읽은 글자. 안정 전에는 바로 따르고,
+  /// 최근 [voteWindow]개 다수결(띄어쓰기는 무시). 동률이면 가장 최근에 읽은 글자. 안정 전에는 바로 따르고,
   /// 안정 뒤에는 다른 글자가 [holdFor] 동안 계속 다수결일 때만 바꾼다. 바꿨으면 true.
   bool _vote(TrackedLine t, String text, Duration now) {
     t._votes.add(text);
     if (t._votes.length > voteWindow) t._votes.removeAt(0);
     final counts = <String, int>{};
     for (final v in t._votes) {
-      counts[v] = (counts[v] ?? 0) + 1;
+      final k = TrackedLine.voteKey(v);
+      counts[k] = (counts[k] ?? 0) + 1;
     }
     final best = counts.values.reduce(math.max);
-    final voted = t._votes.lastWhere((v) => counts[v] == best);
+    final voted = t._votes.lastWhere((v) => counts[TrackedLine.voteKey(v)] == best);
     if (!t._stable) {
       t._text = voted;
       return false;
     }
-    if (voted == t._text) {
+    if (TrackedLine.voteKey(voted) == TrackedLine.voteKey(t._text)) {
       t._pending = t._pendingSince = null;
       return false;
     }

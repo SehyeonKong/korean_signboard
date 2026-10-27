@@ -55,8 +55,15 @@ class CameraOverlayModel extends ChangeNotifier {
   /// 엉뚱한 번역('Hab')이 잠깐 뜨던 문제(사용자 보고 2026-10-27). 사전 판은 사전이 이미 확인이라 바로.
   static const machineSupport = 3;
 
-  /// 한 번이라도 [machineSupport]번 읽힌 줄(그 뒤 글자가 바뀌는 중에도 판을 숨기지 않는다).
+  /// 한 번이라도 [machineSupport]번 읽히고 그 자리가 최근 [spotWindow]프레임 내내 같게 읽힌 줄
+  /// (그 뒤 글자가 바뀌는 중에도 판을 숨기지 않는다).
   final _confirmed = <int>{};
+
+  /// 줄 자리마다 최근 프레임에 그 자리를 가장 많이 덮은 줄의 글자(띄어쓰기 무시). 흐린 글씨는 같은 자리가
+  /// 프레임마다 다르게 읽힌다('체중감량' → 제중·레감람·KO·캐중). 그런 자리에서 같은 글자가 세 번 나와도
+  /// 잘못 읽기라 엉뚱한 번역('Removal')이 떴다(노트8, 2026-10-28).
+  final _spot = <int, List<String>>{};
+  static const spotWindow = 5;
   final _styles = <int, (PlateStyle, Duration)>{};
 
   /// 계측: 안정된 때부터 첫 판이 정해질 때까지(NFR-PERF-01 '안정→판 표시').
@@ -134,8 +141,9 @@ class CameraOverlayModel extends ChangeNotifier {
     _now = r.timestamp;
     final events = _tracker.update(r);
     tracks = _tracker.tracks;
+    _recordSpots(r.lines);
     for (final t in tracks) {
-      if (t.stable && t.support >= machineSupport) _confirmed.add(t.id);
+      if (t.stable && t.support >= machineSupport && _spotSteady(t)) _confirmed.add(t.id);
     }
     if (kPerfLog) _log(events, r.timestamp);
     for (final e in events) {
@@ -149,6 +157,7 @@ class CameraOverlayModel extends ChangeNotifier {
           _raw.remove(trackId);
           _translatedFrom.remove(trackId);
           _confirmed.remove(trackId);
+          _spot.remove(trackId);
           _styles.remove(trackId);
           _stableClock.remove(trackId);
         case TrackStarted() || TrackMoved():
@@ -175,6 +184,24 @@ class CameraOverlayModel extends ChangeNotifier {
     tracks = _tracker.tracks;
     notifyListeners();
   }
+
+  void _recordSpots(List<RecognizedLine> lines) {
+    for (final t in tracks) {
+      if (_confirmed.contains(t.id)) continue;
+      RecognizedLine? best;
+      var most = LinePicker.maxOverlap;
+      for (final l in lines) {
+        final o = LinePicker.overlapRatio(t.quad.bounds, l.box);
+        if (o >= most) (best, most) = (l, o);
+      }
+      if (best == null) continue;
+      final seen = _spot.putIfAbsent(t.id, () => []);
+      seen.add(TrackedLine.voteKey(best.text));
+      if (seen.length > spotWindow) seen.removeAt(0);
+    }
+  }
+
+  bool _spotSteady(TrackedLine t) => _spot[t.id]?.every((s) => s == TrackedLine.voteKey(t.text)) ?? false;
 
   /// 이번 프레임에 보인 안정 트랙 중 판 색이 없거나 1초 지난 것만 다시 뽑는다(프레임 = 인식기가 방금 처리한 것).
   void _sampleColors(Duration now, Set<int> seen) {
@@ -223,7 +250,7 @@ class CameraOverlayModel extends ChangeNotifier {
       if (!t.stable || _inFlight.contains(t.id) || _retryNextFrame.contains(t.id)) continue;
       if (!_resolutions.containsKey(t.id) || _translatedFrom[t.id] == rawFor(t)) continue;
       if (_now - t.lastSeen >= visibleFor) continue; // 안 보이는 줄은 번역 순서에 넣지 않는다
-      if (!_needsMt(_resolutions[t.id]) || !containsHangul(rawFor(t))) continue;
+      if (!_needsMt(_resolutions[t.id]) || !containsHangul(rawFor(t)) || _hasPhone(rawFor(t))) continue;
       final p = LinePicker.imagePriority(t.quad, image);
       if (p != null) candidates.add((p, t));
     }
@@ -262,6 +289,11 @@ class CameraOverlayModel extends ChangeNotifier {
       perfLog('[perf] plate #$id ${clock.elapsedMilliseconds}ms ${source.name}');
     }
   }
+
+  /// 전화번호가 든 줄(지점명·주소·전화)은 기계 번역하지 않는다. 지명을 낱말로 옮겨 'Daejeon Daejeon Bronze,
+  /// 042.933. 9995'처럼 엉뚱해지고, 배울 거리도 아니다(노트8, 2026-10-28).
+  static bool _hasPhone(String s) => _phone.hasMatch(s);
+  static final _phone = RegExp(r'\d{2,4}\s?[.\-)]\s?\d{3,4}\s?[.\-]\s?\d{4}');
 
   static bool _full(Resolution? r) => r != null && r.match.kind != MatchKind.partial;
 
