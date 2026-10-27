@@ -212,8 +212,10 @@ class _PlateLayerState extends ConsumerState<PlateLayer> with SingleTickerProvid
         return const SizedBox.shrink();
     }
     const slop = 8.0;
+    // 가장자리 간판이라도 판 글자가 화면 밖으로 나가지 않게 가로로 안쪽에 둔다(QA L4).
+    final left = bw + 8 >= _size.width ? center.dx - bw / 2 : (center.dx - bw / 2).clamp(4.0, _size.width - bw - 4);
     return Positioned(
-      left: center.dx - bw / 2,
+      left: left,
       top: center.dy - bh / 2 - slop,
       width: bw,
       height: bh + slop * 2,

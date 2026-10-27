@@ -300,7 +300,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String camDlTitle(int mb) {
-    return '下载翻译模型（约$mb MB）';
+    return '下载翻译模型（约$mb MB）';
   }
 
   @override
@@ -985,7 +985,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String camDlTitle(int mb) {
-    return '下载翻译模型（约$mb MB）';
+    return '下载翻译模型（约$mb MB）';
   }
 
   @override

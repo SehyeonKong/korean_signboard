@@ -89,7 +89,7 @@
   "camErrorBody": "可能有其他应用正在使用相机。学习功能仍可使用。",
   "camRetry": "重试",
   "camAim": "对准招牌",
-  "camDlTitle": "下载翻译模型（约{mb} MB）",
+  "camDlTitle": "下载翻译模型（约{mb} MB）",
   "camDlBody": "下载前只翻译词典里有的招牌。",
   "camDlBtn": "下载",
   "camDlBusy": "正在下载…",

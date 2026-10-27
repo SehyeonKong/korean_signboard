@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/ui/camera/plate_layer.dart';
 import 'package:ganpan/ui/common/sign_photo.dart';
 import 'package:ganpan/ui/learn/widgets/card_faces.dart';
 import 'package:ganpan_core/ganpan_core.dart';
@@ -148,12 +149,12 @@ void main() {
     await t.tap(_tab('CAMERA'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 600));
-    expect(find.text('Download translation (≈50 MB)'), findsOneWidget);
+    expect(find.text('Download translation (≈50\u00a0MB)'), findsOneWidget);
 
     await t.tap(find.text('Download'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 300));
-    expect(find.text('Download translation (≈50 MB)'), findsNothing);
+    expect(find.text('Download translation (≈50\u00a0MB)'), findsNothing);
     expect(find.text('Translation ready'), findsOneWidget);
     expect(await mt.modelState('en'), ModelState.ready);
   });
@@ -166,7 +167,7 @@ void main() {
     await t.tap(_tab('CAMERA'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 600));
-    expect(find.text('Download translation (≈50 MB)'), findsNothing);
+    expect(find.text('Download translation (≈50\u00a0MB)'), findsNothing);
   });
 
   group('판 레이어(D33)', () {
@@ -195,7 +196,7 @@ void main() {
       await openAndShow(t, '약국');
       expect(find.text('Pharmacy'), findsOneWidget);
       expect(find.byKey(const ValueKey('plate-book')), findsOneWidget);
-      expect(find.text('Download translation (≈50 MB)'), findsOneWidget);
+      expect(find.text('Download translation (≈50\u00a0MB)'), findsOneWidget);
       expect(find.text('powered by Google Translate').hitTestable(), findsNothing, reason: '기계 번역 판이 없으면 숨김');
     });
 
@@ -206,6 +207,34 @@ void main() {
       expect(find.text('powered by Google Translate'), findsOneWidget);
       final vis = t.widget<Visibility>(find.ancestor(of: find.text('powered by Google Translate'), matching: find.byType(Visibility)).first);
       expect(vis.visible, isTrue);
+    });
+
+    testWidgets('QA L4: 화면 가장자리 간판의 판도 화면 안에, 판이 있으면 "Point at a sign" 안내는 숨김', (t) async {
+      final ocr = FakeRecognizers();
+      await t.pumpWidget(testApp(overrides: testOverrides(cameraFeeds: feeds, recognizers: ocr)));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.tap(_tab('CAMERA'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 600));
+      expect(find.text('Point at a sign').hitTestable(), findsOneWidget);
+      const edge = [(0.0, 560.0), (90.0, 560.0), (90.0, 640.0), (0.0, 640.0)];
+      for (var i = 0; i < 2; i++) {
+        await t.runAsync(() async {
+          feeds.last.push(('약국', edge));
+          await Future<void>.delayed(i == 0 ? const Duration(milliseconds: 420) : const Duration(milliseconds: 50));
+        });
+        await t.pump();
+      }
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      for (var i = 0; i < 5; i++) {
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      final plate = t.getRect(find.byWidgetPredicate((w) => '${w.key}'.contains("'plate-") && w.key != const ValueKey('plate-layer') && w.key != const ValueKey('plate-book')).first);
+      final screen = t.getRect(find.byType(PlateLayer));
+      expect(plate.left, greaterThanOrEqualTo(screen.left), reason: '$plate');
+      expect(plate.right, lessThanOrEqualTo(screen.right), reason: '$plate');
+      expect(find.text('Point at a sign').hitTestable(), findsNothing);
     });
 
     testWidgets('QA L8: 원문 버튼과 번역 판은 이름을 한 번만 읽는다', (t) async {

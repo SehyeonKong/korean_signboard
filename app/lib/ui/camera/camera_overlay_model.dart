@@ -62,6 +62,9 @@ class CameraOverlayModel extends ChangeNotifier {
   Map<int, Resolution?> get resolutions => Map.unmodifiable(_resolutions);
   Map<int, String> get translations => Map.unmodifiable(_translations);
 
+  /// 판(번역·퀴즈)이 하나라도 있는지. 있으면 "Point at a sign" 안내를 숨긴다(QA L4).
+  bool get hasPlate => tracks.any((t) => planFor(t) is! NoPlate);
+
   /// 기계 번역 판이 하나라도 있는지(출처 표기, AC-43).
   bool get hasMachinePlate =>
       tracks.any((t) => switch (planFor(t)) { TextPlate(source: PlateSource.machine) => true, _ => false });

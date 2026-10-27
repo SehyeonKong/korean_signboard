@@ -304,7 +304,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String camDlTitle(int mb) {
-    return 'Download translation (≈$mb MB)';
+    return 'Download translation (≈$mb MB)';
   }
 
   @override

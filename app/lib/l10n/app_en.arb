@@ -181,7 +181,7 @@
   "@camPermBody": {
     "description": "카메라 권한 설명 화면(FR-CAM-01). ML Kit는 기기 안에서 인식한다"
   },
-  "camDlTitle": "Download translation (≈{mb} MB)",
+  "camDlTitle": "Download translation (≈{mb} MB)",
   "@camDlTitle": {
     "placeholders": {
       "mb": {
