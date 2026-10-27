@@ -42,7 +42,8 @@ final class FinishResult {
   final int stopCount;
 }
 
-/// 회차 끝(설계서 5장): 별 계산, 최고 별 저장, 회차 닫기. 정거장은 바꾸지 않는다.
+/// 회차 끝(설계서 5장): 별 계산, 최고 별 저장. 정거장은 바꾸지 않는다.
+/// 회차는 Retry·Next flight를 고를 때 닫는다(그 전에 앱이 내려가도 다시 열면 도착 화면, QA M1).
 final class FinishRound {
   const FinishRound({required this.study, required this.dictionary, required this.clock});
 
@@ -59,7 +60,6 @@ final class FinishRound {
       final before = await study.trip() ?? TripProgress.start(round.stopId);
       final after = before.finishRound(stopId: round.stopId, stars: stars, now: now, catalog: stops);
       await study.saveTrip(after);
-      await study.closeRound(round.id, now);
       return FinishResult(
         firstGood: round.firstGood,
         total: total,
@@ -85,6 +85,7 @@ final class RetryRound {
   final IdGenerator ids;
 
   Future<Round> call(Round round) => study.transaction(() async {
+        await study.closeRound(round.id, clock.now());
         final trip = await study.trip() ?? TripProgress.start(round.stopId);
         final no = trip.roundNo + 1;
         final next = Round.start(id: ids.newId(), no: no, stopId: round.stopId, entryIds: round.entryIds);
@@ -94,16 +95,19 @@ final class RetryRound {
       });
 }
 
-/// Next flight: 다음 정거장으로(완주 후에는 그대로, 노선도에서 고른다).
+/// Next flight: 다음 정거장으로(완주 후에는 그대로, 노선도에서 고른다). 끝난 회차를 닫는다.
 final class NextFlight {
-  const NextFlight({required this.study, required this.dictionary});
+  const NextFlight({required this.study, required this.dictionary, required this.clock});
 
   final StudyRepository study;
   final DictionaryRepository dictionary;
+  final Clock clock;
 
   Future<TripProgress> call() async {
     final stops = await dictionary.stops();
     return study.transaction(() async {
+      final open = await study.openRound();
+      if (open != null && open.isFinished) await study.closeRound(open.id, clock.now());
       final trip = await study.trip() ?? TripProgress.begin(stops, _epoch);
       final next = trip.nextFlight(stops);
       await study.saveTrip(next);
@@ -183,9 +187,11 @@ final class ChooseStop {
       if (stops.byId(stopId) == null) return const ChooseRejected('없는 정거장');
       if (!trip.canChoose(stopId, stops)) return const ChooseRejected('아직 가지 않은 정거장');
       // 하던 회차는 닫는다. 채점한 카드의 복습 기록은 남고 그 회차의 별만 없다.
+      // 한 장도 채점하지 않은 회차였으면 그 번호를 다음 회차가 다시 쓴다(QA M2).
       final open = await study.openRound();
       if (open != null) await study.closeRound(open.id, clock.now());
-      final next = trip.chooseStop(stopId, stops);
+      final unused = open != null && open.firstPass.isEmpty && trip.roundNo == open.no;
+      final next = (unused ? trip.copyWith(roundNo: open.no - 1) : trip).chooseStop(stopId, stops);
       await study.saveTrip(next);
       return StopChosen(next);
     });

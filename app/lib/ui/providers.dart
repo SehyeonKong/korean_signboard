@@ -142,6 +142,7 @@ final retryRoundProvider = Provider((ref) => RetryRound(
 final nextFlightProvider = Provider((ref) => NextFlight(
       study: ref.watch(studyRepositoryProvider),
       dictionary: ref.watch(dictionaryProvider),
+      clock: ref.watch(clockProvider),
     ));
 
 final getRouteMapProvider = Provider((ref) => GetRouteMap(
