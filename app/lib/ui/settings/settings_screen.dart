@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app_version.dart';
 import '../../l10n/app_localizations.dart';
 import '../common/chips.dart';
 import '../common/paper.dart';
@@ -177,9 +178,9 @@ class SettingsScreen extends ConsumerWidget {
               ),
               _Row(
                 title: l.ossLicenses,
-                desc: l.ossLicensesD,
+                desc: 'Ganpan $kAppVersion · ${l.ossLicensesD}',
                 trailing: TextButton(
-                  onPressed: () => showLicensePage(context: context, applicationName: 'Ganpan'),
+                  onPressed: () => showLicensePage(context: context, applicationName: 'Ganpan', applicationVersion: kAppVersion),
                   child: Text(l.show),
                 ),
               ),

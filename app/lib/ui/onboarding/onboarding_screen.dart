@@ -318,7 +318,7 @@ class _RoutePage extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
                 decoration: BoxDecoration(color: t.paper, borderRadius: BorderRadius.circular(18)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('ROUND 02', style: GFonts.label(t.accent, size: 12)),
+                  Text('${l.round.toUpperCase()} 02', style: GFonts.label(t.accent, size: 12)),
                   const SizedBox(height: 14),
                   Row(children: [
                     for (var i = 0; i < 10; i++) ...[

@@ -42,7 +42,13 @@ class _TabShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Scaffold(
+    // 다른 탭에서 뒤로가기 → 앱을 닫지 않고 첫 탭(학습)으로(안드로이드 관례, QA L10)
+    return PopScope(
+      canPop: shell.currentIndex == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) shell.goBranch(0);
+      },
+      child: Scaffold(
       body: shell,
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
@@ -57,6 +63,7 @@ class _TabShell extends StatelessWidget {
           ])
             NavigationDestination(icon: GIcon(icon, size: 22), label: label.toUpperCase()),
         ],
+      ),
       ),
     );
   }
