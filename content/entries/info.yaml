@@ -8,7 +8,7 @@
   sentenceKo: "화장실이 어디예요?"
   translations:
     en: { label: "Restroom", meaning: "Toilets. In subway stations they are usually near the ticket gates.", sentence: "Where is the restroom?" }
-    zh-Hans: { label: "洗手间", meaning: "洗手间。地铁站里通常在检票口附近。", sentence: "洗手间在哪里？" }
+    zh-Hans: { label: "洗手间", meaning: "地铁站里通常在检票口附近。", sentence: "洗手间在哪里？" }
   images: [img_hwajangsil_1]
   basic: true
   reviewStatus: unreviewed
@@ -34,8 +34,8 @@
   romanization: "bisanggu"
   sentenceKo: "비상구가 어디예요?"
   translations:
-    en: { label: "Emergency exit", meaning: "Emergency exit. Look for the green running-man sign.", sentence: "Where is the emergency exit?" }
-    zh-Hans: { label: "紧急出口", meaning: "紧急出口。认准绿色的奔跑小人标志。", sentence: "紧急出口在哪里？" }
+    en: { label: "Emergency exit", meaning: "Look for the green running-man sign.", sentence: "Where is the emergency exit?" }
+    zh-Hans: { label: "紧急出口", meaning: "认准绿色的奔跑小人标志。", sentence: "紧急出口在哪里？" }
   images: [img_bisanggu_1]
   basic: true
   source: curated
@@ -49,8 +49,8 @@
   pronunciation: "입꾸"
   sentenceKo: "입구가 어디예요?"
   translations:
-    en: { label: "Entrance", meaning: "Entrance. The opposite is 출구 (exit).", sentence: "Where is the entrance?" }
-    zh-Hans: { label: "入口", meaning: "入口。相反的是출구（出口）。", sentence: "入口在哪里？" }
+    en: { label: "Entrance", meaning: "The opposite is 출구 (exit).", sentence: "Where is the entrance?" }
+    zh-Hans: { label: "入口", meaning: "相反的是출구（出口）。", sentence: "入口在哪里？" }
   images: [img_ipgu_1]
   basic: true
   source: curated
@@ -107,7 +107,7 @@
   pronunciation: "그면"
   sentenceKo: "여기서 담배 피워도 돼요?"
   translations:
-    en: { label: "No smoking", meaning: "No smoking. Smoking is banned in most indoor places and many streets; look for a 흡연구역 (smoking area).", sentence: "Can I smoke here?" }
+    en: { label: "No smoking", meaning: "Smoking is banned in most indoor places and many streets; look for a 흡연구역 (smoking area).", sentence: "Can I smoke here?" }
     zh-Hans: { label: "禁烟", meaning: "禁止吸烟。大部分室内和很多街道都禁烟，请找흡연구역（吸烟区）。", sentence: "这里可以抽烟吗？" }
   images: [img_geumyeon_1]
   basic: true
@@ -121,7 +121,7 @@
   romanization: "juchajang"
   sentenceKo: "주차장이 어디예요?"
   translations:
-    en: { label: "Parking lot", meaning: "Parking lot. Often underground, marked with a big P.", sentence: "Where is the parking lot?" }
+    en: { label: "Parking lot", meaning: "Often underground, marked with a big P.", sentence: "Where is the parking lot?" }
     zh-Hans: { label: "停车场", meaning: "停车场，常在地下，标着大大的P。", sentence: "停车场在哪里？" }
   images: [img_juchajang_1]
   source: curated
@@ -134,8 +134,8 @@
   romanization: "ellibeiteo"
   sentenceKo: "엘리베이터가 어디예요?"
   translations:
-    en: { label: "Elevator", meaning: "Elevator. Official signs may say 승강기.", sentence: "Where is the elevator?" }
-    zh-Hans: { label: "电梯", meaning: "电梯。正式标牌上也写作승강기。", sentence: "电梯在哪里？" }
+    en: { label: "Elevator", meaning: "Official signs may say 승강기.", sentence: "Where is the elevator?" }
+    zh-Hans: { label: "电梯", meaning: "正式标牌上也写作승강기。", sentence: "电梯在哪里？" }
   images: [img_elribeiteo_1]
   basic: true
   source: curated
@@ -149,7 +149,7 @@
   romanization: "seil"
   sentenceKo: "이것도 세일이에요?"
   translations:
-    en: { label: "Sale", meaning: "Sale. Look for the % and the crossed-out price.", sentence: "Is this on sale too?" }
+    en: { label: "Sale", meaning: "Look for the % and the crossed-out price.", sentence: "Is this on sale too?" }
     zh-Hans: { label: "打折", meaning: "打折促销，看百分比和划掉的原价。", sentence: "这个也打折吗？" }
   images: [img_seil_1]
   source: curated
@@ -163,8 +163,8 @@
   pronunciation: "하린"
   sentenceKo: "할인돼요?"
   translations:
-    en: { label: "Discount", meaning: "Discount. 학생 할인 = student discount.", sentence: "Is there a discount?" }
-    zh-Hans: { label: "折扣", meaning: "折扣。학생 할인是学生折扣。", sentence: "可以打折吗？" }
+    en: { label: "Discount", meaning: "학생 할인 = student discount.", sentence: "Is there a discount?" }
+    zh-Hans: { label: "折扣", meaning: "학생 할인是学生折扣。", sentence: "可以打折吗？" }
   images: [img_harin_1]
   source: curated
   reviewStatus: unreviewed
@@ -178,8 +178,8 @@
   pronunciation: "경찰써"
   sentenceKo: "도와주세요."
   translations:
-    en: { label: "Police station", meaning: "Police station. Call 112 in an emergency.", sentence: "Please help me." }
-    zh-Hans: { label: "警察局", meaning: "警察局。紧急情况拨打112。", sentence: "请帮帮我。" }
+    en: { label: "Police station", meaning: "Call 112 in an emergency.", sentence: "Please help me." }
+    zh-Hans: { label: "警察局", meaning: "紧急情况拨打112。", sentence: "请帮帮我。" }
   images: [img_gyeongchalseo_1]
   basic: true
   source: curated
@@ -206,8 +206,8 @@
   romanization: "sobangseo"
   sentenceKo: "불이 났어요!"
   translations:
-    en: { label: "Fire station", meaning: "Fire station. Call 119 for fire or an ambulance.", sentence: "There is a fire!" }
-    zh-Hans: { label: "消防站", meaning: "消防站。火灾或叫救护车拨打119。", sentence: "着火了！" }
+    en: { label: "Fire station", meaning: "Call 119 for fire or an ambulance.", sentence: "There is a fire!" }
+    zh-Hans: { label: "消防站", meaning: "火灾或叫救护车拨打119。", sentence: "着火了！" }
   images: [img_sobangseo_1]
   source: curated
   reviewStatus: unreviewed
@@ -246,8 +246,8 @@
   romanization: "daesagwan"
   sentenceKo: "여권을 잃어버렸어요."
   translations:
-    en: { label: "Embassy", meaning: "Embassy.", sentence: "I lost my passport." }
-    zh-Hans: { label: "大使馆", meaning: "大使馆。", sentence: "我的护照丢了。" }
+    en: { label: "Embassy", meaning: "Another country's embassy. Most are in central Seoul; bring your passport for consular help.", sentence: "I lost my passport." }
+    zh-Hans: { label: "大使馆", meaning: "外国驻韩大使馆，大多在首尔市中心。办理领事业务请带护照。", sentence: "我的护照丢了。" }
   images: [img_daesagwan_1]
   source: curated
   reviewStatus: unreviewed
@@ -259,8 +259,8 @@
   romanization: "gongwon"
   sentenceKo: "화장실 어디 있어요?"
   translations:
-    en: { label: "Park", meaning: "Park.", sentence: "Where is the restroom?" }
-    zh-Hans: { label: "公园", meaning: "公园。", sentence: "洗手间在哪里？" }
+    en: { label: "Park", meaning: "Public park, free to enter. Many have toilets and outdoor exercise machines.", sentence: "Where is the restroom?" }
+    zh-Hans: { label: "公园", meaning: "免费开放的公共公园，很多有洗手间和户外健身器材。", sentence: "洗手间在哪里？" }
   images: [img_gongwon_1]
   source: curated
   reviewStatus: unreviewed
@@ -273,8 +273,8 @@
   pronunciation: "흐변구역"
   sentenceKo: "담배 어디서 피워요?"
   translations:
-    en: { label: "Smoking area", meaning: "Smoking area. Smoking elsewhere on the street can be fined.", sentence: "Where can I smoke?" }
-    zh-Hans: { label: "吸烟区", meaning: "吸烟区。在其他街道上吸烟可能被罚款。", sentence: "在哪里可以抽烟？" }
+    en: { label: "Smoking area", meaning: "Smoking elsewhere on the street can be fined.", sentence: "Where can I smoke?" }
+    zh-Hans: { label: "吸烟区", meaning: "在其他街道上吸烟可能被罚款。", sentence: "在哪里可以抽烟？" }
   images: [img_heubyeonguyeok_1]
   related: [geumyeon]
   basic: true
@@ -288,7 +288,7 @@
   romanization: "waipai"
   sentenceKo: "와이파이 비밀번호 뭐예요?"
   translations:
-    en: { label: "Wi-Fi", meaning: "Wi-Fi. 무료 = free.", sentence: "What is the Wi-Fi password?" }
+    en: { label: "Wi-Fi", meaning: "무료 = free.", sentence: "What is the Wi-Fi password?" }
     zh-Hans: { label: "无线网", meaning: "无线网络。무료是免费。", sentence: "Wi-Fi密码是多少？" }
   images: [img_waipai_1]
   basic: true
@@ -315,8 +315,8 @@
   romanization: "eseukeolleiteo"
   sentenceKo: "에스컬레이터 어디 있어요?"
   translations:
-    en: { label: "Escalator", meaning: "Escalator. Stand on the right is common but not a strict rule.", sentence: "Where is the escalator?" }
-    zh-Hans: { label: "自动扶梯", meaning: "自动扶梯。", sentence: "自动扶梯在哪里？" }
+    en: { label: "Escalator", meaning: "Stand on the right is common but not a strict rule.", sentence: "Where is the escalator?" }
+    zh-Hans: { label: "自动扶梯", meaning: "通常靠右站立，但不是硬性规定。", sentence: "自动扶梯在哪里？" }
   images: [img_eseukeolleiteo_1]
   source: curated
   reviewStatus: unreviewed
@@ -328,8 +328,8 @@
   romanization: "gyedan"
   sentenceKo: "계단 조심하세요."
   translations:
-    en: { label: "Stairs", meaning: "Stairs.", sentence: "Watch the stairs." }
-    zh-Hans: { label: "楼梯", meaning: "楼梯。", sentence: "小心台阶。" }
+    en: { label: "Stairs", meaning: "Take these when there is no elevator nearby; subway exits often have long flights.", sentence: "Watch the stairs." }
+    zh-Hans: { label: "楼梯", meaning: "附近没有电梯时走这里；地铁出口的楼梯往往很长。", sentence: "小心台阶。" }
   images: [img_gyedan_1]
   source: curated
   reviewStatus: unreviewed
@@ -341,8 +341,8 @@
   romanization: "selpeu"
   sentenceKo: "물은 어디 있어요?"
   translations:
-    en: { label: "Self-service", meaning: "Self-service. 물은 셀프 means water is self-service.", sentence: "Where is the water?" }
-    zh-Hans: { label: "自助", meaning: "自助。물은 셀프是水请自取。", sentence: "水在哪里？" }
+    en: { label: "Self-service", meaning: "물은 셀프 means water is self-service.", sentence: "Where is the water?" }
+    zh-Hans: { label: "自助", meaning: "물은 셀프是水请自取。", sentence: "水在哪里？" }
   images: [img_selpeu_1]
   basic: true
   source: curated
@@ -355,8 +355,8 @@
   romanization: "hyeongeum"
   sentenceKo: "카드 안 돼요?"
   translations:
-    en: { label: "Cash", meaning: "Cash. 현금만 means cash only.", sentence: "You do not take cards?" }
-    zh-Hans: { label: "现金", meaning: "现金。현금만是只收现金。", sentence: "不能刷卡吗？" }
+    en: { label: "Cash", meaning: "현금만 means cash only.", sentence: "You do not take cards?" }
+    zh-Hans: { label: "现金", meaning: "현금만是只收现金。", sentence: "不能刷卡吗？" }
   images: [img_hyeongeum_1]
   basic: true
   source: curated
@@ -369,8 +369,8 @@
   romanization: "yeyak"
   sentenceKo: "예약했어요."
   translations:
-    en: { label: "Reservation", meaning: "Reservation. 예약석 means reserved seat.", sentence: "I have a reservation." }
-    zh-Hans: { label: "预约", meaning: "预约。예약석是预留座位。", sentence: "我有预约。" }
+    en: { label: "Reservation", meaning: "예약석 means reserved seat.", sentence: "I have a reservation." }
+    zh-Hans: { label: "预约", meaning: "예약석是预留座位。", sentence: "我有预约。" }
   images: [img_yeyak_1]
   source: curated
   reviewStatus: unreviewed
@@ -397,7 +397,7 @@
   sentenceKo: "내일은 문 열어요?"
   translations:
     en: { label: "Closed day", meaning: "Closed. 정기휴무 is the regular day off, e.g. every Monday.", sentence: "Are you open tomorrow?" }
-    zh-Hans: { label: "休息日", meaning: "休息日。정기휴무是固定休息日，比如每周一。", sentence: "明天开门吗？" }
+    zh-Hans: { label: "休息日", meaning: "정기휴무是固定休息日，比如每周一。", sentence: "明天开门吗？" }
   images: [img_hyumu_1]
   basic: true
   source: curated
@@ -425,7 +425,7 @@
   sentenceKo: "미사 몇 시예요?"
   translations:
     en: { label: "Catholic church", meaning: "Catholic church or cathedral.", sentence: "What time is Mass?" }
-    zh-Hans: { label: "天主教堂", meaning: "天主教堂。", sentence: "弥撒几点？" }
+    zh-Hans: { label: "天主教堂", meaning: "天主教的教堂，也可能是主教座堂。", sentence: "弥撒几点？" }
   images: [img_seongdang_1]
   source: curated
   reviewStatus: unreviewed

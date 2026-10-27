@@ -27,7 +27,7 @@ const _bunsik = '''
   sentenceKo: 떡볶이 1인분 포장해 주세요.
   translations:
     en: { label: Snack bar, meaning: Snack bar serving quick Korean food., sentence: "One serving of tteokbokki to go, please." }
-    zh-Hans: { label: 小吃店, meaning: 小吃店。, sentence: 请给我打包一份炒年糕。 }
+    zh-Hans: { label: 小吃店, meaning: 卖韩式小吃的店。, sentence: 请给我打包一份炒年糕。 }
   images: []
   reviewStatus: reviewed
 ''';
@@ -97,8 +97,13 @@ void main() {
     });
 
     test('label·meaning·sentence 중 빈 값이 있으면 알린다', () {
-      final msgs = _messages(_src(entries: _edit('meaning: 小吃店。', 'meaning: ""')));
+      final msgs = _messages(_src(entries: _edit('meaning: 卖韩式小吃的店。', 'meaning: ""')));
       expect(msgs, contains(contains('meaning')));
+    });
+
+    test("meaning이 label을 되풀이하며 시작하면 알린다('Snack bar. …', QA L5)", () {
+      final msgs = _messages(_src(entries: _edit('meaning: Snack bar serving quick Korean food.', 'meaning: Snack bar. Quick Korean food.')));
+      expect(msgs, contains(contains('되풀이')));
     });
 
     test('label은 3단어 이내', () {
@@ -117,8 +122,8 @@ void main() {
   romanization: bunsikjip
   sentenceKo: 여기 분식집이에요.
   translations:
-    en: { label: Snack bar, meaning: Snack bar., sentence: This is a snack bar. }
-    zh-Hans: { label: 小吃店, meaning: 小吃店。, sentence: 这是小吃店。 }
+    en: { label: Snack bar, meaning: Quick Korean food., sentence: This is a snack bar. }
+    zh-Hans: { label: 小吃店, meaning: 卖韩式小吃的店。, sentence: 这是小吃店。 }
   images: []
   reviewStatus: reviewed
 ''';

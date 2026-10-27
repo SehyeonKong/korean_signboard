@@ -8,8 +8,8 @@
   pronunciation: "약꾹"
   sentenceKo: "두통약 있어요?"
   translations:
-    en: { label: "Pharmacy", meaning: "Pharmacy. Look for the big 약 (medicine) character. Some stay open late or on weekends.", sentence: "Do you have headache medicine?" }
-    zh-Hans: { label: "药店", meaning: "药店。认准大大的“약”（药）字。有些营业到很晚或周末营业。", sentence: "有头疼药吗？" }
+    en: { label: "Pharmacy", meaning: "Look for the big 약 (medicine) character. Some stay open late or on weekends.", sentence: "Do you have headache medicine?" }
+    zh-Hans: { label: "药店", meaning: "认准大大的“약”（药）字。有些营业到很晚或周末营业。", sentence: "有头疼药吗？" }
   images: [img_yakguk_1, img_yakguk_2]
   related: [chigwa]
   basic: true
@@ -37,7 +37,7 @@
   sentenceKo: "병원에 가야 해요."
   translations:
     en: { label: "Hospital", meaning: "Hospital or doctor's office. Smaller clinics say 의원.", sentence: "I need to go to the hospital." }
-    zh-Hans: { label: "医院", meaning: "医院。小诊所写作의원。", sentence: "我得去医院。" }
+    zh-Hans: { label: "医院", meaning: "小诊所写作의원。", sentence: "我得去医院。" }
   images: [img_byeongwon_1]
   basic: true
   source: curated
@@ -155,7 +155,7 @@
   sentenceKo: "눈이 아파요."
   translations:
     en: { label: "Eye doctor", meaning: "Eye clinic.", sentence: "My eye hurts." }
-    zh-Hans: { label: "眼科", meaning: "眼科。", sentence: "我眼睛疼。" }
+    zh-Hans: { label: "眼科", meaning: "看眼睛的诊所，配隐形眼镜前也常在这里检查。", sentence: "我眼睛疼。" }
   images: [img_angwa_1]
   source: curated
   reviewStatus: unreviewed
@@ -197,7 +197,7 @@
   sentenceKo: "진료 예약하고 싶어요."
   translations:
     en: { label: "Women's clinic", meaning: "Obstetrics and gynecology.", sentence: "I would like to book an appointment." }
-    zh-Hans: { label: "妇产科", meaning: "妇产科。", sentence: "我想预约看诊。" }
+    zh-Hans: { label: "妇产科", meaning: "妇科和产科诊所。", sentence: "我想预约看诊。" }
   images: [img_sanbuingwa_1]
   source: curated
   reviewStatus: unreviewed
@@ -252,7 +252,7 @@
   sentenceKo: "몇 시까지 진료해요?"
   translations:
     en: { label: "Opening hours", meaning: "Clinic hours. 점심시간 is the lunch break when they are closed.", sentence: "Until what time are you open?" }
-    zh-Hans: { label: "门诊时间", meaning: "门诊时间。점심시간是午休，不看诊。", sentence: "看诊到几点？" }
+    zh-Hans: { label: "门诊时间", meaning: "점심시간是午休，不看诊。", sentence: "看诊到几点？" }
   images: [img_jillyosigan_1]
   source: curated
   reviewStatus: unreviewed
@@ -264,8 +264,8 @@
   romanization: "cheobangjeon"
   sentenceKo: "처방전 여기 있어요."
   translations:
-    en: { label: "Prescription", meaning: "Prescription. Clinics give you one to take to a pharmacy nearby.", sentence: "Here is my prescription." }
-    zh-Hans: { label: "处方", meaning: "处方。诊所开好后拿到附近药店取药。", sentence: "这是我的处方。" }
+    en: { label: "Prescription", meaning: "Clinics give you one to take to a pharmacy nearby.", sentence: "Here is my prescription." }
+    zh-Hans: { label: "处方", meaning: "诊所开好后拿到附近药店取药。", sentence: "这是我的处方。" }
   images: [img_cheobangjeon_1]
   source: curated
   reviewStatus: unreviewed

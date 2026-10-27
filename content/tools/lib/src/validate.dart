@@ -316,6 +316,12 @@ void _checkTranslations(Object? t, void Function(String) add) {
     if (label is String && label.trim().split(RegExp(r'\s+')).length > Schema.labelMaxWords) {
       add("'$loc' label '$label'은 ${Schema.labelMaxWords}단어 이내여야 한다");
     }
+    // 카드에서 label 바로 아래에 나오므로 'Pharmacy. …'처럼 되풀이하지 않는다(QA L5)
+    final meaning = tr['meaning'];
+    if (label is String && meaning is String && label.trim().isNotEmpty) {
+      final l = label.trim().toLowerCase(), m = meaning.trim().toLowerCase();
+      if (m.startsWith('$l.') || m.startsWith('$l。')) add("'$loc' meaning이 label '$label'을 되풀이하며 시작한다");
+    }
   }
 }
 

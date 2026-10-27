@@ -25,7 +25,7 @@ const _entries = '''
   sentenceKo: 호떡 두 개 주세요.
   translations:
     en: { label: Sweet pancake, meaning: A griddle pancake., sentence: "Two hotteok, please." }
-    zh-Hans: { label: 糖饼, meaning: 糖饼。, sentence: 请给我两个糖饼。 }
+    zh-Hans: { label: 糖饼, meaning: 用平底锅煎的甜饼。, sentence: 请给我两个糖饼。 }
   images: [img_hotteok_1]
   basic: true
   reviewStatus: unreviewed

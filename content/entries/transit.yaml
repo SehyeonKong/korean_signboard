@@ -65,8 +65,8 @@
   romanization: "chulbal"
   sentenceKo: "출발 층이 몇 층이에요?"
   translations:
-    en: { label: "Departures", meaning: "Departures. At the airport this is where you check in and leave Korea.", sentence: "Which floor is departures?" }
-    zh-Hans: { label: "出发", meaning: "出发。在机场是办理值机、离开韩国的地方。", sentence: "出发层在几楼？" }
+    en: { label: "Departures", meaning: "At the airport this is where you check in and leave Korea.", sentence: "Which floor is departures?" }
+    zh-Hans: { label: "出发", meaning: "在机场是办理值机、离开韩国的地方。", sentence: "出发层在几楼？" }
   images: [img_chulbal_1]
   related: [dochak]
   basic: true
@@ -79,8 +79,8 @@
   romanization: "dochak"
   sentenceKo: "몇 시에 도착해요?"
   translations:
-    en: { label: "Arrivals", meaning: "Arrivals. Boards marked 도착 list incoming flights; the word also means \"to arrive\".", sentence: "What time does it arrive?" }
-    zh-Hans: { label: "到达", meaning: "到达。机场屏幕上写着도착的是到达航班。", sentence: "几点到？" }
+    en: { label: "Arrivals", meaning: "Boards marked 도착 list incoming flights; the word also means \"to arrive\".", sentence: "What time does it arrive?" }
+    zh-Hans: { label: "到达", meaning: "机场屏幕上写着도착的是到达航班。", sentence: "几点到？" }
   images: [img_dochak_1]
   related: [chulbal, ipgukjang]
   basic: true
@@ -110,7 +110,7 @@
   sentenceKo: "지하철역이 어디예요?"
   translations:
     en: { label: "Subway", meaning: "The subway. Stations show the line number and color on blue or green signs.", sentence: "Where is the subway station?" }
-    zh-Hans: { label: "地铁", meaning: "地铁。车站标牌上有线路号码和颜色。", sentence: "地铁站在哪里？" }
+    zh-Hans: { label: "地铁", meaning: "车站标牌上有线路号码和颜色。", sentence: "地铁站在哪里？" }
   images: [img_jihacheol_1]
   basic: true
   source: curated
@@ -193,7 +193,7 @@
   romanization: "teomineol"
   sentenceKo: "터미널 어떻게 가요?"
   translations:
-    en: { label: "Bus terminal", meaning: "Bus terminal.", sentence: "How do I get to the terminal?" }
+    en: { label: "Bus terminal", meaning: "Intercity and express buses leave from here. Buy tickets at the counter or kiosk.", sentence: "How do I get to the terminal?" }
     zh-Hans: { label: "客运站", meaning: "汽车客运站。", sentence: "客运站怎么走？" }
   images: [img_teomineol_1]
   source: curated
@@ -220,8 +220,8 @@
   romanization: "hwanseung"
   sentenceKo: "여기서 환승돼요?"
   translations:
-    en: { label: "Transfer", meaning: "Transfer. Tapping the same transit card gives a free or cheap transfer.", sentence: "Can I transfer here?" }
-    zh-Hans: { label: "换乘", meaning: "换乘。用同一张交通卡刷卡可免费或优惠换乘。", sentence: "这里可以换乘吗？" }
+    en: { label: "Transfer", meaning: "Tapping the same transit card gives a free or cheap transfer.", sentence: "Can I transfer here?" }
+    zh-Hans: { label: "换乘", meaning: "用同一张交通卡刷卡可免费或优惠换乘。", sentence: "这里可以换乘吗？" }
   images: [img_hwanseung_1]
   related: [garatanun]
   basic: true
@@ -293,7 +293,7 @@
   sentenceKo: "지도 있어요?"
   translations:
     en: { label: "Information", meaning: "Information desk. Tourist ones (관광안내소) have English maps.", sentence: "Do you have a map?" }
-    zh-Hans: { label: "咨询处", meaning: "咨询处。旅游咨询处有英文地图。", sentence: "有地图吗？" }
+    zh-Hans: { label: "咨询处", meaning: "旅游咨询处有英文地图。", sentence: "有地图吗？" }
   images: [img_annaeso_1]
   basic: true
   source: curated
@@ -333,8 +333,8 @@
   romanization: "juyuso"
   sentenceKo: "가득 넣어 주세요."
   translations:
-    en: { label: "Gas station", meaning: "Gas station. 셀프 means self-service.", sentence: "Fill it up, please." }
-    zh-Hans: { label: "加油站", meaning: "加油站。셀프是自助加油。", sentence: "请加满。" }
+    en: { label: "Gas station", meaning: "셀프 means self-service.", sentence: "Fill it up, please." }
+    zh-Hans: { label: "加油站", meaning: "셀프是自助加油。", sentence: "请加满。" }
   images: [img_juyuso_1]
   source: curated
   reviewStatus: unreviewed
@@ -346,7 +346,7 @@
   romanization: "renteoka"
   sentenceKo: "내일 차 빌릴 수 있어요?"
   translations:
-    en: { label: "Car rental", meaning: "Car rental. You need an international driving permit.", sentence: "Can I rent a car tomorrow?" }
+    en: { label: "Car rental", meaning: "You need an international driving permit.", sentence: "Can I rent a car tomorrow?" }
     zh-Hans: { label: "租车", meaning: "租车行，需要国际驾照。", sentence: "明天可以租车吗？" }
   images: [img_renteoka_1]
   source: curated
