@@ -12,7 +12,7 @@ swap_signs.py(실사진 글자 바꾸기)는 배경 사진 하나를 한 번만 
                               위층 창·실외기·전선·화분·입간판(글자 없음), 양옆 가게(흐릿, 글자 없음), 보도블록
   교통(transit): 도로 안내판(녹색) · 지하철 안내판(천장 매달림) · 정류장 기둥 표지
   안내(info): 벽 명판(금속·아크릴) · 공원 안내판 · 유리문 시트 · 표지석
-  이름난 곳(SPECIAL): 숭례문 — 뒤에 그 문이 보이는 갈색 관광지 안내판
+  이름난 곳(SPECIAL): 숭례문 — 뒤에 그 문이 보이는 갈색 관광지 안내판 · 입국심사·공항철도 — 공항 안 매달린 안내판(QA M8)
 그다음 카메라처럼: 원근(비스듬히), 간판에서 먼 곳 흐림, 렌즈 부드러움, 색감, 비네팅, 센서 노이즈, JPEG → 720×540 WebP(q50).
 글자는 키워드만(영어·로고·사람 얼굴 없음). Vision으로 키워드가 읽히는지 확인하고, 안 읽히면 다른 장면으로 다시(최대 4번).
 """
@@ -528,8 +528,66 @@ def gate(r, kw):
     return ''.join(g), box
 
 
+def airport(r, kw):
+    """공항 안: 높은 흰 천장(채광 격자) 아래 매달린 짙은 회색 안내판, 노란 글자·그림 기호·화살표, 흐린 사람들, 반짝이는 바닥."""
+    font = r.choice(FONTS[:2])
+    g = [defs(r)]
+    g.append(f'<rect width="{W}" height="{H}" fill="#e9ecef"/>')
+    # 천장: 비스듬한 채광 격자
+    g.append(f'<g filter="url(#b2)">')
+    for i in range(14):
+        x = -300 + i * 140
+        g.append(f'<path d="M{x} 0 L{x + 260} 330" stroke="#c7ccd2" stroke-width="5"/>')
+    for y in (60, 140, 230):
+        g.append(f'<path d="M0 {y} L{W} {y + 20}" stroke="#cfd4d9" stroke-width="4"/>')
+    g.append('</g>')
+    g.append(f'<rect width="{W}" height="330" fill="#ffffff" opacity="0.35"/>')
+    # 멀리 탑승 수속 카운터·벽(흐림)
+    g.append(f'<g filter="url(#b14)">'
+             f'<rect x="0" y="420" width="{W}" height="220" fill="{r.choice(["#b9c2cb", "#c9ced3", "#aab4be"])}"/>'
+             + ''.join(f'<rect x="{x}" y="470" width="110" height="60" fill="#5a6a7c" opacity="0.6"/>' for x in range(40, W, 180))
+             + '</g>')
+    # 바닥: 반짝이는 타일
+    g.append(f'<rect x="0" y="640" width="{W}" height="{H - 640}" fill="{r.choice(["#d8d6d0", "#cfcac2", "#e0ddd6"])}"/>'
+             f'<rect x="0" y="640" width="{W}" height="120" fill="#ffffff" opacity="0.35" filter="url(#b14)"/>')
+    # 사람들(흐림, 얼굴 없음)
+    g.append(f'<g filter="url(#b6)">' + ''.join(
+        f'<rect x="{r.randint(0, W)}" y="{r.randint(560, 640)}" width="{r.randint(36, 70)}" height="{r.randint(170, 260)}" rx="28" '
+        f'fill="{r.choice(["#333", "#4a5568", "#7a6a5a", "#2d3b4a", "#8b2e2e"])}"/>' for _ in range(r.randint(4, 8))) + '</g>')
+    # 매달린 안내판
+    x0, x1 = r.randint(90, 170), W - r.randint(90, 170)
+    y0, y1 = r.randint(250, 290), r.randint(450, 500)
+    for xx in (x0 + 80, x1 - 80):
+        g.append(f'<rect x="{xx - 4}" y="0" width="8" height="{y0}" fill="#8a8f94"/>')
+    panel = r.choice(['#2b2d30', '#303236', '#26282b'])
+    ink = r.choice(['#ffd200', '#ffcf1a'])
+    g.append(f'<rect x="{x0 + 10}" y="{y0 + 20}" width="{x1 - x0}" height="{y1 - y0}" fill="#000" opacity="0.25" filter="url(#b14)"/>')
+    g.append(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="4" fill="{panel}"/>')
+    g.append(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="4" fill="url(#hl)"/>')
+    # 그림 기호(흰 네모 안): 철도면 기차, 아니면 여권
+    ix, iy, isz = x0 + 40, (y0 + y1) / 2 - 60, 120
+    g.append(f'<rect x="{ix}" y="{iy:.0f}" width="{isz}" height="{isz}" rx="10" fill="#ffffff"/>')
+    if '철도' in kw or '열차' in kw or '역' in kw:
+        g.append(f'<rect x="{ix + 28}" y="{iy + 18:.0f}" width="64" height="70" rx="14" fill="{panel}"/>'
+                 f'<rect x="{ix + 38}" y="{iy + 30:.0f}" width="44" height="24" rx="4" fill="#ffffff"/>'
+                 f'<circle cx="{ix + 44}" cy="{iy + 72:.0f}" r="6" fill="#ffffff"/><circle cx="{ix + 76}" cy="{iy + 72:.0f}" r="6" fill="#ffffff"/>'
+                 f'<path d="M{ix + 36} {iy + 104:.0f} L{ix + 46} {iy + 90:.0f} M{ix + 84} {iy + 104:.0f} L{ix + 74} {iy + 90:.0f}" stroke="{panel}" stroke-width="7"/>')
+    else:  # 여권
+        g.append(f'<rect x="{ix + 30}" y="{iy + 16:.0f}" width="60" height="88" rx="8" fill="{panel}"/>'
+                 f'<circle cx="{ix + 60}" cy="{iy + 52:.0f}" r="17" fill="none" stroke="#ffffff" stroke-width="5"/>'
+                 f'<path d="M{ix + 43} {iy + 52:.0f} H{ix + 77} M{ix + 60} {iy + 35:.0f} V{iy + 69:.0f}" stroke="#ffffff" stroke-width="4"/>'
+                 f'<rect x="{ix + 44}" y="{iy + 82:.0f}" width="32" height="6" rx="3" fill="#ffffff"/>')
+    fs = fit(kw, (x1 - x0 - 330) * 0.95, int((y1 - y0) * 0.5))
+    cx, base = (x0 + 190 + x1 - 140) / 2, (y0 + y1) / 2 + fs * 0.36
+    g.append(label(kw, cx, base, fs, ink, font, 700))
+    g.append(arrow(x1 - 80, (y0 + y1) / 2, 46, r.choice(['l', 'r', 'u']), ink, 14))
+    box = kwbox(kw, cx, base, fs)
+    g.append(f'<rect width="{W}" height="{H}" fill="url(#sun)"/>')
+    return ''.join(g), box
+
+
 SCENES = {'food': store, 'services': store, 'medical': store, 'transit': transit, 'info': info}
-SPECIAL = {'sungnyemun': gate}  # 그 장소 자체가 보여야 자연스러운 항목
+SPECIAL = {'sungnyemun': gate, 'ipguksimsa': airport, 'arex': airport}  # 그 장소 자체가 보여야 자연스러운 항목
 
 
 def render(svg_body, png):

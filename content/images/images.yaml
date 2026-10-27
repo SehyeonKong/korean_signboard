@@ -742,12 +742,12 @@
   attribution: "Drawn sign (Ganpan) · real photo coming soon"
   keywordBox: { x: 0.358, y: 0.534, w: 0.346, h: 0.169 }
 - id: img_danggiseyo_1
-  file: danggiseyo_ed.webp
-  source: edited
-  license: CC-BY-SA-4.0
-  author: "Comiritaries"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Entrance_sign,_Store_and_Busstop_in_Front_of_the_ROKA_306th_Replacement_Battalion.jpg"
-  keywordBox: { x: 0.341, y: 0.140, w: 0.320, h: 0.111 }
+  file: danggiseyo_drawn.webp
+  source: drawn
+  license: own
+  author: "Ganpan"
+  attribution: "Drawn sign (Ganpan) · real photo coming soon"
+  keywordBox: { x: 0.245, y: 0.409, w: 0.495, h: 0.189 }
 - id: img_miseyo_1
   file: miseyo_drawn.webp
   source: drawn
@@ -833,12 +833,12 @@
   attribution: "Drawn sign (Ganpan) · real photo coming soon"
   keywordBox: { x: 0.373, y: 0.524, w: 0.235, h: 0.172 }
 - id: img_heubyeonguyeok_1
-  file: heubyeonguyeok_ed.webp
-  source: edited
-  license: CC-BY-2.0
-  author: "oatsy40"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Take_Care._Floor_Slippery_in_Korean_(15410333237).jpg"
-  keywordBox: { x: 0.270, y: 0.144, w: 0.320, h: 0.113 }
+  file: heubyeonguyeok_drawn.webp
+  source: drawn
+  license: own
+  author: "Ganpan"
+  attribution: "Drawn sign (Ganpan) · real photo coming soon"
+  keywordBox: { x: 0.269, y: 0.422, w: 0.480, h: 0.190 }
 - id: img_waipai_1
   file: waipai_drawn.webp
   source: drawn
@@ -910,12 +910,12 @@
   attribution: "Drawn sign (Ganpan) · real photo coming soon"
   keywordBox: { x: 0.439, y: 0.458, w: 0.275, h: 0.199 }
 - id: img_ipguksimsa_1
-  file: ipguksimsa_ed.webp
-  source: edited
-  license: CC0-1.0
-  author: "LandAndTree"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:National_Route_4_Okcheon-ro_Road_Seojeong_Intersection_Sign_20240731.jpg"
-  keywordBox: { x: 0.340, y: 0.325, w: 0.320, h: 0.111 }
+  file: ipguksimsa_drawn.webp
+  source: drawn
+  license: own
+  author: "Ganpan"
+  attribution: "Drawn sign (Ganpan) · real photo coming soon"
+  keywordBox: { x: 0.248, y: 0.285, w: 0.447, h: 0.177 }
 - id: img_suhamul_1
   file: suhamul_ed.webp
   source: edited
@@ -924,12 +924,12 @@
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Doorwarning-seoulsubway.jpg"
   keywordBox: { x: 0.198, y: 0.104, w: 0.606, h: 0.129 }
 - id: img_arex_1
-  file: arex_ed.webp
-  source: edited
-  license: CC0-1.0
-  author: "LandAndTree"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Cheongbuk_IC_sign_20240729.jpg"
-  keywordBox: { x: 0.341, y: 0.328, w: 0.321, h: 0.110 }
+  file: arex_drawn.webp
+  source: drawn
+  license: own
+  author: "Ganpan"
+  attribution: "Drawn sign (Ganpan) · real photo coming soon"
+  keywordBox: { x: 0.337, y: 0.273, w: 0.331, h: 0.133 }
 - id: img_jjajangmyeon_1
   file: jjajangmyeon_drawn.webp
   source: drawn
@@ -1491,12 +1491,12 @@
   attribution: "Drawn sign (Ganpan) · real photo coming soon"
   keywordBox: { x: 0.211, y: 0.244, w: 0.596, h: 0.239 }
 - id: img_seukaikaepsul_1
-  file: seukaikaepsul_ed.webp
-  source: edited
-  license: CC0-1.0
-  author: "LandAndTree"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Mado_JC_Sign_20240729.jpg"
-  keywordBox: { x: 0.469, y: 0.337, w: 0.320, h: 0.089 }
+  file: seukaikaepsul_drawn.webp
+  source: drawn
+  license: own
+  author: "Ganpan"
+  attribution: "Drawn sign (Ganpan) · real photo coming soon"
+  keywordBox: { x: 0.220, y: 0.303, w: 0.598, h: 0.188 }
 - id: img_gwangandaegyo_1
   file: gwangandaegyo_drawn.webp
   source: drawn

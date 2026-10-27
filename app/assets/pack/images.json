@@ -1592,18 +1592,18 @@
   },
   {
    "id": "img_danggiseyo_1",
-   "source": "edited",
-   "license": "CC-BY-SA-4.0",
-   "author": "Comiritaries",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_sign,_Store_and_Busstop_in_Front_of_the_ROKA_306th_Replacement_Battalion.jpg",
-   "attribution": "Photo by Comiritaries, CC BY-SA 4.0 · sign text edited by Ganpan",
+   "source": "drawn",
+   "license": "own",
+   "author": "Ganpan",
+   "sourceUrl": null,
+   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.341,
-    "y": 0.14,
-    "w": 0.32,
-    "h": 0.111
+    "x": 0.245,
+    "y": 0.409,
+    "w": 0.495,
+    "h": 0.189
    },
-   "path": "images/danggiseyo_ed.webp"
+   "path": "images/danggiseyo_drawn.webp"
   },
   {
    "id": "img_miseyo_1",
@@ -1787,18 +1787,18 @@
   },
   {
    "id": "img_heubyeonguyeok_1",
-   "source": "edited",
-   "license": "CC-BY-2.0",
-   "author": "oatsy40",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Take_Care._Floor_Slippery_in_Korean_(15410333237).jpg",
-   "attribution": "Photo by oatsy40, CC BY 2.0 · sign text edited by Ganpan",
+   "source": "drawn",
+   "license": "own",
+   "author": "Ganpan",
+   "sourceUrl": null,
+   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.27,
-    "y": 0.144,
-    "w": 0.32,
-    "h": 0.113
+    "x": 0.269,
+    "y": 0.422,
+    "w": 0.48,
+    "h": 0.19
    },
-   "path": "images/heubyeonguyeok_ed.webp"
+   "path": "images/heubyeonguyeok_drawn.webp"
   },
   {
    "id": "img_waipai_1",
@@ -1952,18 +1952,18 @@
   },
   {
    "id": "img_ipguksimsa_1",
-   "source": "edited",
-   "license": "CC0-1.0",
-   "author": "LandAndTree",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Route_4_Okcheon-ro_Road_Seojeong_Intersection_Sign_20240731.jpg",
-   "attribution": "Photo by LandAndTree, CC0 1.0 · sign text edited by Ganpan",
+   "source": "drawn",
+   "license": "own",
+   "author": "Ganpan",
+   "sourceUrl": null,
+   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.34,
-    "y": 0.325,
-    "w": 0.32,
-    "h": 0.111
+    "x": 0.248,
+    "y": 0.285,
+    "w": 0.447,
+    "h": 0.177
    },
-   "path": "images/ipguksimsa_ed.webp"
+   "path": "images/ipguksimsa_drawn.webp"
   },
   {
    "id": "img_suhamul_1",
@@ -1982,18 +1982,18 @@
   },
   {
    "id": "img_arex_1",
-   "source": "edited",
-   "license": "CC0-1.0",
-   "author": "LandAndTree",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Cheongbuk_IC_sign_20240729.jpg",
-   "attribution": "Photo by LandAndTree, CC0 1.0 · sign text edited by Ganpan",
+   "source": "drawn",
+   "license": "own",
+   "author": "Ganpan",
+   "sourceUrl": null,
+   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.341,
-    "y": 0.328,
-    "w": 0.321,
-    "h": 0.11
+    "x": 0.337,
+    "y": 0.273,
+    "w": 0.331,
+    "h": 0.133
    },
-   "path": "images/arex_ed.webp"
+   "path": "images/arex_drawn.webp"
   },
   {
    "id": "img_jjajangmyeon_1",
@@ -3197,18 +3197,18 @@
   },
   {
    "id": "img_seukaikaepsul_1",
-   "source": "edited",
-   "license": "CC0-1.0",
-   "author": "LandAndTree",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyeongtaek-Siheung_Expressway_Mado_JC_Sign_20240729.jpg",
-   "attribution": "Photo by LandAndTree, CC0 1.0 · sign text edited by Ganpan",
+   "source": "drawn",
+   "license": "own",
+   "author": "Ganpan",
+   "sourceUrl": null,
+   "attribution": "Drawn sign (Ganpan) · real photo coming soon",
    "keywordBox": {
-    "x": 0.469,
-    "y": 0.337,
-    "w": 0.32,
-    "h": 0.089
+    "x": 0.22,
+    "y": 0.303,
+    "w": 0.598,
+    "h": 0.188
    },
-   "path": "images/seukaikaepsul_ed.webp"
+   "path": "images/seukaikaepsul_drawn.webp"
   },
   {
    "id": "img_gwangandaegyo_1",
