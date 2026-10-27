@@ -120,6 +120,9 @@ class _RouteMapViewState extends ConsumerState<RouteMapView> with SingleTickerPr
 
   _Layout _layout(double width) => _Layout(widget.map, width);
 
+  /// 조금만 내려가면 제목이 반쯤 잘려 보이니, 제목 높이보다 덜 내려갈 때는 맨 위에 둔다(QA L6).
+  double _offset(double y) => (y < 160 ? 0.0 : y).clamp(0, _scroll.position.maxScrollExtent);
+
   Future<void> _start() async {
     if (!mounted || !_scroll.hasClients) return;
     final width = context.size?.width ?? 358;
@@ -130,7 +133,7 @@ class _RouteMapViewState extends ConsumerState<RouteMapView> with SingleTickerPr
     final reduce = MediaQuery.of(context).disableAnimations;
     if (cur < 0) return;
     if (from < 0 || from == cur || reduce) {
-      _scroll.jumpTo((lay.pos[cur].dy - 150).clamp(0, _scroll.position.maxScrollExtent));
+      _scroll.jumpTo(_offset(lay.pos[cur].dy - 150));
       if (widget.flyFrom != null) widget.onLanded();
       return;
     }
@@ -142,7 +145,7 @@ class _RouteMapViewState extends ConsumerState<RouteMapView> with SingleTickerPr
       _leg = _Layout.curve(legPts);
       _flying = true;
     });
-    _scroll.jumpTo((lay.points[from].dy - 200).clamp(0, _scroll.position.maxScrollExtent));
+    _scroll.jumpTo(_offset(lay.points[from].dy - 200));
     await Future<void>.delayed(const Duration(milliseconds: 350)); // 깬 정거장에서 잠깐 쉬었다가 이륙
     if (!mounted) return;
     _fly.duration = Duration(milliseconds: ms);

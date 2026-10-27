@@ -252,7 +252,9 @@ class _Seg<T> extends StatelessWidget {
       child: Row(
         children: [
           for (final MapEntry(key: k, value: label) in labels.entries)
+            // 칸 폭을 글자 길이에 맞춘다(★ FAVORITES가 옆 칸과 붙지 않게, QA L6)
             Expanded(
+              flex: label.length + 4,
               child: Semantics(
                 selected: k == value,
                 button: true,
@@ -270,7 +272,7 @@ class _Seg<T> extends StatelessWidget {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
                         child: Text(
                           label.toUpperCase(),
                           style: GFonts.label(k == value ? t.selInk : t.inkSoft, size: 11),
