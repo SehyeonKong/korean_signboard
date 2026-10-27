@@ -299,7 +299,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get camAim => '对准招牌';
 
   @override
-  String get camDlTitle => '下载翻译模型（约50 MB）';
+  String camDlTitle(int mb) {
+    return '下载翻译模型（约$mb MB）';
+  }
 
   @override
   String get camDlBody => '下载前只翻译词典里有的招牌。';
@@ -610,7 +612,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get model => '翻译模型';
 
   @override
-  String get modelReady => '已下载（约30 MB）';
+  String modelReady(int mb) {
+    return '已下载（约$mb MB）';
+  }
 
   @override
   String get modelMissing => '未下载。词典里的招牌仍可使用。';
@@ -977,7 +981,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get camAim => '对准招牌';
 
   @override
-  String get camDlTitle => '下载翻译模型（约50 MB）';
+  String camDlTitle(int mb) {
+    return '下载翻译模型（约$mb MB）';
+  }
 
   @override
   String get camDlBody => '下载前只翻译词典里有的招牌。';
@@ -1288,7 +1294,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get model => '翻译模型';
 
   @override
-  String get modelReady => '已下载（约30 MB）';
+  String modelReady(int mb) {
+    return '已下载（约$mb MB）';
+  }
 
   @override
   String get modelMissing => '未下载。词典里的招牌仍可使用。';

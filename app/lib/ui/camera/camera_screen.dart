@@ -427,7 +427,7 @@ class _ModelBanner extends StatelessWidget {
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                    Text(l.camDlTitle, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: t.ink)),
+                    Text(l.camDlTitle(translationModelMb), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: t.ink)),
                     const SizedBox(height: 2),
                     Text(l.camDlBody, style: TextStyle(fontSize: 12.5, color: t.inkSoft)),
                   ]),

@@ -636,8 +636,8 @@ abstract class AppLocalizations {
   /// No description provided for @camDlTitle.
   ///
   /// In en, this message translates to:
-  /// **'Download translation (≈50 MB)'**
-  String get camDlTitle;
+  /// **'Download translation (≈{mb} MB)'**
+  String camDlTitle(int mb);
 
   /// No description provided for @camDlBody.
   ///
@@ -1242,8 +1242,8 @@ abstract class AppLocalizations {
   /// No description provided for @modelReady.
   ///
   /// In en, this message translates to:
-  /// **'Downloaded (≈30 MB)'**
-  String get modelReady;
+  /// **'Downloaded (≈{mb} MB)'**
+  String modelReady(int mb);
 
   /// No description provided for @modelMissing.
   ///

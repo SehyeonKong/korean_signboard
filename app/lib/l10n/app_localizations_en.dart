@@ -303,7 +303,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get camAim => 'Point at a sign';
 
   @override
-  String get camDlTitle => 'Download translation (≈50 MB)';
+  String camDlTitle(int mb) {
+    return 'Download translation (≈$mb MB)';
+  }
 
   @override
   String get camDlBody =>
@@ -624,7 +626,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get model => 'Translation model';
 
   @override
-  String get modelReady => 'Downloaded (≈30 MB)';
+  String modelReady(int mb) {
+    return 'Downloaded (≈$mb MB)';
+  }
 
   @override
   String get modelMissing =>

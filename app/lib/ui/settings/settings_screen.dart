@@ -305,7 +305,7 @@ class _ModelRowState extends ConsumerState<_ModelRow> {
     return _Row(
       title: '${l.model} · ${_lang == 'zh' ? l.modelPairZh : l.modelPairEn}',
       desc: switch (s) {
-        ModelState.ready => l.modelReady,
+        ModelState.ready => l.modelReady(translationModelMb),
         ModelState.downloading => l.modelBusy,
         ModelState.missing || null => l.modelMissing,
       },

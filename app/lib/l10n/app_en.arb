@@ -181,7 +181,14 @@
   "@camPermBody": {
     "description": "카메라 권한 설명 화면(FR-CAM-01). ML Kit는 기기 안에서 인식한다"
   },
-  "camDlTitle": "Download translation (≈50 MB)",
+  "camDlTitle": "Download translation (≈{mb} MB)",
+  "@camDlTitle": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
   "camDlBody": "Until then, only signs in our dictionary are translated.",
   "camDlBtn": "Download",
   "camDlBusy": "Downloading…",
@@ -316,7 +323,14 @@
   "stable": "Stable time",
   "stableD": "How long text must stay still before it is translated",
   "model": "Translation model",
-  "modelReady": "Downloaded (≈30 MB)",
+  "modelReady": "Downloaded (≈{mb} MB)",
+  "@modelReady": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
   "modelMissing": "Not downloaded. Signs in our dictionary still work.",
   "modelBusy": "Downloading…",
   "modelDownload": "Download",
