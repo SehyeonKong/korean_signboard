@@ -32,7 +32,8 @@ final class StableReached extends TrackEvent {
   final String text;
 }
 
-/// 안정 뒤 다수결 글자가 바뀌었다. 안정 전 변화는 내지 않는다(아직 보여준 게 없다).
+/// 안정 뒤 글자가 바뀌었다: 다른 글자가 [StableLineTracker.holdFor] 동안 계속 다수결이었을 때만.
+/// 안정 전 변화는 내지 않는다(아직 보여준 게 없다).
 final class TextChanged extends TrackEvent {
   const TextChanged(super.trackId, this.text);
 
@@ -55,11 +56,15 @@ final class TrackedLine {
   final List<String> _votes = [];
   String _text = '';
 
+  /// 안정 뒤 보여준 글자와 다른 다수결 글자와 그 글자가 처음 다수결이 된 때(글자 바꾸기 대기).
+  String? _pending;
+  Duration? _pendingSince;
+
   Quad get quad => _quad;
   Duration get lastSeen => _lastSeen;
   bool get stable => _stable;
 
-  /// 최근 [StableLineTracker.voteWindow]프레임 다수결 글자.
+  /// 최근 [StableLineTracker.voteWindow]프레임 다수결 글자. 안정 뒤에는 보여준 글자(바꾸기는 [TextChanged]로).
   String get text => _text;
 }
 
@@ -72,6 +77,8 @@ final class StableLineTracker {
     this.voteWindow = 5,
     this.maxShift = 1.0,
     this.maxSizeRatio = 1.5,
+    this.holdFor = const Duration(milliseconds: 800),
+    this.sameSpotIou = 0.7,
   });
 
   final Duration stableFor;
@@ -84,6 +91,13 @@ final class StableLineTracker {
   /// 폰을 돌리면 상자가 크게 옮겨 가기 때문이다(노트8 실측, 사용자 결정 2026-10-22). 0이면 끈다.
   final double maxShift;
   final double maxSizeRatio;
+
+  /// 안정된 줄의 글자는 다른 글자가 이만큼 계속 다수결이어야 바꾼다. 가만히 들고 있어도 OCR이 글자를
+  /// 번갈아 읽어 판이 계속 바뀌던 문제(노트8, 사용자 보고 2026-10-27).
+  final Duration holdFor;
+
+  /// 글자가 (한 자모 넘게) 달라도 이만큼 겹치면 같은 줄의 다른 읽기로 보고 다수결에 넣는다(같은 자리에 판 두 장 방지).
+  final double sameSpotIou;
 
   final _tracks = <TrackedLine>[];
   int _nextId = 1;
@@ -99,8 +113,13 @@ final class StableLineTracker {
     final pairs = <(double, int, TrackedLine)>[];
     for (final (i, l) in frame.lines.indexed) {
       for (final t in _tracks) {
-        if (!_sameText(l.text, t)) continue;
         final prev = t.quad.bounds;
+        if (!_sameText(l.text, t)) {
+          // 잃기 직전(1초 넘게 안 보인) 줄에는 붙이지 않는다: 그 자리에 새로 비춘 다른 간판이다
+          final o = iou(l.box, prev);
+          if (o >= sameSpotIou && now - t.lastSeen < lostAfter) pairs.add((o, i, t));
+          continue;
+        }
         final o = iou(l.box, prev);
         if (o >= iouThreshold) {
           pairs.add((1 + o, i, t));
@@ -122,7 +141,7 @@ final class StableLineTracker {
       final t = matched[i];
       if (t == null) {
         final n = TrackedLine._(_nextId++, now, l.quad, now);
-        _vote(n, l.text);
+        _vote(n, l.text, now);
         _tracks.add(n);
         events.add(TrackStarted(n.id, l.quad, n.text));
         continue;
@@ -131,9 +150,7 @@ final class StableLineTracker {
         .._quad = l.quad
         .._lastSeen = now;
       events.add(TrackMoved(t.id, l.quad));
-      final before = t.text;
-      _vote(t, l.text);
-      if (t.stable && t.text != before) events.add(TextChanged(t.id, t.text));
+      if (_vote(t, l.text, now)) events.add(TextChanged(t.id, t.text));
     }
 
     // 2. 안정 판정(트랙마다 한 번).
@@ -186,8 +203,9 @@ final class StableLineTracker {
     return false;
   }
 
-  /// 최근 [voteWindow]개 다수결. 동률이면 가장 최근에 읽은 글자.
-  void _vote(TrackedLine t, String text) {
+  /// 최근 [voteWindow]개 다수결. 동률이면 가장 최근에 읽은 글자. 안정 전에는 바로 따르고,
+  /// 안정 뒤에는 다른 글자가 [holdFor] 동안 계속 다수결일 때만 바꾼다. 바꿨으면 true.
+  bool _vote(TrackedLine t, String text, Duration now) {
     t._votes.add(text);
     if (t._votes.length > voteWindow) t._votes.removeAt(0);
     final counts = <String, int>{};
@@ -195,7 +213,25 @@ final class StableLineTracker {
       counts[v] = (counts[v] ?? 0) + 1;
     }
     final best = counts.values.reduce(math.max);
-    t._text = t._votes.lastWhere((v) => counts[v] == best);
+    final voted = t._votes.lastWhere((v) => counts[v] == best);
+    if (!t._stable) {
+      t._text = voted;
+      return false;
+    }
+    if (voted == t._text) {
+      t._pending = t._pendingSince = null;
+      return false;
+    }
+    if (voted != t._pending) {
+      t._pending = voted;
+      t._pendingSince = now;
+    }
+    if (now - t._pendingSince! < holdFor) return false;
+    t
+      .._text = voted
+      .._pending = null
+      .._pendingSince = null;
+    return true;
   }
 }
 

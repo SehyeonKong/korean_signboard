@@ -76,13 +76,18 @@ void main() {
       expect(only<TrackMoved>(e), hasLength(1));
     });
 
-    test('자모 편집거리 1이면 같은 트랙, 2 이상이면 새 트랙', () {
+    test('자모 편집거리 1이면 같은 트랙, 2 이상이면 거의 같은 자리(IoU 0.7 이상)일 때만 같은 트랙', () {
       tracker.update(frame(0, [line('한국은행 총재', 0.2, 0.2, 0.4, 0.1)]));
       expect(only<TrackMoved>(tracker.update(frame(100, [line('한국은행 종재', 0.2, 0.2, 0.4, 0.1)]))), hasLength(1));
 
       tracker = StableLineTracker();
       tracker.update(frame(0, [yak]));
-      final e = tracker.update(frame(100, [line('약사', 0.2, 0.2, 0.4, 0.1)])); // ㄱ+ㅜ+ㄱ → ㅅ+ㅏ
+      // ㄱ+ㅜ+ㄱ → ㅅ+ㅏ: 같은 자리면 같은 줄의 잘못 읽기로 본다
+      expect(only<TrackMoved>(tracker.update(frame(100, [line('약사', 0.2, 0.2, 0.4, 0.1)]))), hasLength(1));
+      // 조금 옆(IoU 약 0.67)이면 다른 줄
+      tracker = StableLineTracker();
+      tracker.update(frame(0, [yak]));
+      final e = tracker.update(frame(100, [line('약사', 0.28, 0.2, 0.4, 0.1)]));
       expect(only<TrackStarted>(e), hasLength(1));
     });
 
@@ -149,13 +154,16 @@ void main() {
       expect(tracker.tracks.single.text, '약국');
     });
 
-    test('안정 뒤 다수결이 바뀔 때만 TextChanged(한 번)', () {
-      final seq = [(0, '약국'), (100, '약국'), (400, '약국'), (500, '약극'), (600, '약극'), (700, '약극'), (800, '약극')];
+    test('안정 뒤 다수결이 바뀌어 0.8초 이어질 때만 TextChanged(한 번)', () {
+      final seq = [
+        (0, '약국'), (100, '약국'), (400, '약국'), (500, '약극'), (600, '약극'), (700, '약극'), (800, '약극'), //
+        for (var t = 900; t <= 1600; t += 100) (t, '약극'),
+      ];
       final changed = <String>[];
       for (final (t, s) in seq) {
         changed.addAll(only<TextChanged>(tracker.update(frame(t, [line(s, 0.2, 0.2, 0.4, 0.1)]))).map((e) => e.text));
       }
-      // 5프레임 창: 600ms 약국3·약극2 → 그대로, 700ms 약국2·약극3 → 약극
+      // 5프레임 창: 600ms 약국3·약극2 → 그대로, 700ms 약국2·약극3 → 약극이 다수결, 1500ms에 바꿈
       expect(changed, ['약극']);
     });
 
@@ -234,5 +242,39 @@ void main() {
   test('iou: 겹침/합집합', () {
     expect(iou(const NormRect(x: 0, y: 0, w: 0.2, h: 0.2), const NormRect(x: 0.1, y: 0, w: 0.2, h: 0.2)), closeTo(1 / 3, 1e-9));
     expect(iou(const NormRect(x: 0, y: 0, w: 0.1, h: 0.1), const NormRect(x: 0.5, y: 0.5, w: 0.1, h: 0.1)), 0);
+  });
+
+  group('가만히 들고 있으면 글자가 계속 바뀌지 않는다(사용자 보고 10/27)', () {
+    final box = (0.2, 0.4, 0.5, 0.06);
+    RecognizedLine at(String s) => line(s, box.$1, box.$2, box.$3, box.$4);
+
+    test('OCR이 두 글자를 번갈아 읽어도(한 자모 차이) 안정 뒤 TextChanged가 나지 않는다', () {
+      final changed = <String>[];
+      for (var i = 0; i < 30; i++) {
+        final e = tracker.update(frame(i * 100, [at(i.isEven ? '행복한 고양이' : '행복한 고앙이')]));
+        changed.addAll(only<TextChanged>(e).map((c) => c.text));
+      }
+      expect(changed, isEmpty);
+    });
+
+    test('같은 자리에서 두 자모 넘게 다르게 읽혀도 새 트랙(겹친 판)을 만들지 않는다', () {
+      for (var i = 0; i < 20; i++) {
+        tracker.update(frame(i * 100, [at(i % 3 == 2 ? '행복한 고얌미' : '행복한 고양이')]));
+      }
+      expect(tracker.tracks, hasLength(1));
+      expect(tracker.tracks.single.text, '행복한 고양이');
+    });
+
+    test('다른 글자가 계속(1초 넘게) 읽히면 그때 바꾼다', () {
+      for (var i = 0; i < 6; i++) {
+        tracker.update(frame(i * 100, [at('약국')]));
+      }
+      final changed = <(int, String)>[];
+      for (var i = 6; i < 30; i++) {
+        changed.addAll(only<TextChanged>(tracker.update(frame(i * 100, [at('약굴')]))).map((c) => (i * 100, c.text)));
+      }
+      expect(changed.map((c) => c.$2), ['약굴']);
+      expect(changed.single.$1, greaterThanOrEqualTo(1000));
+    });
   });
 }
