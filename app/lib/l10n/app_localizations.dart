@@ -1334,6 +1334,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing to study in this deck right now.'**
   String get deckNothingDue;
+
+  /// No description provided for @photoCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo by {author} · {license}'**
+  String photoCredit(String author, String license);
+
+  /// No description provided for @photoLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {credit}'**
+  String photoLine(String credit);
+
+  /// No description provided for @publicDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'Public domain'**
+  String get publicDomain;
+
+  /// No description provided for @modelPairEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Korean → English'**
+  String get modelPairEn;
+
+  /// No description provided for @modelPairZh.
+  ///
+  /// In en, this message translates to:
+  /// **'Korean → Chinese'**
+  String get modelPairZh;
+
+  /// No description provided for @actFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip'**
+  String get actFlip;
 }
 
 class _AppLocalizationsDelegate

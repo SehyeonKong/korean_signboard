@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/l10n/app_localizations.dart';
 import 'package:ganpan/ui/learn/widgets/swipe_card_stack.dart';
 
 /// 카드 300×400. 30% = 90px.
@@ -21,6 +22,8 @@ class _HarnessState extends State<_Harness> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Center(
           child: SizedBox(
             width: 300,

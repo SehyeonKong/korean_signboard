@@ -215,6 +215,10 @@ Set<String> _validateImages(ContentSource src, List<Issue> issues) {
     if (raw.containsKey('license') && !Schema.licenses.containsKey(license)) {
       add("라이선스 '$license'는 허용 목록(${Schema.licenses.keys.join(', ')})에 없다");
     }
+    final author = raw['author'];
+    if (author is String && RegExp(r'^(myself\b|by )', caseSensitive: false).hasMatch(author)) {
+      add("저자 '$author'에 위키미디어 문구가 남아 있다('myself (User:X)' → X, 'by X' → X)");
+    }
     if (raw['source'] == 'cc') {
       for (final k in ['author', 'sourceUrl']) {
         if (raw[k] is! String || (raw[k] as String).isEmpty) add("cc 사진은 '$k'가 있어야 한다");

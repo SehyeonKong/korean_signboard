@@ -11,7 +11,7 @@ plan.json = [{"entry": 항목 id, "n": 사진 번호, "line": 바꿀 글자 줄 
   1. 사진의 간판 글자(와 다른 한글 줄)를 지운다. 판이 고르면 글자 아닌 화소로 맞춘 2차 곡면으로, 질감이 있으면 인페인트로 메운다.
   2. 원래 글자 색으로 카드 키워드를 같은 자리에 쓴다(배경 밝기 변화·노이즈·흐림을 맞춤).
   3. 간판이 화면 가운데쯤 오게 4:3으로 잘라 긴 변 720px WebP(q50) → content/images/<id>_ed.webp
-  4. images.yaml의 drawn/ai 기록을 source edited(원작 라이선스·저작자·페이지, attribution에 '글자 수정' 표시)로 바꾸고,
+  4. images.yaml의 drawn/ai 기록을 source edited(원작 라이선스·저작자·페이지, 출처 문구의 '글자 수정' 표시는 팩 빌드가 붙인다)로 바꾸고,
      keywordBox = 새 글자 위치. Vision으로 키워드가 읽히는지 확인하고, 안 읽히면 그 항목은 그대로 둔다.
 CC BY·CC BY-SA·CC0·PD만 쓴다(SA는 바꾼 사진도 같은 라이선스로 표시). 나중에 그 간판 실사진은 tool/replace_photo.py가 바꾼다.
 """
@@ -268,9 +268,11 @@ def make(pool, plan_path, only, build):
             continue
         lic = r['license']
         author = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', r.get('artist') or '')).strip() or 'Wikimedia Commons'
+        # 위키미디어 작가 칸 정리: 'myself (User:X)' → X, 'by X' → X
+        author = re.sub(r'^myself \(User:(.+)\)$', r'\1', author)
+        author = re.sub(r'^by ', '', author, flags=re.I)
         new = '\n'.join([f'- id: img_{eid}_1', f'  file: {eid}_ed.webp', '  source: edited', f'  license: {lic}',
                          f'  author: {json.dumps(author, ensure_ascii=False)}', f'  sourceUrl: {json.dumps(r["page"])}',
-                         f'  attribution: {json.dumps(f"Photo by {author}, {lic} · sign text edited by Ganpan", ensure_ascii=False)}',
                          '  keywordBox: { x: %.3f, y: %.3f, w: %.3f, h: %.3f }' % tuple(max(0.0, min(1.0, v)) for v in box)]) + '\n'
         yml = yml[:rec.start()] + new + yml[rec.end():]
         for old in (f'{eid}_drawn.webp', f'{eid}_ai.webp'):

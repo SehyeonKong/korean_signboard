@@ -303,7 +303,7 @@ class _ModelRowState extends ConsumerState<_ModelRow> {
     final l = AppLocalizations.of(context);
     final s = _state;
     return _Row(
-      title: '${l.model} · 한국어 → ${_lang == 'zh' ? '中文' : 'English'}',
+      title: '${l.model} · ${_lang == 'zh' ? l.modelPairZh : l.modelPairEn}',
       desc: switch (s) {
         ModelState.ready => l.modelReady,
         ModelState.downloading => l.modelBusy,

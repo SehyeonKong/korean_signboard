@@ -48,7 +48,9 @@ PackOutput buildPack(ContentSource src, {required Set<String> audioFiles, requir
       'license': m['license'],
       'author': author,
       'sourceUrl': m['sourceUrl'],
-      'attribution': m['attribution'] ?? (author == null ? license : 'Photo by $author, $license'),
+      'attribution': m['attribution'] ??
+          [author == null ? license : 'Photo by $author, $license', if (m['source'] == 'edited') 'sign text edited by Ganpan']
+              .join(' · '),
       'keywordBox': m['keywordBox'],
       'path': 'images/$file',
     });

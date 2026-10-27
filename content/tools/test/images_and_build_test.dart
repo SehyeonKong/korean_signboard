@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:ganpan_content/ganpan_content.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 import 'package:test/test.dart';
@@ -88,6 +90,21 @@ void main() {
 
     test('cc 사진은 저자와 출처 주소가 있어야 한다', () {
       expect(_msgs(_src(images: _images.replaceFirst('  author: MatthieuRicard\n', ''))), contains(contains("'author'")));
+    });
+
+    test("저자 칸에 위키미디어 문구('myself (User:X)', 'by X')가 남아 있으면 알린다 (QA M4)", () {
+      expect(_msgs(_src(images: _images.replaceFirst('author: MatthieuRicard', 'author: "myself (User:Piotrus)"'))),
+          contains(contains('저자')));
+      expect(_msgs(_src(images: _images.replaceFirst('author: MatthieuRicard', 'author: "by Nagyman"'))), contains(contains('저자')));
+    });
+
+    test('실제 images.yaml의 저자 칸은 깨끗하다 (QA M4)', () {
+      final doc = loadYaml(File('../images/images.yaml').readAsStringSync()) as List;
+      final bad = [
+        for (final m in doc.cast<Map>())
+          if (m['author'] is String && RegExp(r'^(myself\b|by )', caseSensitive: false).hasMatch(m['author'] as String)) m['id'],
+      ];
+      expect(bad, isEmpty);
     });
 
     test('keywordBox가 0~1 밖이면 알린다', () {

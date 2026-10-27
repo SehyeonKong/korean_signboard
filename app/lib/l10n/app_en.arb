@@ -338,5 +338,28 @@
     }
   },
   "scopeEmptyHint": "No cards to study here right now.",
-  "deckNothingDue": "Nothing to study in this deck right now."
+  "deckNothingDue": "Nothing to study in this deck right now.",
+  "photoCredit": "Photo by {author} · {license}",
+  "@photoCredit": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "license": {
+        "type": "String"
+      }
+    }
+  },
+  "photoLine": "Photo: {credit}",
+  "@photoLine": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "publicDomain": "Public domain",
+  "modelPairEn": "Korean → English",
+  "modelPairZh": "Korean → Chinese",
+  "actFlip": "Flip"
 }

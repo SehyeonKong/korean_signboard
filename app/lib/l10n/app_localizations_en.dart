@@ -674,4 +674,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deckNothingDue => 'Nothing to study in this deck right now.';
+
+  @override
+  String photoCredit(String author, String license) {
+    return 'Photo by $author · $license';
+  }
+
+  @override
+  String photoLine(String credit) {
+    return 'Photo: $credit';
+  }
+
+  @override
+  String get publicDomain => 'Public domain';
+
+  @override
+  String get modelPairEn => 'Korean → English';
+
+  @override
+  String get modelPairZh => 'Korean → Chinese';
+
+  @override
+  String get actFlip => 'Flip';
 }

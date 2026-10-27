@@ -443,12 +443,12 @@ class VisaBack extends StatelessWidget {
                 if (!view.hasClip) Text(l.deviceVoice, style: TextStyle(fontSize: 11, color: t.inkSoft)),
                 if (img != null)
                   Text(img.source == ImageSource.user
-                      ? '${l.photo}: ${l.yourPhoto}'
+                      ? l.photoLine(l.yourPhoto)
                       : img.source == ImageSource.drawn
                       ? l.drawnNote
                       : img.source == ImageSource.ai
                       ? l.aiNote
-                      : '${l.photo}: ${[img.author, licenseLabel(img.license), if (img.source == ImageSource.edited) l.editedNote].nonNulls.where((x) => x.isNotEmpty).join(' · ')}',
+                      : l.photoLine([img.author, licenseLabel(img.license, l), if (img.source == ImageSource.edited) l.editedNote].nonNulls.where((x) => x.isNotEmpty).join(' · ')),
                       style: TextStyle(fontSize: 11, color: t.inkSoft)),
               ]),
             ),
@@ -546,9 +546,9 @@ class _PlayButton extends StatelessWidget {
 }
 
 /// 라이선스 id → 표시 이름(CC-BY-SA-4.0 → CC BY-SA 4.0).
-String? licenseLabel(String? id) {
+String? licenseLabel(String? id, AppLocalizations l) {
   if (id == null || id == 'own') return null;
-  if (id == 'PD') return 'Public domain';
+  if (id == 'PD') return l.publicDomain;
   final m = RegExp(r'^(CC0|CC-BY-SA|CC-BY)-(\d\.\d)$').firstMatch(id);
   if (m == null) return id;
   return '${m[1]!.replaceFirst('CC-', 'CC ')} ${m[2]}';
