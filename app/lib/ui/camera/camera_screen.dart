@@ -366,6 +366,7 @@ class _BottomBar extends StatelessWidget {
                 button: true,
                 toggled: original,
                 label: l.camOriginal,
+                excludeSemantics: true,
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 120),
                   height: 34,

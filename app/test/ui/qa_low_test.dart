@@ -1,4 +1,7 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ganpan/app_version.dart';
 import 'package:ganpan/ui/settings/settings_screen.dart';
@@ -46,5 +49,21 @@ void main() {
     await _settle(t);
     expect(handled, isTrue);
     expect(find.text('Got it'), findsOneWidget);
+  });
+
+  testWidgets('L8: 설정의 토글은 이름을 읽고, 칩은 선택 상태와 누르기를 한 노드에', (t) async {
+    final h = t.ensureSemantics();
+    await t.pumpWidget(testApp());
+    await _settle(t);
+    await t.tap(_tab('SETTINGS'));
+    await _settle(t);
+    for (final sw in t.widgetList<Switch>(find.byType(Switch))) {
+      expect(t.getSemantics(find.byWidget(sw)).label, isNotEmpty);
+    }
+    final chip = t.getSemantics(find.byKey(const ValueKey('stable-400'))).getSemanticsData();
+    expect(chip.flagsCollection.isSelected, Tristate.isTrue);
+    expect(chip.hasAction(SemanticsAction.tap), isTrue);
+    expect(chip.label, '0.4s');
+    h.dispose();
   });
 }

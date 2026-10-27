@@ -168,6 +168,7 @@ class _Reveal extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
+    final l = AppLocalizations.of(context);
     final tr = entry.translationFor(tag);
     Future<void> speak(SpeechKind k) => ref.read(speakTextProvider)(SpeechRequest(
         text: k == SpeechKind.keyword ? (entry.speechText ?? entry.keyword) : entry.sentenceKo,
@@ -184,6 +185,7 @@ class _Reveal extends ConsumerWidget {
           Text(entry.romanization, style: TextStyle(fontSize: 14, color: t.inkSoft)),
           const Spacer(),
           IconButton(
+            tooltip: l.playPronunciation,
             onPressed: () => speak(SpeechKind.keyword),
             icon: GIcon(GIcons.speaker, size: 22, color: t.navy),
           ),
@@ -200,6 +202,7 @@ class _Reveal extends ConsumerWidget {
             ]),
           ),
           IconButton(
+            tooltip: l.playSentence,
             onPressed: () => speak(SpeechKind.sentence),
             icon: GIcon(GIcons.speaker, size: 20, color: t.navy),
           ),

@@ -260,6 +260,7 @@ class _TextPlateBox extends StatelessWidget {
     final fg = Color.fromARGB(255, style.text.r, style.text.g, style.text.b);
     return Semantics(
       label: semantics,
+      excludeSemantics: true,
       child: Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [
         DecoratedBox(
           decoration: BoxDecoration(

@@ -91,10 +91,13 @@ class SettingsScreen extends ConsumerWidget {
               _Row(
                 title: l.autoSpeak,
                 desc: l.autoSpeakD,
-                trailing: Switch(
-                  value: settings.autoPlay,
-                  activeTrackColor: t.accent,
-                  onChanged: (v) => save(settings.copyWith(autoPlay: v)),
+                trailing: Semantics(
+                  label: l.autoSpeak,
+                  child: Switch(
+                    value: settings.autoPlay,
+                    activeTrackColor: t.accent,
+                    onChanged: (v) => save(settings.copyWith(autoPlay: v)),
+                  ),
                 ),
               ),
               _Row(
@@ -125,11 +128,14 @@ class SettingsScreen extends ConsumerWidget {
               _Row(
                 title: l.dataSaver,
                 desc: l.dataSaverD,
-                trailing: Switch(
-                  key: const ValueKey('data-saver'),
-                  value: settings.dataSaver,
-                  activeTrackColor: t.accent,
-                  onChanged: (v) => save(settings.copyWith(dataSaver: v)),
+                trailing: Semantics(
+                  label: l.dataSaver,
+                  child: Switch(
+                    key: const ValueKey('data-saver'),
+                    value: settings.dataSaver,
+                    activeTrackColor: t.accent,
+                    onChanged: (v) => save(settings.copyWith(dataSaver: v)),
+                  ),
                 ),
               ),
               const _ModelRow(),

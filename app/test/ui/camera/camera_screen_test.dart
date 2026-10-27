@@ -208,6 +208,16 @@ void main() {
       expect(vis.visible, isTrue);
     });
 
+    testWidgets('QA L8: 원문 버튼과 번역 판은 이름을 한 번만 읽는다', (t) async {
+      final h = t.ensureSemantics();
+      await openAndShow(t, '약국');
+      final orig = t.getSemantics(find.bySemanticsLabel(RegExp('Original'))).label;
+      expect(RegExp('Original').allMatches(orig), hasLength(1), reason: orig);
+      final plate = t.getSemantics(find.bySemanticsLabel(RegExp('Pharmacy')).first).label;
+      expect(RegExp('Pharmacy').allMatches(plate), hasLength(1), reason: plate);
+      h.dispose();
+    });
+
     testWidgets('원문 버튼: 누르고 있는 동안 판을 숨기고, 떼면 다시 보인다(AC-41). 짧게 탭하면 토글', (t) async {
       await openAndShow(t, '약국');
       double opacity() => t.widget<AnimatedOpacity>(find.byKey(const ValueKey('plate-layer'))).opacity;
