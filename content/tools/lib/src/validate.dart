@@ -259,7 +259,8 @@ Set<String>? _validateCategories(String file, Object? doc, List<Issue> issues) {
     final id = raw['id'] is String ? raw['id'] as String : '#${i + 1}';
     void add(String m) => issues.add(Issue(file, m, entryId: id));
 
-    _checkKeys(raw, Schema.categoryRequired, const {}, add);
+    _checkKeys(raw, Schema.categoryRequired, Schema.categoryOptional, add);
+    if (raw.containsKey('brand') && raw['brand'] is! bool) add("'brand'는 true/false");
     if (raw['id'] is String) {
       if (!Schema.slug.hasMatch(id)) add("id '$id'는 영문 소문자·숫자·밑줄 슬러그여야 한다");
       if (!ids.add(id)) add("카테고리 id '$id' 중복");

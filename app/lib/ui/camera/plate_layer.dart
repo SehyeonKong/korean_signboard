@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../common/ganpan_icons.dart';
 import '../providers.dart';
 import 'camera_overlay_model.dart';
@@ -102,15 +103,23 @@ class _PlateLayerState extends ConsumerState<PlateLayer> with SingleTickerProvid
         ..plan = plans[c.id]!
         ..style = m.styleFor(c.id)
         ..gone = false;
-      if (live.plan case TextPlate(:final text)) {
+      if (live.plan case final TextPlate p) {
         final (w, h) = _dims(target);
-        live.fit = TextFit.fit(text, w, h, _measure);
+        live.fit = TextFit.fit(_text(p, ref.read(categoriesProvider).value), w, h, _measure);
       }
     }
     for (final e in _live.entries) {
       if (!keep.contains(e.key)) e.value.gone = true;
     }
     _wake();
+  }
+
+  /// 판 글자. 상표(GS25·한솥) 줄은 뜻 뒤에 '· brand'를 붙인다(낱말 뜻으로 오해하지 않게, 사용자 결정 10/27).
+  String _text(TextPlate p, CategoryCatalog? catalog) {
+    final entry = p.entry;
+    if (p.source != PlateSource.dictionary || entry == null || catalog == null) return p.text;
+    if (!catalog.resolve(entry.categoryId).brand) return p.text;
+    return '${p.text} · ${AppLocalizations.of(context).brandSuffix}';
   }
 
   static (double, double) _dims(List<Offset> q) => (
@@ -191,7 +200,8 @@ class _PlateLayerState extends ConsumerState<PlateLayer> with SingleTickerProvid
     Widget body;
     double bw = w, bh = h;
     switch (l.plan) {
-      case TextPlate(:final text, :final entry, :final bookmark, :final underlineCategory):
+      case TextPlate(:final entry, :final bookmark, :final underlineCategory):
+        final text = _text(l.plan as TextPlate, catalog);
         final fit = l.fit ?? TextFit.fit(text, w, h, _measure);
         bw = fit.width;
         bh = fit.height;

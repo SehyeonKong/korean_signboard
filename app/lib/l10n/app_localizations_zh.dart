@@ -687,6 +687,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get savedDone => '已保存 ✓';
+
+  @override
+  String get brandTag => '品牌';
+
+  @override
+  String get brandSuffix => '品牌';
+
+  @override
+  String get obBrand => 'GS25、한솥这类是品牌名。卡片上写的是这是什么样的店，并带有这个标记。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1372,4 +1381,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get savedDone => '已保存 ✓';
+
+  @override
+  String get brandTag => '品牌';
+
+  @override
+  String get brandSuffix => '品牌';
+
+  @override
+  String get obBrand => 'GS25、한솥这类是品牌名。卡片上写的是这是什么样的店，并带有这个标记。';
 }

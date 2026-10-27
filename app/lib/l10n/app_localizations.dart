@@ -1376,6 +1376,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved ✓'**
   String get savedDone;
+
+  /// No description provided for @brandTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get brandTag;
+
+  /// No description provided for @brandSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'brand'**
+  String get brandSuffix;
+
+  /// No description provided for @obBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Chain names like GS25 or 한솥 are brands. Their cards tell you what kind of place it is and carry this tag.'**
+  String get obBrand;
 }
 
 class _AppLocalizationsDelegate

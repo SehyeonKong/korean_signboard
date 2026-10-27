@@ -35,5 +35,6 @@
   order: 600
   kind: place
   essential: false
+  brand: true # 상표 이름 — 카드·판에 BRAND 표시
   name: { en: Chains, zh-Hans: 连锁店 }
   color: { light: "#CD7C2F", dark: "#E49C58" }

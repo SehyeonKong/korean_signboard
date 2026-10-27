@@ -15,6 +15,7 @@ final class Category {
     required this.essential,
     required this.light,
     required this.dark,
+    this.brand = false,
   });
 
   factory Category.fromJson(Map<String, Object?> json) {
@@ -26,6 +27,7 @@ final class Category {
       name: j.localized('name'),
       kind: j.enumOf('kind', CategoryKind.values),
       essential: j.opt<bool>('essential') ?? false,
+      brand: j.opt<bool>('brand') ?? false,
       light: Rgb.fromHex(color.req('light')),
       dark: Rgb.fromHex(color.req('dark')),
     );
@@ -40,6 +42,10 @@ final class Category {
 
   /// Travel essentials 범위에 들어가는지.
   final bool essential;
+
+  /// 이 카테고리 항목은 상표(GS25·한솥…)다. 뜻(label)은 '어떤 곳'이라 낱말 뜻으로 오해하지 않게
+  /// 카드·판에 BRAND로 표시한다(사용자 결정 2026-10-27).
+  final bool brand;
   final Rgb light;
   final Rgb dark;
 

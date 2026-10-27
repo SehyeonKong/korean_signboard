@@ -376,5 +376,8 @@
   "modelPairEn": "Korean → English",
   "modelPairZh": "Korean → Chinese",
   "actFlip": "Flip",
-  "savedDone": "Saved ✓"
+  "savedDone": "Saved ✓",
+  "brandTag": "Brand",
+  "brandSuffix": "brand",
+  "obBrand": "Chain names like GS25 or 한솥 are brands. Their cards tell you what kind of place it is and carry this tag."
 }

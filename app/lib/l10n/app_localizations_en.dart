@@ -703,4 +703,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savedDone => 'Saved ✓';
+
+  @override
+  String get brandTag => 'Brand';
+
+  @override
+  String get brandSuffix => 'brand';
+
+  @override
+  String get obBrand =>
+      'Chain names like GS25 or 한솥 are brands. Their cards tell you what kind of place it is and carry this tag.';
 }

@@ -212,5 +212,8 @@
   "modelPairEn": "韩语 → 英语",
   "modelPairZh": "韩语 → 中文",
   "actFlip": "翻面",
-  "savedDone": "已保存 ✓"
+  "savedDone": "已保存 ✓",
+  "brandTag": "品牌",
+  "brandSuffix": "品牌",
+  "obBrand": "GS25、한솥这类是品牌名。卡片上写的是这是什么样的店，并带有这个标记。"
 }

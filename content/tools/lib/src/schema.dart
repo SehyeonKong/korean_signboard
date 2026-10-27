@@ -31,6 +31,7 @@ abstract final class Schema {
   static const labelMaxWords = 3;
 
   static const categoryRequired = {'id', 'order', 'kind', 'essential', 'name', 'color'};
+  static const categoryOptional = {'brand'};
   static const categoryKinds = {'place', 'sign'};
 
   static const imageRequired = {'id', 'file', 'source', 'license'};

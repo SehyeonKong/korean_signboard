@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../common/chips.dart';
 import '../../common/ganpan_icons.dart';
 import '../../common/more_below.dart';
 import '../../common/pack_image.dart';
@@ -384,7 +385,10 @@ class VisaBack extends StatelessWidget {
                           style: GFonts.korean(size: keywordSize(e.keyword), color: t.ink)
                               .copyWith(height: 1.05, letterSpacing: -.02 * keywordSize(e.keyword))),
                       const SizedBox(height: 4),
-                      Text(tr.label, style: TextStyle(fontSize: 22, color: t.ink, fontWeight: FontWeight.w700)),
+                      Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 4, children: [
+                        Text(tr.label, style: TextStyle(fontSize: 22, color: t.ink, fontWeight: FontWeight.w700)),
+                        if (view.category.brand) const BrandTag(),
+                      ]),
                     ]),
                   ),
                   if (visaNo != null) ...[
