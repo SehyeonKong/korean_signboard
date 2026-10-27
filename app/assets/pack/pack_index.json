@@ -2586,24 +2586,24 @@
    "bytes": 291669
   },
   "images.json": {
-   "sha256": "ff41e6cf7070f33f1a7dc5166b7b2716e149ddf54cd482d1a08e5fe66d838c5a",
-   "bytes": 135243
+   "sha256": "cb37552fa7a54752af3005f83c8de3124c661e541dc99002da50e96654da7641",
+   "bytes": 111900
   },
   "images/akuarium_ed.webp": {
    "sha256": "024517a17d69b9bec0e35213256919aa6c4baf4f431f7157ecfe5a7c4c1fe231",
    "bytes": 42208
   },
-  "images/angwa_ed.webp": {
-   "sha256": "bc7b5d7e352696effe2937eb228d3859372fe610e6dd167f6c0a723c3abdfef0",
-   "bytes": 22266
+  "images/angwa_drawn.webp": {
+   "sha256": "bdd717f2fb8af3599cd42e1e733f93c38f948b442992f5c0d047a7959bd4a3ca",
+   "bytes": 9380
   },
-  "images/angyeong_ed.webp": {
-   "sha256": "f270213dd45711143ed1709496d6a8eea98bca137e5a80d17a8c2fe7b1ab4f41",
-   "bytes": 15872
+  "images/angyeong_drawn.webp": {
+   "sha256": "1b035b9504bf4df10a5bd3f1d0396724a97f3b15ae008aac8a544b491fcf3f2f",
+   "bytes": 10784
   },
-  "images/annaeso_ed.webp": {
-   "sha256": "2f3520e5afbc1a86fe8574c32d89b12b62f56fd8fa15bec78dd38b0b3c87593c",
-   "bytes": 15800
+  "images/annaeso_drawn.webp": {
+   "sha256": "2a99be7913f5668b71fc490a4937f5347e4b17943d4c47aac40acad838cf6b62",
+   "bytes": 8686
   },
   "images/arex_ed.webp": {
    "sha256": "5679febd8d5819abbfdcae4cac7deec432116b9f420ec3613439aa7c7cea32d5",
@@ -2613,9 +2613,9 @@
    "sha256": "04b7ac6bdfa4721af820e43efbba8859ff42393a5b4fa39ea47beac9854d5100",
    "bytes": 3790
   },
-  "images/baedal_ed.webp": {
-   "sha256": "d2efe7a7fef98871f6283ae1721f64ecab43489c7ce1bde6c5ab2aff41ba7050",
-   "bytes": 43862
+  "images/baedal_drawn.webp": {
+   "sha256": "58b113b70005dc716ff406e8b4acb5bdf3cf5b2d7e272dab15d1d3e397c32c5b",
+   "bytes": 10510
   },
   "images/baekpalgyedan_ed.webp": {
    "sha256": "18fdb03c96dd3425d405491fca0d7b5bfc4f005b3b86ff837c367dd851c0602d",
@@ -2633,65 +2633,65 @@
    "sha256": "95f39dd11dff550d445f0b319ddd6c78e549864b31dbe0ef887babf4561c29c5",
    "bytes": 84810
   },
-  "images/banchan_ed.webp": {
-   "sha256": "43e7f8be4963e5ba8a2f094ae520ab4aa25ae2b89c2222a008bb8c492a9f70f9",
-   "bytes": 39370
+  "images/banchan_drawn.webp": {
+   "sha256": "970e09dbcffc88307ea87166281b85bd3e16ea2f3d7ca0cc9589a9fd68ef24d8",
+   "bytes": 8616
   },
   "images/beogeoking_drawn.webp": {
    "sha256": "c2e6100b23599c32e35cde683be0f66061b9e0770c722bcef262793b0c6ed442",
    "bytes": 3178
   },
-  "images/beoseuking_ed.webp": {
-   "sha256": "4e3f29b42b5b265d3fef79c344936afb39f0baf90dcc203810f3bb3ab32359f2",
-   "bytes": 44214
+  "images/beoseuking_drawn.webp": {
+   "sha256": "07308080e0d431b3b730cf7d1fac1e1848957764cccf5bd3eeb0213ff0026455",
+   "bytes": 6652
   },
   "images/beureikeutaim_ed.webp": {
    "sha256": "51abd97ac929130887a3064f6397afa4a5b3a20f2c1cd9e9b5fba281e923e296",
    "bytes": 16340
   },
-  "images/beureonchi_ed.webp": {
-   "sha256": "f3f75984871ce025389f3c447e63818b594c08ff11dbf2a81387ee896a9dc27d",
-   "bytes": 40282
+  "images/beureonchi_drawn.webp": {
+   "sha256": "e03bae37fe20c9fb3c13a3b03dcc63e979af057d176685e4ca607e99a7c44743",
+   "bytes": 9342
   },
   "images/bibikyu_drawn.webp": {
    "sha256": "db3939a67a7664ac0270cfffbb9ee778e656dd0d2b54ef94e2adaa0109871997",
    "bytes": 2962
   },
-  "images/bibimbap_ed.webp": {
-   "sha256": "ede011e15f9e2abf8b7f3051a959eb827c6de11f3deaec204b39d8af755777d7",
-   "bytes": 36720
+  "images/bibimbap_drawn.webp": {
+   "sha256": "ea297010a98507de9458596a5f7c751166745daeb630d322ab2dfa08c39ce97d",
+   "bytes": 8726
   },
   "images/bieichissi_drawn.webp": {
    "sha256": "3db6ce7b95ddf4059a0c6f2e84be28c3931c0c844ba8bed36206966570220223",
    "bytes": 4492
   },
-  "images/bindaetteok_ed.webp": {
-   "sha256": "9f2112bad554454776bf816317344d08425e81bbfcd10dee36395ab8cc45098e",
-   "bytes": 16888
+  "images/bindaetteok_drawn.webp": {
+   "sha256": "7ac1aeaac62b06c193dfe1944c88f3554a9e59520ec3794a7c36aef49ac81bc7",
+   "bytes": 12528
   },
-  "images/bingsu_ed.webp": {
-   "sha256": "0e5fbbd1543b464c48e35f5ee070b8420bfce1c58509ee7781c90ee7de22b29a",
-   "bytes": 30626
+  "images/bingsu_drawn.webp": {
+   "sha256": "236feb7c21bd165affbaaf6f94136be09e629e63b6f69843b44e21ef57aeeffd",
+   "bytes": 10268
   },
-  "images/bisanggu_ed.webp": {
-   "sha256": "65af869bc6fd55ef0f6b9da05cacf59191ce858123cc880152bdc3583e742a9f",
-   "bytes": 44452
+  "images/bisanggu_drawn.webp": {
+   "sha256": "87a2e303d2dfcaf7dd28f1f23f796bc506988559c10872f28fe786b0813dc638",
+   "bytes": 4764
   },
-  "images/bogeonso_ed.webp": {
-   "sha256": "0728baa81168a3fe37af45c30d9e15185bc38dbe556078f12adb955ee39e9eaf",
-   "bytes": 28932
+  "images/bogeonso_drawn.webp": {
+   "sha256": "bed5ca54fe4d9b5727aa0fb28654034c2bffe2ef3fe5a6d6d16207e17e5179c4",
+   "bytes": 12674
   },
-  "images/boksa_ed.webp": {
-   "sha256": "e2ae9c197e8e0e2070b994a5057cbbdf0ff15b78dc0c1c78b9bd5b103b7591b8",
-   "bytes": 22092
+  "images/boksa_drawn.webp": {
+   "sha256": "45d062f7527e8771d86ec88283736ec16c23897612b4c27eaefc3ab2442c7cb1",
+   "bytes": 9692
   },
   "images/bonjuk_drawn.webp": {
    "sha256": "181171e2ec67bb1bb89517aa3b73b190262ae52dbd0e5f300793f3f6a879cf64",
    "bytes": 2874
   },
-  "images/bossam_ed.webp": {
-   "sha256": "851c276de29ca76f4661b383051ec53010cf37225261fd94d5dfd4f695ae04ef",
-   "bytes": 34962
+  "images/bossam_drawn.webp": {
+   "sha256": "56b93cd6efe7baa11c89a7448b40c4cacb4f1a593d861aaf488984f9787ff0d1",
+   "bytes": 8254
   },
   "images/budongsan.webp": {
    "sha256": "0965a1f63812ed07e1030a83643c8173d65dcfbb6b68fc43396c260a34eed19a",
@@ -2701,49 +2701,49 @@
    "sha256": "93437c92dc94279a678a5e40a5123405741ec763393cef712e6a5a3985a5c46c",
    "bytes": 32460
   },
-  "images/bunsik_ed.webp": {
-   "sha256": "713070b8737e7caba209a442910b61748141733fdf7af3ca28b3a2a027efe4f5",
-   "bytes": 34902
+  "images/bunsik_drawn.webp": {
+   "sha256": "b7e55a3a2369541183edb7c53be60cc8e213b6d07299bb40b7a345644aafca19",
+   "bytes": 9410
   },
-  "images/byeongwon_ed.webp": {
-   "sha256": "282a02b08454fc7fccac8e8bc5cacf028b87cd2eaaf10915e3e46ae6ea01c56d",
-   "bytes": 20628
+  "images/byeongwon_drawn.webp": {
+   "sha256": "187cfe4d9d68158d1b9a6e45a748233ed9455cfe01ee2722d9517e17be2b2fd2",
+   "bytes": 11274
   },
   "images/chatjip.webp": {
    "sha256": "be1a79d3675ba36e75d62747a27f8fd14e191ff3d3344dbb82d05f2ab063ce82",
    "bytes": 19954
   },
-  "images/chekeuaut_ed.webp": {
-   "sha256": "dc05d98d3a99f734e326cc28522183f65e177b6c2b3ccc7f656db76dec5521bf",
-   "bytes": 37542
+  "images/chekeuaut_drawn.webp": {
+   "sha256": "46f81c8b9c15e11eea451e668415f79b0d52c5f9bd7025b199154e9fb6bba089",
+   "bytes": 11282
   },
-  "images/chekeuin_ed.webp": {
-   "sha256": "76b1dfcff4be9d1d27a8f56e4da4615fe63bbdd86d0690d340889382f85bb3cd",
-   "bytes": 39368
+  "images/chekeuin_drawn.webp": {
+   "sha256": "0cb47f9be4d31c7eb27fdaf62bf7b415b5ddc9669f38e95bbe7aa6af9075e9bd",
+   "bytes": 9234
   },
-  "images/cheobangjeon_ed.webp": {
-   "sha256": "7eed9960ad295958961a0153543de887b2347ea09d42472092f3a1e6cd172f56",
-   "bytes": 17362
+  "images/cheobangjeon_drawn.webp": {
+   "sha256": "97dee30d65c35a8cad5c8c28bbaa435718d8cef5ef9e8d4fe4ead6af7b244e1e",
+   "bytes": 10792
   },
-  "images/cheolmuljeom_ed.webp": {
-   "sha256": "c7b7fcd1804e2b8c4c70d18601f642591562dce918be3eb48a2ae5ce61a21ce4",
-   "bytes": 29522
+  "images/cheolmuljeom_drawn.webp": {
+   "sha256": "81531b5452ad07ec875c6e97325303a888dbc4d74185bbdf48d742cbbacb8185",
+   "bytes": 9130
   },
-  "images/cheotcha_ed.webp": {
-   "sha256": "c1618565d87c540bad4c41f744bcff2d9d886f2dd2d50c9a8a75050f829f0055",
-   "bytes": 17204
+  "images/cheotcha_drawn.webp": {
+   "sha256": "e187a4b2abfc12f382bb48dc359a7742a3fb8f8b1fc6452b94cbb56e7bd6fe23",
+   "bytes": 4554
   },
   "images/chigwa.jpg": {
    "sha256": "554a57d4be42a8cf02869acd62698f98357870230e3b471ab2c89101c231ddbe",
    "bytes": 40709
   },
-  "images/chikin_ed.webp": {
-   "sha256": "a44236f291aca45e44349ba3caa99c05c374e7e17a691b77d3b013468fb0917c",
-   "bytes": 28136
+  "images/chikin_drawn.webp": {
+   "sha256": "ae68eeb5e4e49ec7c462d9ba534302e73002ba916cb8404e607051805642e1a8",
+   "bytes": 10032
   },
-  "images/chojangjip_ed.webp": {
-   "sha256": "4f849889c42a720207c638a6a0986b5fca443d3aa7fd260d699092d717d956e6",
-   "bytes": 39768
+  "images/chojangjip_drawn.webp": {
+   "sha256": "d731067651680eb7f5d6ec8c50ee4af271285306a06886101a42f38e65b9bbea",
+   "bytes": 11070
   },
   "images/chulbal.jpg": {
    "sha256": "09577caa715d43b8ca94122585671df178c77d9a7c68907167afab8c9af4bb93",
@@ -2753,21 +2753,21 @@
    "sha256": "4112d55dcf9dacf8fdda58ea8c5b7625e5bf1f382382b1dffcba2e4fd7e65cb8",
    "bytes": 126561
   },
-  "images/chungjeon_ed.webp": {
-   "sha256": "39b2181808cf10adad7ab7c8e805743ada7f0a2888d66d8a4288441f79342cc2",
-   "bytes": 113474
+  "images/chungjeon_drawn.webp": {
+   "sha256": "3b0b701b1e0392187f3f3aac712d87a8a0da5b4766130b22bbc853abd94f149d",
+   "bytes": 4652
   },
   "images/churipgeumji.webp": {
    "sha256": "0db7081c8b2fdfb8b650eda8f5a1bc165b31a038e55dbc6cfa755da0a0ff20f8",
    "bytes": 25220
   },
-  "images/churipguk_ed.webp": {
-   "sha256": "92ea8998aaa954f7d68628a72acb6f8bf5fb6bd02ccd6674519696f7273fa83a",
-   "bytes": 70298
+  "images/churipguk_drawn.webp": {
+   "sha256": "4d14dcf8583ee30097b8ccf030f8a9ac1d59ba219865bfb647aab80a5d1a899f",
+   "bytes": 4960
   },
-  "images/churiptongje_ed.webp": {
-   "sha256": "8af5b3d8355cca65e2da3260e668518c9747919208e3452026c22d21faa809cb",
-   "bytes": 43246
+  "images/churiptongje_drawn.webp": {
+   "sha256": "a15298002a78530ed424cdf0338eb8e63420fdb63d549f4e8c2552f617eb0a4c",
+   "bytes": 6536
   },
   "images/cu_drawn.webp": {
    "sha256": "fccb118a5f454009d0bec2610b109fb83d54e28c03c85d162ab04b5c92a424d6",
@@ -2777,109 +2777,109 @@
    "sha256": "ffc96ffde978c1ff96f5df006e1a0b434af1611d4b339722f4e1e03cef3e2e85",
    "bytes": 147697
   },
-  "images/dabotap_ed.webp": {
-   "sha256": "64dd1d9d7a6059526bf69a1b275e3e925fdde73d550102a194a11fddc3ef9b6f",
-   "bytes": 19588
+  "images/dabotap_drawn.webp": {
+   "sha256": "7c20596a09dd43f24206073828b60c4be482caca4b6443ec97adfaf305a44d10",
+   "bytes": 4716
   },
-  "images/daegisigan_ed.webp": {
-   "sha256": "313b1f1af88fb5b97dfea3cc8db1dcff123710b6a3364f07349c360627143197",
-   "bytes": 7466
+  "images/daegisigan_drawn.webp": {
+   "sha256": "c7c78597d3f685117b4668197ec84ade2e01e919a6a7dcea596ecbc909ef408f",
+   "bytes": 5196
   },
-  "images/daereungwon_ed.webp": {
-   "sha256": "fa98d40a14855c26034f169f3140f58fde1bfdb77a9d7fe86332550d9ef2e2fc",
-   "bytes": 27872
+  "images/daereungwon_drawn.webp": {
+   "sha256": "9b99586b604b550a8f1d57c76894eebf018b61554b998a22271b9da2790daa4e",
+   "bytes": 9538
   },
-  "images/daesagwan_ed.webp": {
-   "sha256": "91469ca8a0c3419beae23f53cefd091125f5bd92a03fabe6adfdf67db6481b76",
-   "bytes": 19620
+  "images/daesagwan_drawn.webp": {
+   "sha256": "8090b620afe98c3d722574305bc5a4ae7955b9e55a9777dfd46ee7ced628ace0",
+   "bytes": 4864
   },
   "images/daiso_drawn.webp": {
    "sha256": "7855c17b03bceefe6c357130e7a1d003179c460da62b9dcce507b4c45ddc8abc",
    "bytes": 3144
   },
-  "images/dakgalbi_ed.webp": {
-   "sha256": "f8edb262c5a8c32c9562827d0448ab3a3d701f70c3879845b2b881e1c8481057",
-   "bytes": 20038
+  "images/dakgalbi_drawn.webp": {
+   "sha256": "7db00e104b3ed9e245e2434f3fdf7ff393a61d202b4f9d1596a373db8fe1eae0",
+   "bytes": 12634
   },
-  "images/dakgangjeong_ed.webp": {
-   "sha256": "4133667446a1ac1ff20087733024a32bfbd51caf1b9dc29f8c242b17b542edf6",
-   "bytes": 29560
+  "images/dakgangjeong_drawn.webp": {
+   "sha256": "c0751a5b9d2fd3280b83451d24cc92735c25257d716d4d2f08154fa178a5d8e6",
+   "bytes": 13076
   },
   "images/danggiseyo_ed.webp": {
    "sha256": "ded05966782ca3354efdb20bbb2f2c25733437074a497852a72279281a07af46",
    "bytes": 42440
   },
-  "images/danggujang_ed.webp": {
-   "sha256": "d88c85dbdbcd13fd9eb23c7356e4f679481a941eb13a5fd824424a3862698966",
-   "bytes": 28996
+  "images/danggujang_drawn.webp": {
+   "sha256": "43eaec528f1ec40c98f4f91224fa91de9c91e84ea099c0aea6f5f5eb530dc240",
+   "bytes": 12022
   },
-  "images/ddpchulgu_ed.webp": {
-   "sha256": "eeb86232a430c5738f5deade03ecfffacfcc6705d7d3580bdab24b65c276ff1a",
-   "bytes": 7702
+  "images/ddpchulgu_drawn.webp": {
+   "sha256": "046dd71958456f30fa20c4d3473d8a63055b07291b92a90a65baeb739d5be408",
+   "bytes": 4368
   },
   "images/deonkin_drawn.webp": {
    "sha256": "76bc971e182d77d7146985428b14e08fc797e29ecac3f69fca238c8050e35f77",
    "bytes": 2698
   },
-  "images/deungsanno_ed.webp": {
-   "sha256": "ce659466683da9350bd2101add3668cb25341be708bb9537de6b9308cd791f0c",
-   "bytes": 14820
+  "images/deungsanno_drawn.webp": {
+   "sha256": "d02c5487a44350d218f7bbec96c217d86fa508e5c82987a6ddad00c192a23ff4",
+   "bytes": 5306
   },
-  "images/deuronsyo_ed.webp": {
-   "sha256": "5956ee35e83cf1dc3e62d1bab5207982ac4cfcc03922a5336aee2fe8dbe85aff",
-   "bytes": 26038
+  "images/deuronsyo_drawn.webp": {
+   "sha256": "4b5d14e4f30ba8cac3d1db7a4090701bd02965ced7934310c822d7610fd64e87",
+   "bytes": 5446
   },
-  "images/dohangseon_ed.webp": {
-   "sha256": "97ca7e3dfdf76e9f9c0cffc3a549fdedd7bc910d8297e1c749117d8f0c4acea7",
-   "bytes": 21332
+  "images/dohangseon_drawn.webp": {
+   "sha256": "dd83950d6f9ffdf4c5aba78821deb41bef0fdcd3fe2634d7a27a4ef0ca8969a9",
+   "bytes": 5178
   },
-  "images/domae_ed.webp": {
-   "sha256": "0082302631a0711fba78d9212712d56148890e595850f1c1034892a05c88670c",
-   "bytes": 29750
+  "images/domae_drawn.webp": {
+   "sha256": "3416fc6fefe761ae1f3feb2919caca4ee37e9de382afa77a3a081fcabbd42875",
+   "bytes": 9070
   },
-  "images/dongmulbyeongwon_ed.webp": {
-   "sha256": "fcc6fd7af64929f767259aebcb4f8415ae56365583b033e37c23208dfd617119",
-   "bytes": 30324
+  "images/dongmulbyeongwon_drawn.webp": {
+   "sha256": "8dc9e7bb18747732021aef4bb792e83e8aa98127268e41e13d42af65e6673bb9",
+   "bytes": 10072
   },
   "images/dorajeonmangdae.webp": {
    "sha256": "626161926697697382d07a22484c7bca3f19506782f1eb10d96f46611dcdd4ce",
    "bytes": 84280
   },
-  "images/doseogwan_ed.webp": {
-   "sha256": "253de4de4db271d3cb9f25bed285234ddb9ab5aad34854178cd2952468bdcbbd",
-   "bytes": 45008
+  "images/doseogwan_drawn.webp": {
+   "sha256": "b79d092b89b8fbd57416fcd4d3a78d74e87663edcfc05924e094467d9a8e2deb",
+   "bytes": 6222
   },
-  "images/dosirak_ed.webp": {
-   "sha256": "c4570f8c3397f13fe087668b27cd3dcb46977bbadcd58a34e3b49be04d289cc6",
-   "bytes": 26214
+  "images/dosirak_drawn.webp": {
+   "sha256": "41b1a22def284cabfc5470a57395d45e0ade1c727eabe2f74f51d0fa46fdda55",
+   "bytes": 9022
   },
-  "images/dwaejigukbap_ed.webp": {
-   "sha256": "c9d1031313b56c7f3b6a40959fad01e6eb22f84613752741d2e9069ed73267b0",
-   "bytes": 30540
+  "images/dwaejigukbap_drawn.webp": {
+   "sha256": "15c7c80b109511d0efe612eb101f3032f21cea889b64179c90b4255834c9a239",
+   "bytes": 8538
   },
   "images/elribeiteo.webp": {
    "sha256": "882271539b166461c670beada9ecb6270c1fddad9fa3a388608ad7736355ec5b",
    "bytes": 36072
   },
-  "images/eorinwangja_ed.webp": {
-   "sha256": "440a1e49dddac7278a1544bfd7b20ed17bc39058e156a8601935ee2a3e34c4d2",
-   "bytes": 14118
+  "images/eorinwangja_drawn.webp": {
+   "sha256": "e27e16d1b4be348b0b8b07cd307473db2072425a93b1b9bdada44f06ad9b13ee",
+   "bytes": 6712
   },
   "images/eseukeolleiteo_ed.webp": {
    "sha256": "103a47aaa99dcb1bf9191fc578390811efd9e0bdc68effa936f73f5fbd760681",
    "bytes": 7990
   },
-  "images/eunggeupsil_ed.webp": {
-   "sha256": "0a4049630f548a229e04d0deaa373166db5b15ca097f513ff3a4dfaba533531f",
-   "bytes": 54280
+  "images/eunggeupsil_drawn.webp": {
+   "sha256": "fd8d186fc47c6a0dd50cf52d6d3370d3aab1971ad4d3a7d679caeef81f7b1df5",
+   "bytes": 7946
   },
-  "images/eunhaeng_ed.webp": {
-   "sha256": "3706896f2ef0474d1e17ff1c6e2aca190438a23843e62888c339b0b4c2c325a0",
-   "bytes": 44382
+  "images/eunhaeng_drawn.webp": {
+   "sha256": "3be93fd850faabe02f8684dfa7a55e3efa0b3f06a1b29012bf2ae901d03d181b",
+   "bytes": 9084
   },
-  "images/gaeksil_ed.webp": {
-   "sha256": "9b48e8d71c80782cf131560978362113c0094af6f929417e087844e2db92c24c",
-   "bytes": 22762
+  "images/gaeksil_drawn.webp": {
+   "sha256": "8de143484852baa05ce62860ee29678ff17f40ab89fcf2dbe630588ed1973cef",
+   "bytes": 8596
   },
   "images/galbi.webp": {
    "sha256": "8721052815ee40983478c066a9b31d77609c09aa348d34f09c5435ead7751235",
@@ -2889,9 +2889,9 @@
    "sha256": "96f8bfe16bc3f3e6f809b0ade014ab3f5872454dc4ce800d4b5d229df18ce749",
    "bytes": 30024
   },
-  "images/gamgyul_ed.webp": {
-   "sha256": "51ded94892256c5621e0551ad51d5eca7a9b0420fdeecf5f01e870cd7922b960",
-   "bytes": 5994
+  "images/gamgyul_drawn.webp": {
+   "sha256": "43abd4c1508fe36fca23ee478273b3225ec8c8b992b708c419b8e7809f214451",
+   "bytes": 11378
   },
   "images/garatanun.jpg": {
    "sha256": "2c4bd85b33ee9e730b1924e9f9cf78420cdae5b389d8cba60a8aa5e86edc67ea",
@@ -2905,13 +2905,13 @@
    "sha256": "5727f385d8d9eb9f849e2d8a274fc549c5a3d65856a4237cd048f225248a2b1d",
    "bytes": 30150
   },
-  "images/geumyeon_ed.webp": {
-   "sha256": "f8841f9f10f7ffa6d4fd14d8bb69123a37233d4318d74164c0b91749829c195b",
-   "bytes": 13818
+  "images/geumyeon_drawn.webp": {
+   "sha256": "fca48f881a5f6e2420f1f1aac93dd886e13620dc6d226069b85ffcafdfc4d346",
+   "bytes": 5134
   },
-  "images/geuphaeng_ed.webp": {
-   "sha256": "0374de4a6f837b3eb9d5f3b28890bfbc7ea5b1dec08d093db0e1800edb6aa2d1",
-   "bytes": 11532
+  "images/geuphaeng_drawn.webp": {
+   "sha256": "38de733fede055ad4512e47ed4da46d2c920e960763151f5f908ad33e9706b11",
+   "bytes": 5898
   },
   "images/gilgeori_ed.webp": {
    "sha256": "39a6c3fcf7e2ea8caac229d256cbb5a14f850be6e98a5c9460d2df319c748eec",
@@ -2925,77 +2925,77 @@
    "sha256": "2ff1e06646ce62da4d24bda7faf58df046ba59cc91d7db98b649e918c9f66338",
    "bytes": 3584
   },
-  "images/gogitjip_ed.webp": {
-   "sha256": "cfa3425bb802efc6fcafcca27ee52c1e8d2a0a8e912f5621be7beab4c0cbd573",
-   "bytes": 37246
+  "images/gogitjip_drawn.webp": {
+   "sha256": "e1bdb0bdb5f0fce204f21641ae626468e2b1888179d62e8b345b33133dfa724b",
+   "bytes": 9612
   },
-  "images/gongbang_ed.webp": {
-   "sha256": "c49c9b07520579bd744076b8f72fab04832cc068d6c40af63a794fb09378fb43",
-   "bytes": 27266
+  "images/gongbang_drawn.webp": {
+   "sha256": "f94248cfd00b3d3ee13783d546abce0d87ab7b06e2f0b36aabfea9df63a412da",
+   "bytes": 7264
   },
-  "images/gonghangbeoseu_ed.webp": {
-   "sha256": "67b9389e3eceeb1f492b808e50921dfb8d96fdb1724df5f0bc4ea62848458e70",
-   "bytes": 24428
+  "images/gonghangbeoseu_drawn.webp": {
+   "sha256": "be01580c32ae8c8c0deb7ba25a9470e176ef28b776f411cd7eacfa35773314c7",
+   "bytes": 6090
   },
-  "images/gongwon_ed.webp": {
-   "sha256": "915a8e9d3e91dc67a1bab7091e88dbfdca7a630ad6af3bf1bbf524b6d16ffa70",
-   "bytes": 44882
+  "images/gongwon_drawn.webp": {
+   "sha256": "fdda5866363762c59d75f08ad1cc3d6d60f5c097f85745b64040b748d98c7711",
+   "bytes": 4194
   },
-  "images/gongyepum_ed.webp": {
-   "sha256": "5657ed84563e2abe088b07bd67bea3f68e98246ed1162fadd6c773e5273e6b8c",
-   "bytes": 28712
+  "images/gongyepum_drawn.webp": {
+   "sha256": "0c65a1b230f4280c7cbecaae0d87c83a7bddff45fce7dff14017eab95c5dbe13",
+   "bytes": 8180
   },
-  "images/gosokbeoseu_ed.webp": {
-   "sha256": "e1d6a79ad598e23e592a7ee106bb0aaf6ddbc2009fee5128330ac8389be60d0d",
-   "bytes": 11010
+  "images/gosokbeoseu_drawn.webp": {
+   "sha256": "6b9d736f13b7b39209944a4891ef7744af48ebb5f1ff9774692b43b4e9a658e8",
+   "bytes": 5364
   },
   "images/gs25.jpg": {
    "sha256": "4b1e7d6a9a05d2ee8ad9aa20ea24ef1af9db8886e24a437ec0429f277177be64",
    "bytes": 125065
   },
-  "images/gucheong_ed.webp": {
-   "sha256": "69923770a092c4dcb2621af22287059d1479774af14b3d0bf3e25477eac1fe53",
-   "bytes": 15374
+  "images/gucheong_drawn.webp": {
+   "sha256": "38f357723a1f369756ba664251ad73b5741a27ca4bcd32c38909b21ad27dc4b8",
+   "bytes": 5196
   },
   "images/gukbap.webp": {
    "sha256": "33daf0ba897f94ee58f46c9d1504b1d23036a2a36a8acf0ee6586ba5d226f487",
    "bytes": 39250
   },
-  "images/guksu_ed.webp": {
-   "sha256": "d85950da17a09a1c248318748b95fabf69a256fe673b2180e397c34ca2cafed1",
-   "bytes": 5788
+  "images/guksu_drawn.webp": {
+   "sha256": "6198b360b222f7b539bf280042f121227753323a2e03bf3d5f5879d7181e9f6f",
+   "bytes": 9326
   },
-  "images/gwail_ed.webp": {
-   "sha256": "e220305c0c1e52e8eaac121d09461716ec03a5fb4c709b6260c1ea73c98b74c1",
-   "bytes": 5870
+  "images/gwail_drawn.webp": {
+   "sha256": "8b6945145b48f4dfc54898b6952b409efc542fac0b4f6e2ab7e423470966a0d4",
+   "bytes": 8784
   },
   "images/gwallamsigan_ed.webp": {
    "sha256": "6ea4b141e06e3def9b659a0e4021d80a195fdfd6ae4e3a9da8d27fc23804b989",
    "bytes": 15406
   },
-  "images/gwangandaegyo_ed.webp": {
-   "sha256": "afcdd47744747cb81842b5c5a418fdc9bbf44fe721be08c5d6c9a4d4426f597e",
-   "bytes": 42318
+  "images/gwangandaegyo_drawn.webp": {
+   "sha256": "d9e7f20ca69c0eba143ca5753a2a4b40bba86a25825a12906139ecd1e2b9a49c",
+   "bytes": 8400
   },
   "images/gwangwang.jpg": {
    "sha256": "561339002c8ae5e1906e7cf3126b81cd30f693908993f1f33a65a15c7cd81add",
    "bytes": 181493
   },
-  "images/gyedan_ed.webp": {
-   "sha256": "73a96e74d6acf76cd79cbc3ded0151b06b7f287aa968b4f79a253e24fd94334c",
-   "bytes": 3920
+  "images/gyedan_drawn.webp": {
+   "sha256": "cd2d93f060c70cdb718aa03d11bbf33bba25f584104fae7d2906c372f86a8c74",
+   "bytes": 4666
   },
-  "images/gyeongchalseo_ed.webp": {
-   "sha256": "e89c9371dcd4dff357de2cc0f4f73749ee877b259c43d6636e95de25117c15ec",
-   "bytes": 14256
+  "images/gyeongchalseo_drawn.webp": {
+   "sha256": "d79a73a04a52818dc9ffc7856fcd72e5dfa7ecfeb0f89495257865be218b0061",
+   "bytes": 5326
   },
-  "images/gyeonggijeon_ed.webp": {
-   "sha256": "a2cf0cb55664c21acf3d8cea3474d9d6c70f1a86759c703a96c5032b32a60d7f",
-   "bytes": 68542
+  "images/gyeonggijeon_drawn.webp": {
+   "sha256": "1b88abf1f57c963ef0559abcfa366b14d3ff42f11679b0e4d92bc22f3ac76552",
+   "bytes": 5648
   },
-  "images/gyeongjuppang_ed.webp": {
-   "sha256": "4e7d55b43e0792aa958832ebf710b7cc02c433e518347e365ba519d1c7cf78ef",
-   "bytes": 27246
+  "images/gyeongjuppang_drawn.webp": {
+   "sha256": "6c4e5428170f2cc948b32a2f1c40e3acfa6485e350e9687d91b822408fdaa26d",
+   "bytes": 8052
   },
   "images/gyochonchikin_drawn.webp": {
    "sha256": "59f3f25754c6aedb9ff4e7c6199d99bcfccf977043c6e2f5395202b8f9dbd443",
@@ -3017,45 +3017,45 @@
    "sha256": "d72185d48a5f87f3afa24f22015e618b835215c2d116b46bad6e26516f26f00e",
    "bytes": 45608
   },
-  "images/haembeogeo_ed.webp": {
-   "sha256": "bafcb2f137db9c27b9ba650453986dd90c68b40bbed9fa56ef4c65c21e45d587",
-   "bytes": 37070
+  "images/haembeogeo_drawn.webp": {
+   "sha256": "e23a7903744e4d4da5dfa4f8c5ffd3b5f8a7e74260b867df062c7ff8fa69da1d",
+   "bytes": 11718
   },
-  "images/haenggung_ed.webp": {
-   "sha256": "83a37550652e63beb512e96c31decda5628350feaff44540a5e956b8790a4ec5",
-   "bytes": 46212
+  "images/haenggung_drawn.webp": {
+   "sha256": "323d7c298b6949832d2c56fc13e0c7ca46fcada5ae15dd7b212063bf2d7e6cb1",
+   "bytes": 5628
   },
-  "images/haenyeo_ed.webp": {
-   "sha256": "45681d9e8f4eb6c27bd4c13e5d3cc3f58887043576d64c9ccbaa55425915b752",
-   "bytes": 15330
+  "images/haenyeo_drawn.webp": {
+   "sha256": "1776277e3963a2b84483c13b34477691a267412679d5783af33f0763d1521144",
+   "bytes": 4840
   },
   "images/haesangkeibeulka_ed.webp": {
    "sha256": "535dc7d1ed93f4bcb78fa8d400ec13773df38623a49bc5bac751f5bd8a3c4db2",
    "bytes": 16210
   },
-  "images/haeseol_ed.webp": {
-   "sha256": "b45693cc4c6258d37077124c9a0bc0be1d429c6b3e34802541c477dd28c679c9",
-   "bytes": 13848
+  "images/haeseol_drawn.webp": {
+   "sha256": "ab27738302d1f7bd978c6cd66fd97a4d003afd2ae8c92b465564c0c131c76101",
+   "bytes": 5362
   },
-  "images/haesuyokjang_ed.webp": {
-   "sha256": "b1fc28689cd9db965733dfd10abde7b2e754fc6604711dade28d2c4beefc09d9",
-   "bytes": 46348
+  "images/haesuyokjang_drawn.webp": {
+   "sha256": "e6048554d5330cc602eba1a4b576362cd59cb0c645a5e66622f77ec0e5dd6d21",
+   "bytes": 5292
   },
-  "images/haeundaeyeok_ed.webp": {
-   "sha256": "e9585d68c8b94956cfb5af31abb9529928eb7d7529a925f6ce2794cdad623981",
-   "bytes": 16480
+  "images/haeundaeyeok_drawn.webp": {
+   "sha256": "89209322cab7e9af57139e48863ab7b5902d5b9da0608008a4c3861087751585",
+   "bytes": 8234
   },
-  "images/hagwon_ed.webp": {
-   "sha256": "da35be93fac8d9129519d93079373b18c4b59e5c500b2664d7e37c1ebe9c3390",
-   "bytes": 28306
+  "images/hagwon_drawn.webp": {
+   "sha256": "3d06a331777ab42dde005bd05a53f57a19244bf3a3a359a18789949dcff48b48",
+   "bytes": 8190
   },
-  "images/hahoetal_ed.webp": {
-   "sha256": "368137450d0957cf494e8007795d2b3f728d92d04fd4290de448c974ff6507f4",
-   "bytes": 15642
+  "images/hahoetal_drawn.webp": {
+   "sha256": "9cfbfb8e58726bed9be7ce053247f47c2209ce7f7c8049190bfd73bcc0ace329",
+   "bytes": 4920
   },
-  "images/hallal_ed.webp": {
-   "sha256": "5aaf9d9af093740f3cf7302a1576175f5a12ea2fcacd350e3f8057dfd4f9f9e1",
-   "bytes": 22896
+  "images/hallal_drawn.webp": {
+   "sha256": "5e34308914ded4df9f59f21b6c71d36c77259c183fadee16d906c6a472de5512",
+   "bytes": 8618
   },
   "images/hanbokdaeyeo_ed.webp": {
    "sha256": "afd36d3cdb220e868da44240c47148a2d8b068be27fb5105733043fae4d850a0",
@@ -3069,9 +3069,9 @@
    "sha256": "d1c3fa92bff56c4d17648ec70c4e18e14e94a678dac01aae8cbccf14c84ec5ea",
    "bytes": 53136
   },
-  "images/hansik_ed.webp": {
-   "sha256": "6ba941905ab75922d07e88e789b65eafaa1d1b3dab61d7d0550ed654cf89c93f",
-   "bytes": 29668
+  "images/hansik_drawn.webp": {
+   "sha256": "4ff4dea0f8e3ee50f788d4cf1a7aa34102a37252259fc9b1eaa69b31d4a91699",
+   "bytes": 7632
   },
   "images/hansot.jpg": {
    "sha256": "a3e090bc34d386e7c99f87248c1e7351dca366acc8deb2fe9f3e0d3bc4a0f98e",
@@ -3081,9 +3081,9 @@
    "sha256": "feff8ef57a44ecc9cd881f38e18fc3bd9c38ff1b77a1219675fe16ebf2916168",
    "bytes": 38742
   },
-  "images/harin_ed.webp": {
-   "sha256": "ba7db0c6ec317b3d954133f00c95dedbef964575f179b326339f78276728c9d3",
-   "bytes": 34928
+  "images/harin_drawn.webp": {
+   "sha256": "61e1070e2f34658a0a882e097a5cd9033a9b366ac764d0cc09d83af13448c9c7",
+   "bytes": 5676
   },
   "images/helseujang_drawn.webp": {
    "sha256": "753c00ff4f8b99966c0dffa03b069ddb18000acc11ec9de25c0170984beb5864",
@@ -3093,73 +3093,73 @@
    "sha256": "5d429fb9c644dad55a99243a0fa5619e613e7b527b40e662ae75582aad8182a4",
    "bytes": 14068
   },
-  "images/hoetjip_ed.webp": {
-   "sha256": "55f8abefc8eec56da05ca2684861a3be5e1fd279eb5e6c6b7aa8b06f78213583",
-   "bytes": 27266
+  "images/hoetjip_drawn.webp": {
+   "sha256": "b77d353f94451db1b9730fe98205c36c4e998630b50a460fe3f2b924cd3e0562",
+   "bytes": 10004
   },
   "images/hompeulleoseu_drawn.webp": {
    "sha256": "1ab41f2f611e816e402d009419875eb548a4e3905b49d3abfd6650bb191aac4a",
    "bytes": 3906
   },
-  "images/hongdaeyeok_ed.webp": {
-   "sha256": "f89de673a134979bd68ff0f18737be65002dbd05c056427d9f142df78b39323a",
-   "bytes": 7348
+  "images/hongdaeyeok_drawn.webp": {
+   "sha256": "9f281288b2fc9167dcf173fac3e2f19505231820624db6d84ef6dba6f56e3cad",
+   "bytes": 9728
   },
   "images/hopeu.webp": {
    "sha256": "f47f0b15a79e674e1f9270f20a2a06e1ced042d11469c4c6a16f53e85c505a50",
    "bytes": 26700
   },
-  "images/hotel_ed.webp": {
-   "sha256": "3ae962c57eaea4f778b91cf01f86e7c01d4f683c9dd06e4e6d0acc9de4cacb0c",
-   "bytes": 39130
+  "images/hotel_drawn.webp": {
+   "sha256": "1303ea4066beb8babc77fb1845f4a55ee995288b21bab6cde1c9b8a8f6c06c25",
+   "bytes": 7198
   },
   "images/hotteok.jpg": {
    "sha256": "22ce669ea0d11654db0a5f94aa3b2c2296d4db636152577d86dbd1acf581d837",
    "bytes": 149438
   },
-  "images/huwon_ed.webp": {
-   "sha256": "98a678c9131e25aa26f759a2c321ecefe0f2ecd790ea22d99d7f799ca3292442",
-   "bytes": 56628
+  "images/huwon_drawn.webp": {
+   "sha256": "60fd4e16c5c68eb1dc3c3f409a74bd3feea567c58909e7a52a1667a1d8ca9a22",
+   "bytes": 5360
   },
-  "images/hwajangpum_ed.webp": {
-   "sha256": "e20516e8b3432ea36f0c4b9b71efcf3b523bf99cb7bd37238ee0054d753612e3",
-   "bytes": 29720
+  "images/hwajangpum_drawn.webp": {
+   "sha256": "7caf7495f82fac03ea775ec13c14981138c7b68b431f226ff9d4bc7493dbe192",
+   "bytes": 8000
   },
   "images/hwajangsil.jpg": {
    "sha256": "813d5be501ceb0c49d771f2909f5e7d7b6979c868460d4e93c5abaaf3dc5592e",
    "bytes": 125376
   },
-  "images/hwangnidangil_ed.webp": {
-   "sha256": "6810241035d7aabe03662bbbe7988d95d4d287eec3b650c20cb05a0af0c1dd20",
-   "bytes": 27216
+  "images/hwangnidangil_drawn.webp": {
+   "sha256": "63c6fafe75c85b562cd55112ba85c4c4d344a1e4dd1746dd163ddb37ca97b66e",
+   "bytes": 7256
   },
   "images/hwanjeon.jpg": {
    "sha256": "fb378ea5db1eec671fa1efe3feee3f2e66dcf1cdf88d9c0e4d42a10be3d0bfe5",
    "bytes": 151654
   },
-  "images/hwanseung_ed.webp": {
-   "sha256": "25d82c9b0fbad7cb186e2014a41fe7df13892c49ae231ee8c6fa5abe0294f178",
-   "bytes": 7900
+  "images/hwanseung_drawn.webp": {
+   "sha256": "d63d1b1b67688ac2afafcf3bdb935faf7bfbc85211d5380617a81f6ce03385b2",
+   "bytes": 4734
   },
-  "images/hwareo_ed.webp": {
-   "sha256": "7c476e4e134e429c159c2e2760f144afbb5e68b914f982552c379debbd0a934a",
-   "bytes": 9778
+  "images/hwareo_drawn.webp": {
+   "sha256": "70d25f71329dd531aeb435673ef26cd4f8e276b6631a7a60250a9f6d494a61ca",
+   "bytes": 9288
   },
-  "images/hyeongeum_ed.webp": {
-   "sha256": "ac1505bdf99e09681e5da835f739dab2bfd7774b4c2c54b1a0e730b4631f9a53",
-   "bytes": 8554
+  "images/hyeongeum_drawn.webp": {
+   "sha256": "854030a16b516af210a7c3da5123d5e1c7a6c5b17cd6fe00063875c7c0dab6ec",
+   "bytes": 6800
   },
-  "images/hyudaepon_ed.webp": {
-   "sha256": "eaf7422c35d383426a3a876aeabc86718be551e9ef05d71a293f8730afba6094",
-   "bytes": 30136
+  "images/hyudaepon_drawn.webp": {
+   "sha256": "1b9767ca0be2a0e5adaf31a16016b132ae9819c3d331c2b729c27b75d5cc7b58",
+   "bytes": 11312
   },
-  "images/hyujin_ed.webp": {
-   "sha256": "fbf578fc5b5cf81e21205b90cad6f35d26dfd3c0f0a8687666fb30fade6e79b7",
-   "bytes": 20474
+  "images/hyujin_drawn.webp": {
+   "sha256": "3e71f8dece33afb32df6a74618c1ce26f7123fc0b054c984c8c4a748ff23d3e7",
+   "bytes": 8534
   },
-  "images/hyumu_ed.webp": {
-   "sha256": "594403e56750a2c8cacace3ba7d980f67777709a2311f1319ca2ff6d36b9517f",
-   "bytes": 15726
+  "images/hyumu_drawn.webp": {
+   "sha256": "db8e573d1282d55a5e562c831ebc31ddec98a5f6c2c090bb9aae22dbf9cae897",
+   "bytes": 5860
   },
   "images/ibiinhugwa.webp": {
    "sha256": "e9f5714b8755f63f0b6946202ed52ea16d7fe50a655f8d25fd9185c413140e88",
@@ -3169,17 +3169,17 @@
    "sha256": "95b48dd0e5c0694172458f96a65a69fb68d231c43dc8434fbac92f8550618c48",
    "bytes": 3036
   },
-  "images/ilchul_ed.webp": {
-   "sha256": "f979d7c4efc40eb10fdcb271b67d6b63794fe08a33a4fe8f61891998bdaf0558",
-   "bytes": 35152
+  "images/ilchul_drawn.webp": {
+   "sha256": "34774232c37772506fe83472f9313e661acfeda36ffc751db00da16b231f9b5d",
+   "bytes": 5942
   },
-  "images/iljumun_ed.webp": {
-   "sha256": "d6f2298383d07c79458323ad05d1681412e1f309dc8ee3ad0a8278c2e64fa23a",
-   "bytes": 69876
+  "images/iljumun_drawn.webp": {
+   "sha256": "b7be78ef60f6446b2cd150ae81ae55e606303c240d7fe59b128d749ef0161ada",
+   "bytes": 3392
   },
-  "images/ilsik_ed.webp": {
-   "sha256": "eb96f2772ac478d3f3acfb6d6e529a7c9c8fb3f972c263fe0b772af213cda769",
-   "bytes": 15630
+  "images/ilsik_drawn.webp": {
+   "sha256": "ac5e11aed72e3e29a558de37a579675366cf155ab5ada909feed2f1b6888094b",
+   "bytes": 8542
   },
   "images/imateu24.webp": {
    "sha256": "bc69f8096d3722b1361309b9a6db5cee0a5bedd1ce522726bf4980f32910c050",
@@ -3189,13 +3189,13 @@
    "sha256": "5bcf4c821ceea6cc83bb19ee5ca1c68f2c25d0808a6430a3eb34579e75eae069",
    "bytes": 2760
   },
-  "images/imjingak_ed.webp": {
-   "sha256": "372d2d8ffc85597e9b7560affb174aa466c8897acc89d283b21edb6009ad8914",
-   "bytes": 6696
+  "images/imjingak_drawn.webp": {
+   "sha256": "ee3c5d122e201ee7bb5683aba7d4baa62ff72d01d0e3a51ba235e77d6404fde9",
+   "bytes": 4780
   },
-  "images/incheonyeok_ed.webp": {
-   "sha256": "f6b8e4f142f62ad5493aeaa9bc5dafc9878875179d45f67284a01f05335fc2fe",
-   "bytes": 22392
+  "images/incheonyeok_drawn.webp": {
+   "sha256": "dee921df032ff54cf5271e049dce2c6ac4cd84ebc237f6e4f17d646319b9ab71",
+   "bytes": 4490
   },
   "images/ipgu.webp": {
    "sha256": "2215c83ad10ccf1c3d84f9097379d49c41d8b620ba5171a1c9b88957d8c45604",
@@ -3213,33 +3213,33 @@
    "sha256": "2e1062f71ca7dbad6715f5f2152305c0864df9a8f356c7f22a01bf8d19db742f",
    "bytes": 4122
   },
-  "images/iyonggwon_ed.webp": {
-   "sha256": "ee98946d897762f82c3823f1bc8b7a44f97e85f79b98b028d668b2a23f6e8b31",
-   "bytes": 113402
+  "images/iyonggwon_drawn.webp": {
+   "sha256": "0914dbcd2728a5f5198e58d7c28754c01eac52eb0529cfa8d45bbfebef0d0aaa",
+   "bytes": 4918
   },
   "images/iyongwon.jpg": {
    "sha256": "271aba6b192599e33db81cf8f94f63d4af10ef73bdafff09b9ac0c8ddb359542",
    "bytes": 185631
   },
-  "images/jajeongeo_ed.webp": {
-   "sha256": "4de5d3b4367b9b7a11f27c23adb58aeb8d69bde7d8bf6832350f93840258244c",
-   "bytes": 6792
+  "images/jajeongeo_drawn.webp": {
+   "sha256": "c415e267b0be01e4f5e93c0953bf975dbe1d825ccaff245b58e608c570805aa9",
+   "bytes": 5414
   },
-  "images/jamsilyeok_ed.webp": {
-   "sha256": "cad800c9b1c3604eb25a49f440e46761cfaf8d163507817efc089ed636c0bb7a",
-   "bytes": 21892
+  "images/jamsilyeok_drawn.webp": {
+   "sha256": "5e758c49c2ad15dbafd6434ce06b31678fbd33cc4904e39a2bc15600f0a95e80",
+   "bytes": 5554
   },
-  "images/jamulsoe_ed.webp": {
-   "sha256": "64e2f95a67b0d93bf050e710ea5cb6790c7f745c84ff65eaa7ae2b9ddba896e1",
-   "bytes": 8308
+  "images/jamulsoe_drawn.webp": {
+   "sha256": "2373f3f026efa5aad8ba823e43d4d08efff6c1003629a8a54e40558f12d6c27f",
+   "bytes": 8624
   },
   "images/jeomsimteukseon_ed.webp": {
    "sha256": "ab6c455aa9883d204077dd8a1cc0691f5eae5e541dcd03cf5ace3a96f6f55b62",
    "bytes": 37286
   },
-  "images/jeonghyeongoegwa_ed.webp": {
-   "sha256": "3f00b1cc56fbe9133fe0bb83348297fb149d0e1b902e65615e45d36d50704f67",
-   "bytes": 20266
+  "images/jeonghyeongoegwa_drawn.webp": {
+   "sha256": "3781a4157294f0b613377c5b48c9e438df94735a57ef5592072ab7fcb88cf4e7",
+   "bytes": 10400
   },
   "images/jeongijajeongeo_ed.webp": {
    "sha256": "3a103a73d8f3a164a2d86ca2591f33ca09ebef4f1c85503f22ec08efc9b076e9",
@@ -3249,109 +3249,109 @@
    "sha256": "26a14e66d74c8efda332063c35fed5c9c51b4f9e59f10f470ec8c154066e53e9",
    "bytes": 7772
   },
-  "images/jeongyukjeom_ed.webp": {
-   "sha256": "7bd67536db92e759313b4d7cb182389d8f1ce72e86c4c19fb53af933b8891247",
-   "bytes": 41030
+  "images/jeongyukjeom_drawn.webp": {
+   "sha256": "bc66ceb5f4dbe9b36149c1c9dd1effe576e37e007513ba92e9d2936f7fa89987",
+   "bytes": 10266
   },
   "images/jeonmangdae.webp": {
    "sha256": "ee6bb3e8798850149b7f963ec97297550e37642c937ba42fd7867f235135bbbe",
    "bytes": 72702
   },
-  "images/jeopsu_ed.webp": {
-   "sha256": "e274a07e9be3e16cdca0a3f752bf2308d255e4f04b924e9804051df5d25d49cf",
-   "bytes": 30550
+  "images/jeopsu_drawn.webp": {
+   "sha256": "cb4feefe2bf81c7e0de3b035dd7beb2b3f9ae9c2b2da8ac42aac31bfa59192fe",
+   "bytes": 9136
   },
-  "images/jihacheol_ed.webp": {
-   "sha256": "d24544610e7c8e695e5aad97f255de4d0028d4aada2f4d60bad7ab978473da42",
-   "bytes": 22460
+  "images/jihacheol_drawn.webp": {
+   "sha256": "ee502bd69686abf1c263f217066f68837fa1047cc29e76f86726b1c580f25420",
+   "bytes": 5706
   },
-  "images/jihasangga_ed.webp": {
-   "sha256": "fb55b3381ca922e84bb3e4ac77384f0f7a29c6e44c5ebd88695832721373a3d5",
-   "bytes": 30498
+  "images/jihasangga_drawn.webp": {
+   "sha256": "7712e0ae3e3b0191defc1fd06eb7084fe1977038d043188dd8db91fed5dcacf8",
+   "bytes": 9038
   },
-  "images/jillyosigan_ed.webp": {
-   "sha256": "09bdb82ab1b6bb4a88c65a8943e9fcdd065e6aa172379e1aff86835dcc56fd1e",
-   "bytes": 31524
+  "images/jillyosigan_drawn.webp": {
+   "sha256": "c568558abfa2b6a9efc3b152fd315f40f9d8bbb198a3c9c6812e7e49f2058560",
+   "bytes": 14684
   },
-  "images/jimbogwan_ed.webp": {
-   "sha256": "957e2f7c79c3a18a2290206050707bb780c502e7ada9eccfe0c80f833ab5205c",
-   "bytes": 37056
+  "images/jimbogwan_drawn.webp": {
+   "sha256": "ad09ee89f0398bd392ce20ebd1b64bfeaa5f7def6783cafab6424c89cc3ea573",
+   "bytes": 8826
   },
-  "images/jipwaieo_ed.webp": {
-   "sha256": "df4c904204b9a1f898e351f7d40de63fb82a08210ccf8a749059c9cf015117ae",
-   "bytes": 20224
+  "images/jipwaieo_drawn.webp": {
+   "sha256": "f8814b61b460eb97b31fcac703bec8a83c11fc5d194206737b492fde94dd1315",
+   "bytes": 11604
   },
-  "images/jjajangmyeon_ed.webp": {
-   "sha256": "6b137cc1ab94b67c48095c9e261915866026eea178f891477be1e7a162c4872c",
-   "bytes": 39738
+  "images/jjajangmyeon_drawn.webp": {
+   "sha256": "898f932dd9a8ec3e57f0f24b5f18c02319354330bf8cda6acab2d6c7fbf2d5e1",
+   "bytes": 9342
   },
-  "images/jjigae_ed.webp": {
-   "sha256": "1e55c1d2c355d273cfc7aac4c445ec1ada8acc06b355f1890c4d8568ede724ca",
-   "bytes": 9754
+  "images/jjigae_drawn.webp": {
+   "sha256": "2f4b13d9d85a17b431602f256a985e653edee43754967a29be6bc2596c7a60e2",
+   "bytes": 9786
   },
-  "images/jjimdak_ed.webp": {
-   "sha256": "1ec2637502b005ccdd1e2121d6699ae62d067293a024c906322a4ef1ab9b8887",
-   "bytes": 53182
+  "images/jjimdak_drawn.webp": {
+   "sha256": "b266b822aafb9ba14adf29034026844c9eb4614191d63861cd6ac15f2c1cdc03",
+   "bytes": 8708
   },
   "images/jjimjilbang.jpg": {
    "sha256": "4d62b22ccd49d3b03a89e194ac3a130a0aeb85c887c24d68d6e3a435d7c53961",
    "bytes": 53091
   },
-  "images/jokbal_ed.webp": {
-   "sha256": "0862759ab34b8fae338e940db054d9b774b52f686939e5abc9464d2cf54a0dd3",
-   "bytes": 22832
+  "images/jokbal_drawn.webp": {
+   "sha256": "7c13ebe93a47e9bf0a3dd95e3d9ef4f43d370804fe87ef03eeb0cbd58149f7a1",
+   "bytes": 9752
   },
-  "images/joyonghi_ed.webp": {
-   "sha256": "ce138a6eee2160158c64c048b6d18d7ac72b13767c5ca89ae74f3072061207ad",
-   "bytes": 26556
+  "images/joyonghi_drawn.webp": {
+   "sha256": "10cd8238d8a6454b4e82e8def22697d212fe35c6857a0fd09b1b2fd2688adc02",
+   "bytes": 5836
   },
-  "images/juchajang_ed.webp": {
-   "sha256": "588834e8912c0dc4a17964e3ae1838413c7bea6396bf1b96f8d0181bbdf93283",
-   "bytes": 5380
+  "images/juchajang_drawn.webp": {
+   "sha256": "c65b80cbbdedf7c6259bcf77e7bbf7190b7dc223b67cc979616658f784e52a7b",
+   "bytes": 7806
   },
-  "images/jungsik_ed.webp": {
-   "sha256": "2b71c191dc762ac23021b40d1a776d5ff5e6341980469b64dd3bf557d8660f59",
-   "bytes": 28244
+  "images/jungsik_drawn.webp": {
+   "sha256": "07e51704cfa319bf183b78746afb73a97b33321150653f04d644e65230973f52",
+   "bytes": 8176
   },
-  "images/juyuso_ed.webp": {
-   "sha256": "90c042156d4b8297498b7ad3e7fc99cde39a012ba54e65f3060d1d2d4adf4885",
-   "bytes": 17756
+  "images/juyuso_drawn.webp": {
+   "sha256": "61901b0f0dbe639fb477f3e0655d20127a25278b07427e26c22ecca7b46b8d1c",
+   "bytes": 8870
   },
-  "images/kalguksu_ed.webp": {
-   "sha256": "1359050695653ab92972e3efa0e0e71d6c7e6a25e38b17273f8b71b4a38193b7",
-   "bytes": 30202
+  "images/kalguksu_drawn.webp": {
+   "sha256": "f294712a21556218e86339332a5f12d08ffa2a4c42e94e45137700b3c5e3ad39",
+   "bytes": 7210
   },
   "images/kape.webp": {
    "sha256": "f6ac2f65b955dff2d6a345314606bb43238f65cec420a99e25fc8ab2495dffaf",
    "bytes": 27178
   },
-  "images/kapegeori_ed.webp": {
-   "sha256": "b4c601bb1dea553d76d3c537f2930d775ad520670588c99b3c1973bb53895875",
-   "bytes": 31008
+  "images/kapegeori_drawn.webp": {
+   "sha256": "a3d0bbcfabe7f70d04c1fe6ec375a99c3be48cc24acad97414e465d23c0491dd",
+   "bytes": 11070
   },
-  "images/keibeulka_ed.webp": {
-   "sha256": "0bb987755d601423a456c0f5f7fdd9fac4d989adc6eb2f08d01e23d12e9885e2",
-   "bytes": 21476
+  "images/keibeulka_drawn.webp": {
+   "sha256": "b81b25b73fc2995dcee528de648b9742bd1e60235046c0800595b8166a834e72",
+   "bytes": 4878
   },
   "images/keompojeukeopi_drawn.webp": {
    "sha256": "8146ba1370853d8fbb5979fb07a054552e052b18582fb5f07434fc517a78e34e",
    "bytes": 4626
   },
-  "images/keopigeori_ed.webp": {
-   "sha256": "e1310e1f85fe631f69773d012aa344ff2faffe248c5dd7cf698360e2515a978f",
-   "bytes": 39664
+  "images/keopigeori_drawn.webp": {
+   "sha256": "866e06f9707ad6b6076ee3943604c7fe5aa2f87fc27ed3fb47b4ce83be90e25f",
+   "bytes": 8730
   },
-  "images/kijehan_ed.webp": {
-   "sha256": "8908d1701584d6306043ba686c178d02e7e5643fc1e1e8be1c47eb5fb31bb68a",
-   "bytes": 15364
+  "images/kijehan_drawn.webp": {
+   "sha256": "7077ac596df849f7864a29b5cbbd487eb4bdd5050b59736a82e4eeccb47d3722",
+   "bytes": 5900
   },
   "images/kkotjip_drawn.webp": {
-   "sha256": "769339766475c4f84142be122b385dca0b05067c84b87f36ae4c425d1d82b20f",
-   "bytes": 4024
+   "sha256": "adacbdbb7f9e8b1f70cbbac81e78750e308f404baaa5a8bdc480ad95babe9bf3",
+   "bytes": 7908
   },
-  "images/koekseu_ed.webp": {
-   "sha256": "568b9125b2c388e699bf5d5fd3f4745b831b7b379b05a34f07d6b0aa9051a67f",
-   "bytes": 16828
+  "images/koekseu_drawn.webp": {
+   "sha256": "0ea4366bac7ae2373dc90bf999ecaf9afcc44983616f84d2ad865a4c94ea17bc",
+   "bytes": 4724
   },
   "images/kongnamulgukbap_ed.webp": {
    "sha256": "8c7ebf982777e340cce088a3679f28801b6e18064e20152d6715f2d869729bfb",
@@ -3373,29 +3373,29 @@
    "sha256": "e2c24b70c22e459c41b6165ed5ed93ceaab8261a91e3992568a2aa705ead9a8b",
    "bytes": 67178
   },
-  "images/maeulbeoseu_ed.webp": {
-   "sha256": "d116e96714355ad8720d2ded3858581a9f806323e1545c40c262a80187c5ecdd",
-   "bytes": 21484
+  "images/maeulbeoseu_drawn.webp": {
+   "sha256": "2bcc39fe66a4cdb221cd6c8088a1e936e413a55dda32959e13b3ab3f6b9b2155",
+   "bytes": 5322
   },
-  "images/makcha_ed.webp": {
-   "sha256": "76f9fb7d1bad52ff4905d79aeae490912829552010c5313c1a1c469e2895aa12",
-   "bytes": 9708
+  "images/makcha_drawn.webp": {
+   "sha256": "bcdb2d1283fc3828b7dea6a74973f058d271596c40f042edcd368edc70ea1b4f",
+   "bytes": 4304
   },
   "images/mamseuteochi_drawn.webp": {
    "sha256": "c42b5f6fa41e1bf91fd7b3fc9b9d1df62a103120375e42b978973320cee31952",
    "bytes": 3742
   },
-  "images/mandu_ed.webp": {
-   "sha256": "99e34d8553d7ed3dfc71001b40fa3c6c9601085872f5d082e6074d30d4581f9b",
-   "bytes": 19976
+  "images/mandu_drawn.webp": {
+   "sha256": "3bc4f0a5478b07b5c73988c90b0d4c88055f5dd4f89f044b0e67eaad0ed7b7cc",
+   "bytes": 10504
   },
-  "images/masaji_ed.webp": {
-   "sha256": "2cc0b54c1b32aeb76d1a8e80cdaf24968400217b904572d519aee284be26b00f",
-   "bytes": 30320
+  "images/masaji_drawn.webp": {
+   "sha256": "cb8ddddac37ee6ccde12cda9b2d9ebb50b598698acd5b18c6aae7c021ea76c5d",
+   "bytes": 10130
   },
-  "images/mateu_ed.webp": {
-   "sha256": "8b76088ea424e6579dc4d0e98b3e7b4115942188b886ec67e7d7974cd629132b",
-   "bytes": 29338
+  "images/mateu_drawn.webp": {
+   "sha256": "d944472a9db042aa4145836c252ed66361aa0642c4aa28d8957289fe8155cd87",
+   "bytes": 8088
   },
   "images/mayakgimbap_ed.webp": {
    "sha256": "89324e354e3c3cb5e486027949236579c279e880f7c758203e03d0ebc241d207",
@@ -3405,41 +3405,41 @@
    "sha256": "e589614bf72a7cec776827efad08e96a7f00a4ece3bf2b9cb32c54b10662eab5",
    "bytes": 3740
   },
-  "images/minbak_ed.webp": {
-   "sha256": "10e2edb9db3e3594b312f553897298084e5950c4b2d0fcd42cec9277ac501b3e",
-   "bytes": 15590
+  "images/minbak_drawn.webp": {
+   "sha256": "d5383aeba2942d83e8ab4df0e598cd06f33899e96eef636bfa2d35aceb028027",
+   "bytes": 11770
   },
-  "images/miseyo_ed.webp": {
-   "sha256": "cb27a608503dc29da35ffd08ddab87165d2cf4dc54cb7e7a0f48c6351aea7458",
-   "bytes": 113944
+  "images/miseyo_drawn.webp": {
+   "sha256": "e313914ce2910ab68fee56340d3951ba2f3ca1aac92da518ff1f3db1b657e06a",
+   "bytes": 5366
   },
-  "images/miyongsil_ed.webp": {
-   "sha256": "f29df2778885e10c35813efc18042ed0208de86213cedd6a0fc72886c4b6d955",
-   "bytes": 29600
+  "images/miyongsil_drawn.webp": {
+   "sha256": "0fbd48042e5f5e02a11af56b3b2080bb30e8b9e077dd31313439e12cd8562156",
+   "bytes": 11106
   },
-  "images/mogyoktang_ed.webp": {
-   "sha256": "718fb7ff681f4826689b39dd5d70214aaa20c22316efd736fcc829fc7600c429",
-   "bytes": 30702
+  "images/mogyoktang_drawn.webp": {
+   "sha256": "d177c720d4e6d21e7ec228505a97e29d204a4b99c3bee8bf3f49056bdbee1f15",
+   "bytes": 10810
   },
-  "images/motel_ed.webp": {
-   "sha256": "f551a450faf1680863b7a6548e17db8370619aa7de1467e6900c9ea988c07540",
-   "bytes": 44076
+  "images/motel_drawn.webp": {
+   "sha256": "08030ff251c03a879579522f46854b62b8d3a7daa35b352d0534a6a0597bfaed",
+   "bytes": 9998
   },
   "images/muhanripil.webp": {
    "sha256": "87487545ee89626dc0ccc29d28abf61a0f28363b7a04d0627c5e553d5c24f6de",
    "bytes": 42534
   },
-  "images/mungu_ed.webp": {
-   "sha256": "93d8f5174c5e0a89940264c22bd0ded797e87606d5f0eda6ce3850c128e5b7a6",
-   "bytes": 9434
+  "images/mungu_drawn.webp": {
+   "sha256": "5ae0f4e1b8e7456e0d914cec9cb5d610350c60fca228250bfaee231c42065578",
+   "bytes": 9786
   },
-  "images/myeonsejeom_ed.webp": {
-   "sha256": "243066d5bc7b01fe1ec968e13d497a559485654285e7635c285db43cd5361d72",
-   "bytes": 29246
+  "images/myeonsejeom_drawn.webp": {
+   "sha256": "387ccf69cd8441dd0179f20a3e5d746acac5bc2037b0ff06cf2a495e076659e3",
+   "bytes": 9224
   },
-  "images/naegwa_ed.webp": {
-   "sha256": "46134903437bad9609ca68d39a731fb9d14ad85eb5f70419a38bccf933537132",
-   "bytes": 34848
+  "images/naegwa_drawn.webp": {
+   "sha256": "458763b671be30191a3346d22c70f4514f103af5caeffb6f635566df19fa16ad",
+   "bytes": 9150
   },
   "images/naengmyeon.webp": {
    "sha256": "0cfbab4968a82693a9b471f403713edc5ac3a47b7aaf9ffa5658d01aca48386c",
@@ -3449,45 +3449,45 @@
    "sha256": "a22957f11d2e365ad695dde822dc4c0fe4425a2d537f798ab7a94f9bd99db85e",
    "bytes": 206412
   },
-  "images/nampodong_ed.webp": {
-   "sha256": "79c546653d9534c551c1477e1a931fae7331dd9a6014d3a4d585dc4e5acc0c16",
-   "bytes": 10310
+  "images/nampodong_drawn.webp": {
+   "sha256": "74e110d0efc47793730459204b499324e8ff2c6d9b3f3e86105c13ba037b6c89",
+   "bytes": 5636
   },
-  "images/nangmanpocha_ed.webp": {
-   "sha256": "faf16a175705b9c7006800e9f88102aa7ee3a39ac2341a4fcea286e8f4da2026",
-   "bytes": 29872
+  "images/nangmanpocha_drawn.webp": {
+   "sha256": "828c831e3323387e113ba3e90255920b8d37cdacaf0ab274d40b6e51592c7552",
+   "bytes": 8238
   },
-  "images/neil_ed.webp": {
-   "sha256": "05c2659b32ff55c682adab911a26d35528ce34c0c3af637f5a96a2d570e77ebd",
-   "bytes": 23482
+  "images/neil_drawn.webp": {
+   "sha256": "ff82b7002ffa6443f6c57560196265db835d1176d0aab4ff5580fd526ed87715",
+   "bytes": 11560
   },
   "images/noraebang.webp": {
    "sha256": "7002bcbfea4186432d78f92b4362cb7a29a2b704a2f90ba97f223a5aa290a0fb",
    "bytes": 37434
   },
-  "images/noyakjaseok_ed.webp": {
-   "sha256": "892d16cbafef5ff1cd8f4879c412c6f178b5c7ed551f9c96142b1baf60d60cba",
-   "bytes": 65588
+  "images/noyakjaseok_drawn.webp": {
+   "sha256": "76812fc1e2683841ed00bb7dfed50ed2c69cd0a034e66d72256b8efb651e0466",
+   "bytes": 6812
   },
-  "images/oegwa_ed.webp": {
-   "sha256": "620c939813473159e37a6199a1c9b987b7e2f235ca80ef70b6b8d7b1d9492ce9",
-   "bytes": 36704
+  "images/oegwa_drawn.webp": {
+   "sha256": "3bffe12f964cbe5d2753959f84d78b0764fdbe5850894c82e593ebff3d06410c",
+   "bytes": 9938
   },
   "images/oliveyoung_drawn.webp": {
    "sha256": "ff9be6f1a9add8f5f99bc9db69c5280f2f775d57d90b21ce29a144fdce5ddc5f",
    "bytes": 3684
   },
-  "images/otgage_ed.webp": {
-   "sha256": "c82cb46bfc83a35fa77a7bc2347e1743b10c17f27784347183c253ba8bcefa4f",
-   "bytes": 8072
+  "images/otgage_drawn.webp": {
+   "sha256": "97688edc12ce8677efea8d2e6cbe4abe329c2ffb079cb69b6585a32bf1b8151e",
+   "bytes": 9532
   },
-  "images/pachulso_ed.webp": {
-   "sha256": "39c9461db7f96c983ce41cdf70cfb1f2c4085b4b54c506e801fb6958d894bbc9",
-   "bytes": 15806
+  "images/pachulso_drawn.webp": {
+   "sha256": "d35bde9c584e53f35ec8f6f421e7b014ca1d82249519a4e7e3aa5a3aaab77478",
+   "bytes": 6024
   },
-  "images/pandawoldeu_ed.webp": {
-   "sha256": "6c2dca4cf30d82c17cf8c73b75a55f9add71b404da074696ac232c3abc44b79c",
-   "bytes": 15522
+  "images/pandawoldeu_drawn.webp": {
+   "sha256": "be3ad8673cc6157a4ce80cc7d3edf2c6c63ccbef9b617e7ab2c4b42f7b7f5e6a",
+   "bytes": 7136
   },
   "images/papeop_ed.webp": {
    "sha256": "8c1fc3c641705276dc5e824eb400b97e8d9cc57bd61ce67fced2232c71f128b2",
@@ -3501,33 +3501,33 @@
    "sha256": "a52881a518ba8006110511551014b615d0ed3887a1f095211ba093eaac1faf1e",
    "bytes": 128282
   },
-  "images/penseon_ed.webp": {
-   "sha256": "d28c52a77081d44a7bd8470036b14268722d44afe5cff9d60435e7f499e41c11",
-   "bytes": 25058
+  "images/penseon_drawn.webp": {
+   "sha256": "53d6ae0748d93af1ffc5af206a338c59888c30860ab386adcfb3c176b2b6be83",
+   "bytes": 9914
   },
-  "images/pereideu_ed.webp": {
-   "sha256": "86e733b9931768ba559fc5bb54f6460f5c76f911af89322f429e32c79feeaceb",
-   "bytes": 72490
+  "images/pereideu_drawn.webp": {
+   "sha256": "1deb21968971bade36eb36460d67a18f9506afd3e52e34dcc49c56b323b97abc",
+   "bytes": 12340
   },
-  "images/peureonteu_ed.webp": {
-   "sha256": "997bd2c6f8069d1b1f2f1213aa14ebf57afdc239520373fdbd539833bc7e9aef",
-   "bytes": 27066
+  "images/peureonteu_drawn.webp": {
+   "sha256": "5115ca7e04a7da57f37483feda55dc6b6af95cb98c598af530a8cea8a08b97af",
+   "bytes": 10340
   },
-  "images/pibugwa_ed.webp": {
-   "sha256": "470f3d544da6a169774f4e0cedf33518ce2a84486af2342932e42e0d887e35b6",
-   "bytes": 29238
+  "images/pibugwa_drawn.webp": {
+   "sha256": "78d0d139fc1e630260e4966ec31195ce8bc44b05d20c289e7a7bce563aa684b9",
+   "bytes": 12668
   },
-  "images/pija_ed.webp": {
-   "sha256": "8b0fdde5052a64a25ca0f07f0e657210eefb947923a40398f31b4a3f82f68257",
-   "bytes": 36552
+  "images/pija_drawn.webp": {
+   "sha256": "e1e0f1878bf1189e1212f8d5ddfcf96731ad343cc2934181f0d859931197a7cc",
+   "bytes": 10220
   },
   "images/pisibang_drawn.webp": {
    "sha256": "5808035ec7f30cdc4a293427e5c541caf3535d26430455c71a16b9583431c3cf",
    "bytes": 3386
   },
-  "images/pittingrum_ed.webp": {
-   "sha256": "43bb70c764a3449b1d8be91d22b21cddf3476459b140d156b5ee05a3c80dcea5",
-   "bytes": 13638
+  "images/pittingrum_drawn.webp": {
+   "sha256": "5e0dcfbc0163b2b49c2494fc3e83cd6533a9b1d4d7476fa04004a000ab77ace4",
+   "bytes": 8952
   },
   "images/pocha.webp": {
    "sha256": "325605315a384c62b1898e917d299057a500a2de69a4132932c9fcb4bcc0d15d",
@@ -3545,93 +3545,93 @@
    "sha256": "fe0eb43e1f0b5859edc4eaf44f06a121828e53921282d3c439c7b9d0492023f7",
    "bytes": 58578
   },
-  "images/ppangjip_ed.webp": {
-   "sha256": "37eb20feab62f6e474d5735d697e43ada667421848778e853d4891d47c0eb8e8",
-   "bytes": 37144
+  "images/ppangjip_drawn.webp": {
+   "sha256": "320f1605e5f591c063888a59e20f2c72ab6a0d0ca60272dd9e2bfe9882b3a87d",
+   "bytes": 9364
   },
   "images/pyeonuijeom.webp": {
    "sha256": "8c9187d1254557ef25edebac82d5d38e0c4f2175babf3bbe0c2c657bbd20f88b",
    "bytes": 12804
   },
-  "images/renteoka_ed.webp": {
-   "sha256": "fe26eb7d3f08ea6c29d718cea37944f5e869f683202097dae0effc06ac2a1bbe",
-   "bytes": 10134
+  "images/renteoka_drawn.webp": {
+   "sha256": "3ab9e2273e5b72cc10160be132ee3978e13fd804f3f5f2c8ca3b332dec949747",
+   "bytes": 4164
   },
-  "images/rupeutap_ed.webp": {
-   "sha256": "5d4cd1ad4bfbef35f7f69fd03112324a6384499dccd72a461b2e5603d6e0911f",
-   "bytes": 29972
+  "images/rupeutap_drawn.webp": {
+   "sha256": "f2197f05adf1a899bf3a67665b4b1548652c5b27328895ecfd65b934122f59ef",
+   "bytes": 7774
   },
-  "images/sajingwan_ed.webp": {
-   "sha256": "dfb14294311664ba8bc1d98f274768dfed47d7c3e4e90a406a0baf28f350b124",
-   "bytes": 37414
+  "images/sajingwan_drawn.webp": {
+   "sha256": "a6afb6e7c60f85466d45ed7456d29df6966f4b89469173d54c3ee556a9400e3c",
+   "bytes": 8958
   },
-  "images/saju_ed.webp": {
-   "sha256": "ecb4e49f818fd829c609cb650c9ddd568e60bdc8673eba20c3ad72464ce72b24",
-   "bytes": 15718
+  "images/saju_drawn.webp": {
+   "sha256": "26dabf2480444b909d195d4a3287f509df7d076118b8365ff0582954fba09a18",
+   "bytes": 10042
   },
   "images/samgyeopsal.webp": {
    "sha256": "b45765b8a7d0801fdee37394ab2766026cbc3ce26640763adc0448a3b0033ef8",
    "bytes": 53498
   },
-  "images/samgyetang_ed.webp": {
-   "sha256": "4d31749ac791681b1df76d5613aa17e176d991bf5f8e1cb2506dcc007a7bf2a0",
-   "bytes": 30854
+  "images/samgyetang_drawn.webp": {
+   "sha256": "82aa81198527dd00b4e2be0794bb84093c33243aa90736a647260352b0e6c0c7",
+   "bytes": 13180
   },
-  "images/sanbuingwa_ed.webp": {
-   "sha256": "6973b96622bf7a48231434e709ed05d1c7bd4c124b38de51c2427f661c4a8f95",
-   "bytes": 12268
+  "images/sanbuingwa_drawn.webp": {
+   "sha256": "2cc49dded4f3f573672775bcd8b1f4f687595f3841409a4a48896e21517b2762",
+   "bytes": 8266
   },
-  "images/sauna_ed.webp": {
-   "sha256": "e7ccc2c6e82608e4dc5c09939c94349feec41b79fed934122a2ae6ea4c78dccf",
-   "bytes": 19690
+  "images/sauna_drawn.webp": {
+   "sha256": "6ccf2a63df194bc6ab90c0fed21c29d93eb9f460148da1084a4d824a283017e1",
+   "bytes": 10250
   },
   "images/sebeunillebeun_drawn.webp": {
    "sha256": "753bfd76bd20dc64667b8cc436c90da2fdffcdc087080d413e591dae60947792",
    "bytes": 4312
   },
-  "images/seil_ed.webp": {
-   "sha256": "a7390e59b648b6aaf27cf934d608a291bb8ef90c061b38c63907b7a5996d9b70",
-   "bytes": 41242
+  "images/seil_drawn.webp": {
+   "sha256": "17ac73e7dad8eac299556230b0ee1298209d915181b5fd37e5b32013ff6b7923",
+   "bytes": 4530
   },
-  "images/selpeu_ed.webp": {
-   "sha256": "6ed51052ea338163bb16044cbbc44e7553ed5b444017edd596711615d27e86fc",
-   "bytes": 16982
+  "images/selpeu_drawn.webp": {
+   "sha256": "cadb2d008cffbcd9f904028dd6cebe3042731d95e0e34eeb5e1f55d2c6002754",
+   "bytes": 6232
   },
-  "images/seojeom_ed.webp": {
-   "sha256": "9f5c56cf009efd6eff451faac3b711ff0e87699f0fb3ceccf98c90d92c2c09bc",
-   "bytes": 26948
+  "images/seojeom_drawn.webp": {
+   "sha256": "d9d0c1cac03f43e56469e4920d97564a9f89eabff6bd512a2f7a8ffb6c9ed1f1",
+   "bytes": 12478
   },
-  "images/seokchonhosu_ed.webp": {
-   "sha256": "97f2a1f9bddfaaafca1d8d6af8ba499c39bae5257b90b5710f38bffc4d3fbded",
-   "bytes": 83780
+  "images/seokchonhosu_drawn.webp": {
+   "sha256": "5d1fdc2e031ac46a55e9cd6a3650ca320fb135ae06540583e360eae253dadf6a",
+   "bytes": 6564
   },
-  "images/seolleongtang_ed.webp": {
-   "sha256": "42e4505b9aca2223eebf990736ed9b234f2ac982baa552b7df3f2d1963fd89aa",
-   "bytes": 20172
+  "images/seolleongtang_drawn.webp": {
+   "sha256": "44e1f2b0e554d09df0e4aff222f55a60ec6d2feaf490213fb0b31c273b73b182",
+   "bytes": 10430
   },
-  "images/seomyeonyeok_ed.webp": {
-   "sha256": "27f456e616936e6a658ae25b1257cfb53320abaac343196e5adb907dbf044ded",
-   "bytes": 48718
+  "images/seomyeonyeok_drawn.webp": {
+   "sha256": "4068a6b5b1dcbe31bc55d4d47c2a70ca76fc1c4a1ed95ddb6bb89658aa0c3a71",
+   "bytes": 4666
   },
-  "images/seonchakjang_ed.webp": {
-   "sha256": "1917327a8443318f1282b455056279de238d5fca57e07eea7e3e37a8daae0e6f",
-   "bytes": 17394
+  "images/seonchakjang_drawn.webp": {
+   "sha256": "2c99dd34fe209aa424121d4b4b03fbf789e39e0f96a35a3bc16e51a6c0002a32",
+   "bytes": 6168
   },
-  "images/seongdang_ed.webp": {
-   "sha256": "b6d7a3e246569ea4ca859e4de2271ada0a984f92a983baa339942d43c1e56731",
-   "bytes": 64174
+  "images/seongdang_drawn.webp": {
+   "sha256": "aab0940428751a20ed9bccd1111152174af4afdb827c047540b40411c4f66401",
+   "bytes": 5560
   },
-  "images/seonggwakgil_ed.webp": {
-   "sha256": "e17ba700c0ecc375fc0332e30181118a2146f3c1d6aaa2835f1bca48de0ad2dc",
-   "bytes": 5232
+  "images/seonggwakgil_drawn.webp": {
+   "sha256": "1797f0c1bc24966282b16b43b5fed23f70556ed6298ba7dcd0a15c8708fd6ed3",
+   "bytes": 10684
   },
-  "images/seonghyeongoegwa_ed.webp": {
-   "sha256": "6fd0d7508831da2f5db67316242894f6c219e34f4b594d3b7294e43cc882de34",
-   "bytes": 39718
+  "images/seonghyeongoegwa_drawn.webp": {
+   "sha256": "1a2d07b9a6191192223c0fe41371787933540086dbfb99efbe9282136397bdf4",
+   "bytes": 8914
   },
-  "images/seongpanak_ed.webp": {
-   "sha256": "d403b2fb6d10872dc16c405efc985c773e9ebe5914ef6faf277cb4a21d938357",
-   "bytes": 56096
+  "images/seongpanak_drawn.webp": {
+   "sha256": "65e143a570f8d642353f05641b15cbf0d57705fbc9bb9d7f6ccae470c61e98b0",
+   "bytes": 6164
   },
   "images/setakso.webp": {
    "sha256": "8a83cddc9b36c1dcea59abbc7b3442dc0839e2adf815d9673a68fa4f6b0b32c3",
@@ -3641,9 +3641,9 @@
    "sha256": "b63d1fd6d80e6f29a01fc48a6aa49e352ebe583c19b6245e5064f65534e7ec98",
    "bytes": 16720
   },
-  "images/seunggangjang_ed.webp": {
-   "sha256": "c644d58942532c011791556e3b2acff4e606e502b51517238e77e8fa3d272681",
-   "bytes": 22162
+  "images/seunggangjang_drawn.webp": {
+   "sha256": "37b1d8b2eebd8ef963c80b0bd6446a5c5a8fddee3dfb94e98808e0ddd4fabedd",
+   "bytes": 5384
   },
   "images/seutabeokseu_drawn.webp": {
    "sha256": "934646b6d6f9749f5e0e78e067f945b893ef31af6f6c4ad08a2a40e797711c55",
@@ -3654,44 +3654,44 @@
    "bytes": 45874
   },
   "images/seuteodikape_drawn.webp": {
-   "sha256": "f9cee3c46a75bde023c3c9b7e980629a81cfdf09bb31986a340b144eedda30ce",
-   "bytes": 3928
+   "sha256": "3711594851cb0dbdb53ccfc399bb6ce3bfc2ab3ad6bb5274cef133e632d384ee",
+   "bytes": 12582
   },
   "images/sijang_drawn.webp": {
-   "sha256": "c317fa5099a42c8c9f981fb03c79252ca1407c01269b8d925ac2ca479491222d",
-   "bytes": 4114
+   "sha256": "1a3cf23c1596f9e1ecdc6ef99397af0e12c2b1da57761ded91119a410cca1507",
+   "bytes": 7842
   },
   "images/sikdang.webp": {
    "sha256": "f7a9968c05ac2d572c46d072c37380381818c8567e9540c5ad2bc07e771e9f3e",
    "bytes": 24710
   },
-  "images/sinbal_ed.webp": {
-   "sha256": "7e2e59d69d507af43665403d9372f1feff244935b0663382559854c55f90b710",
-   "bytes": 28348
+  "images/sinbal_drawn.webp": {
+   "sha256": "131ec945e96b2988b734b8449a721be5b40bf7c91dcb66a82900fe890592aabf",
+   "bytes": 8428
   },
-  "images/sioebeoseu_ed.webp": {
-   "sha256": "7c15340b2d706c07485202538bc7ad7164e63a4f460bc4e65f1ea190c3d0453d",
-   "bytes": 21350
+  "images/sioebeoseu_drawn.webp": {
+   "sha256": "c808ce0d4f9afdbba8f8657488ec55cf07b7e5574c9e198fd30875a22f3cdb4f",
+   "bytes": 5000
   },
-  "images/soagwa_ed.webp": {
-   "sha256": "5780f393b053b5f4381bf8197b8e1f1aceca38327883dd878c4a3adc8ee29611",
-   "bytes": 29386
+  "images/soagwa_drawn.webp": {
+   "sha256": "586f3daf8a09b1d116a21538e6acd2ab695408e0a88f3689c8fae41f3333dcb7",
+   "bytes": 11124
   },
-  "images/sobangseo_ed.webp": {
-   "sha256": "d6de4bf03769a178487fa539e5f38b7e8e185b13508398009f239574c3bf9999",
-   "bytes": 68696
+  "images/sobangseo_drawn.webp": {
+   "sha256": "caec6c0c79c08b839f9ef91efaaebe12083607bfc0c50ffa5568b239019eb4e5",
+   "bytes": 5430
   },
-  "images/sopumsyap_ed.webp": {
-   "sha256": "137d421bfb78a40fa0f64543c9cf596d910c0516490e80448e506e0e508c8a61",
-   "bytes": 37438
+  "images/sopumsyap_drawn.webp": {
+   "sha256": "ff95e0ed357cae9033d3d990fce0f6ca0dfecbec49d5b5794559c94f0f1641b3",
+   "bytes": 7892
   },
-  "images/sowon_ed.webp": {
-   "sha256": "47fec910011bdaf74d08feb4c72723d274c7c41d4df0124c029a80a0b4bb828a",
-   "bytes": 41358
+  "images/sowon_drawn.webp": {
+   "sha256": "4511123dcb11ff3cb444766b7c48c7c8b8b714077de6a5d2c38ee5249ab2da73",
+   "bytes": 6358
   },
-  "images/ssamzigil_ed.webp": {
-   "sha256": "0da2e24c1cc156e982dbc94749cb6eafac96cda31852475993bf6b3db8d7b249",
-   "bytes": 42240
+  "images/ssamzigil_drawn.webp": {
+   "sha256": "af5690746efaeab613d95c85ba0d29edaad47e368dc1cffebfb4740b4aa4eb79",
+   "bytes": 6282
   },
   "images/suhamul_ed.webp": {
    "sha256": "fc72e3766e14222770c83510a29344ac3e61930a771a2eed7c637e59be4a2a2f",
@@ -3701,21 +3701,21 @@
    "sha256": "e2ecdbe86c52519493d4da05cbbecd57a8acd7f45e1f440f4e38799cb652b00b",
    "bytes": 124404
   },
-  "images/sujehwa_ed.webp": {
-   "sha256": "2ebc8c33e137708d4390ef4be5700f2f2bda763875c4193c9c7e99a749980d84",
-   "bytes": 30092
+  "images/sujehwa_drawn.webp": {
+   "sha256": "130e65696a06842feeaa75784bd60d562d382427a831e2ab6b3d1b8a411596b1",
+   "bytes": 10052
   },
-  "images/sukbak_ed.webp": {
-   "sha256": "c57c1227260c191fc69d076f8104bae394fc166921a45ddf7d9cbcf78e5f9817",
-   "bytes": 30004
+  "images/sukbak_drawn.webp": {
+   "sha256": "1d3c587cd7ed2553153f87b5265ab42a8bc17c204925d85902b412dbee0f8142",
+   "bytes": 8914
   },
-  "images/suljip_ed.webp": {
-   "sha256": "8feb6af62d74f904eb3ae8ef6c749ec941a09eb094df379da4df0cc724f5e63d",
-   "bytes": 22618
+  "images/suljip_drawn.webp": {
+   "sha256": "0786f4fb37d20daa4b58a483d26fab91493fcf673f3d0a300331add3f723b08c",
+   "bytes": 11586
   },
-  "images/sunap_ed.webp": {
-   "sha256": "700bafc79ac9997f9aca407993a997cfb1128fa38a324fcec42657ef132a75f5",
-   "bytes": 39206
+  "images/sunap_drawn.webp": {
+   "sha256": "cd4df06e5846a43b9948eb6f8917a6f46a4a14a9b7502864589a4f58ce65f34b",
+   "bytes": 7410
   },
   "images/sundae.webp": {
    "sha256": "3942f469f58f44554f8a1f4f97b74a2fe050c5daeffda42e483249cae1da51d3",
@@ -3725,85 +3725,85 @@
    "sha256": "6a28b9860b341756480e5daa152a80cdeda462509bcce39558bc9ce06bfd0f63",
    "bytes": 32330
   },
-  "images/sungnyemun_ed.webp": {
-   "sha256": "b566b81c5996ad00b405f316a1053c28960a084e13fd7de2986ef6cc0b3307fe",
-   "bytes": 29354
+  "images/sungnyemun_drawn.webp": {
+   "sha256": "42aaaccd49302eceb9a1a7eaf582e012ad109c53e2ac66370ecaf7fa3fd58106",
+   "bytes": 4974
   },
-  "images/sunhwanbeoseu_ed.webp": {
-   "sha256": "854d22be8d185b45616820a08541044208c4e4d60e82530d0d9792e28b66728f",
-   "bytes": 65750
+  "images/sunhwanbeoseu_drawn.webp": {
+   "sha256": "316fdd5a9d1da516ee78fc88bafd05120eea599115e501852f5c1b75fd342bfd",
+   "bytes": 8102
   },
   "images/supgil_ed.webp": {
    "sha256": "4e25322a27ab31712042c3db7ac8abec9fc746c4835632e578fc5af84d67958f",
    "bytes": 72540
   },
-  "images/suri_ed.webp": {
-   "sha256": "a475f5b89537b620d174e89c32cb2847566caf90b62bfe65bdd52782c7ccac11",
-   "bytes": 20266
+  "images/suri_drawn.webp": {
+   "sha256": "583df4edaa36e812eba0ce8d0fcc4b1e5407f0b2ac96347b018d005749ba8380",
+   "bytes": 7852
   },
-  "images/suseon_ed.webp": {
-   "sha256": "a56335519855cf4ed61e237913158175e47506d2987e9f6ad44537480ec67267",
-   "bytes": 35060
+  "images/suseon_drawn.webp": {
+   "sha256": "e4acc80b0c863a77c4125d8705b85e077b2c73d924189368cd031d9766f3affb",
+   "bytes": 9308
   },
-  "images/syeoteul_ed.webp": {
-   "sha256": "13cbfacba1bb5914b195ed4dc94187aa0652b36ab619fda3c5119b617b95b5c7",
-   "bytes": 10724
+  "images/syeoteul_drawn.webp": {
+   "sha256": "61f17e25649b974830647e4464e8bf95bb82cf525d6b8c4b9edfdcd56343462f",
+   "bytes": 4844
   },
-  "images/syupeo_ed.webp": {
-   "sha256": "4e81be9c8c155b87c074be0e2464621b963854061865a97d29a2a9f83dd1ea4c",
-   "bytes": 25172
+  "images/syupeo_drawn.webp": {
+   "sha256": "408e758c7d07eacad6597f01fae86c2c46718e33062bdd1917023653df7abef7",
+   "bytes": 11410
   },
-  "images/taekbae_ed.webp": {
-   "sha256": "8f38344b099e7cd26f7eee8eee4e2af5e27003e45713dbb174ef2c5a6599f5fc",
-   "bytes": 30492
+  "images/taekbae_drawn.webp": {
+   "sha256": "e35350d6c1209da99adfead45825e9c5a8ca2339a85fa11235903ae54fec3150",
+   "bytes": 9100
   },
-  "images/taeksi_ed.webp": {
-   "sha256": "10f703a9b37c8663fb30f7555994c6e33ae64eda294f6a92b1e6c06f7edc3f46",
-   "bytes": 20596
+  "images/taeksi_drawn.webp": {
+   "sha256": "26cd948c16502edc32af6e123459489e93236bf1a77e0cffdad3841b098452e9",
+   "bytes": 8672
   },
   "images/tambangannaeso_ed.webp": {
    "sha256": "d2f791a9fe8e7e40669f561ff02df9a4cfb28a4e10337ab4b20b6c9235ee8f70",
    "bytes": 20304
   },
-  "images/tambangno_ed.webp": {
-   "sha256": "42f87c924cbf304d44fec416466a993fd68a037bf0ad6b2332b43e1f96da3e97",
-   "bytes": 42220
+  "images/tambangno_drawn.webp": {
+   "sha256": "9b7c24a623cc71a5750d437b7ada46e11a7efdc103db06e3880e7a9633608504",
+   "bytes": 4754
   },
   "images/tambangyeyak_ed.webp": {
    "sha256": "bdc41c7d1d6d3878db4da6165c30f6c3185810f3d24443527030ed111b7b4f54",
    "bytes": 27226
   },
-  "images/taneungot_ed.webp": {
-   "sha256": "9109f9e18f02fa373ec8f91d0571ce11a5ae3161539cf8198e6900702ddfc055",
-   "bytes": 21656
+  "images/taneungot_drawn.webp": {
+   "sha256": "5e048422d665b35447e5a6a998a50dfeabb844975f323fa6226e1aa5acdc6e98",
+   "bytes": 5264
   },
-  "images/tangsuyuk_ed.webp": {
-   "sha256": "93a2da30c703d73d8160362f80ff668285d119c19b1885b2422e8bf5cce38eac",
-   "bytes": 54508
+  "images/tangsuyuk_drawn.webp": {
+   "sha256": "269b8ede7651420fb0f0ee1a1aa58b9aab7dfc89db49b64eb50e936e43280a74",
+   "bytes": 8698
   },
   "images/tempeulseutei_ed.webp": {
    "sha256": "1f24318b8bed8fd765dcda0243d831c4acf2d5ed712397d9439f396959fbd4f6",
    "bytes": 37494
   },
-  "images/teomineol_ed.webp": {
-   "sha256": "a2aeeee508596d64c9774432dd29be852c134d57fd5105624a6edd11a9f74701",
-   "bytes": 7680
+  "images/teomineol_drawn.webp": {
+   "sha256": "2dc982220915e2dedc40f2f5abbe0728728887d75f4bd9972afccfa89e6828af",
+   "bytes": 7294
   },
   "images/ttangkong_ed.webp": {
    "sha256": "fdd103950fcfbea4346cc2084f706412e8f274e9ecb0e4214842225596b6a702",
    "bytes": 30622
   },
-  "images/ttareungi_ed.webp": {
-   "sha256": "5d37200efe622881600c9780d1999114f34cef928f571bd57383452e175077e9",
-   "bytes": 22508
+  "images/ttareungi_drawn.webp": {
+   "sha256": "022008c8c73210f100fe81e6db8adc6e77f1aff2bf75506106a55d5387bad0e3",
+   "bytes": 4878
   },
   "images/tteokbokki_ed.webp": {
    "sha256": "55adcce4dc338db41571748bb7bd32d2f553e9bbec847e387cd9655dbd7db285",
    "bytes": 40408
   },
-  "images/tteokjip_ed.webp": {
-   "sha256": "0b52971fdba1e86c01dfa52694213f60d9745155b12207ee71b4107d5bba5031",
-   "bytes": 20448
+  "images/tteokjip_drawn.webp": {
+   "sha256": "d00a9a8329d08d192a4c6f2bb0736d0c64e503ad35595f6a5a3db746b68c2ac7",
+   "bytes": 11200
   },
   "images/ttureujureu_drawn.webp": {
    "sha256": "45470edc754bc4e282f14c46164cd008ef08184358a3d1fa1567d23a4e943cd3",
@@ -3813,29 +3813,29 @@
    "sha256": "3466bab47c4b0f3a66aa76a0fb3facc27e5514f2487e20f456d2ffa130692fc9",
    "bytes": 4230
   },
-  "images/ucheguk_ed.webp": {
-   "sha256": "7771f4fec60c622e7cbaf8f44b0ef9bad91804b877dd71a5fa05101d6478205e",
-   "bytes": 13572
+  "images/ucheguk_drawn.webp": {
+   "sha256": "d272170d46e69e5cefc2ebfc8cd61c51c319609175760351c2784dab0596ecac",
+   "bytes": 9092
   },
-  "images/uiwon_ed.webp": {
-   "sha256": "2e8ba03eac5d93a591711606f781672f2267e8e4a56a99eaea2a6aed20b25693",
-   "bytes": 23516
+  "images/uiwon_drawn.webp": {
+   "sha256": "e822ae51c987d2a1f451e9d816d435ec3bc8af95d87483d3e0ec9f02d7543f3c",
+   "bytes": 11872
   },
-  "images/waipai_ed.webp": {
-   "sha256": "1601a5b283f58c21af843489395b8cbdeea934ba8b7c9836d983ce977904ad75",
-   "bytes": 119656
+  "images/waipai_drawn.webp": {
+   "sha256": "8f93df2e50b8048ee0278ea5a83e31f5469dc1bb8ae01a1c09360d7851190253",
+   "bytes": 5280
   },
   "images/wanggalbi_ed.webp": {
    "sha256": "226e1aa081c4cac618505d5668655339023e4a00b00ff8c6f861393c85d5e671",
    "bytes": 45150
   },
-  "images/weiting_ed.webp": {
-   "sha256": "aadacab533783b2b0c63da5fd4c72930157fcd10c9763553973b1daf61e21add",
-   "bytes": 14042
+  "images/weiting_drawn.webp": {
+   "sha256": "a7dd63f0a7a05e29be186d70800f9c6d34f2b1ec3762e1df78022f4665842795",
+   "bytes": 5084
   },
-  "images/yaganjillyo_ed.webp": {
-   "sha256": "332ab8c34a473bb0cf87fadca7c3029a982d124bfc8e8e7414879215f67bf7ce",
-   "bytes": 25258
+  "images/yaganjillyo_drawn.webp": {
+   "sha256": "37d0233f3da73e04ae85900e92fa15a1f677c420a761145225a11b1655f4a9c6",
+   "bytes": 9524
   },
   "images/yakguk.jpg": {
    "sha256": "3aef0d3db3b1818ee5e0365b79660fd1c416cf97851b33b09905e28827e0d4e8",
@@ -3845,29 +3845,29 @@
    "sha256": "b890ee6219161a9c4b88ac38991f98b95525e85409dce9f5d5f40390f5c4e854",
    "bytes": 102793
   },
-  "images/yangsik_ed.webp": {
-   "sha256": "cff4e2f983c9cf469da1ef653b5bad76ebb542c29a083b5f20cdbe29c13893fc",
-   "bytes": 27114
+  "images/yangsik_drawn.webp": {
+   "sha256": "cd96fe9fb51124460cb475333bd8c61609b8c2829eab23f346e713c26acde779",
+   "bytes": 10512
   },
   "images/yasijang_drawn.webp": {
-   "sha256": "5c083f798d57ae51fe7a23bab26fe91e33c3de9459fb61bbc5915bfe2b3c7bae",
-   "bytes": 4570
+   "sha256": "bb42693e543e4fc070a2e6ff1c684fe2c7d34820681ccfea483b44aacc8dbef5",
+   "bytes": 10538
   },
-  "images/yeolsoe_ed.webp": {
-   "sha256": "c1f45549bfc6994634f8a1bf3bd59b2b79371571f6fbd876bbf2b0053e235df1",
-   "bytes": 37008
+  "images/yeolsoe_drawn.webp": {
+   "sha256": "bd6c838b90aba735ca18f3fa1c20ac09f973a9a7b0c6f6795309cd173fd865a0",
+   "bytes": 10990
   },
-  "images/yeongeopjung_ed.webp": {
-   "sha256": "2d0874aa455c38c787458e69e3a0233c80dae9d0f2dc4091b6466825e549c84f",
-   "bytes": 45584
+  "images/yeongeopjung_drawn.webp": {
+   "sha256": "92d6a6923959b312ba5d32d7349af4c2cdfea26c318e60641cb7f676337bdbf0",
+   "bytes": 5762
   },
-  "images/yeyak_ed.webp": {
-   "sha256": "56a7edc1b2a9e4f7fa49e85c386c33c7a62481692a821d41e6bc7c869ea65789",
-   "bytes": 26016
+  "images/yeyak_drawn.webp": {
+   "sha256": "a77b46f357f83304557a71f0cc52af13e3797a63a68fe26027a306a740f3c396",
+   "bytes": 4402
   },
-  "images/yukhoe_ed.webp": {
-   "sha256": "a26c87ccfce44bf014bf5cac9ec15785ac51472f6d3343ce9dd3241f669a2086",
-   "bytes": 25170
+  "images/yukhoe_drawn.webp": {
+   "sha256": "21c400c34e8c688b507c5e8e4a7210452f01b82b370268655a7ea10ba7af6f6f",
+   "bytes": 9688
   },
   "images/yusilmulsenteo_ed.webp": {
    "sha256": "93545dd105298bb75a502cdacaa2e253c8f92d8fd5f68092f51858ce731eec00",
