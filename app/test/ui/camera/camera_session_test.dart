@@ -36,7 +36,8 @@ void main() {
       );
 
   /// 같은 글자를 0.42초 간격으로 [n]번 보여준다(안정까지).
-  Future<void> show(String text, {int n = 2}) async {
+  // 기계 번역 판은 같은 글자가 세 번 읽혀야 뜬다(CameraOverlayModel.machineSupport)
+  Future<void> show(String text, {int n = 3}) async {
     for (var i = 0; i < n; i++) {
       feeds.last.push(text);
       await pumpEventQueue();
@@ -208,12 +209,12 @@ void main() {
       expect(m.resolutions[yak.id]!.entry.id, 'yakguk');
       expect(m.planFor(yak), isA<TextPlate>().having((p) => p.text, 'text', 'Pharmacy'));
 
-      // 1초 넘게 안 보이면 판은 숨기고, 2.5초가 지나야 줄(과 풀이)을 지운다(노트8 OCR 간격, 10/27)
-      await Future<void>.delayed(const Duration(milliseconds: 1100));
+      // 1.5초 넘게 안 보이면 판은 숨기고, 2.5초가 지나야 줄(과 풀이)을 지운다(노트8 OCR 간격, 10/27)
+      await Future<void>.delayed(const Duration(milliseconds: 1600));
       feeds.last.push('세탁소');
       await pumpEventQueue();
       expect(m.planFor(m.tracks.firstWhere((t) => t.id == yak.id)), isA<NoPlate>());
-      await Future<void>.delayed(const Duration(milliseconds: 1500));
+      await Future<void>.delayed(const Duration(milliseconds: 1000));
       feeds.last.push('세탁소');
       await pumpEventQueue();
       expect(m.resolutions.containsKey(yak.id), isFalse);

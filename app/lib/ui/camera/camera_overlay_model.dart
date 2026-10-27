@@ -48,7 +48,15 @@ class CameraOverlayModel extends ChangeNotifier {
 
   /// 마지막 프레임 시각. 이만큼 넘게 안 보인 줄은 판을 숨긴다(줄은 더 오래 기억).
   Duration _now = Duration.zero;
-  static const visibleFor = Duration(milliseconds: 1000);
+  /// 노트8 OCR 간격(약 0.42초) 기준 세 프레임을 놓쳐도 판이 깜빡이지 않게 1.5초.
+  static const visibleFor = Duration(milliseconds: 1500);
+
+  /// 기계 번역 판은 같은 글자가 최근 창에서 이만큼 읽혀야 보여준다. 한두 번 잘못 읽힌 줄('한솥' → '한습')에
+  /// 엉뚱한 번역('Hab')이 잠깐 뜨던 문제(사용자 보고 2026-10-27). 사전 판은 사전이 이미 확인이라 바로.
+  static const machineSupport = 3;
+
+  /// 한 번이라도 [machineSupport]번 읽힌 줄(그 뒤 글자가 바뀌는 중에도 판을 숨기지 않는다).
+  final _confirmed = <int>{};
   final _styles = <int, (PlateStyle, Duration)>{};
 
   /// 계측: 안정된 때부터 첫 판이 정해질 때까지(NFR-PERF-01 '안정→판 표시').
@@ -104,13 +112,17 @@ class CameraOverlayModel extends ChangeNotifier {
   PlatePlan planFor(TrackedLine t) {
     if (!t.stable || !_resolutions.containsKey(t.id)) return const NoPlate();
     if (_now - t.lastSeen >= visibleFor) return const NoPlate();
-    return OverlayPlanner.plan(
+    final plan = OverlayPlanner.plan(
       raw: rawFor(t),
       match: _resolutions[t.id]?.match,
       translation: _translations[t.id],
       quiz: _quiz,
       locale: lang,
     );
+    if (plan is TextPlate && plan.source == PlateSource.machine && !_confirmed.contains(t.id) && !_frozen) {
+      return const NoPlate();
+    }
+    return plan;
   }
 
   void onFrame(FrameResult r) {
@@ -122,6 +134,9 @@ class CameraOverlayModel extends ChangeNotifier {
     _now = r.timestamp;
     final events = _tracker.update(r);
     tracks = _tracker.tracks;
+    for (final t in tracks) {
+      if (t.stable && t.support >= machineSupport) _confirmed.add(t.id);
+    }
     if (kPerfLog) _log(events, r.timestamp);
     for (final e in events) {
       switch (e) {
@@ -133,6 +148,7 @@ class CameraOverlayModel extends ChangeNotifier {
           _translations.remove(trackId);
           _raw.remove(trackId);
           _translatedFrom.remove(trackId);
+          _confirmed.remove(trackId);
           _styles.remove(trackId);
           _stableClock.remove(trackId);
         case TrackStarted() || TrackMoved():

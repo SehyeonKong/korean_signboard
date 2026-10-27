@@ -171,7 +171,7 @@ void main() {
   });
 
   group('판 레이어(D33)', () {
-    /// 카메라 탭까지 열고, [text]를 0.42초 간격 두 번 보여 안정시킨다.
+    /// 카메라 탭까지 열고, [text]를 0.42초 간격 세 번 보여 안정시킨다(기계 번역 판은 세 번 읽혀야 뜬다).
     Future<FakeRecognizers> openAndShow(WidgetTester t, String text, {TableTranslator? mt}) async {
       final ocr = FakeRecognizers();
       await t.pumpWidget(testApp(overrides: testOverrides(cameraFeeds: feeds, recognizers: ocr, translator: mt)));
@@ -180,10 +180,10 @@ void main() {
       await t.tap(_tab('CAMERA'));
       await t.pump();
       await t.pump(const Duration(milliseconds: 600));
-      for (var i = 0; i < 2; i++) {
+      for (var i = 0; i < 3; i++) {
         await t.runAsync(() async {
           feeds.last.push(text);
-          await Future<void>.delayed(i == 0 ? const Duration(milliseconds: 420) : const Duration(milliseconds: 50));
+          await Future<void>.delayed(i < 2 ? const Duration(milliseconds: 420) : const Duration(milliseconds: 50));
         });
         await t.pump();
       }
@@ -219,7 +219,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 600));
       expect(find.text('Point at a sign').hitTestable(), findsOneWidget);
       const edge = [(0.0, 560.0), (90.0, 560.0), (90.0, 640.0), (0.0, 640.0)];
-      for (var i = 0; i < 2; i++) {
+      for (var i = 0; i < 3; i++) {
         await t.runAsync(() async {
           feeds.last.push(('약국', edge));
           await Future<void>.delayed(i == 0 ? const Duration(milliseconds: 420) : const Duration(milliseconds: 50));
@@ -235,6 +235,30 @@ void main() {
       expect(plate.left, greaterThanOrEqualTo(screen.left), reason: '$plate');
       expect(plate.right, lessThanOrEqualTo(screen.right), reason: '$plate');
       expect(find.text('Point at a sign').hitTestable(), findsNothing);
+    });
+
+    testWidgets('간판 상자가 프레임마다 조금씩(20% 안) 달라도 판 글자 크기가 그대로다(사용자 보고 10/27)', (t) async {
+      final ocr = FakeRecognizers();
+      await t.pumpWidget(testApp(overrides: testOverrides(cameraFeeds: feeds, recognizers: ocr)));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.tap(_tab('CAMERA'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 600));
+      const a = [(160.0, 560.0), (560.0, 560.0), (560.0, 680.0), (160.0, 680.0)];
+      const b = [(150.0, 552.0), (585.0, 552.0), (585.0, 690.0), (150.0, 690.0)]; // 가로 +9%, 세로 +15%
+      final sizes = <double>{};
+      for (var i = 0; i < 8; i++) {
+        await t.runAsync(() async {
+          feeds.last.push(('약국', i.isEven ? a : b));
+          await Future<void>.delayed(const Duration(milliseconds: 420));
+        });
+        for (var k = 0; k < 4; k++) {
+          await t.pump(const Duration(milliseconds: 100));
+        }
+        if (i >= 2) sizes.add(t.widget<Text>(find.text('Pharmacy')).style!.fontSize!);
+      }
+      expect(sizes, hasLength(1), reason: '$sizes');
     });
 
     testWidgets('QA L8: 원문 버튼과 번역 판은 이름을 한 번만 읽는다', (t) async {
@@ -277,7 +301,7 @@ void main() {
       await openAndShow(t, '약국');
       expect(find.text('Pharmacy'), findsOneWidget);
       await t.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 1100));
+        await Future<void>.delayed(const Duration(milliseconds: 1600));
         feeds.last.push('세탁소');
         await Future<void>.delayed(const Duration(milliseconds: 50));
       });
@@ -296,10 +320,10 @@ void main() {
       await t.tap(_tab('CAMERA'));
       await t.pump();
       await t.pump(const Duration(milliseconds: 600));
-      for (var i = 0; i < 2; i++) {
+      for (var i = 0; i < 3; i++) {
         await t.runAsync(() async {
           feeds.last.push(text);
-          await Future<void>.delayed(i == 0 ? const Duration(milliseconds: 420) : const Duration(milliseconds: 50));
+          await Future<void>.delayed(i < 2 ? const Duration(milliseconds: 420) : const Duration(milliseconds: 50));
         });
         await t.pump();
       }

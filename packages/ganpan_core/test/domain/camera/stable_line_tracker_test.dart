@@ -277,4 +277,11 @@ void main() {
       expect(changed.single.$1, greaterThanOrEqualTo(1000));
     });
   });
+
+  test('support = 최근 창에서 지금 글자를 읽은 횟수(잘못 읽은 줄은 낮다)', () {
+    for (final (t, s) in [(0, '약국'), (100, '약굴'), (200, '약국')]) {
+      tracker.update(frame(t, [line(s, 0.2, 0.2, 0.4, 0.1)]));
+    }
+    expect((tracker.tracks.single.text, tracker.tracks.single.support), ('약국', 2));
+  });
 }

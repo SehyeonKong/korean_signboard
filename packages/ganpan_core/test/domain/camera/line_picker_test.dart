@@ -88,4 +88,17 @@ void main() {
     expect(bigCenter, greaterThan(center));
     expect(center, greaterThan(corner));
   });
+
+  test('겹친 두 줄이면 이미 보여주던 줄을 계속 고른다(점수가 조금 바뀌어도 판이 번갈아 바뀌지 않게, 10/27)', () {
+    final shown = cand(1, '한솥도시락', 0.3, 0.4, 0.3, 0.06);
+    final bigger = cand(2, '한솥도시릭', 0.29, 0.39, 0.33, 0.07); // 이번 프레임에 조금 더 크게 읽힘
+    expect(ids(LinePicker.pick([shown, bigger], _m)), [2], reason: '선호 없음: 점수 큰 쪽');
+    expect(ids(LinePicker.pick([shown, bigger], _m, keep: {1})), [1]);
+  });
+
+  test('사전에 맞은 줄은 보여주던 줄보다 먼저다', () {
+    final shown = cand(1, '한솔', 0.3, 0.4, 0.3, 0.06);
+    final dict = cand(2, '한솥', 0.3, 0.4, 0.3, 0.06, matched: true);
+    expect(ids(LinePicker.pick([shown, dict], _m, keep: {1})), [2]);
+  });
 }

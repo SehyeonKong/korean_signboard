@@ -19,6 +19,13 @@ abstract final class TextFit {
   static const minSize = 11.0;
   static const lineHeight = 1.12;
 
+  /// 두 상자 크기가 가로·세로 모두 [tolerance] 안에서만 다르면 true. OCR 상자는 가만히 있어도 프레임마다 조금씩
+  /// 달라서, 그때마다 다시 맞추면 판 글자 크기·줄바꿈이 계속 바뀐다(사용자 보고 2026-10-27).
+  static bool sameBox(double w0, double h0, double w1, double h1, {double tolerance = 0.2}) {
+    bool near(double a, double b) => a > 0 && b > 0 && (a - b).abs() <= a * tolerance;
+    return near(w0, w1) && near(h0, h1);
+  }
+
   static FitResult fit(String text, double w, double h, double Function(String s, double size) widthOf) {
     final tall = h > w * 1.5;
     final maxW = w * (tall ? 2.2 : 1.6);

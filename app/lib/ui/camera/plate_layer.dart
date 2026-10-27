@@ -40,6 +40,10 @@ class _Live {
   PlatePlan plan = const NoPlate();
   PlateStyle style = PlateStyle.from(const []);
   FitResult? fit;
+
+  /// [fit]을 맞출 때의 글자와 상자 크기. 같은 글자에 상자가 조금만 달라지면 다시 맞추지 않는다.
+  String fitText = '';
+  double fitW = 0, fitH = 0;
   double opacity = 0;
   bool gone = false;
 }
@@ -92,7 +96,8 @@ class _PlateLayerState extends ConsumerState<PlateLayer> with SingleTickerProvid
       plans[t.id] = plan;
       candidates.add(PickCandidate(t.id, m.rawFor(t), t.quad, matched: m.resolutions[t.id] != null));
     }
-    final picked = LinePicker.pick(candidates, view, maxLines: widget.paused ? null : 10);
+    final shown = {for (final e in _live.entries) if (!e.value.gone) e.key};
+    final picked = LinePicker.pick(candidates, view, maxLines: widget.paused ? null : 10, keep: shown);
     final keep = <int>{};
     for (final c in picked) {
       keep.add(c.id);
@@ -105,7 +110,16 @@ class _PlateLayerState extends ConsumerState<PlateLayer> with SingleTickerProvid
         ..gone = false;
       if (live.plan case final TextPlate p) {
         final (w, h) = _dims(target);
-        live.fit = TextFit.fit(_text(p, ref.read(categoriesProvider).value), w, h, _measure);
+        final text = _text(p, ref.read(categoriesProvider).value);
+        // OCR 상자는 가만히 있어도 조금씩 달라진다. 그때마다 맞추면 글자 크기·줄바꿈이 계속 바뀌어(사용자 보고 10/27)
+        // 글자가 같고 상자가 20% 안에서만 달라지면 전에 맞춘 대로 둔다.
+        if (live.fit == null || text != live.fitText || !TextFit.sameBox(live.fitW, live.fitH, w, h)) {
+          live
+            ..fit = TextFit.fit(text, w, h, _measure)
+            ..fitText = text
+            ..fitW = w
+            ..fitH = h;
+        }
       }
     }
     for (final e in _live.entries) {

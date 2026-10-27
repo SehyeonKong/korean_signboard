@@ -91,7 +91,7 @@ void main() {
     m.onFrame(frame(400, [a, b, c]));
     await pumpEventQueue();
     expect(mt.calls, ['첫째가게', '둘째가게']);
-    m.onFrame(frame(1500, [a, b])); // 셋째는 1초 넘게 안 보여 lost
+    m.onFrame(frame(2000, [a, b])); // 셋째는 1.5초 넘게 안 보여 번역 순서에서 빠진다
     mt.releaseAll();
     await pumpEventQueue();
     expect(mt.calls, ['첫째가게', '둘째가게']);
@@ -152,21 +152,45 @@ void main() {
       expect(shown(m), '[en] 가나다라바');
     });
 
-    test('잠깐(1.3초) 안 읽혔다 다시 읽히면 같은 줄이라 판이 바로 다시 나온다. 안 보이는 동안(1초 넘게)은 판을 숨긴다', () async {
+    test('잠깐(1.7초) 안 읽혔다 다시 읽히면 같은 줄이라 판이 바로 다시 나온다. 안 보이는 동안(1.5초 넘게)은 판을 숨긴다', () async {
       final m = model();
       for (var i = 0; i < 3; i++) {
         m.onFrame(frame(i * gap, [sign]));
         await pumpEventQueue();
       }
       final id = m.tracks.single.id;
-      for (var i = 3; i < 6; i++) {
+      for (var i = 3; i < 7; i++) {
         m.onFrame(frame(i * gap, []));
         await pumpEventQueue();
       }
       expect(m.tracks.where((t) => t.id == id).map(m.planFor), [isA<NoPlate>()]);
-      m.onFrame(frame(6 * gap, [sign]));
+      m.onFrame(frame(7 * gap, [sign]));
       await pumpEventQueue();
       expect(m.tracks.single.id, id);
+      expect(shown(m), 'Hansot');
+    });
+    test('잘못 읽힌 줄(두 번만 그렇게 읽힘)에는 기계 번역 판을 띄우지 않고, 세 번 읽히면 띄운다', () async {
+      final m = model(mt: TableTranslator(table: {('한습', 'en'): 'Hab'}, models: {'en'}));
+      final odd = line('한습', 0.6, 0.7, 0.2, 0.06);
+      m.onFrame(frame(0, [odd]));
+      m.onFrame(frame(gap, [odd]));
+      await pumpEventQueue();
+      expect(shown(m), isNull, reason: '두 번 읽힘');
+      m.onFrame(frame(2 * gap, [odd]));
+      await pumpEventQueue();
+      expect(shown(m), 'Hab');
+    });
+
+    test('세 프레임(1.26초) 놓쳐도 판을 숨기지 않는다(노트8 0.42초 간격)', () async {
+      final m = model();
+      for (var i = 0; i < 3; i++) {
+        m.onFrame(frame(i * gap, [sign]));
+        await pumpEventQueue();
+      }
+      for (var i = 3; i < 6; i++) {
+        m.onFrame(frame(i * gap, []));
+        await pumpEventQueue();
+      }
       expect(shown(m), 'Hansot');
     });
   });

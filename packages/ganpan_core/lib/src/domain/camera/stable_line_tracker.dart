@@ -66,6 +66,9 @@ final class TrackedLine {
 
   /// 최근 [StableLineTracker.voteWindow]프레임 다수결 글자. 안정 뒤에는 보여준 글자(바꾸기는 [TextChanged]로).
   String get text => _text;
+
+  /// 최근 창에서 [text]를 읽은 횟수. 한두 번만 그렇게 읽힌 줄(잘못 읽기)은 낮다.
+  int get support => _votes.where((v) => v == _text).length;
 }
 
 /// 줄 단위 추적(PRD FR-CAM-03·04, 설계서 3.5). 순수: 시간은 [FrameResult.timestamp]로만 받는다.
