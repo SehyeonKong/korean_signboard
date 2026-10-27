@@ -34,6 +34,7 @@ Future<void> _segment(WidgetTester t, String name) async {
 }
 
 void main() {
+  _h2();
   testWidgets('빈 ★·My Street·Unknown은 안내 문구', (t) async {
     await _openDeck(t);
     expect(find.byKey(const ValueKey('cat-all')), findsOneWidget);
@@ -132,4 +133,31 @@ void main() {
       expect(t.widget<Text>(label).style!.color, isNot(bg));
     });
   }
+}
+
+void _h2() {
+  testWidgets('지금 공부할 카드가 없는 ★ 덱에서 Study this deck → 범위를 바꾸지 않고 알린다 (QA H2)', (t) async {
+    final study = InMemoryStudyRepository();
+    final settings = InMemorySettingsRepository();
+    await t.runAsync(() async {
+      await study.upsertCard(StudyCard(entryId: 'bunsik', favorite: true, updatedAt: _t0));
+      await study.putState(ReviewState(
+        entryId: 'bunsik',
+        phase: SrsPhase.review,
+        due: _t0.add(const Duration(days: 3)),
+        reps: 1,
+      ));
+    });
+    await t.pumpWidget(testApp(overrides: testOverrides(study: study, settings: settings)));
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tap(_tab('DECK'));
+    await _settle(t);
+    await _settle(t);
+    await _segment(t, 'favs');
+    await t.tap(find.text('Study this deck'));
+    await _settle(t);
+    expect(find.text('Nothing to study in this deck right now.'), findsOneWidget);
+    expect((await t.runAsync(settings.load))!.studyScope, const ScopeAll());
+  });
 }

@@ -202,5 +202,8 @@
   "statsCopied": "已复制为 JSON",
   "drawnNote": "示意图 · 实拍照片即将更新",
   "aiNote": "AI 生成图片 · 实拍照片即将更新",
-  "editedNote": "招牌文字为学习而修改"
+  "editedNote": "招牌文字为学习而修改",
+  "scopeEmptyCta": "{scope}里暂时没有卡片 · 学习全部卡片",
+  "scopeEmptyHint": "这里暂时没有可学习的卡片。",
+  "deckNothingDue": "这个卡组暂时没有要学习的卡片。"
 }

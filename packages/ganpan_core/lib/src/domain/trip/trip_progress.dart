@@ -1,10 +1,13 @@
+import '../study/round_planner.dart';
 import 'stop.dart';
 
 /// 별 = 처음 채점의 Good 수(PRD FR-ROUTE-03): 전부 → 3, 80% 이상 → 2, 그 밖 → 1.
 abstract final class StarRule {
+  /// 10장이 안 되는 회차(좁은 학습 범위)도 10장 기준으로 센다: 1/1 → ★ (QA H1).
   static int of(int firstGood, int total) {
-    if (firstGood >= total) return 3;
-    if (firstGood >= (total * 0.8).ceil()) return 2;
+    final n = total < RoundPlanner.roundSize ? RoundPlanner.roundSize : total;
+    if (firstGood >= n) return 3;
+    if (firstGood >= (n * 0.8).ceil()) return 2;
     return 1;
   }
 }

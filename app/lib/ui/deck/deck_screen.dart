@@ -33,6 +33,15 @@ class _DeckScreenState extends ConsumerState<DeckScreen> {
   String get _lang => Localizations.localeOf(context).languageCode == 'zh' ? 'zh' : 'en';
 
   Future<void> _study(StudyScope scope) async {
+    // 지금 공부할 카드가 없는 덱이면 범위를 바꾸지 않는다(하던 회차를 닫고 막힌 화면으로 가지 않게, QA H2).
+    if ((await planFor(ref.read, scope)).isEmpty) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).deckNothingDue)));
+      }
+      return;
+    }
     final settings = await ref.read(settingsProvider.future);
     await ref.read(settingsProvider.notifier).save(settings.copyWith(studyScope: scope));
     await ref.read(learnControllerProvider.notifier).restart();

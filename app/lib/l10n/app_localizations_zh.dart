@@ -647,6 +647,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get editedNote => '招牌文字为学习而修改';
+
+  @override
+  String scopeEmptyCta(String scope) {
+    return '$scope里暂时没有卡片 · 学习全部卡片';
+  }
+
+  @override
+  String get scopeEmptyHint => '这里暂时没有可学习的卡片。';
+
+  @override
+  String get deckNothingDue => '这个卡组暂时没有要学习的卡片。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1292,4 +1303,15 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get editedNote => '招牌文字为学习而修改';
+
+  @override
+  String scopeEmptyCta(String scope) {
+    return '$scope里暂时没有卡片 · 学习全部卡片';
+  }
+
+  @override
+  String get scopeEmptyHint => '这里暂时没有可学习的卡片。';
+
+  @override
+  String get deckNothingDue => '这个卡组暂时没有要学习的卡片。';
 }

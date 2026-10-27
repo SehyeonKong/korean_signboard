@@ -60,6 +60,13 @@ void main() {
     expect((await w.repo.trip())!.records['incheon']!.bestStars, 2);
   });
 
+  test('FinishRound: 10장이 안 되는 회차는 10장 기준으로 별을 준다(1/1 → ★, H1)', () async {
+    final w = _World(1);
+    final r = await w.play((await w.start())!);
+    final out = await w.finish(r);
+    expect((out.firstGood, out.total, out.stars), (1, 1, 1));
+  });
+
   test('RetryRound: 같은 10장, 정거장 그대로, 회차 번호 +1 (AC-47)', () async {
     final w = _World(12);
     final r = await w.play((await w.start())!);

@@ -328,5 +328,15 @@
   "statsCopied": "Copied as JSON",
   "drawnNote": "Drawn sign · real photo coming soon",
   "aiNote": "AI-generated image · real photo coming soon",
-  "editedNote": "sign text edited for learning"
+  "editedNote": "sign text edited for learning",
+  "scopeEmptyCta": "Nothing in {scope} yet · Study all cards",
+  "@scopeEmptyCta": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "scopeEmptyHint": "No cards to study here right now.",
+  "deckNothingDue": "Nothing to study in this deck right now."
 }

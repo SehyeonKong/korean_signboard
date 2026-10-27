@@ -663,4 +663,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editedNote => 'sign text edited for learning';
+
+  @override
+  String scopeEmptyCta(String scope) {
+    return 'Nothing in $scope yet · Study all cards';
+  }
+
+  @override
+  String get scopeEmptyHint => 'No cards to study here right now.';
+
+  @override
+  String get deckNothingDue => 'Nothing to study in this deck right now.';
 }

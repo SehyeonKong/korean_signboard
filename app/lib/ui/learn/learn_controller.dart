@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
 import '../common/pack_image.dart';
@@ -204,6 +205,14 @@ class LearnController extends AsyncNotifier<LearnState> {
     state = AsyncData(_route(open: _s.round));
   }
 
+  /// 고른 범위가 비었을 때 "전체 카드로": 범위를 All로 되돌리고 회차를 만든다(QA H2).
+  Future<void> studyAll() async {
+    final settings = ref.read(settingsProvider.notifier);
+    final now = await ref.read(settingsProvider.future);
+    await settings.save(now.copyWith(studyScope: const ScopeAll()));
+    await restart();
+  }
+
   /// "Fly to …" / "Back to …": 열린 회차가 있으면 이어하고, 없으면 새로 만든다.
   Future<void> fly() async {
     final round = await ref.read(startRoundProvider)();
@@ -286,24 +295,36 @@ final routeMapProvider = FutureProvider.autoDispose.family<RouteMap, int>(
   (ref, _) => ref.read(getRouteMapProvider)(),
 );
 
-/// 노선도의 "Fly to"에 쓸: 열린 회차가 없을 때 새 회차를 만들 카드가 있는지.
-final hasNextRoundProvider = FutureProvider.autoDispose.family<bool, int>((ref, _) async {
-  final study = ref.read(studyRepositoryProvider);
-  final dict = ref.read(dictionaryProvider);
+/// [scope]로 지금 회차를 만들면 나올 카드(비었으면 회차를 만들 수 없음).
+Future<List<String>> planFor(T Function<T>(ProviderListenable<T>) read, StudyScope scope) async {
+  final study = read(studyRepositoryProvider);
+  final dict = read(dictionaryProvider);
   final stops = await dict.stops();
   final trip = await study.trip() ?? TripProgress.begin(stops, DateTime.utc(1970));
-  final q = RoundPlanner.plan(
+  return RoundPlanner.plan(
     entries: await dict.all(),
     catalog: await dict.categories(),
     cards: await study.cards(),
     states: await study.states(),
-    scope: (await ref.read(settingsRepositoryProvider).load()).studyScope,
+    scope: scope,
     stopOrder: stops.ids,
     currentStopId: trip.currentStopId,
     reachedStopIds: trip.reachedStopIds,
-    now: ref.read(clockProvider).now(),
+    now: read(clockProvider).now(),
     visit: (await study.profile()).effectiveVisit,
     freeTravel: trip.isComplete,
   );
-  return q.isNotEmpty;
+}
+
+/// 노선도의 "Fly to"에 쓸: 열린 회차가 없을 때 새 회차를 만들 카드가 있는지.
+final hasNextRoundProvider = FutureProvider.autoDispose.family<bool, int>((ref, _) async {
+  final scope = (await ref.read(settingsRepositoryProvider).load()).studyScope;
+  return (await planFor(ref.read, scope)).isNotEmpty;
+});
+
+/// 노선도: 고른 범위가 비어서 회차를 못 만들 때(전체로는 만들 수 있을 때) 그 범위. QA H2.
+final emptyScopeProvider = FutureProvider.autoDispose.family<StudyScope?, int>((ref, _) async {
+  final scope = (await ref.read(settingsRepositoryProvider).load()).studyScope;
+  if (scope is ScopeAll || (await planFor(ref.read, scope)).isNotEmpty) return null;
+  return (await planFor(ref.read, const ScopeAll())).isEmpty ? null : scope;
 });

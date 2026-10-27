@@ -1316,6 +1316,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'sign text edited for learning'**
   String get editedNote;
+
+  /// No description provided for @scopeEmptyCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in {scope} yet · Study all cards'**
+  String scopeEmptyCta(String scope);
+
+  /// No description provided for @scopeEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards to study here right now.'**
+  String get scopeEmptyHint;
+
+  /// No description provided for @deckNothingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to study in this deck right now.'**
+  String get deckNothingDue;
 }
 
 class _AppLocalizationsDelegate
