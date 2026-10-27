@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/ui/common/sign_photo.dart';
 import 'package:ganpan/ui/learn/widgets/card_faces.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
@@ -337,7 +338,7 @@ void main() {
       expect(find.text('Photo added'), findsOneWidget);
     });
 
-    testWidgets('Save for later → Unknown에 원문·기계 번역·사진 저장, 두 번째는 Already saved', (t) async {
+    testWidgets('Save for later → Unknown에 원문·기계 번역·사진 저장, 버튼은 Saved ✓로 꺼짐(QA L2)', (t) async {
       final study = InMemoryStudyRepository();
       await openAndShow(t, '루나헤어',
           study: study, mt: TableTranslator(table: {('루나헤어', 'en'): 'Luna Hair'}, models: {'en'}));
@@ -349,9 +350,9 @@ void main() {
       expect((u.rawText, u.machineTranslation, u.mtLocale), ('루나헤어', 'Luna Hair', 'en'));
       expect(u.imageId, isNotNull);
       expect(find.text('Saved. Find it in Deck → Unknown.'), findsOneWidget);
-      await t.tap(find.byKey(const ValueKey('save-later')));
-      await settleSheet(t);
-      expect(find.text('Already saved'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('save-later')), matching: find.text('Saved ✓')), findsOneWidget);
+      expect(t.widget<FilledButton>(find.descendant(of: find.byKey(const ValueKey('save-later')), matching: find.byType(FilledButton))).onPressed,
+          isNull);
       expect((await t.runAsync(() => study.unknowns()))!, hasLength(1));
     });
 
@@ -432,6 +433,9 @@ void main() {
     expect(find.descendant(of: sheet, matching: find.text('SIMILAR SIGNS')), findsOneWidget);
     final chigwa = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('similar-chigwa'));
     expect(chigwa, findsOneWidget, reason: '약국의 related = 치과');
+    // 썸네일은 가운데가 아니라 키워드 상자를 중심으로 자른다(QA L3)
+    final thumb = t.widget<SignPhoto>(find.descendant(of: chigwa, matching: find.byType(SignPhoto)));
+    expect(thumb.box, isNotNull);
 
     await t.ensureVisible(chigwa);
     await t.tap(chigwa);

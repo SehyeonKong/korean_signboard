@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/ui/common/sign_photo.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 import 'package:image/image.dart' as img;
 
@@ -56,6 +57,8 @@ void main() {
     expect(find.byKey(const ValueKey('deck-cell-yakguk')), findsOneWidget);
     expect(find.byKey(const ValueKey('deck-cell-bunsik')), findsNothing);
 
+    // 덱 칸 썸네일도 키워드 상자 중심(QA L3)
+    expect(find.descendant(of: find.byKey(const ValueKey('deck-cell-yakguk')), matching: find.byType(SignPhoto)), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('deck-cell-yakguk')));
     await _settle(t);
     expect(find.byType(BottomSheet), findsOneWidget);

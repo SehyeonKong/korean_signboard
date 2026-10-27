@@ -1370,6 +1370,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flip'**
   String get actFlip;
+
+  /// No description provided for @savedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved ✓'**
+  String get savedDone;
 }
 
 class _AppLocalizationsDelegate

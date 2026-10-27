@@ -684,6 +684,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get actFlip => '翻面';
+
+  @override
+  String get savedDone => '已保存 ✓';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -1366,4 +1369,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get actFlip => '翻面';
+
+  @override
+  String get savedDone => '已保存 ✓';
 }

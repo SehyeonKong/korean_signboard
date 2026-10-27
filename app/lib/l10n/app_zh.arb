@@ -211,5 +211,6 @@
   "publicDomain": "公有领域",
   "modelPairEn": "韩语 → 英语",
   "modelPairZh": "韩语 → 中文",
-  "actFlip": "翻面"
+  "actFlip": "翻面",
+  "savedDone": "已保存 ✓"
 }

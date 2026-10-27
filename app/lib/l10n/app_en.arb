@@ -375,5 +375,6 @@
   "publicDomain": "Public domain",
   "modelPairEn": "Korean → English",
   "modelPairZh": "Korean → Chinese",
-  "actFlip": "Flip"
+  "actFlip": "Flip",
+  "savedDone": "Saved ✓"
 }

@@ -700,4 +700,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actFlip => 'Flip';
+
+  @override
+  String get savedDone => 'Saved ✓';
 }

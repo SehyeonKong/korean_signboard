@@ -9,6 +9,7 @@ import '../common/chips.dart';
 import '../common/ganpan_icons.dart';
 import '../common/pack_image.dart';
 import '../common/paper.dart';
+import '../common/sign_photo.dart';
 import '../common/stars.dart';
 import '../common/tokens.dart';
 import '../common/typography.dart';
@@ -344,7 +345,7 @@ class _StampCell extends ConsumerWidget {
                                     child: Text(e.keyword, style: GFonts.korean(size: 22, color: t.ink)),
                                   ),
                                 )
-                              : Image(image: photoImage(thumb, store), fit: BoxFit.cover, errorBuilder: _noPhoto),
+                              : SignPhoto(image: photoImage(thumb, store), box: thumb.keywordBox, showBox: false),
                         ),
                         if (item.card.favorite) Positioned(top: 6, right: 6, child: starIcon(t.fav, 18)),
                       ],
