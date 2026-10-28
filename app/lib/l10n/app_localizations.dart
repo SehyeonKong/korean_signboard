@@ -636,8 +636,8 @@ abstract class AppLocalizations {
   /// No description provided for @camDlTitle.
   ///
   /// In en, this message translates to:
-  /// **'Download translation (≈50 MB)'**
-  String get camDlTitle;
+  /// **'Download translation (≈{mb} MB)'**
+  String camDlTitle(int mb);
 
   /// No description provided for @camDlBody.
   ///
@@ -1242,8 +1242,8 @@ abstract class AppLocalizations {
   /// No description provided for @modelReady.
   ///
   /// In en, this message translates to:
-  /// **'Downloaded (≈30 MB)'**
-  String get modelReady;
+  /// **'Downloaded (≈{mb} MB)'**
+  String modelReady(int mb);
 
   /// No description provided for @modelMissing.
   ///
@@ -1316,6 +1316,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'sign text edited for learning'**
   String get editedNote;
+
+  /// No description provided for @scopeEmptyCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in {scope} yet · Study all cards'**
+  String scopeEmptyCta(String scope);
+
+  /// No description provided for @scopeEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards to study here right now.'**
+  String get scopeEmptyHint;
+
+  /// No description provided for @deckNothingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to study in this deck right now.'**
+  String get deckNothingDue;
+
+  /// No description provided for @photoCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo by {author} · {license}'**
+  String photoCredit(String author, String license);
+
+  /// No description provided for @photoLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {credit}'**
+  String photoLine(String credit);
+
+  /// No description provided for @publicDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'Public domain'**
+  String get publicDomain;
+
+  /// No description provided for @modelPairEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Korean → English'**
+  String get modelPairEn;
+
+  /// No description provided for @modelPairZh.
+  ///
+  /// In en, this message translates to:
+  /// **'Korean → Chinese'**
+  String get modelPairZh;
+
+  /// No description provided for @actFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip'**
+  String get actFlip;
+
+  /// No description provided for @savedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved ✓'**
+  String get savedDone;
+
+  /// No description provided for @brandTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get brandTag;
+
+  /// No description provided for @brandSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'brand'**
+  String get brandSuffix;
+
+  /// No description provided for @obBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Chain names like GS25 or 한솥 are brands. Their cards tell you what kind of place it is and carry this tag.'**
+  String get obBrand;
 }
 
 class _AppLocalizationsDelegate

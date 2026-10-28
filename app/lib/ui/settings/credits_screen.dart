@@ -8,6 +8,7 @@ import '../common/pack_image.dart';
 import '../common/paper.dart';
 import '../common/tokens.dart';
 import '../common/typography.dart';
+import '../learn/widgets/card_faces.dart' show licenseLabel;
 import '../providers.dart';
 
 /// 사진 한 장의 출처와 그 사진을 쓰는 항목들.
@@ -98,6 +99,16 @@ class _CreditTile extends StatelessWidget {
   }
 }
 
+/// 저작자 표시 한 줄을 화면 언어로 조립한다(팩의 영어 attribution 대신, QA M3·M4).
+String creditLine(AppLocalizations l, ImageAsset image) {
+  final license = licenseLabel(image.license, l) ?? '';
+  final author = image.author;
+  return [
+    author == null || author.isEmpty ? license : l.photoCredit(author, license),
+    if (image.source == ImageSource.edited) l.editedNote,
+  ].where((x) => x.isNotEmpty).join(' · ');
+}
+
 /// 저작자 표시 문구 + 원본 주소(누르면 브라우저, 길게 누르면 복사). 카드 ⓘ 시트도 같이 쓴다.
 class CreditText extends StatelessWidget {
   const CreditText({super.key, required this.image, this.keywords = const []});
@@ -111,7 +122,7 @@ class CreditText extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final url = image.sourceUrl;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(image.attribution ?? image.license ?? '', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: t.ink)),
+      Text(creditLine(l, image), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: t.ink)),
       if (keywords.isNotEmpty)
         Text(l.usedFor(keywords.join(', ')), style: GFonts.korean(size: 12, weight: FontWeight.w400, color: t.inkSoft)),
       if (url != null) ...[

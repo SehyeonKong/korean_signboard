@@ -106,6 +106,8 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
     final controller = ref.read(learnControllerProvider.notifier);
     final map = ref.watch(routeMapProvider(s.routeVersion)).value;
     final hasNext = ref.watch(hasNextRoundProvider(s.routeVersion)).value ?? false;
+    final empty = ref.watch(emptyScopeProvider(s.routeVersion)).value;
+    final catalog = ref.watch(categoriesProvider).value;
     if (map == null) return const SizedBox.expand();
     return RouteMapView(
       map: map,
@@ -120,6 +122,8 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
       },
       onLanded: controller.landed,
       onScope: () => showScopeSheet(context, ref),
+      emptyScope: empty == null || catalog == null ? null : scopeLabel(AppLocalizations.of(context), empty, catalog, Localizations.localeOf(context).toLanguageTag()),
+      onStudyAll: controller.studyAll,
     );
   }
 

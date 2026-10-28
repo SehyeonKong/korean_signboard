@@ -1,10 +1,7 @@
 @Tags(['golden'])
 library;
 
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,7 +12,6 @@ import 'package:ganpan/ui/common/locales.dart';
 import 'package:ganpan/ui/common/pack_image.dart';
 import 'package:ganpan/ui/common/paper.dart';
 import 'package:ganpan/ui/common/theme.dart';
-import 'package:ganpan/ui/common/typography.dart';
 import 'package:ganpan/ui/learn/learn_controller.dart';
 import 'package:ganpan/ui/learn/widgets/card_faces.dart';
 import 'package:ganpan/ui/providers.dart';
@@ -23,28 +19,10 @@ import 'package:ganpan/ui/route/arrival_view.dart';
 import 'package:ganpan/ui/route/route_map_view.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
+import '../support/fonts.dart';
+
 /// 골든 테스트(AC-49): 카드 앞뒤 × en/zh-Hans × 라이트/다크, 도착 화면, 노선도.
 /// 기준 이미지 갱신: flutter test --update-goldens --tags golden
-
-Future<void> _loadFonts() async {
-  for (final (family, files) in [
-    ('GanpanSansKR', ['GanpanSansKR-Regular.ttf', 'GanpanSansKR-Bold.ttf']),
-    ('IBMPlexMono', ['IBMPlexMono-Medium.ttf', 'IBMPlexMono-Bold.ttf']),
-    ('NanumPen', ['NanumPenScript-Latin.ttf']),
-  ]) {
-    final loader = FontLoader(family);
-    for (final f in files) {
-      loader.addFont(Future.value(ByteData.sublistView(File('assets/fonts/$f').readAsBytesSync())));
-    }
-    await loader.load();
-  }
-  // 테스트 환경에는 시스템 대체 글꼴이 없어 간체자가 네모로 나온다 → macOS의 유니코드 글꼴을 대체로(테스트 전용)
-  const cjk = '/System/Library/Fonts/Supplemental/Arial Unicode.ttf';
-  if (File(cjk).existsSync()) {
-    await (FontLoader('TestCJK')..addFont(Future.value(ByteData.sublistView(File(cjk).readAsBytesSync())))).load();
-    GFonts.labelFallback = const [GFonts.body, 'TestCJK'];
-  }
-}
 
 ThemeData _theme(Brightness b) {
   final base = buildTheme(b);
@@ -98,7 +76,7 @@ Future<void> _settle(WidgetTester t, Iterable<String> images) async {
 }
 
 void main() {
-  setUpAll(_loadFonts);
+  setUpAll(loadTestFonts);
 
   for (final (brightness, mode) in [(Brightness.light, 'light'), (Brightness.dark, 'dark')]) {
     for (final (locale, lang) in [

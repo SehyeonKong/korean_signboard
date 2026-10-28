@@ -95,9 +95,12 @@ final class FakeRecognizer implements SignTextRecognizer<Object>, PlateColorSamp
   Future<FrameResult> recognize(Object frame, Duration timestamp) async {
     seen.add(frame);
     if (failing) throw StateError('ocr');
-    // 세운 이미지 720×1280 가운데쯤 한 줄(화면 높이 2.5%보다 크게).
+    // 세운 이미지 720×1280 가운데쯤 한 줄(화면 높이 2.5%보다 크게). (글자, 꼭짓점 4개)를 넣으면 그 자리에.
+    final (text, pts) = frame is (String, List<(double, double)>)
+        ? frame
+        : ('$frame', const [(160.0, 560.0), (560.0, 560.0), (560.0, 680.0), (160.0, 680.0)]);
     return FrameResult(timestamp, [
-      RecognizedLine('$frame', Quad.fromPixels([(160, 560), (560, 560), (560, 680), (160, 680)], const ImageSize(720, 1280))),
+      RecognizedLine(text, Quad.fromPixels(pts, const ImageSize(720, 1280))),
     ], const ImageSize(720, 1280));
   }
 

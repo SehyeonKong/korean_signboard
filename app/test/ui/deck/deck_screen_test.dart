@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/ui/common/sign_photo.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 import 'package:image/image.dart' as img;
 
@@ -34,6 +35,7 @@ Future<void> _segment(WidgetTester t, String name) async {
 }
 
 void main() {
+  _h2();
   testWidgets('빈 ★·My Street·Unknown은 안내 문구', (t) async {
     await _openDeck(t);
     expect(find.byKey(const ValueKey('cat-all')), findsOneWidget);
@@ -55,15 +57,21 @@ void main() {
     expect(find.byKey(const ValueKey('deck-cell-yakguk')), findsOneWidget);
     expect(find.byKey(const ValueKey('deck-cell-bunsik')), findsNothing);
 
+    // 덱 칸 썸네일도 키워드 상자 중심(QA L3)
+    expect(find.descendant(of: find.byKey(const ValueKey('deck-cell-yakguk')), matching: find.byType(SignPhoto)), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('deck-cell-yakguk')));
     await _settle(t);
     expect(find.byType(BottomSheet), findsOneWidget);
-    await t.ensureVisible(find.byKey(const ValueKey('deck-in-out')));
+    // 시트가 통째로 스크롤된다: 버튼을 가운데로(아래 끝이면 스낵바에 가린다)
+    await t.runAsync(() => Scrollable.ensureVisible(t.element(find.byKey(const ValueKey('deck-in-out'))), alignment: .3));
+    await t.pump();
     await t.tap(find.byKey(const ValueKey('deck-in-out')));
     await _settle(t);
     expect((await t.runAsync(() => study.card('yakguk')))!.inDeck, isFalse);
     expect(find.text('Put back in deck'), findsOneWidget);
     expect(find.text('Not in deck'), findsOneWidget);
+    await t.runAsync(() => Scrollable.ensureVisible(t.element(find.byKey(const ValueKey('deck-in-out'))), alignment: .3));
+    await t.pump();
     await t.tap(find.byKey(const ValueKey('deck-in-out')));
     await _settle(t);
     expect((await t.runAsync(() => study.card('yakguk')))!.inDeck, isTrue);
@@ -92,6 +100,20 @@ void main() {
     expect(find.byKey(const ValueKey('photo-img-1')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('photo-delete-img-1')));
     await _settle(t);
+    // 바로 지우지 않고 '되돌리기'를 준다(QA L1). 되돌리면 그대로
+    expect(find.byKey(const ValueKey('photo-img-1')), findsNothing);
+    await t.tap(find.text('Undo'));
+    await _settle(t);
+    await _settle(t);
+    expect(find.byKey(const ValueKey('photo-img-1')), findsOneWidget);
+    expect(await t.runAsync(() => study.cardImages('yakguk')), hasLength(1));
+    // 다시 지우고 알림이 사라지면 실제로 지운다
+    await t.tap(find.byKey(const ValueKey('photo-delete-img-1')));
+    await _settle(t);
+    await t.pump(const Duration(seconds: 5));
+    await t.pump(const Duration(seconds: 1));
+    await _settle(t);
+    await _settle(t);
     expect(await t.runAsync(() => study.cardImages('yakguk')), isEmpty);
     expect(images.ids, isEmpty);
   });
@@ -114,6 +136,17 @@ void main() {
     await t.tap(find.byKey(const ValueKey('unknown-delete-u-1')));
     await _settle(t);
     expect(find.text('루나헤어'), findsNothing);
+    await t.tap(find.text('Undo'));
+    await _settle(t);
+    await _settle(t);
+    expect(find.text('루나헤어'), findsOneWidget, reason: '되돌리기(QA L1)');
+    await t.tap(find.byKey(const ValueKey('unknown-delete-u-1')));
+    await _settle(t);
+    await t.pump(const Duration(seconds: 5));
+    await t.pump(const Duration(seconds: 1));
+    await _settle(t);
+    await _settle(t);
+    expect(find.text('루나헤어'), findsNothing);
     expect((await t.runAsync(() => study.unknowns()))!.map((u) => u.rawText), ['약국']);
     expect(images.ids, isEmpty);
   });
@@ -132,4 +165,31 @@ void main() {
       expect(t.widget<Text>(label).style!.color, isNot(bg));
     });
   }
+}
+
+void _h2() {
+  testWidgets('지금 공부할 카드가 없는 ★ 덱에서 Study this deck → 범위를 바꾸지 않고 알린다 (QA H2)', (t) async {
+    final study = InMemoryStudyRepository();
+    final settings = InMemorySettingsRepository();
+    await t.runAsync(() async {
+      await study.upsertCard(StudyCard(entryId: 'bunsik', favorite: true, updatedAt: _t0));
+      await study.putState(ReviewState(
+        entryId: 'bunsik',
+        phase: SrsPhase.review,
+        due: _t0.add(const Duration(days: 3)),
+        reps: 1,
+      ));
+    });
+    await t.pumpWidget(testApp(overrides: testOverrides(study: study, settings: settings)));
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tap(_tab('DECK'));
+    await _settle(t);
+    await _settle(t);
+    await _segment(t, 'favs');
+    await t.tap(find.text('Study this deck'));
+    await _settle(t);
+    expect(find.text('Nothing to study in this deck right now.'), findsOneWidget);
+    expect((await t.runAsync(settings.load))!.studyScope, const ScopeAll());
+  });
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
 import 'tokens.dart';
 
 /// 프로토타입 .chip: 고르면 강조(라이트 navy, 다크 accent).
@@ -39,6 +40,27 @@ class GChip extends StatelessWidget {
             ]),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// 상표 표시(GS25·한솥 카드의 뜻 옆, 첫 실행 안내). 뜻이 낱말 뜻이 아니라 '어떤 곳'임을 알린다.
+class BrandTag extends StatelessWidget {
+  const BrandTag({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: t.inkSoft, width: 1.2),
+      ),
+      child: Text(
+        AppLocalizations.of(context).brandTag.toUpperCase(),
+        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1, color: t.inkSoft),
       ),
     );
   }

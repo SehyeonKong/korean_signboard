@@ -5,9 +5,11 @@ import 'package:ganpan_core/ganpan_core.dart';
 import '../../l10n/app_localizations.dart';
 import '../common/ganpan_icons.dart';
 import '../common/pack_image.dart';
+import '../common/sign_photo.dart';
 import '../common/tokens.dart';
 import '../common/typography.dart';
 import '../deck/deck_data.dart';
+import '../deck/undo_delete.dart';
 import '../learn/learn_controller.dart';
 import '../learn/widgets/card_faces.dart';
 import '../providers.dart';
@@ -171,7 +173,8 @@ class SignDetailSheet extends ConsumerWidget {
     final readAs = Normalizer.brandKey(raw) != Normalizer.brandKey(e.keyword);
     SpeechRequest req(SpeechKind k) =>
         SpeechRequest(text: k == SpeechKind.keyword ? (e.speechText ?? e.keyword) : e.sentenceKo, kind: k, entryId: e.id);
-    return Padding(
+    // 시트 전체를 한 번에 스크롤한다(카드를 고정 높이로 자르지 않게, QA M7).
+    return SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (readAs)
@@ -187,14 +190,13 @@ class SignDetailSheet extends ConsumerWidget {
                 ]),
               ),
             ),
-          Expanded(
-            child: VisaBack(
-              view: view,
-              visaNo: null,
-              onStar: () => toggleFavorite(ref, entryId),
-              onSpeakKeyword: () => _speak(ref, context, req(SpeechKind.keyword)),
-              onSpeakSentence: () => _speak(ref, context, req(SpeechKind.sentence)),
-            ),
+          VisaBack(
+            view: view,
+            visaNo: null,
+            fill: false,
+            onStar: () => toggleFavorite(ref, entryId),
+            onSpeakKeyword: () => _speak(ref, context, req(SpeechKind.keyword)),
+            onSpeakSentence: () => _speak(ref, context, req(SpeechKind.sentence)),
           ),
           const SizedBox(height: 12),
           AddToDeckButton(entryId: entryId, photo: photo),
@@ -242,6 +244,7 @@ class MachineSheet extends ConsumerWidget {
         _BusyButton(
           key: const ValueKey('save-later'),
           label: l.saveLater,
+          doneLabel: l.savedDone,
           onPressed: () async {
             final shot = await photo;
             final (sign: _, :result) = await ref.read(saveUnknownSignProvider)(raw,
@@ -328,7 +331,8 @@ class _SimilarListState extends ConsumerState<_SimilarList> {
                           alignment: Alignment.center,
                           child: img == null
                               ? Text(item.entry.keyword, style: GFonts.korean(size: 16, color: t.ink), textAlign: TextAlign.center)
-                              : Image(image: packImage(img.path), width: 72, height: 72, fit: BoxFit.cover),
+                              // 키워드 상자를 중심으로 자른다(QA L3)
+                              : SignPhoto(image: packImage(img.path), box: img.keywordBox, showBox: false),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -392,11 +396,14 @@ class AddToDeckButton extends ConsumerWidget {
 
 /// 누르면 일을 하는 동안 막고, 끝나면 돌려받은 문구를 토스트로 띄우는 버튼.
 class _BusyButton extends StatefulWidget {
-  const _BusyButton({super.key, required this.label, required this.onPressed, this.secondary = false});
+  const _BusyButton({super.key, required this.label, required this.onPressed, this.secondary = false, this.doneLabel});
 
   final String label;
   final Future<String> Function() onPressed;
   final bool secondary;
+
+  /// 있으면 한 번 성공한 뒤 이 글자로 바뀌고 꺼진다(다시 눌러 "이미 저장" 안내를 받지 않게, QA L2).
+  final String? doneLabel;
 
   @override
   State<_BusyButton> createState() => _BusyButtonState();
@@ -404,18 +411,26 @@ class _BusyButton extends StatefulWidget {
 
 class _BusyButtonState extends State<_BusyButton> {
   var _busy = false;
+  var _done = false;
 
   Future<void> _run() async {
     setState(() => _busy = true);
     final messenger = ScaffoldMessenger.of(context);
     final failed = AppLocalizations.of(context).saveFailed;
     String msg;
+    var ok = false;
     try {
       msg = await widget.onPressed();
+      ok = true;
     } catch (_) {
       msg = failed;
     }
-    if (mounted) setState(() => _busy = false);
+    if (mounted) {
+      setState(() {
+        _busy = false;
+        _done = ok && widget.doneLabel != null;
+      });
+    }
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(msg), duration: const Duration(seconds: 2)));
@@ -426,11 +441,12 @@ class _BusyButtonState extends State<_BusyButton> {
     final t = context.tokens;
     final child = _busy
         ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2.4))
-        : Text(widget.label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16));
+        : Text(_done ? widget.doneLabel! : widget.label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16));
+    final onPressed = _busy || _done ? null : _run;
     final shape = FilledButton.styleFrom(shape: const StadiumBorder(), minimumSize: const Size.fromHeight(50));
     return widget.secondary
         ? OutlinedButton(
-            onPressed: _busy ? null : _run,
+            onPressed: onPressed,
             style: OutlinedButton.styleFrom(
               foregroundColor: t.navy,
               side: BorderSide(color: t.navy, width: 1.5),
@@ -440,7 +456,7 @@ class _BusyButtonState extends State<_BusyButton> {
             child: child,
           )
         : FilledButton(
-            onPressed: _busy ? null : _run,
+            onPressed: onPressed,
             style: shape.copyWith(
               backgroundColor: WidgetStatePropertyAll(t.cta),
               foregroundColor: WidgetStatePropertyAll(t.ctaInk),
@@ -493,24 +509,23 @@ class DeckCardSheet extends ConsumerWidget {
     final inDeck = item?.card.inDeck ?? true;
     SpeechRequest req(SpeechKind k) =>
         SpeechRequest(text: k == SpeechKind.keyword ? (e.speechText ?? e.keyword) : e.sentenceKo, kind: k, entryId: e.id);
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (item != null && item.photos.length > 1) ...[
           _PhotoStrip(item: item),
           const SizedBox(height: 10),
         ],
-        Expanded(
-          child: VisaBack(
-            view: view,
-            visaNo: null,
-            onStar: () async {
-              await toggleFavorite(ref, entryId);
-              ref.invalidate(deckDataProvider);
-            },
-            onSpeakKeyword: () => _speak(ref, context, req(SpeechKind.keyword)),
-            onSpeakSentence: () => _speak(ref, context, req(SpeechKind.sentence)),
-          ),
+        VisaBack(
+          view: view,
+          visaNo: null,
+          fill: false,
+          onStar: () async {
+            await toggleFavorite(ref, entryId);
+            ref.invalidate(deckDataProvider);
+          },
+          onSpeakKeyword: () => _speak(ref, context, req(SpeechKind.keyword)),
+          onSpeakSentence: () => _speak(ref, context, req(SpeechKind.sentence)),
         ),
         const SizedBox(height: 12),
         _BusyButton(
@@ -585,11 +600,14 @@ class _PhotoStrip extends ConsumerWidget {
                   tooltip: l.deletePhoto,
                   visualDensity: VisualDensity.compact,
                   style: IconButton.styleFrom(backgroundColor: const Color(0x99000000)),
-                  onPressed: () async {
-                    await ref.read(removeCardPhotoProvider)(item.entry.id, p.id);
-                    ref
-                      ..invalidate(deckDataProvider)
-                      ..invalidate(cardViewProvider(item.entry.id));
+                  onPressed: () {
+                    final container = ProviderScope.containerOf(context);
+                    deleteWithUndo(context, p.id, () async {
+                      await container.read(removeCardPhotoProvider)(item.entry.id, p.id);
+                      container
+                        ..invalidate(deckDataProvider)
+                        ..invalidate(cardViewProvider(item.entry.id));
+                    });
                   },
                   icon: const Icon(Icons.close, size: 16, color: Colors.white),
                 ),

@@ -29,7 +29,7 @@ final class _World {
       study: repo, scheduler: FixedIntervalScheduler(), clock: clock, ids: ids, random: ScriptedRandom([0, 0, 0]));
   FinishRound get finish => FinishRound(study: repo, dictionary: dict, clock: clock);
   RetryRound get retry => RetryRound(study: repo, clock: clock, ids: ids);
-  NextFlight get nextFlight => NextFlight(study: repo, dictionary: dict);
+  NextFlight get nextFlight => NextFlight(study: repo, dictionary: dict, clock: clock);
   GetRouteMap get routeMap => GetRouteMap(study: repo, dictionary: dict);
   ChooseStop get choose => ChooseStop(study: repo, dictionary: dict, clock: clock);
   ReconcileTrip get reconcile => ReconcileTrip(study: repo, dictionary: dict, clock: clock);
@@ -55,9 +55,32 @@ void main() {
     expect(out.stop!.id, 'incheon');
     expect(out.nextStop!.id, 'myeongdong');
     expect(out.tripComplete, isFalse);
+    // 회차는 Retry·Next flight 때 닫는다(QA M1)
+    expect((await w.repo.openRound())!.id, r.id);
+    await w.nextFlight();
     expect(await w.repo.openRound(), isNull);
-    expect((await w.repo.trip())!.currentStopId, 'incheon');
     expect((await w.repo.trip())!.records['incheon']!.bestStars, 2);
+  });
+
+  test('FinishRound: 10장이 안 되는 회차는 10장 기준으로 별을 준다(1/1 → ★, H1)', () async {
+    final w = _World(1);
+    final r = await w.play((await w.start())!);
+    final out = await w.finish(r);
+    expect((out.firstGood, out.total, out.stars), (1, 1, 1));
+  });
+
+  test('채점 없이 버린 회차는 번호를 차지하지 않는다: Retry → 다른 정거장 고르기 → 새 회차 = 02 (QA M2)', () async {
+    final w = _World(30);
+    final r = await w.play((await w.start())!);
+    await w.finish(r);
+    await w.nextFlight();
+    final r2 = await w.play((await w.start())!);
+    await w.finish(r2);
+    final again = await w.retry(r2); // 03, 한 장도 안 봄
+    expect(again.no, 3);
+    expect(await w.choose('incheon'), isA<StopChosen>());
+    final next = (await w.start())!;
+    expect(next.no, 3);
   });
 
   test('RetryRound: 같은 10장, 정거장 그대로, 회차 번호 +1 (AC-47)', () async {

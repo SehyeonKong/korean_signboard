@@ -2578,16 +2578,16 @@
    "bytes": 16040
   },
   "categories.json": {
-   "sha256": "90326ed15d623e66a1dc846bbe605f53d7b9cf198ecadcea847d6a8b53aca33c",
-   "bytes": 1354
+   "sha256": "e77692cc3f1b1791e00f280f2d931172b34b69ea59098863e0c9046b5dbdae18",
+   "bytes": 1372
   },
   "entries.json": {
-   "sha256": "ddded8ff4eeea0eee8e45d7575134f390236825ff4d6a0c5a896b8af590fae5b",
-   "bytes": 291669
+   "sha256": "74f01f7e606220952752b44e6ad49cc166a9bf6b0ee2fb5c251dcc02cbdb247f",
+   "bytes": 292264
   },
   "images.json": {
-   "sha256": "80cc1160355f5e76f374f50a5cdc109f8fa7d4609fd231433e1c7707f2bf8845",
-   "bytes": 111900
+   "sha256": "6db446ce0029ae26fcea3d0d3c5df3826ee956eeeb2d7ec352c3d5668a6da123",
+   "bytes": 111165
   },
   "images/akuarium_ed.webp": {
    "sha256": "024517a17d69b9bec0e35213256919aa6c4baf4f431f7157ecfe5a7c4c1fe231",
@@ -2605,9 +2605,9 @@
    "sha256": "2a99be7913f5668b71fc490a4937f5347e4b17943d4c47aac40acad838cf6b62",
    "bytes": 8686
   },
-  "images/arex_ed.webp": {
-   "sha256": "5679febd8d5819abbfdcae4cac7deec432116b9f420ec3613439aa7c7cea32d5",
-   "bytes": 11308
+  "images/arex_drawn.webp": {
+   "sha256": "2ea1690418dc25add10d206c0b320a5eae091b0178eabdfff1915d2ac3697fe6",
+   "bytes": 6492
   },
   "images/atm_drawn.webp": {
    "sha256": "04b7ac6bdfa4721af820e43efbba8859ff42393a5b4fa39ea47beac9854d5100",
@@ -2805,9 +2805,9 @@
    "sha256": "c0751a5b9d2fd3280b83451d24cc92735c25257d716d4d2f08154fa178a5d8e6",
    "bytes": 13076
   },
-  "images/danggiseyo_ed.webp": {
-   "sha256": "ded05966782ca3354efdb20bbb2f2c25733437074a497852a72279281a07af46",
-   "bytes": 42440
+  "images/danggiseyo_drawn.webp": {
+   "sha256": "0a91f7c31ec53be730023527a2b0fc6dd11df995d0bc2ac1919307a6baa6cdb7",
+   "bytes": 6442
   },
   "images/danggujang_drawn.webp": {
    "sha256": "43eaec528f1ec40c98f4f91224fa91de9c91e84ea099c0aea6f5f5eb530dc240",
@@ -3089,9 +3089,9 @@
    "sha256": "753c00ff4f8b99966c0dffa03b069ddb18000acc11ec9de25c0170984beb5864",
    "bytes": 3874
   },
-  "images/heubyeonguyeok_ed.webp": {
-   "sha256": "5d429fb9c644dad55a99243a0fa5619e613e7b527b40e662ae75582aad8182a4",
-   "bytes": 14068
+  "images/heubyeonguyeok_drawn.webp": {
+   "sha256": "a28d898fef245e8edf782690494ea73466f95e3d5188485d2bf1b05ab8a443f3",
+   "bytes": 6896
   },
   "images/hoetjip_drawn.webp": {
    "sha256": "b77d353f94451db1b9730fe98205c36c4e998630b50a460fe3f2b924cd3e0562",
@@ -3205,9 +3205,9 @@
    "sha256": "9bd0326ceecbe05bdfa79c4d88a1400a4d10a5327e460a6f64447543802a764c",
    "bytes": 96588
   },
-  "images/ipguksimsa_ed.webp": {
-   "sha256": "05fd0267352b0a7026cbf785888574cbf78cc402880e4d5e960bfaf7434b986c",
-   "bytes": 24236
+  "images/ipguksimsa_drawn.webp": {
+   "sha256": "d2e749e365424dcb7150048e652fa1fe4d30fbaeb56b642550f5266acfa49da9",
+   "bytes": 6244
   },
   "images/isaktoseuteu_drawn.webp": {
    "sha256": "2e1062f71ca7dbad6715f5f2152305c0864df9a8f356c7f22a01bf8d19db742f",
@@ -3637,9 +3637,9 @@
    "sha256": "8a83cddc9b36c1dcea59abbc7b3442dc0839e2adf815d9673a68fa4f6b0b32c3",
    "bytes": 50320
   },
-  "images/seukaikaepsul_ed.webp": {
-   "sha256": "b63d1fd6d80e6f29a01fc48a6aa49e352ebe583c19b6245e5064f65534e7ec98",
-   "bytes": 16720
+  "images/seukaikaepsul_drawn.webp": {
+   "sha256": "0eccdfa1f891bf667475adb1b8daf6a155caacd4efa24a50de561b717df6ac36",
+   "bytes": 6140
   },
   "images/seunggangjang_drawn.webp": {
    "sha256": "37b1d8b2eebd8ef963c80b0bd6446a5c5a8fddee3dfb94e98808e0ddd4fabedd",

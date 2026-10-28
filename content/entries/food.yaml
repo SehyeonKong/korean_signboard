@@ -44,8 +44,8 @@
   romanization: "beikeori"
   sentenceKo: "이 빵 하나 포장해 주세요."
   translations:
-    en: { label: "Bakery", meaning: "Bakery. Signs often borrow the English word; the native Korean word is 빵집.", sentence: "One of these to go, please." }
-    zh-Hans: { label: "面包店", meaning: "面包店。招牌常用英语外来词，固有说法是빵집。", sentence: "这个面包请帮我打包一个。" }
+    en: { label: "Bakery", meaning: "Signs often borrow the English word; the native Korean word is 빵집.", sentence: "One of these to go, please." }
+    zh-Hans: { label: "面包店", meaning: "招牌常用英语外来词，固有说法是빵집。", sentence: "这个面包请帮我打包一个。" }
   images: [img_bakery_1]
   reviewStatus: unreviewed
 - id: sujebi
@@ -149,8 +149,8 @@
   romanization: "kape"
   sentenceKo: "아이스 아메리카노 하나 주세요."
   translations:
-    en: { label: "Café", meaning: "Café. Korea has cafés on almost every corner; iced Americano is the default order.", sentence: "One iced Americano, please." }
-    zh-Hans: { label: "咖啡店", meaning: "咖啡店。韩国几乎每个街角都有，冰美式是最常点的。", sentence: "请给我一杯冰美式。" }
+    en: { label: "Café", meaning: "Korea has cafés on almost every corner; iced Americano is the default order.", sentence: "One iced Americano, please." }
+    zh-Hans: { label: "咖啡店", meaning: "韩国几乎每个街角都有，冰美式是最常点的。", sentence: "请给我一杯冰美式。" }
   images: [img_kape_1]
   source: curated
   reviewStatus: unreviewed
@@ -231,8 +231,8 @@
   pronunciation: "식땅"
   sentenceKo: "두 명 자리 있어요?"
   translations:
-    en: { label: "Restaurant", meaning: "Restaurant. Usually follows the owner's or dish name, like 할매식당.", sentence: "Do you have a table for two?" }
-    zh-Hans: { label: "餐馆", meaning: "餐馆。前面常是店主或菜名，比如“할매식당”。", sentence: "有两个人的位子吗？" }
+    en: { label: "Restaurant", meaning: "Usually follows the owner's or dish name, like 할매식당.", sentence: "Do you have a table for two?" }
+    zh-Hans: { label: "餐馆", meaning: "前面常是店主或菜名，比如“할매식당”。", sentence: "有两个人的位子吗？" }
   images: [img_sikdang_1]
   basic: true
   source: curated
@@ -473,7 +473,7 @@
   sentenceKo: "안주 추천해 주세요."
   translations:
     en: { label: "Bar", meaning: "Bar or pub. You are expected to order food (안주) with your drinks.", sentence: "Can you recommend a dish to go with drinks?" }
-    zh-Hans: { label: "酒馆", meaning: "酒馆。点酒时一般也要点下酒菜（안주）。", sentence: "请推荐一个下酒菜。" }
+    zh-Hans: { label: "酒馆", meaning: "点酒时一般也要点下酒菜（안주）。", sentence: "请推荐一个下酒菜。" }
   images: [img_suljip_1]
   source: curated
   reviewStatus: unreviewed
@@ -566,8 +566,8 @@
   romanization: "baedal"
   sentenceKo: "여기로 배달돼요?"
   translations:
-    en: { label: "Delivery", meaning: "Delivery. 배달 가능 means they deliver.", sentence: "Can you deliver here?" }
-    zh-Hans: { label: "外卖", meaning: "外卖。배달 가능就是可以送餐。", sentence: "可以送到这里吗？" }
+    en: { label: "Delivery", meaning: "배달 가능 means they deliver.", sentence: "Can you deliver here?" }
+    zh-Hans: { label: "外卖", meaning: "배달 가능就是可以送餐。", sentence: "可以送到这里吗？" }
   images: [img_baedal_1]
   source: curated
   reviewStatus: unreviewed

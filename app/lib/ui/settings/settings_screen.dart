@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app_version.dart';
 import '../../l10n/app_localizations.dart';
 import '../common/chips.dart';
 import '../common/paper.dart';
@@ -90,10 +91,13 @@ class SettingsScreen extends ConsumerWidget {
               _Row(
                 title: l.autoSpeak,
                 desc: l.autoSpeakD,
-                trailing: Switch(
-                  value: settings.autoPlay,
-                  activeTrackColor: t.accent,
-                  onChanged: (v) => save(settings.copyWith(autoPlay: v)),
+                trailing: Semantics(
+                  label: l.autoSpeak,
+                  child: Switch(
+                    value: settings.autoPlay,
+                    activeTrackColor: t.accent,
+                    onChanged: (v) => save(settings.copyWith(autoPlay: v)),
+                  ),
                 ),
               ),
               _Row(
@@ -124,11 +128,14 @@ class SettingsScreen extends ConsumerWidget {
               _Row(
                 title: l.dataSaver,
                 desc: l.dataSaverD,
-                trailing: Switch(
-                  key: const ValueKey('data-saver'),
-                  value: settings.dataSaver,
-                  activeTrackColor: t.accent,
-                  onChanged: (v) => save(settings.copyWith(dataSaver: v)),
+                trailing: Semantics(
+                  label: l.dataSaver,
+                  child: Switch(
+                    key: const ValueKey('data-saver'),
+                    value: settings.dataSaver,
+                    activeTrackColor: t.accent,
+                    onChanged: (v) => save(settings.copyWith(dataSaver: v)),
+                  ),
                 ),
               ),
               const _ModelRow(),
@@ -177,9 +184,9 @@ class SettingsScreen extends ConsumerWidget {
               ),
               _Row(
                 title: l.ossLicenses,
-                desc: l.ossLicensesD,
+                desc: 'Ganpan $kAppVersion · ${l.ossLicensesD}',
                 trailing: TextButton(
-                  onPressed: () => showLicensePage(context: context, applicationName: 'Ganpan'),
+                  onPressed: () => showLicensePage(context: context, applicationName: 'Ganpan', applicationVersion: kAppVersion),
                   child: Text(l.show),
                 ),
               ),
@@ -303,9 +310,9 @@ class _ModelRowState extends ConsumerState<_ModelRow> {
     final l = AppLocalizations.of(context);
     final s = _state;
     return _Row(
-      title: '${l.model} · 한국어 → ${_lang == 'zh' ? '中文' : 'English'}',
+      title: '${l.model} · ${_lang == 'zh' ? l.modelPairZh : l.modelPairEn}',
       desc: switch (s) {
-        ModelState.ready => l.modelReady,
+        ModelState.ready => l.modelReady(translationModelMb),
         ModelState.downloading => l.modelBusy,
         ModelState.missing || null => l.modelMissing,
       },

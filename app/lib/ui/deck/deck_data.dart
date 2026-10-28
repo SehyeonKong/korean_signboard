@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
 import '../providers.dart';
+import 'undo_delete.dart';
 
 /// 덱 화면 한 칸(설계서 7.5).
 final class DeckItem {
@@ -46,12 +47,14 @@ final deckDataProvider = FutureProvider.autoDispose<DeckData>((ref) async {
   final cards = await study.cards();
   final states = await study.states();
   final userPhotos = await study.allCardImages();
+  final hidden = ref.watch(pendingDeletesProvider);
   final items = <DeckItem>[];
   for (final e in entries) {
     final card = cards[e.id] ?? StudyCard.absent(e.id);
     if (card.archived) continue;
     final photos = <ImageAsset>[
-      for (final ci in userPhotos[e.id] ?? const <CardImage>[]) ?await study.userImage(ci.imageId),
+      for (final ci in userPhotos[e.id] ?? const <CardImage>[])
+        if (!hidden.contains(ci.imageId)) ?await study.userImage(ci.imageId),
       for (final id in e.imageIds) ?await dict.image(id),
     ];
     items.add(DeckItem(entry: e, card: card, state: states[e.id], photos: photos));
@@ -59,7 +62,7 @@ final deckDataProvider = FutureProvider.autoDispose<DeckData>((ref) async {
   return DeckData(
     catalog: await dict.categories(),
     items: items,
-    unknowns: await study.unknowns(),
+    unknowns: [for (final u in await study.unknowns()) if (!hidden.contains(u.id)) u],
     now: ref.read(clockProvider).now(),
   );
 });

@@ -367,7 +367,7 @@
   stop: gwangjang
   sentenceKo: "육회 비빔밥 있어요?"
   translations:
-    en: { label: "Beef tartare", meaning: "Seasoned raw beef, a market favourite.", sentence: "Do you have beef tartare bibimbap?" }
+    en: { label: "Beef tartare", meaning: "Seasoned raw beef, a market favorite.", sentence: "Do you have beef tartare bibimbap?" }
     zh-Hans: { label: "生拌牛肉", meaning: "调味生牛肉，市场里的人气菜。", sentence: "有生拌牛肉拌饭吗？" }
   images: [img_yukhoe_1]
   reviewStatus: unreviewed
@@ -423,7 +423,7 @@
   stop: ddp
   sentenceKo: "입어 봐도 돼요?"
   translations:
-    en: { label: "Fitting room", meaning: "Where you try on clothes in fashion malls.", sentence: "Can I try it on?" }
+    en: { label: "Fitting room", meaning: "Where you try on clothes in fashion malls.", sentence: "Can I try this on?" }
     zh-Hans: { label: "试衣间", meaning: "服装商场里试衣服的地方。", sentence: "可以试穿吗？" }
   images: [img_pittingrum_1]
   reviewStatus: unreviewed
@@ -746,7 +746,7 @@
   stop: starfield
   sentenceKo: "코엑스 가는 출구가 어디예요?"
   translations:
-    en: { label: "COEX", meaning: "The big mall and convention centre in Gangnam.", sentence: "Which exit goes to COEX?" }
+    en: { label: "COEX", meaning: "The big mall and convention center in Gangnam.", sentence: "Which exit goes to COEX?" }
     zh-Hans: { label: "COEX", meaning: "江南的大型商场和会展中心。", sentence: "去COEX走哪个出口？" }
   images: [img_koekseu_1]
   reviewStatus: unreviewed
@@ -1039,7 +1039,7 @@
   stop: seorak
   sentenceKo: "지도 있어요?"
   translations:
-    en: { label: "Visitor centre", meaning: "National park information and maps.", sentence: "Do you have a map?" }
+    en: { label: "Visitor center", meaning: "National park information and maps.", sentence: "Do you have a map?" }
     zh-Hans: { label: "游客中心", meaning: "国家公园的咨询和地图。", sentence: "有地图吗？" }
   images: [img_tambangannaeso_1]
   reviewStatus: unreviewed
@@ -1530,7 +1530,7 @@
   stop: yeosu
   sentenceKo: "해물삼합 하나 주세요."
   translations:
-    en: { label: "Romantic street tents", meaning: "Seafood tents along the harbour at night.", sentence: "One haemul samhap, please." }
+    en: { label: "Romantic street tents", meaning: "Seafood tents along the harbor at night.", sentence: "One haemul samhap, please." }
     zh-Hans: { label: "浪漫大排档", meaning: "夜里港口边的海鲜大排档。", sentence: "请给我一份海鲜三合。" }
   images: [img_nangmanpocha_1]
   reviewStatus: unreviewed

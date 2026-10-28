@@ -362,7 +362,7 @@
     "en": {
      "label": "7-Eleven",
      "meaning": "Convenience store chain, open 24 hours.",
-     "sentence": "One bag, please."
+     "sentence": "Can I get a bag, please?"
     },
     "zh-Hans": {
      "label": "7-11",
@@ -787,12 +787,12 @@
    "translations": {
     "en": {
      "label": "McDonald's",
-     "meaning": "McDonald's. Order at the touch-screen kiosk; most have an English option.",
+     "meaning": "Order at the touch-screen kiosk; most have an English option.",
      "sentence": "Do I order at the kiosk?"
     },
     "zh-Hans": {
      "label": "麦当劳",
-     "meaning": "麦当劳。用点餐机点餐，大多有英文。",
+     "meaning": "用点餐机点餐，大多有英文。",
      "sentence": "是在点餐机上点吗？"
     }
    },
@@ -863,12 +863,12 @@
    "translations": {
     "en": {
      "label": "Burger King",
-     "meaning": "Burger King.",
+     "meaning": "Global burger chain. Order at the counter or the touch-screen kiosk.",
      "sentence": "One Whopper set, please."
     },
     "zh-Hans": {
      "label": "汉堡王",
-     "meaning": "汉堡王。",
+     "meaning": "全球连锁汉堡店。可在柜台或自助点餐机点餐。",
      "sentence": "一个皇堡套餐。"
     }
    },
@@ -1279,12 +1279,12 @@
    "translations": {
     "en": {
      "label": "Bakery",
-     "meaning": "Bakery. Signs often borrow the English word; the native Korean word is 빵집.",
+     "meaning": "Signs often borrow the English word; the native Korean word is 빵집.",
      "sentence": "One of these to go, please."
     },
     "zh-Hans": {
      "label": "面包店",
-     "meaning": "面包店。招牌常用英语外来词，固有说法是빵집。",
+     "meaning": "招牌常用英语外来词，固有说法是빵집。",
      "sentence": "这个面包请帮我打包一个。"
     }
    },
@@ -1573,12 +1573,12 @@
    "translations": {
     "en": {
      "label": "Café",
-     "meaning": "Café. Korea has cafés on almost every corner; iced Americano is the default order.",
+     "meaning": "Korea has cafés on almost every corner; iced Americano is the default order.",
      "sentence": "One iced Americano, please."
     },
     "zh-Hans": {
      "label": "咖啡店",
-     "meaning": "咖啡店。韩国几乎每个街角都有，冰美式是最常点的。",
+     "meaning": "韩国几乎每个街角都有，冰美式是最常点的。",
      "sentence": "请给我一杯冰美式。"
     }
    },
@@ -1791,12 +1791,12 @@
    "translations": {
     "en": {
      "label": "Restaurant",
-     "meaning": "Restaurant. Usually follows the owner's or dish name, like 할매식당.",
+     "meaning": "Usually follows the owner's or dish name, like 할매식당.",
      "sentence": "Do you have a table for two?"
     },
     "zh-Hans": {
      "label": "餐馆",
-     "meaning": "餐馆。前面常是店主或菜名，比如“할매식당”。",
+     "meaning": "前面常是店主或菜名，比如“할매식당”。",
      "sentence": "有两个人的位子吗？"
     }
    },
@@ -2448,7 +2448,7 @@
     },
     "zh-Hans": {
      "label": "酒馆",
-     "meaning": "酒馆。点酒时一般也要点下酒菜（안주）。",
+     "meaning": "点酒时一般也要点下酒菜（안주）。",
      "sentence": "请推荐一个下酒菜。"
     }
    },
@@ -2697,12 +2697,12 @@
    "translations": {
     "en": {
      "label": "Delivery",
-     "meaning": "Delivery. 배달 가능 means they deliver.",
+     "meaning": "배달 가능 means they deliver.",
      "sentence": "Can you deliver here?"
     },
     "zh-Hans": {
      "label": "外卖",
-     "meaning": "外卖。배달 가능就是可以送餐。",
+     "meaning": "배달 가능就是可以送餐。",
      "sentence": "可以送到这里吗？"
     }
    },
@@ -2738,7 +2738,7 @@
     },
     "zh-Hans": {
      "label": "洗手间",
-     "meaning": "洗手间。地铁站里通常在检票口附近。",
+     "meaning": "地铁站里通常在检票口附近。",
      "sentence": "洗手间在哪里？"
     }
    },
@@ -2805,12 +2805,12 @@
    "translations": {
     "en": {
      "label": "Emergency exit",
-     "meaning": "Emergency exit. Look for the green running-man sign.",
+     "meaning": "Look for the green running-man sign.",
      "sentence": "Where is the emergency exit?"
     },
     "zh-Hans": {
      "label": "紧急出口",
-     "meaning": "紧急出口。认准绿色的奔跑小人标志。",
+     "meaning": "认准绿色的奔跑小人标志。",
      "sentence": "紧急出口在哪里？"
     }
    },
@@ -2841,12 +2841,12 @@
    "translations": {
     "en": {
      "label": "Entrance",
-     "meaning": "Entrance. The opposite is 출구 (exit).",
+     "meaning": "The opposite is 출구 (exit).",
      "sentence": "Where is the entrance?"
     },
     "zh-Hans": {
      "label": "入口",
-     "meaning": "入口。相反的是출구（出口）。",
+     "meaning": "相反的是출구（出口）。",
      "sentence": "入口在哪里？"
     }
    },
@@ -2987,7 +2987,7 @@
    "translations": {
     "en": {
      "label": "No smoking",
-     "meaning": "No smoking. Smoking is banned in most indoor places and many streets; look for a 흡연구역 (smoking area).",
+     "meaning": "Smoking is banned in most indoor places and many streets; look for a 흡연구역 (smoking area).",
      "sentence": "Can I smoke here?"
     },
     "zh-Hans": {
@@ -3023,7 +3023,7 @@
    "translations": {
     "en": {
      "label": "Parking lot",
-     "meaning": "Parking lot. Often underground, marked with a big P.",
+     "meaning": "Often underground, marked with a big P.",
      "sentence": "Where is the parking lot?"
     },
     "zh-Hans": {
@@ -3061,12 +3061,12 @@
    "translations": {
     "en": {
      "label": "Elevator",
-     "meaning": "Elevator. Official signs may say 승강기.",
+     "meaning": "Official signs may say 승강기.",
      "sentence": "Where is the elevator?"
     },
     "zh-Hans": {
      "label": "电梯",
-     "meaning": "电梯。正式标牌上也写作승강기。",
+     "meaning": "正式标牌上也写作승강기。",
      "sentence": "电梯在哪里？"
     }
    },
@@ -3097,7 +3097,7 @@
    "translations": {
     "en": {
      "label": "Sale",
-     "meaning": "Sale. Look for the % and the crossed-out price.",
+     "meaning": "Look for the % and the crossed-out price.",
      "sentence": "Is this on sale too?"
     },
     "zh-Hans": {
@@ -3133,12 +3133,12 @@
    "translations": {
     "en": {
      "label": "Discount",
-     "meaning": "Discount. 학생 할인 = student discount.",
+     "meaning": "학생 할인 = student discount.",
      "sentence": "Is there a discount?"
     },
     "zh-Hans": {
      "label": "折扣",
-     "meaning": "折扣。학생 할인是学生折扣。",
+     "meaning": "학생 할인是学生折扣。",
      "sentence": "可以打折吗？"
     }
    },
@@ -3169,12 +3169,12 @@
    "translations": {
     "en": {
      "label": "Police station",
-     "meaning": "Police station. Call 112 in an emergency.",
+     "meaning": "Call 112 in an emergency.",
      "sentence": "Please help me."
     },
     "zh-Hans": {
      "label": "警察局",
-     "meaning": "警察局。紧急情况拨打112。",
+     "meaning": "紧急情况拨打112。",
      "sentence": "请帮帮我。"
     }
    },
@@ -3245,12 +3245,12 @@
    "translations": {
     "en": {
      "label": "Fire station",
-     "meaning": "Fire station. Call 119 for fire or an ambulance.",
+     "meaning": "Call 119 for fire or an ambulance.",
      "sentence": "There is a fire!"
     },
     "zh-Hans": {
      "label": "消防站",
-     "meaning": "消防站。火灾或叫救护车拨打119。",
+     "meaning": "火灾或叫救护车拨打119。",
      "sentence": "着火了！"
     }
    },
@@ -3355,12 +3355,12 @@
    "translations": {
     "en": {
      "label": "Embassy",
-     "meaning": "Embassy.",
+     "meaning": "Another country's embassy. Most are in central Seoul; bring your passport for consular help.",
      "sentence": "I lost my passport."
     },
     "zh-Hans": {
      "label": "大使馆",
-     "meaning": "大使馆。",
+     "meaning": "外国驻韩大使馆，大多在首尔市中心。办理领事业务请带护照。",
      "sentence": "我的护照丢了。"
     }
    },
@@ -3391,12 +3391,12 @@
    "translations": {
     "en": {
      "label": "Park",
-     "meaning": "Park.",
+     "meaning": "Public park, free to enter. Many have toilets and outdoor exercise machines.",
      "sentence": "Where is the restroom?"
     },
     "zh-Hans": {
      "label": "公园",
-     "meaning": "公园。",
+     "meaning": "免费开放的公共公园，很多有洗手间和户外健身器材。",
      "sentence": "洗手间在哪里？"
     }
    },
@@ -3429,12 +3429,12 @@
    "translations": {
     "en": {
      "label": "Smoking area",
-     "meaning": "Smoking area. Smoking elsewhere on the street can be fined.",
+     "meaning": "Smoking elsewhere on the street can be fined.",
      "sentence": "Where can I smoke?"
     },
     "zh-Hans": {
      "label": "吸烟区",
-     "meaning": "吸烟区。在其他街道上吸烟可能被罚款。",
+     "meaning": "在其他街道上吸烟可能被罚款。",
      "sentence": "在哪里可以抽烟？"
     }
    },
@@ -3467,7 +3467,7 @@
    "translations": {
     "en": {
      "label": "Wi-Fi",
-     "meaning": "Wi-Fi. 무료 = free.",
+     "meaning": "무료 = free.",
      "sentence": "What is the Wi-Fi password?"
     },
     "zh-Hans": {
@@ -3539,12 +3539,12 @@
    "translations": {
     "en": {
      "label": "Escalator",
-     "meaning": "Escalator. Stand on the right is common but not a strict rule.",
+     "meaning": "Stand on the right is common but not a strict rule.",
      "sentence": "Where is the escalator?"
     },
     "zh-Hans": {
      "label": "自动扶梯",
-     "meaning": "自动扶梯。",
+     "meaning": "通常靠右站立，但不是硬性规定。",
      "sentence": "自动扶梯在哪里？"
     }
    },
@@ -3575,12 +3575,12 @@
    "translations": {
     "en": {
      "label": "Stairs",
-     "meaning": "Stairs.",
+     "meaning": "Take these when there is no elevator nearby; subway exits often have long flights.",
      "sentence": "Watch the stairs."
     },
     "zh-Hans": {
      "label": "楼梯",
-     "meaning": "楼梯。",
+     "meaning": "附近没有电梯时走这里；地铁出口的楼梯往往很长。",
      "sentence": "小心台阶。"
     }
    },
@@ -3611,12 +3611,12 @@
    "translations": {
     "en": {
      "label": "Self-service",
-     "meaning": "Self-service. 물은 셀프 means water is self-service.",
+     "meaning": "물은 셀프 means water is self-service.",
      "sentence": "Where is the water?"
     },
     "zh-Hans": {
      "label": "自助",
-     "meaning": "自助。물은 셀프是水请自取。",
+     "meaning": "물은 셀프是水请自取。",
      "sentence": "水在哪里？"
     }
    },
@@ -3647,12 +3647,12 @@
    "translations": {
     "en": {
      "label": "Cash",
-     "meaning": "Cash. 현금만 means cash only.",
+     "meaning": "현금만 means cash only.",
      "sentence": "You do not take cards?"
     },
     "zh-Hans": {
      "label": "现金",
-     "meaning": "现金。현금만是只收现金。",
+     "meaning": "현금만是只收现金。",
      "sentence": "不能刷卡吗？"
     }
    },
@@ -3683,12 +3683,12 @@
    "translations": {
     "en": {
      "label": "Reservation",
-     "meaning": "Reservation. 예약석 means reserved seat.",
+     "meaning": "예약석 means reserved seat.",
      "sentence": "I have a reservation."
     },
     "zh-Hans": {
      "label": "预约",
-     "meaning": "预约。예약석是预留座位。",
+     "meaning": "예약석是预留座位。",
      "sentence": "我有预约。"
     }
    },
@@ -3764,7 +3764,7 @@
     },
     "zh-Hans": {
      "label": "休息日",
-     "meaning": "休息日。정기휴무是固定休息日，比如每周一。",
+     "meaning": "정기휴무是固定休息日，比如每周一。",
      "sentence": "明天开门吗？"
     }
    },
@@ -3836,7 +3836,7 @@
     },
     "zh-Hans": {
      "label": "天主教堂",
-     "meaning": "天主教堂。",
+     "meaning": "天主教的教堂，也可能是主教座堂。",
      "sentence": "弥撒几点？"
     }
    },
@@ -4767,7 +4767,7 @@
    "translations": {
     "en": {
      "label": "Beef tartare",
-     "meaning": "Seasoned raw beef, a market favourite.",
+     "meaning": "Seasoned raw beef, a market favorite.",
      "sentence": "Do you have beef tartare bibimbap?"
     },
     "zh-Hans": {
@@ -4912,7 +4912,7 @@
     "en": {
      "label": "Fitting room",
      "meaning": "Where you try on clothes in fashion malls.",
-     "sentence": "Can I try it on?"
+     "sentence": "Can I try this on?"
     },
     "zh-Hans": {
      "label": "试衣间",
@@ -5739,7 +5739,7 @@
    "translations": {
     "en": {
      "label": "COEX",
-     "meaning": "The big mall and convention centre in Gangnam.",
+     "meaning": "The big mall and convention center in Gangnam.",
      "sentence": "Which exit goes to COEX?"
     },
     "zh-Hans": {
@@ -6494,7 +6494,7 @@
    "sentenceKo": "지도 있어요?",
    "translations": {
     "en": {
-     "label": "Visitor centre",
+     "label": "Visitor center",
      "meaning": "National park information and maps.",
      "sentence": "Do you have a map?"
     },
@@ -7755,7 +7755,7 @@
    "translations": {
     "en": {
      "label": "Romantic street tents",
-     "meaning": "Seafood tents along the harbour at night.",
+     "meaning": "Seafood tents along the harbor at night.",
      "sentence": "One haemul samhap, please."
     },
     "zh-Hans": {
@@ -8187,12 +8187,12 @@
    "translations": {
     "en": {
      "label": "Pharmacy",
-     "meaning": "Pharmacy. Look for the big 약 (medicine) character. Some stay open late or on weekends.",
+     "meaning": "Look for the big 약 (medicine) character. Some stay open late or on weekends.",
      "sentence": "Do you have headache medicine?"
     },
     "zh-Hans": {
      "label": "药店",
-     "meaning": "药店。认准大大的“약”（药）字。有些营业到很晚或周末营业。",
+     "meaning": "认准大大的“약”（药）字。有些营业到很晚或周末营业。",
      "sentence": "有头疼药吗？"
     }
    },
@@ -8269,7 +8269,7 @@
     },
     "zh-Hans": {
      "label": "医院",
-     "meaning": "医院。小诊所写作의원。",
+     "meaning": "小诊所写作의원。",
      "sentence": "我得去医院。"
     }
    },
@@ -8570,7 +8570,7 @@
     },
     "zh-Hans": {
      "label": "眼科",
-     "meaning": "眼科。",
+     "meaning": "看眼睛的诊所，配隐形眼镜前也常在这里检查。",
      "sentence": "我眼睛疼。"
     }
    },
@@ -8684,7 +8684,7 @@
     },
     "zh-Hans": {
      "label": "妇产科",
-     "meaning": "妇产科。",
+     "meaning": "妇科和产科诊所。",
      "sentence": "我想预约看诊。"
     }
    },
@@ -8830,7 +8830,7 @@
     },
     "zh-Hans": {
      "label": "门诊时间",
-     "meaning": "门诊时间。점심시간是午休，不看诊。",
+     "meaning": "점심시간是午休，不看诊。",
      "sentence": "看诊到几点？"
     }
    },
@@ -8861,12 +8861,12 @@
    "translations": {
     "en": {
      "label": "Prescription",
-     "meaning": "Prescription. Clinics give you one to take to a pharmacy nearby.",
+     "meaning": "Clinics give you one to take to a pharmacy nearby.",
      "sentence": "Here is my prescription."
     },
     "zh-Hans": {
      "label": "处方",
-     "meaning": "处方。诊所开好后拿到附近药店取药。",
+     "meaning": "诊所开好后拿到附近药店取药。",
      "sentence": "这是我的处方。"
     }
    },
@@ -9149,12 +9149,12 @@
    "translations": {
     "en": {
      "label": "Bank",
-     "meaning": "Bank. ATMs marked Global or 해외 카드 accept foreign cards.",
+     "meaning": "ATMs marked Global or 해외 카드 accept foreign cards.",
      "sentence": "Where is the ATM?"
     },
     "zh-Hans": {
      "label": "银行",
-     "meaning": "银行。标着Global或해외 카드的ATM可以用外国卡。",
+     "meaning": "标着Global或해외 카드的ATM可以用外国卡。",
      "sentence": "ATM在哪里？"
     }
    },
@@ -9185,7 +9185,7 @@
    "translations": {
     "en": {
      "label": "Dry cleaner",
-     "meaning": "Dry cleaner. For self-service washing look for 코인빨래방.",
+     "meaning": "For self-service washing look for 코인빨래방.",
      "sentence": "Please clean this."
     },
     "zh-Hans": {
@@ -9223,7 +9223,7 @@
    "translations": {
     "en": {
      "label": "Hair salon",
-     "meaning": "Hair salon. 헤어샵 is a newer word for the same place.",
+     "meaning": "헤어샵 is a newer word for the same place.",
      "sentence": "I would like a haircut."
     },
     "zh-Hans": {
@@ -9259,7 +9259,7 @@
    "translations": {
     "en": {
      "label": "Post office",
-     "meaning": "Post office. You can send parcels abroad here.",
+     "meaning": "You can send parcels abroad here.",
      "sentence": "I want to send this abroad."
     },
     "zh-Hans": {
@@ -9295,12 +9295,12 @@
    "translations": {
     "en": {
      "label": "Supermarket",
-     "meaning": "Supermarket. Bags cost extra, so bring your own or ask for one.",
-     "sentence": "One bag, please."
+     "meaning": "Bags cost extra, so bring your own or ask for one.",
+     "sentence": "Can I get a bag, please?"
     },
     "zh-Hans": {
      "label": "超市",
-     "meaning": "超市。购物袋要另外付钱，可以自带或向店员要。",
+     "meaning": "购物袋要另外付钱，可以自带或向店员要。",
      "sentence": "请给我一个袋子。"
     }
    },
@@ -9407,12 +9407,12 @@
    "translations": {
     "en": {
      "label": "Clothing store",
-     "meaning": "Clothing store.",
+     "meaning": "Shop selling clothes. 옷 means clothes and 가게 means shop.",
      "sentence": "Can I try this on?"
     },
     "zh-Hans": {
      "label": "服装店",
-     "meaning": "服装店。",
+     "meaning": "卖衣服的店。옷是衣服，가게是店。",
      "sentence": "可以试穿吗？"
     }
    },
@@ -9517,12 +9517,12 @@
    "translations": {
     "en": {
      "label": "Bookstore",
-     "meaning": "Bookstore.",
+     "meaning": "Big chains like Kyobo also sell stationery, gifts and English books.",
      "sentence": "Where are the travel books?"
     },
     "zh-Hans": {
      "label": "书店",
-     "meaning": "书店。",
+     "meaning": "教保文库等大型连锁书店也卖文具、礼品和外文书。",
      "sentence": "旅游书在哪里？"
     }
    },
@@ -9670,7 +9670,7 @@
     },
     "zh-Hans": {
      "label": "肉铺",
-     "meaning": "肉铺。有的可以把买的肉拿到旁边的餐厅烤。",
+     "meaning": "有的可以把买的肉拿到旁边的餐厅烤。",
      "sentence": "请给我烤肉用的。"
     }
    },
@@ -9706,7 +9706,7 @@
     },
     "zh-Hans": {
      "label": "花店",
-     "meaning": "花店。",
+     "meaning": "卖鲜花和花束的店。",
      "sentence": "请帮我包一束花。"
     }
    },
@@ -9775,7 +9775,7 @@
    "translations": {
     "en": {
      "label": "Photo studio",
-     "meaning": "Photo studio. They take passport and ID photos, often ready in minutes.",
+     "meaning": "They take passport and ID photos, often ready in minutes.",
      "sentence": "Can I get ID photos taken?"
     },
     "zh-Hans": {
@@ -9813,7 +9813,7 @@
    "translations": {
     "en": {
      "label": "Nail salon",
-     "meaning": "Nail salon.",
+     "meaning": "Manicures and nail art. Booking ahead is safer, but walk-ins are often fine.",
      "sentence": "I have no booking. Is that okay?"
     },
     "zh-Hans": {
@@ -10255,12 +10255,12 @@
    "translations": {
     "en": {
      "label": "Hotel",
-     "meaning": "Hotel.",
+     "meaning": "Front desks at larger hotels usually speak English.",
      "sentence": "I would like to check in."
     },
     "zh-Hans": {
      "label": "酒店",
-     "meaning": "酒店。",
+     "meaning": "大型酒店的前台通常会说英语。",
      "sentence": "我要办理入住。"
     }
    },
@@ -10363,12 +10363,12 @@
    "translations": {
     "en": {
      "label": "Lodging",
-     "meaning": "Lodging. Signs may add 대실 for short daytime stays.",
+     "meaning": "Signs may add 대실 for short daytime stays.",
      "sentence": "Do you have a room tonight?"
     },
     "zh-Hans": {
      "label": "住宿",
-     "meaning": "住宿。招牌上的대실是白天短时间休息。",
+     "meaning": "招牌上的대실是白天短时间休息。",
      "sentence": "今天有空房吗？"
     }
    },
@@ -10473,7 +10473,7 @@
    "translations": {
     "en": {
      "label": "Check-in",
-     "meaning": "Check-in.",
+     "meaning": "At hotels, check-in usually starts at 3 p.m.",
      "sentence": "What time is check-in?"
     },
     "zh-Hans": {
@@ -10509,12 +10509,12 @@
    "translations": {
     "en": {
      "label": "Check-out",
-     "meaning": "Check-out.",
+     "meaning": "At hotels, check-out is usually by 11 a.m.",
      "sentence": "Can I leave my bags after check-out?"
     },
     "zh-Hans": {
      "label": "退房",
-     "meaning": "退房。",
+     "meaning": "酒店一般在上午11点前退房。",
      "sentence": "退房后可以寄存行李吗？"
     }
    },
@@ -10545,7 +10545,7 @@
    "translations": {
     "en": {
      "label": "Guest rooms",
-     "meaning": "Guest rooms. Signs point to floors or room numbers.",
+     "meaning": "Signs point to floors or room numbers.",
      "sentence": "Can I change rooms?"
     },
     "zh-Hans": {
@@ -10658,12 +10658,12 @@
    "translations": {
     "en": {
      "label": "Gym",
-     "meaning": "Gym.",
+     "meaning": "Fitness gym. Many sell a day pass (일일권).",
      "sentence": "Do you have a day pass?"
     },
     "zh-Hans": {
      "label": "健身房",
-     "meaning": "健身房。",
+     "meaning": "健身房，很多可以买一日票（일일권）。",
      "sentence": "有一日票吗？"
     }
    },
@@ -10699,7 +10699,7 @@
     },
     "zh-Hans": {
      "label": "台球厅",
-     "meaning": "台球厅。",
+     "meaning": "打台球的地方，一般按时间计费。",
      "sentence": "一个小时多少钱？"
     }
    },
@@ -11030,12 +11030,12 @@
    "translations": {
     "en": {
      "label": "Departures",
-     "meaning": "Departures. At the airport this is where you check in and leave Korea.",
+     "meaning": "At the airport this is where you check in and leave Korea.",
      "sentence": "Which floor is departures?"
     },
     "zh-Hans": {
      "label": "出发",
-     "meaning": "出发。在机场是办理值机、离开韩国的地方。",
+     "meaning": "在机场是办理值机、离开韩国的地方。",
      "sentence": "出发层在几楼？"
     }
    },
@@ -11068,12 +11068,12 @@
    "translations": {
     "en": {
      "label": "Arrivals",
-     "meaning": "Arrivals. Boards marked 도착 list incoming flights; the word also means \"to arrive\".",
+     "meaning": "Boards marked 도착 list incoming flights; the word also means \"to arrive\".",
      "sentence": "What time does it arrive?"
     },
     "zh-Hans": {
      "label": "到达",
-     "meaning": "到达。机场屏幕上写着도착的是到达航班。",
+     "meaning": "机场屏幕上写着도착的是到达航班。",
      "sentence": "几点到？"
     }
    },
@@ -11150,7 +11150,7 @@
     },
     "zh-Hans": {
      "label": "地铁",
-     "meaning": "地铁。车站标牌上有线路号码和颜色。",
+     "meaning": "车站标牌上有线路号码和颜色。",
      "sentence": "地铁站在哪里？"
     }
    },
@@ -11366,7 +11366,7 @@
    "translations": {
     "en": {
      "label": "Bus terminal",
-     "meaning": "Bus terminal.",
+     "meaning": "Intercity and express buses leave from here. Buy tickets at the counter or kiosk.",
      "sentence": "How do I get to the terminal?"
     },
     "zh-Hans": {
@@ -11438,12 +11438,12 @@
    "translations": {
     "en": {
      "label": "Transfer",
-     "meaning": "Transfer. Tapping the same transit card gives a free or cheap transfer.",
+     "meaning": "Tapping the same transit card gives a free or cheap transfer.",
      "sentence": "Can I transfer here?"
     },
     "zh-Hans": {
      "label": "换乘",
-     "meaning": "换乘。用同一张交通卡刷卡可免费或优惠换乘。",
+     "meaning": "用同一张交通卡刷卡可免费或优惠换乘。",
      "sentence": "这里可以换乘吗？"
     }
    },
@@ -11629,7 +11629,7 @@
     },
     "zh-Hans": {
      "label": "咨询处",
-     "meaning": "咨询处。旅游咨询处有英文地图。",
+     "meaning": "旅游咨询处有英文地图。",
      "sentence": "有地图吗？"
     }
    },
@@ -11734,12 +11734,12 @@
    "translations": {
     "en": {
      "label": "Gas station",
-     "meaning": "Gas station. 셀프 means self-service.",
+     "meaning": "셀프 means self-service.",
      "sentence": "Fill it up, please."
     },
     "zh-Hans": {
      "label": "加油站",
-     "meaning": "加油站。셀프是自助加油。",
+     "meaning": "셀프是自助加油。",
      "sentence": "请加满。"
     }
    },
@@ -11772,7 +11772,7 @@
    "translations": {
     "en": {
      "label": "Car rental",
-     "meaning": "Car rental. You need an international driving permit.",
+     "meaning": "You need an international driving permit.",
      "sentence": "Can I rent a car tomorrow?"
     },
     "zh-Hans": {

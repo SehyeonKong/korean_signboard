@@ -113,7 +113,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get cleared => '已到达';
+  String get cleared => '已完成';
 
   @override
   String flyTo(String x) {
@@ -299,7 +299,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get camAim => '对准招牌';
 
   @override
-  String get camDlTitle => '下载翻译模型（约50 MB）';
+  String camDlTitle(int mb) {
+    return '下载翻译模型（约$mb MB）';
+  }
 
   @override
   String get camDlBody => '下载前只翻译词典里有的招牌。';
@@ -365,7 +367,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get inDeckAddPhoto => '已在卡组 ✓ · 添加照片';
 
   @override
-  String get addedToStreet => '已加入 My Street';
+  String get addedToStreet => '已加入街头卡片';
 
   @override
   String get photoAdded => '已添加照片';
@@ -383,13 +385,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get saveFailed => '保存失败，请重试。';
 
   @override
-  String get deckDecks => '卡组';
+  String get deckDecks => '分类卡组';
 
   @override
   String get deckFavs => '★ 收藏';
 
   @override
-  String get deckStreet => 'My Street';
+  String get deckStreet => '街头卡片';
 
   @override
   String get deckUnknown => '未收录';
@@ -610,7 +612,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get model => '翻译模型';
 
   @override
-  String get modelReady => '已下载（约30 MB）';
+  String modelReady(int mb) {
+    return '已下载（约$mb MB）';
+  }
 
   @override
   String get modelMissing => '未下载。词典里的招牌仍可使用。';
@@ -647,6 +651,51 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get editedNote => '招牌文字为学习而修改';
+
+  @override
+  String scopeEmptyCta(String scope) {
+    return '$scope里暂时没有卡片 · 学习全部卡片';
+  }
+
+  @override
+  String get scopeEmptyHint => '这里暂时没有可学习的卡片。';
+
+  @override
+  String get deckNothingDue => '这个卡组暂时没有要学习的卡片。';
+
+  @override
+  String photoCredit(String author, String license) {
+    return '照片：$author · $license';
+  }
+
+  @override
+  String photoLine(String credit) {
+    return '照片：$credit';
+  }
+
+  @override
+  String get publicDomain => '公有领域';
+
+  @override
+  String get modelPairEn => '韩语 → 英语';
+
+  @override
+  String get modelPairZh => '韩语 → 中文';
+
+  @override
+  String get actFlip => '翻面';
+
+  @override
+  String get savedDone => '已保存 ✓';
+
+  @override
+  String get brandTag => '品牌';
+
+  @override
+  String get brandSuffix => '品牌';
+
+  @override
+  String get obBrand => 'GS25、한솥这类是品牌名。卡片上写的是这是什么样的店，并带有这个标记。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -758,7 +807,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
-  String get cleared => '已到达';
+  String get cleared => '已完成';
 
   @override
   String flyTo(String x) {
@@ -944,7 +993,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get camAim => '对准招牌';
 
   @override
-  String get camDlTitle => '下载翻译模型（约50 MB）';
+  String camDlTitle(int mb) {
+    return '下载翻译模型（约$mb MB）';
+  }
 
   @override
   String get camDlBody => '下载前只翻译词典里有的招牌。';
@@ -1010,7 +1061,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get inDeckAddPhoto => '已在卡组 ✓ · 添加照片';
 
   @override
-  String get addedToStreet => '已加入 My Street';
+  String get addedToStreet => '已加入街头卡片';
 
   @override
   String get photoAdded => '已添加照片';
@@ -1028,13 +1079,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get saveFailed => '保存失败，请重试。';
 
   @override
-  String get deckDecks => '卡组';
+  String get deckDecks => '分类卡组';
 
   @override
   String get deckFavs => '★ 收藏';
 
   @override
-  String get deckStreet => 'My Street';
+  String get deckStreet => '街头卡片';
 
   @override
   String get deckUnknown => '未收录';
@@ -1255,7 +1306,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get model => '翻译模型';
 
   @override
-  String get modelReady => '已下载（约30 MB）';
+  String modelReady(int mb) {
+    return '已下载（约$mb MB）';
+  }
 
   @override
   String get modelMissing => '未下载。词典里的招牌仍可使用。';
@@ -1292,4 +1345,49 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get editedNote => '招牌文字为学习而修改';
+
+  @override
+  String scopeEmptyCta(String scope) {
+    return '$scope里暂时没有卡片 · 学习全部卡片';
+  }
+
+  @override
+  String get scopeEmptyHint => '这里暂时没有可学习的卡片。';
+
+  @override
+  String get deckNothingDue => '这个卡组暂时没有要学习的卡片。';
+
+  @override
+  String photoCredit(String author, String license) {
+    return '照片：$author · $license';
+  }
+
+  @override
+  String photoLine(String credit) {
+    return '照片：$credit';
+  }
+
+  @override
+  String get publicDomain => '公有领域';
+
+  @override
+  String get modelPairEn => '韩语 → 英语';
+
+  @override
+  String get modelPairZh => '韩语 → 中文';
+
+  @override
+  String get actFlip => '翻面';
+
+  @override
+  String get savedDone => '已保存 ✓';
+
+  @override
+  String get brandTag => '品牌';
+
+  @override
+  String get brandSuffix => '品牌';
+
+  @override
+  String get obBrand => 'GS25、한솥这类是品牌名。卡片上写的是这是什么样的店，并带有这个标记。';
 }

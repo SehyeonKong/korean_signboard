@@ -27,7 +27,10 @@ abstract final class LinePicker {
   /// 사전에 맞은 줄을 먼저, 그다음 점수(넓이 × 화면 중앙과의 가까움) 순으로 최대 [maxLines]개.
   /// 앞서 고른 줄과 [maxOverlap] 이상 겹치는 줄은 뺀다.
   /// [maxLines]가 null이면 제한 없음(일시정지 프레임).
-  static List<PickCandidate> pick(List<PickCandidate> lines, ViewMapping view, {int? maxLines = 10}) {
+  /// [keep]: 지난 프레임에 판을 보여주던 줄. 사전에 맞았는지가 같으면 점수보다 먼저 고른다(겹친 두 줄의 점수가
+  /// 프레임마다 엎치락뒤치락해 판이 번갈아 바뀌지 않게, 사용자 보고 2026-10-27).
+  static List<PickCandidate> pick(List<PickCandidate> lines, ViewMapping view,
+      {int? maxLines = 10, Set<int> keep = const {}}) {
     final scored = <(PickCandidate, double)>[];
     for (final c in lines) {
       if (!containsHangul(c.text) || !view.isVisible(c.quad.bounds)) continue;
@@ -37,6 +40,8 @@ abstract final class LinePicker {
     }
     scored.sort((a, b) {
       if (a.$1.matched != b.$1.matched) return a.$1.matched ? -1 : 1;
+      final ka = keep.contains(a.$1.id), kb = keep.contains(b.$1.id);
+      if (ka != kb) return ka ? -1 : 1;
       return b.$2.compareTo(a.$2);
     });
     // 이미 고른 줄과 많이 겹치면 뺀다(같은 간판을 OCR이 전체·일부 두 줄로 읽으면 판이 겹쳐 그려짐, 노트8 '한솥')

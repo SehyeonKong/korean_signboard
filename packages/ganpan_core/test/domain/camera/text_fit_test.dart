@@ -58,4 +58,11 @@ void main() {
     expect(r.lines.length, greaterThan(1));
     expect(r.height, lessThanOrEqualTo(200));
   });
+
+  test('상자 크기가 20% 안에서 흔들리면 같은 상자로 본다(글자 크기·줄바꿈을 다시 맞추지 않게, 10/27)', () {
+    expect(TextFit.sameBox(200, 60, 220, 66), isTrue);
+    expect(TextFit.sameBox(200, 60, 180, 56), isTrue);
+    expect(TextFit.sameBox(200, 60, 250, 60), isFalse);
+    expect(TextFit.sameBox(200, 60, 200, 40), isFalse);
+  });
 }

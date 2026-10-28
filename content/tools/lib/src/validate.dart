@@ -215,6 +215,10 @@ Set<String> _validateImages(ContentSource src, List<Issue> issues) {
     if (raw.containsKey('license') && !Schema.licenses.containsKey(license)) {
       add("라이선스 '$license'는 허용 목록(${Schema.licenses.keys.join(', ')})에 없다");
     }
+    final author = raw['author'];
+    if (author is String && RegExp(r'^(myself\b|by )', caseSensitive: false).hasMatch(author)) {
+      add("저자 '$author'에 위키미디어 문구가 남아 있다('myself (User:X)' → X, 'by X' → X)");
+    }
     if (raw['source'] == 'cc') {
       for (final k in ['author', 'sourceUrl']) {
         if (raw[k] is! String || (raw[k] as String).isEmpty) add("cc 사진은 '$k'가 있어야 한다");
@@ -255,7 +259,8 @@ Set<String>? _validateCategories(String file, Object? doc, List<Issue> issues) {
     final id = raw['id'] is String ? raw['id'] as String : '#${i + 1}';
     void add(String m) => issues.add(Issue(file, m, entryId: id));
 
-    _checkKeys(raw, Schema.categoryRequired, const {}, add);
+    _checkKeys(raw, Schema.categoryRequired, Schema.categoryOptional, add);
+    if (raw.containsKey('brand') && raw['brand'] is! bool) add("'brand'는 true/false");
     if (raw['id'] is String) {
       if (!Schema.slug.hasMatch(id)) add("id '$id'는 영문 소문자·숫자·밑줄 슬러그여야 한다");
       if (!ids.add(id)) add("카테고리 id '$id' 중복");
@@ -311,6 +316,12 @@ void _checkTranslations(Object? t, void Function(String) add) {
     final label = tr['label'];
     if (label is String && label.trim().split(RegExp(r'\s+')).length > Schema.labelMaxWords) {
       add("'$loc' label '$label'은 ${Schema.labelMaxWords}단어 이내여야 한다");
+    }
+    // 카드에서 label 바로 아래에 나오므로 'Pharmacy. …'처럼 되풀이하지 않는다(QA L5)
+    final meaning = tr['meaning'];
+    if (label is String && meaning is String && label.trim().isNotEmpty) {
+      final l = label.trim().toLowerCase(), m = meaning.trim().toLowerCase();
+      if (m.startsWith('$l.') || m.startsWith('$l。')) add("'$loc' meaning이 label '$label'을 되풀이하며 시작한다");
     }
   }
 }

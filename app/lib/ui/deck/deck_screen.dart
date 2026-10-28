@@ -9,12 +9,14 @@ import '../common/chips.dart';
 import '../common/ganpan_icons.dart';
 import '../common/pack_image.dart';
 import '../common/paper.dart';
+import '../common/sign_photo.dart';
 import '../common/stars.dart';
 import '../common/tokens.dart';
 import '../common/typography.dart';
 import '../learn/learn_controller.dart';
 import '../providers.dart';
 import 'deck_data.dart';
+import 'undo_delete.dart';
 
 enum DeckTab { decks, favs, street, unknown }
 
@@ -33,6 +35,15 @@ class _DeckScreenState extends ConsumerState<DeckScreen> {
   String get _lang => Localizations.localeOf(context).languageCode == 'zh' ? 'zh' : 'en';
 
   Future<void> _study(StudyScope scope) async {
+    // 지금 공부할 카드가 없는 덱이면 범위를 바꾸지 않는다(하던 회차를 닫고 막힌 화면으로 가지 않게, QA H2).
+    if ((await planFor(ref.read, scope)).isEmpty) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).deckNothingDue)));
+      }
+      return;
+    }
     final settings = await ref.read(settingsProvider.future);
     await ref.read(settingsProvider.notifier).save(settings.copyWith(studyScope: scope));
     await ref.read(learnControllerProvider.notifier).restart();
@@ -241,7 +252,9 @@ class _Seg<T> extends StatelessWidget {
       child: Row(
         children: [
           for (final MapEntry(key: k, value: label) in labels.entries)
+            // 칸 폭을 글자 길이에 맞춘다(★ FAVORITES가 옆 칸과 붙지 않게, QA L6)
             Expanded(
+              flex: label.length + 4,
               child: Semantics(
                 selected: k == value,
                 button: true,
@@ -259,7 +272,7 @@ class _Seg<T> extends StatelessWidget {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
                         child: Text(
                           label.toUpperCase(),
                           style: GFonts.label(k == value ? t.selInk : t.inkSoft, size: 11),
@@ -335,7 +348,7 @@ class _StampCell extends ConsumerWidget {
                                     child: Text(e.keyword, style: GFonts.korean(size: 22, color: t.ink)),
                                   ),
                                 )
-                              : Image(image: photoImage(thumb, store), fit: BoxFit.cover, errorBuilder: _noPhoto),
+                              : SignPhoto(image: photoImage(thumb, store), box: thumb.keywordBox, showBox: false),
                         ),
                         if (item.card.favorite) Positioned(top: 6, right: 6, child: starIcon(t.fav, 18)),
                       ],
@@ -498,14 +511,12 @@ class _UnknownRow extends ConsumerWidget {
               IconButton(
                 key: ValueKey('unknown-delete-${sign.id}'),
                 tooltip: l.deleteItem,
-                onPressed: () async {
-                  await ref.read(deleteUnknownSignProvider)(sign.id);
-                  ref.invalidate(deckDataProvider);
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context)
-                      ..hideCurrentSnackBar()
-                      ..showSnackBar(SnackBar(content: Text(l.deleted), duration: const Duration(seconds: 2)));
-                  }
+                onPressed: () {
+                  final container = ProviderScope.containerOf(context);
+                  deleteWithUndo(context, sign.id, () async {
+                    await container.read(deleteUnknownSignProvider)(sign.id);
+                    container.invalidate(deckDataProvider);
+                  });
                 },
                 icon: Icon(Icons.delete_outline, color: t.inkSoft),
               ),

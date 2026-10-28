@@ -26,6 +26,8 @@ class RouteMapView extends ConsumerStatefulWidget {
     required this.onPick,
     required this.onLanded,
     required this.onScope,
+    this.emptyScope,
+    this.onStudyAll,
   });
 
   final RouteMap map;
@@ -37,6 +39,10 @@ class RouteMapView extends ConsumerStatefulWidget {
   final void Function(String stopId) onPick;
   final VoidCallback onLanded;
   final VoidCallback onScope;
+
+  /// 고른 학습 범위가 비어 회차를 못 만들 때 그 범위 이름(QA H2). 버튼이 "전체 카드로"가 된다.
+  final String? emptyScope;
+  final VoidCallback? onStudyAll;
 
   @override
   ConsumerState<RouteMapView> createState() => _RouteMapViewState();
@@ -114,6 +120,9 @@ class _RouteMapViewState extends ConsumerState<RouteMapView> with SingleTickerPr
 
   _Layout _layout(double width) => _Layout(widget.map, width);
 
+  /// 조금만 내려가면 제목이 반쯤 잘려 보이니, 제목 높이보다 덜 내려갈 때는 맨 위에 둔다(QA L6).
+  double _offset(double y) => (y < 160 ? 0.0 : y).clamp(0, _scroll.position.maxScrollExtent);
+
   Future<void> _start() async {
     if (!mounted || !_scroll.hasClients) return;
     final width = context.size?.width ?? 358;
@@ -124,7 +133,7 @@ class _RouteMapViewState extends ConsumerState<RouteMapView> with SingleTickerPr
     final reduce = MediaQuery.of(context).disableAnimations;
     if (cur < 0) return;
     if (from < 0 || from == cur || reduce) {
-      _scroll.jumpTo((lay.pos[cur].dy - 150).clamp(0, _scroll.position.maxScrollExtent));
+      _scroll.jumpTo(_offset(lay.pos[cur].dy - 150));
       if (widget.flyFrom != null) widget.onLanded();
       return;
     }
@@ -136,7 +145,7 @@ class _RouteMapViewState extends ConsumerState<RouteMapView> with SingleTickerPr
       _leg = _Layout.curve(legPts);
       _flying = true;
     });
-    _scroll.jumpTo((lay.points[from].dy - 200).clamp(0, _scroll.position.maxScrollExtent));
+    _scroll.jumpTo(_offset(lay.points[from].dy - 200));
     await Future<void>.delayed(const Duration(milliseconds: 350)); // 깬 정거장에서 잠깐 쉬었다가 이륙
     if (!mounted) return;
     _fly.duration = Duration(milliseconds: ms);
@@ -166,13 +175,16 @@ class _RouteMapViewState extends ConsumerState<RouteMapView> with SingleTickerPr
     final newCount = m.stops.ordered.where((s) => trip.isNew(s.id)).length;
     final current = m.stops.byId(trip.currentStopId);
     final open = m.openRound;
-    final canFly = (open != null || widget.hasNextRound) && !_flying;
+    final scopeEmpty = open == null && !widget.hasNextRound && widget.emptyScope != null;
+    final canFly = (open != null || widget.hasNextRound || scopeEmpty) && !_flying;
     final ctaSub = open != null
         ? '${l.round.toUpperCase()} ${open.no.toString().padLeft(2, '0')}'
         : widget.hasNextRound
             ? l.roundSigns((trip.roundNo + 1).toString().padLeft(2, '0'), RoundPlanner.roundSize)
             : null;
-    final ctaLabel = current == null
+    final ctaLabel = scopeEmpty
+        ? l.scopeEmptyCta(widget.emptyScope!)
+        : current == null
         ? l.allCaught
         : open != null
             ? l.continueTo(current.nameFor(tag))
@@ -356,7 +368,7 @@ class _RouteMapViewState extends ConsumerState<RouteMapView> with SingleTickerPr
               elevation: 4,
               child: InkWell(
                 customBorder: const StadiumBorder(),
-                onTap: canFly ? widget.onFly : null,
+                onTap: canFly ? (scopeEmpty ? widget.onStudyAll : widget.onFly) : null,
                 child: Padding(
                   padding: const EdgeInsets.only(left: 22, right: 8),
                   child: Row(children: [

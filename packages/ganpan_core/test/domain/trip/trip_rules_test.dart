@@ -23,11 +23,12 @@ void main() {
       expect([10, 9, 8, 7].map((g) => StarRule.of(g, 10)), [3, 2, 2, 1]);
     });
 
-    test('10장이 안 되는 회차도 같은 비율(5장: 5 → 3, 4 → 2, 3 → 1)', () {
-      expect([5, 4, 3].map((g) => StarRule.of(g, 5)), [3, 2, 1]);
+    test('10장이 안 되는 회차는 10장 기준(5장 다 맞혀도 ★, 1/1 → ★, QA H1)', () {
+      expect([5, 4, 1].map((g) => StarRule.of(g, 5)), [1, 1, 1]);
+      expect(StarRule.of(1, 1), 1);
     });
 
-    test('경계값: 0장 회차는 firstGood == total이라 3(빈 회차는 만들지 않음)', () => expect(StarRule.of(0, 0), 3));
+    test('경계값: 0장 회차는 ★(빈 회차는 만들지 않음)', () => expect(StarRule.of(0, 0), 1));
   });
 
   group('finishRound', () {

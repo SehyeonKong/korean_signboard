@@ -47,8 +47,8 @@
   pronunciation: "으냉"
   sentenceKo: "ATM이 어디예요?"
   translations:
-    en: { label: "Bank", meaning: "Bank. ATMs marked Global or 해외 카드 accept foreign cards.", sentence: "Where is the ATM?" }
-    zh-Hans: { label: "银行", meaning: "银行。标着Global或해외 카드的ATM可以用外国卡。", sentence: "ATM在哪里？" }
+    en: { label: "Bank", meaning: "ATMs marked Global or 해외 카드 accept foreign cards.", sentence: "Where is the ATM?" }
+    zh-Hans: { label: "银行", meaning: "标着Global或해외 카드的ATM可以用外国卡。", sentence: "ATM在哪里？" }
   images: [img_eunhaeng_1]
   basic: true
   source: curated
@@ -62,7 +62,7 @@
   pronunciation: "세탁쏘"
   sentenceKo: "이거 세탁해 주세요."
   translations:
-    en: { label: "Dry cleaner", meaning: "Dry cleaner. For self-service washing look for 코인빨래방.", sentence: "Please clean this." }
+    en: { label: "Dry cleaner", meaning: "For self-service washing look for 코인빨래방.", sentence: "Please clean this." }
     zh-Hans: { label: "洗衣店", meaning: "干洗店。自助洗衣请找코인빨래방。", sentence: "请帮我洗这个。" }
   images: [img_setakso_1]
   source: curated
@@ -75,7 +75,7 @@
   romanization: "miyongsil"
   sentenceKo: "머리 자르고 싶어요."
   translations:
-    en: { label: "Hair salon", meaning: "Hair salon. 헤어샵 is a newer word for the same place.", sentence: "I would like a haircut." }
+    en: { label: "Hair salon", meaning: "헤어샵 is a newer word for the same place.", sentence: "I would like a haircut." }
     zh-Hans: { label: "美发店", meaning: "美发店，헤어샵是同一个意思的新说法。", sentence: "我想剪头发。" }
   images: [img_miyongsil_1]
   source: curated
@@ -88,7 +88,7 @@
   romanization: "ucheguk"
   sentenceKo: "이거 해외로 보내고 싶어요."
   translations:
-    en: { label: "Post office", meaning: "Post office. You can send parcels abroad here.", sentence: "I want to send this abroad." }
+    en: { label: "Post office", meaning: "You can send parcels abroad here.", sentence: "I want to send this abroad." }
     zh-Hans: { label: "邮局", meaning: "邮局，可以寄国际包裹。", sentence: "我想把这个寄到国外。" }
   images: [img_ucheguk_1]
   source: curated
@@ -102,8 +102,8 @@
   romanization: "mateu"
   sentenceKo: "봉투 하나 주세요."
   translations:
-    en: { label: "Supermarket", meaning: "Supermarket. Bags cost extra, so bring your own or ask for one.", sentence: "One bag, please." }
-    zh-Hans: { label: "超市", meaning: "超市。购物袋要另外付钱，可以自带或向店员要。", sentence: "请给我一个袋子。" }
+    en: { label: "Supermarket", meaning: "Bags cost extra, so bring your own or ask for one.", sentence: "Can I get a bag, please?" }
+    zh-Hans: { label: "超市", meaning: "购物袋要另外付钱，可以自带或向店员要。", sentence: "请给我一个袋子。" }
   images: [img_mateu_1]
   source: curated
   reviewStatus: unreviewed
@@ -142,8 +142,8 @@
   pronunciation: "옫까게"
   sentenceKo: "입어 봐도 돼요?"
   translations:
-    en: { label: "Clothing store", meaning: "Clothing store.", sentence: "Can I try this on?" }
-    zh-Hans: { label: "服装店", meaning: "服装店。", sentence: "可以试穿吗？" }
+    en: { label: "Clothing store", meaning: "Shop selling clothes. 옷 means clothes and 가게 means shop.", sentence: "Can I try this on?" }
+    zh-Hans: { label: "服装店", meaning: "卖衣服的店。옷是衣服，가게是店。", sentence: "可以试穿吗？" }
   images: [img_otgage_1]
   source: curated
   reviewStatus: unreviewed
@@ -181,8 +181,8 @@
   romanization: "seojeom"
   sentenceKo: "여행 책 어디 있어요?"
   translations:
-    en: { label: "Bookstore", meaning: "Bookstore.", sentence: "Where are the travel books?" }
-    zh-Hans: { label: "书店", meaning: "书店。", sentence: "旅游书在哪里？" }
+    en: { label: "Bookstore", meaning: "Big chains like Kyobo also sell stationery, gifts and English books.", sentence: "Where are the travel books?" }
+    zh-Hans: { label: "书店", meaning: "教保文库等大型连锁书店也卖文具、礼品和外文书。", sentence: "旅游书在哪里？" }
   images: [img_seojeom_1]
   source: curated
   reviewStatus: unreviewed
@@ -235,7 +235,7 @@
   sentenceKo: "구이용으로 주세요."
   translations:
     en: { label: "Butcher", meaning: "Butcher shop. Some let you grill the meat you buy at a restaurant next door.", sentence: "For grilling, please." }
-    zh-Hans: { label: "肉铺", meaning: "肉铺。有的可以把买的肉拿到旁边的餐厅烤。", sentence: "请给我烤肉用的。" }
+    zh-Hans: { label: "肉铺", meaning: "有的可以把买的肉拿到旁边的餐厅烤。", sentence: "请给我烤肉用的。" }
   images: [img_jeongyukjeom_1]
   source: curated
   reviewStatus: unreviewed
@@ -249,7 +249,7 @@
   sentenceKo: "꽃다발 만들어 주세요."
   translations:
     en: { label: "Flower shop", meaning: "Florist.", sentence: "Could you make a bouquet?" }
-    zh-Hans: { label: "花店", meaning: "花店。", sentence: "请帮我包一束花。" }
+    zh-Hans: { label: "花店", meaning: "卖鲜花和花束的店。", sentence: "请帮我包一束花。" }
   images: [img_kkotjip_1]
   source: curated
   reviewStatus: unreviewed
@@ -275,7 +275,7 @@
   romanization: "sajingwan"
   sentenceKo: "증명사진 찍을 수 있어요?"
   translations:
-    en: { label: "Photo studio", meaning: "Photo studio. They take passport and ID photos, often ready in minutes.", sentence: "Can I get ID photos taken?" }
+    en: { label: "Photo studio", meaning: "They take passport and ID photos, often ready in minutes.", sentence: "Can I get ID photos taken?" }
     zh-Hans: { label: "照相馆", meaning: "照相馆，可以拍护照和证件照，几分钟就能取。", sentence: "可以拍证件照吗？" }
   images: [img_sajingwan_1]
   source: curated
@@ -288,7 +288,7 @@
   romanization: "neil"
   sentenceKo: "예약 안 했는데 돼요?"
   translations:
-    en: { label: "Nail salon", meaning: "Nail salon.", sentence: "I have no booking. Is that okay?" }
+    en: { label: "Nail salon", meaning: "Manicures and nail art. Booking ahead is safer, but walk-ins are often fine.", sentence: "I have no booking. Is that okay?" }
     zh-Hans: { label: "美甲", meaning: "美甲店。", sentence: "没预约可以吗？" }
   images: [img_neil_1]
   source: curated
@@ -448,8 +448,8 @@
   romanization: "hotel"
   sentenceKo: "체크인하려고요."
   translations:
-    en: { label: "Hotel", meaning: "Hotel.", sentence: "I would like to check in." }
-    zh-Hans: { label: "酒店", meaning: "酒店。", sentence: "我要办理入住。" }
+    en: { label: "Hotel", meaning: "Front desks at larger hotels usually speak English.", sentence: "I would like to check in." }
+    zh-Hans: { label: "酒店", meaning: "大型酒店的前台通常会说英语。", sentence: "我要办理入住。" }
   images: [img_hotel_1]
   basic: true
   source: curated
@@ -489,8 +489,8 @@
   pronunciation: "숙빡"
   sentenceKo: "오늘 빈방 있어요?"
   translations:
-    en: { label: "Lodging", meaning: "Lodging. Signs may add 대실 for short daytime stays.", sentence: "Do you have a room tonight?" }
-    zh-Hans: { label: "住宿", meaning: "住宿。招牌上的대실是白天短时间休息。", sentence: "今天有空房吗？" }
+    en: { label: "Lodging", meaning: "Signs may add 대실 for short daytime stays.", sentence: "Do you have a room tonight?" }
+    zh-Hans: { label: "住宿", meaning: "招牌上的대실是白天短时间休息。", sentence: "今天有空房吗？" }
   images: [img_sukbak_1]
   source: curated
   reviewStatus: unreviewed
@@ -528,7 +528,7 @@
   romanization: "chekeuin"
   sentenceKo: "몇 시부터 체크인돼요?"
   translations:
-    en: { label: "Check-in", meaning: "Check-in.", sentence: "What time is check-in?" }
+    en: { label: "Check-in", meaning: "At hotels, check-in usually starts at 3 p.m.", sentence: "What time is check-in?" }
     zh-Hans: { label: "入住", meaning: "办理入住。", sentence: "几点可以入住？" }
   images: [img_chekeuin_1]
   source: curated
@@ -541,8 +541,8 @@
   romanization: "chekeuaut"
   sentenceKo: "체크아웃 후에 짐 맡겨도 돼요?"
   translations:
-    en: { label: "Check-out", meaning: "Check-out.", sentence: "Can I leave my bags after check-out?" }
-    zh-Hans: { label: "退房", meaning: "退房。", sentence: "退房后可以寄存行李吗？" }
+    en: { label: "Check-out", meaning: "At hotels, check-out is usually by 11 a.m.", sentence: "Can I leave my bags after check-out?" }
+    zh-Hans: { label: "退房", meaning: "酒店一般在上午11点前退房。", sentence: "退房后可以寄存行李吗？" }
   images: [img_chekeuaut_1]
   source: curated
   reviewStatus: unreviewed
@@ -555,7 +555,7 @@
   pronunciation: "객씰"
   sentenceKo: "방 바꿀 수 있어요?"
   translations:
-    en: { label: "Guest rooms", meaning: "Guest rooms. Signs point to floors or room numbers.", sentence: "Can I change rooms?" }
+    en: { label: "Guest rooms", meaning: "Signs point to floors or room numbers.", sentence: "Can I change rooms?" }
     zh-Hans: { label: "客房", meaning: "客房，指示牌标出楼层或房号。", sentence: "可以换房间吗？" }
   images: [img_gaeksil_1]
   source: curated
@@ -598,8 +598,8 @@
   romanization: "helseujang"
   sentenceKo: "하루 이용권 있어요?"
   translations:
-    en: { label: "Gym", meaning: "Gym.", sentence: "Do you have a day pass?" }
-    zh-Hans: { label: "健身房", meaning: "健身房。", sentence: "有一日票吗？" }
+    en: { label: "Gym", meaning: "Fitness gym. Many sell a day pass (일일권).", sentence: "Do you have a day pass?" }
+    zh-Hans: { label: "健身房", meaning: "健身房，很多可以买一日票（일일권）。", sentence: "有一日票吗？" }
   images: [img_helseujang_1]
   source: curated
   reviewStatus: unreviewed
@@ -612,7 +612,7 @@
   sentenceKo: "한 시간 얼마예요?"
   translations:
     en: { label: "Billiards", meaning: "Billiards hall.", sentence: "How much is one hour?" }
-    zh-Hans: { label: "台球厅", meaning: "台球厅。", sentence: "一个小时多少钱？" }
+    zh-Hans: { label: "台球厅", meaning: "打台球的地方，一般按时间计费。", sentence: "一个小时多少钱？" }
   images: [img_danggujang_1]
   source: curated
   reviewStatus: unreviewed

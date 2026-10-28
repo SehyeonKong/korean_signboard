@@ -94,7 +94,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     child: TextButton(
                       key: const ValueKey('ob-skip'),
                       onPressed: _finishing ? null : (_onQuestion ? () => _finish(null) : _skip),
-                      style: TextButton.styleFrom(foregroundColor: t.gMuted),
+                      // 다크 바탕 아래쪽은 밝은 노을색이라 남색 글자(QA M5)
+                      style: TextButton.styleFrom(
+                        foregroundColor: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF14213D) : t.gMuted,
+                      ),
                       child: Text(l.obSkip),
                     ),
                   ),
@@ -148,11 +151,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
 /// 한 장의 틀: 위에 큰 제목과 한두 줄, 가운데 그림(폰 목업).
 class _Page extends StatelessWidget {
-  const _Page({required this.title, required this.body, required this.art});
+  const _Page({required this.title, required this.body, required this.art, this.note});
 
   final String title;
   final String body;
   final Widget art;
+
+  /// 본문 아래 덧붙이는 설명(2장: 상표 카드 BRAND 표시).
+  final Widget? note;
 
   @override
   Widget build(BuildContext context) {
@@ -163,6 +169,7 @@ class _Page extends StatelessWidget {
         Semantics(header: true, child: Text(title, style: TextStyle(fontSize: 26, height: 1.2, fontWeight: FontWeight.w700, color: t.gInk))),
         const SizedBox(height: 8),
         Text(body, style: TextStyle(fontSize: 15, height: 1.45, color: t.gMuted)),
+        if (note != null) ...[const SizedBox(height: 10), note!],
         const SizedBox(height: 16),
         Expanded(child: ExcludeSemantics(child: art)),
       ]),
@@ -277,6 +284,12 @@ class _FlipPage extends ConsumerWidget {
     return _Page(
       title: l.ob2Title,
       body: l.ob2Body,
+      // 상표 이름 카드는 뜻이 '어떤 곳'이고 BRAND로 표시된다고 미리 알린다(사용자 결정 10/27)
+      note: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Padding(padding: EdgeInsets.only(top: 1), child: BrandTag()),
+        const SizedBox(width: 8),
+        Expanded(child: Text(l.obBrand, style: TextStyle(fontSize: 13.5, height: 1.4, color: t.gMuted))),
+      ]),
       art: _Phone(
         screen: GroundBackground(
           child: Padding(
@@ -315,7 +328,7 @@ class _RoutePage extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
                 decoration: BoxDecoration(color: t.paper, borderRadius: BorderRadius.circular(18)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('ROUND 02', style: GFonts.label(t.accent, size: 12)),
+                  Text('${l.round.toUpperCase()} 02', style: GFonts.label(t.accent, size: 12)),
                   const SizedBox(height: 14),
                   Row(children: [
                     for (var i = 0; i < 10; i++) ...[

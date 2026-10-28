@@ -75,6 +75,7 @@
    "order": 600,
    "kind": "place",
    "essential": false,
+   "brand": true,
    "name": {
     "en": "Chains",
     "zh-Hans": "连锁店"

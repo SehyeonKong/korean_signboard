@@ -303,7 +303,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get camAim => 'Point at a sign';
 
   @override
-  String get camDlTitle => 'Download translation (≈50 MB)';
+  String camDlTitle(int mb) {
+    return 'Download translation (≈$mb MB)';
+  }
 
   @override
   String get camDlBody =>
@@ -624,7 +626,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get model => 'Translation model';
 
   @override
-  String get modelReady => 'Downloaded (≈30 MB)';
+  String modelReady(int mb) {
+    return 'Downloaded (≈$mb MB)';
+  }
 
   @override
   String get modelMissing =>
@@ -663,4 +667,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editedNote => 'sign text edited for learning';
+
+  @override
+  String scopeEmptyCta(String scope) {
+    return 'Nothing in $scope yet · Study all cards';
+  }
+
+  @override
+  String get scopeEmptyHint => 'No cards to study here right now.';
+
+  @override
+  String get deckNothingDue => 'Nothing to study in this deck right now.';
+
+  @override
+  String photoCredit(String author, String license) {
+    return 'Photo by $author · $license';
+  }
+
+  @override
+  String photoLine(String credit) {
+    return 'Photo: $credit';
+  }
+
+  @override
+  String get publicDomain => 'Public domain';
+
+  @override
+  String get modelPairEn => 'Korean → English';
+
+  @override
+  String get modelPairZh => 'Korean → Chinese';
+
+  @override
+  String get actFlip => 'Flip';
+
+  @override
+  String get savedDone => 'Saved ✓';
+
+  @override
+  String get brandTag => 'Brand';
+
+  @override
+  String get brandSuffix => 'brand';
+
+  @override
+  String get obBrand =>
+      'Chain names like GS25 or 한솥 are brands. Their cards tell you what kind of place it is and carry this tag.';
 }

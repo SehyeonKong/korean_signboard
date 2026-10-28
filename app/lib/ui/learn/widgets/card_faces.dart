@@ -5,7 +5,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../common/chips.dart';
 import '../../common/ganpan_icons.dart';
+import '../../common/more_below.dart';
 import '../../common/pack_image.dart';
 import '../../common/paper.dart';
 import '../../common/sign_photo.dart';
@@ -344,9 +346,13 @@ class VisaBack extends StatelessWidget {
     required this.onStar,
     required this.onSpeakKeyword,
     required this.onSpeakSentence,
+    this.fill = true,
   });
 
   final CardView view;
+
+  /// true: 주어진 높이를 채우고 넘치면 카드 안에서 스크롤(학습 카드). false: 내용 높이만큼(시트가 통째로 스크롤, QA M7).
+  final bool fill;
 
   /// 회차 안 번호. 카메라 상세 시트처럼 번호가 없으면 null(번호·도장 생략).
   final int? visaNo;
@@ -370,27 +376,8 @@ class VisaBack extends StatelessWidget {
     final e = view.entry;
     final tr = e.translationFor(Localizations.localeOf(context).toLanguageTag());
     final img = view.image;
-    return DecoratedBox(
-      decoration: BoxDecoration(color: t.paper, borderRadius: BorderRadius.circular(20), boxShadow: paperShadow),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Container(
-            height: 34,
-            color: t.band,
-            padding: const EdgeInsets.only(left: 18, right: 4),
-            child: Row(children: [
-              Text('${l.visa.toUpperCase()} · ', style: GFonts.label(Colors.white)),
-              Text('사증', style: GFonts.label(Colors.white).copyWith(locale: GFonts.ko)),
-              const Spacer(),
-              if (visaNo != null) Text('NO. ${visaNo.toString().padLeft(4, '0')}', style: GFonts.label(t.gold)),
-              StarButton(on: view.favorite, onTap: onStar, onBand: true),
-            ]),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+    const pad = EdgeInsets.fromLTRB(20, 20, 20, 16);
+    final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Row(children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -398,7 +385,10 @@ class VisaBack extends StatelessWidget {
                           style: GFonts.korean(size: keywordSize(e.keyword), color: t.ink)
                               .copyWith(height: 1.05, letterSpacing: -.02 * keywordSize(e.keyword))),
                       const SizedBox(height: 4),
-                      Text(tr.label, style: TextStyle(fontSize: 22, color: t.ink, fontWeight: FontWeight.w700)),
+                      Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 4, children: [
+                        Text(tr.label, style: TextStyle(fontSize: 22, color: t.ink, fontWeight: FontWeight.w700)),
+                        if (view.category.brand) const BrandTag(),
+                      ]),
                     ]),
                   ),
                   if (visaNo != null) ...[
@@ -443,16 +433,40 @@ class VisaBack extends StatelessWidget {
                 if (!view.hasClip) Text(l.deviceVoice, style: TextStyle(fontSize: 11, color: t.inkSoft)),
                 if (img != null)
                   Text(img.source == ImageSource.user
-                      ? '${l.photo}: ${l.yourPhoto}'
+                      ? l.photoLine(l.yourPhoto)
                       : img.source == ImageSource.drawn
                       ? l.drawnNote
                       : img.source == ImageSource.ai
                       ? l.aiNote
-                      : '${l.photo}: ${[img.author, licenseLabel(img.license), if (img.source == ImageSource.edited) l.editedNote].nonNulls.where((x) => x.isNotEmpty).join(' · ')}',
+                      : l.photoLine([img.author, licenseLabel(img.license, l), if (img.source == ImageSource.edited) l.editedNote].nonNulls.where((x) => x.isNotEmpty).join(' · ')),
                       style: TextStyle(fontSize: 11, color: t.inkSoft)),
-              ]),
-            ),
+              ]);
+    return DecoratedBox(
+      decoration: BoxDecoration(color: t.paper, borderRadius: BorderRadius.circular(20), boxShadow: paperShadow),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: Column(mainAxisSize: fill ? MainAxisSize.max : MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Container(
+            height: 34,
+            color: t.band,
+            padding: const EdgeInsets.only(left: 18, right: 4),
+            child: Row(children: [
+              Text('${l.visa.toUpperCase()} · ', style: GFonts.label(Colors.white)),
+              Text('사증', style: GFonts.label(Colors.white).copyWith(locale: GFonts.ko)),
+              const Spacer(),
+              if (visaNo != null) Text('NO. ${visaNo.toString().padLeft(4, '0')}', style: GFonts.label(t.gold)),
+              StarButton(on: view.favorite, onTap: onStar, onBand: true),
+            ]),
           ),
+          if (fill)
+            Expanded(
+              child: MoreBelowFade(
+                color: t.paper,
+                child: SingleChildScrollView(padding: pad, child: body),
+              ),
+            )
+          else
+            Padding(padding: pad, child: body),
         ]),
       ),
     );
@@ -546,9 +560,9 @@ class _PlayButton extends StatelessWidget {
 }
 
 /// 라이선스 id → 표시 이름(CC-BY-SA-4.0 → CC BY-SA 4.0).
-String? licenseLabel(String? id) {
+String? licenseLabel(String? id, AppLocalizations l) {
   if (id == null || id == 'own') return null;
-  if (id == 'PD') return 'Public domain';
+  if (id == 'PD') return l.publicDomain;
   final m = RegExp(r'^(CC0|CC-BY-SA|CC-BY)-(\d\.\d)$').firstMatch(id);
   if (m == null) return id;
   return '${m[1]!.replaceFirst('CC-', 'CC ')} ${m[2]}';

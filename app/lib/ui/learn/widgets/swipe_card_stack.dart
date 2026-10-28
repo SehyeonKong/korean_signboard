@@ -8,6 +8,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
+import '../../../l10n/app_localizations.dart';
+
 /// 카드 한 면을 그린다. [side]에 맞는 면을 돌려준다.
 typedef CardFaceBuilder = Widget Function(BuildContext context, String entryId, Side side);
 
@@ -207,6 +209,7 @@ class _SwipeCardStackState extends State<SwipeCardStack> with TickerProviderStat
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return LayoutBuilder(builder: (context, c) {
       _width = c.maxWidth;
       final p = _progress;
@@ -238,9 +241,9 @@ class _SwipeCardStackState extends State<SwipeCardStack> with TickerProviderStat
                 alignment: Alignment.bottomCenter,
                 child: Semantics(
                   customSemanticsActions: {
-                    const CustomSemanticsAction(label: 'Flip'): () => _send(CardEvent.tap),
-                    const CustomSemanticsAction(label: 'Got it'): () => _send(CardEvent.tapGood),
-                    const CustomSemanticsAction(label: 'Again'): () => _send(CardEvent.tapAgain),
+                    CustomSemanticsAction(label: l.actFlip): () => _send(CardEvent.tap),
+                    CustomSemanticsAction(label: l.gotBtn): () => _send(CardEvent.tapGood),
+                    CustomSemanticsAction(label: l.againBtn): () => _send(CardEvent.tapAgain),
                   },
                   child: GestureDetector(
                     key: const ValueKey('swipe-card'),

@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../common/ganpan_icons.dart';
 import '../providers.dart';
 import 'camera_overlay_model.dart';
@@ -39,6 +40,10 @@ class _Live {
   PlatePlan plan = const NoPlate();
   PlateStyle style = PlateStyle.from(const []);
   FitResult? fit;
+
+  /// [fit]을 맞출 때의 글자와 상자 크기. 같은 글자에 상자가 조금만 달라지면 다시 맞추지 않는다.
+  String fitText = '';
+  double fitW = 0, fitH = 0;
   double opacity = 0;
   bool gone = false;
 }
@@ -89,9 +94,10 @@ class _PlateLayerState extends ConsumerState<PlateLayer> with SingleTickerProvid
       final plan = m.planFor(t);
       if (plan is NoPlate) continue;
       plans[t.id] = plan;
-      candidates.add(PickCandidate(t.id, t.text, t.quad, matched: m.resolutions[t.id] != null));
+      candidates.add(PickCandidate(t.id, m.rawFor(t), t.quad, matched: m.resolutions[t.id] != null));
     }
-    final picked = LinePicker.pick(candidates, view, maxLines: widget.paused ? null : 10);
+    final shown = {for (final e in _live.entries) if (!e.value.gone) e.key};
+    final picked = LinePicker.pick(candidates, view, maxLines: widget.paused ? null : 10, keep: shown);
     final keep = <int>{};
     for (final c in picked) {
       keep.add(c.id);
@@ -102,15 +108,32 @@ class _PlateLayerState extends ConsumerState<PlateLayer> with SingleTickerProvid
         ..plan = plans[c.id]!
         ..style = m.styleFor(c.id)
         ..gone = false;
-      if (live.plan case TextPlate(:final text)) {
+      if (live.plan case final TextPlate p) {
         final (w, h) = _dims(target);
-        live.fit = TextFit.fit(text, w, h, _measure);
+        final text = _text(p, ref.read(categoriesProvider).value);
+        // OCR 상자는 가만히 있어도 조금씩 달라진다. 그때마다 맞추면 글자 크기·줄바꿈이 계속 바뀌어(사용자 보고 10/27)
+        // 글자가 같고 상자가 20% 안에서만 달라지면 전에 맞춘 대로 둔다.
+        if (live.fit == null || text != live.fitText || !TextFit.sameBox(live.fitW, live.fitH, w, h)) {
+          live
+            ..fit = TextFit.fit(text, w, h, _measure)
+            ..fitText = text
+            ..fitW = w
+            ..fitH = h;
+        }
       }
     }
     for (final e in _live.entries) {
       if (!keep.contains(e.key)) e.value.gone = true;
     }
     _wake();
+  }
+
+  /// 판 글자. 상표(GS25·한솥) 줄은 뜻 뒤에 '· brand'를 붙인다(낱말 뜻으로 오해하지 않게, 사용자 결정 10/27).
+  String _text(TextPlate p, CategoryCatalog? catalog) {
+    final entry = p.entry;
+    if (p.source != PlateSource.dictionary || entry == null || catalog == null) return p.text;
+    if (!catalog.resolve(entry.categoryId).brand) return p.text;
+    return '${p.text} · ${AppLocalizations.of(context).brandSuffix}';
   }
 
   static (double, double) _dims(List<Offset> q) => (
@@ -191,7 +214,8 @@ class _PlateLayerState extends ConsumerState<PlateLayer> with SingleTickerProvid
     Widget body;
     double bw = w, bh = h;
     switch (l.plan) {
-      case TextPlate(:final text, :final entry, :final bookmark, :final underlineCategory):
+      case TextPlate(:final entry, :final bookmark, :final underlineCategory):
+        final text = _text(l.plan as TextPlate, catalog);
         final fit = l.fit ?? TextFit.fit(text, w, h, _measure);
         bw = fit.width;
         bh = fit.height;
@@ -212,8 +236,10 @@ class _PlateLayerState extends ConsumerState<PlateLayer> with SingleTickerProvid
         return const SizedBox.shrink();
     }
     const slop = 8.0;
+    // 가장자리 간판이라도 판 글자가 화면 밖으로 나가지 않게 가로로 안쪽에 둔다(QA L4).
+    final left = bw + 8 >= _size.width ? center.dx - bw / 2 : (center.dx - bw / 2).clamp(4.0, _size.width - bw - 4);
     return Positioned(
-      left: center.dx - bw / 2,
+      left: left,
       top: center.dy - bh / 2 - slop,
       width: bw,
       height: bh + slop * 2,
@@ -260,6 +286,7 @@ class _TextPlateBox extends StatelessWidget {
     final fg = Color.fromARGB(255, style.text.r, style.text.g, style.text.b);
     return Semantics(
       label: semantics,
+      excludeSemantics: true,
       child: Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [
         DecoratedBox(
           decoration: BoxDecoration(

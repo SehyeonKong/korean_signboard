@@ -128,7 +128,7 @@
   romanization: "sebeun illebeun"
   sentenceKo: "봉투 하나 주세요."
   translations:
-    en: { label: "7-Eleven", meaning: "Convenience store chain, open 24 hours.", sentence: "One bag, please." }
+    en: { label: "7-Eleven", meaning: "Convenience store chain, open 24 hours.", sentence: "Can I get a bag, please?" }
     zh-Hans: { label: "7-11", meaning: "24小时连锁便利店。", sentence: "请给我一个袋子。" }
   images: [img_sebeunillebeun_1]
   basic: true
@@ -275,8 +275,8 @@
   romanization: "maekdonaldeu"
   sentenceKo: "키오스크로 주문해요?"
   translations:
-    en: { label: "McDonald's", meaning: "McDonald's. Order at the touch-screen kiosk; most have an English option.", sentence: "Do I order at the kiosk?" }
-    zh-Hans: { label: "麦当劳", meaning: "麦当劳。用点餐机点餐，大多有英文。", sentence: "是在点餐机上点吗？" }
+    en: { label: "McDonald's", meaning: "Order at the touch-screen kiosk; most have an English option.", sentence: "Do I order at the kiosk?" }
+    zh-Hans: { label: "麦当劳", meaning: "用点餐机点餐，大多有英文。", sentence: "是在点餐机上点吗？" }
   images: [img_maekdonaldeu_1]
   source: curated
   reviewStatus: unreviewed
@@ -301,8 +301,8 @@
   romanization: "beogeoking"
   sentenceKo: "와퍼 세트 하나요."
   translations:
-    en: { label: "Burger King", meaning: "Burger King.", sentence: "One Whopper set, please." }
-    zh-Hans: { label: "汉堡王", meaning: "汉堡王。", sentence: "一个皇堡套餐。" }
+    en: { label: "Burger King", meaning: "Global burger chain. Order at the counter or the touch-screen kiosk.", sentence: "One Whopper set, please." }
+    zh-Hans: { label: "汉堡王", meaning: "全球连锁汉堡店。可在柜台或自助点餐机点餐。", sentence: "一个皇堡套餐。" }
   images: [img_beogeoking_1]
   source: curated
   reviewStatus: unreviewed

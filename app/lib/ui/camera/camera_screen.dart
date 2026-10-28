@@ -319,14 +319,30 @@ class _BottomBar extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(14, 24, 14, 14),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          DecoratedBox(
-            decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(14)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: ValueListenableBuilder(
-                valueListenable: session.quiz,
-                builder: (context, quiz, _) => Text(quiz ? l.quizHint : l.camAim,
-                    style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+          ValueListenableBuilder(
+            valueListenable: session.overlay,
+            builder: (context, model, hint) => model == null
+                ? hint!
+                : ListenableBuilder(
+                    listenable: model,
+                    // 판이 떠 있으면 "Point at a sign"은 숨긴다(퀴즈 안내는 그대로, QA L4)
+                    builder: (context, _) => Visibility(
+                      visible: !model.hasPlate || session.quiz.value,
+                      maintainSize: true,
+                      maintainAnimation: true,
+                      maintainState: true,
+                      child: hint!,
+                    ),
+                  ),
+            child: DecoratedBox(
+              decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(14)),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                child: ValueListenableBuilder(
+                  valueListenable: session.quiz,
+                  builder: (context, quiz, _) => Text(quiz ? l.quizHint : l.camAim,
+                      style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+                ),
               ),
             ),
           ),
@@ -358,6 +374,7 @@ class _BottomBar extends StatelessWidget {
                       ),
               ),
             ),
+            const SizedBox(width: 12), // 출처 글자와 원문 버튼 사이(QA L4)
             Listener(
               onPointerDown: (_) => onOrigDown(),
               onPointerUp: (_) => onOrigUp(),
@@ -366,6 +383,7 @@ class _BottomBar extends StatelessWidget {
                 button: true,
                 toggled: original,
                 label: l.camOriginal,
+                excludeSemantics: true,
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 120),
                   height: 34,
@@ -427,7 +445,7 @@ class _ModelBanner extends StatelessWidget {
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                    Text(l.camDlTitle, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: t.ink)),
+                    Text(l.camDlTitle(translationModelMb), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: t.ink)),
                     const SizedBox(height: 2),
                     Text(l.camDlBody, style: TextStyle(fontSize: 12.5, color: t.inkSoft)),
                   ]),

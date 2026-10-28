@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ganpan/adapters/content/pack_dictionary_repository.dart';
 import 'package:ganpan/adapters/content/pack_reader.dart';
+import 'package:ganpan/l10n/app_localizations.dart';
 import 'package:ganpan/ui/settings/credits_screen.dart';
 import 'package:ganpan_core/ganpan_core.dart';
 
@@ -59,7 +60,7 @@ void main() {
     }
     expect(seen, {for (final i in expected) i.id});
     for (final img in expected) {
-      expect(shownText, contains(img.attribution), reason: img.id);
+      expect(shownText, contains(creditLine(lookupAppLocalizations(const Locale('en')), img)), reason: img.id);
     }
   });
 }

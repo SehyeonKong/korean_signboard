@@ -45,6 +45,9 @@ final meaningResolverProvider = Provider<MeaningResolver>((ref) {
   return ResolverChain([local]);
 });
 
+/// 번역 모델(ko + 앱 언어) 내려받는 크기, 실측(D31, PRD FR-MT-02). 카메라 배너와 설정이 같이 쓴다.
+const translationModelMb = 50;
+
 final textTranslatorProvider = Provider<TextTranslator>((ref) => _inject('TextTranslator'));
 
 /// https 링크 열기(정책 페이지·사진 원본). 기본은 못 엶(테스트).
@@ -142,6 +145,7 @@ final retryRoundProvider = Provider((ref) => RetryRound(
 final nextFlightProvider = Provider((ref) => NextFlight(
       study: ref.watch(studyRepositoryProvider),
       dictionary: ref.watch(dictionaryProvider),
+      clock: ref.watch(clockProvider),
     ));
 
 final getRouteMapProvider = Provider((ref) => GetRouteMap(
