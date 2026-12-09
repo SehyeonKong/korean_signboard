@@ -101,7 +101,7 @@ void main() {
     test('실제 images.yaml의 저자 칸은 깨끗하다 (QA M4)', () {
       final doc = loadYaml(File('../images/images.yaml').readAsStringSync()) as List;
       final bad = [
-        for (final m in doc.cast<Map>())
+        for (final m in doc.cast<Map<dynamic, dynamic>>())
           if (m['author'] is String && RegExp(r'^(myself\b|by )', caseSensitive: false).hasMatch(m['author'] as String)) m['id'],
       ];
       expect(bad, isEmpty);

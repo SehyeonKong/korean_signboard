@@ -7,9 +7,9 @@ import 'package:yaml/yaml.dart';
 void main() {
   final entries = [
     for (final f in Directory('../entries').listSync().whereType<File>().where((f) => f.path.endsWith('.yaml')))
-      ...(loadYaml(f.readAsStringSync()) as List).cast<Map>(),
+      ...(loadYaml(f.readAsStringSync()) as List).cast<Map<dynamic, dynamic>>(),
   ];
-  Map en(Map e) => (e['translations'] as Map)['en'] as Map;
+  Map<dynamic, dynamic> en(Map<dynamic, dynamic> e) => (e['translations'] as Map)['en'] as Map<dynamic, dynamic>;
 
   test('같은 한국어 예문은 영어 번역도 같다', () {
     final by = <String, Set<String>>{};
